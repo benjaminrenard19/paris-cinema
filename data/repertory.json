@@ -59,6 +59,19 @@
   "origin": "Germany, Italy",
   "checked": "2026-11-26"
  },
+ "rep-1000022216": {
+  "ac": 1000022216,
+  "title": "La Petite fanfare de Noël",
+  "duration": 40,
+  "genre": "Animation, family",
+  "year": "2025",
+  "dir": "Meike Fehre, Sabine Dully",
+  "origin": "Germany, France",
+  "press": 3.3,
+  "spect": 2.7,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/48/1f/481fc08aa772fbef3dfa015ec35a929e.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-1000030703": {
   "ac": 1000030703,
   "title": "Devant – Contrechamp de la rétention",
@@ -131,6 +144,29 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/00/07/0007bcc3836305440b6948eef5184225.jpg",
   "checked": "2026-11-26"
  },
+ "rep-1000045333": {
+  "ac": 1000045333,
+  "title": "Une vie manifeste",
+  "duration": 86,
+  "genre": "Documentary",
+  "year": "2026",
+  "dir": "Jean-Gabriel Périot",
+  "origin": "France",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/84/b4/84b45e19333290c0bf50535b127028a3.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-1000047479": {
+  "ac": 1000047479,
+  "title": "Le Royaume des requins",
+  "duration": 45,
+  "genre": "Documentary",
+  "year": "2024",
+  "dir": "Matthew Tomaszewski, Matt Tomaszewski",
+  "origin": "Australia",
+  "spect": 3.4,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/8c/62/8c62dab5f867526b407950758b4ccc3f.jpeg",
+  "checked": "2026-12-02"
+ },
  "rep-1000050925": {
   "ac": 1000050925,
   "title": "Hadoota",
@@ -141,6 +177,17 @@
   "cast": "Maged El-Masri, Ahmed Helmy, Amina Khalil",
   "origin": "Egypte",
   "checked": "2026-11-26"
+ },
+ "rep-1000053417": {
+  "ac": 1000053417,
+  "title": "Sylvie Vartan. Par amour",
+  "duration": 66,
+  "genre": "Documentary",
+  "year": "2026",
+  "dir": "Emma Konstantinova",
+  "origin": "Bulgaria",
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a7/4a/a74aa3bbb1ff2a51e580839af7e5a478.jpg",
+  "checked": "2026-12-02"
  },
  "rep-1000054581": {
   "ac": 1000054581,
@@ -237,6 +284,20 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/76/37/22/19284665.jpg",
   "checked": "2026-11-26"
  },
+ "rep-110254": {
+  "ac": 110254,
+  "title": "Brendan et le secret de Kells",
+  "duration": 75,
+  "genre": "Animation, family, fantasy",
+  "year": "2009",
+  "dir": "Tomm Moore, Nora Twomey",
+  "cast": "Brendan Gleeson, Mick Lally, Liam Hourican",
+  "origin": "Belgium, Ireland, France",
+  "press": 4.2,
+  "spect": 4.0,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/64/10/54/19028247.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-111490": {
   "ac": 111490,
   "title": "Fantasma",
@@ -278,6 +339,20 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/16/07/28/15/31/168402.jpg",
   "checked": "2026-11-26"
  },
+ "rep-115013": {
+  "ac": 115013,
+  "title": "Paprika",
+  "duration": 90,
+  "genre": "Animation",
+  "year": "2005",
+  "dir": "Satoshi Kon",
+  "cast": "Megumi Hayashibara, Torû Furuya, Kôichi Yamadera",
+  "origin": "Japan",
+  "press": 3.9,
+  "spect": 3.8,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/60/cf/60cf663b944df9e6514e92a04c6feb0b.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-1165": {
   "ac": 1165,
   "title": "Tchao Pantin",
@@ -291,6 +366,19 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/12/02/16/05/423695.jpg",
   "checked": "2026-11-26"
  },
+ "rep-12025": {
+  "ac": 12025,
+  "title": "Happy Together",
+  "duration": 96,
+  "genre": "Drama, romance",
+  "year": "1997",
+  "dir": "Wong Kar-Wai",
+  "cast": "Tony Leung Chiu-Wai, Leslie Cheung, Chen Chang",
+  "origin": "Hong-kong, China",
+  "spect": 3.8,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-122336": {
   "ac": 122336,
   "title": "Stella Dallas",
@@ -303,6 +391,33 @@
   "spect": 3.5,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/73/47/49/19204182.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-12359": {
+  "ac": 12359,
+  "title": "Le Point de non-retour",
+  "duration": 92,
+  "genre": "Crime, thriller",
+  "year": "1967",
+  "dir": "John Boorman",
+  "cast": "Lee Marvin, Angie Dickinson, Keenan Wynn",
+  "origin": "USA",
+  "press": 4.2,
+  "spect": 3.9,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/05/10/16/12/118179.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-12630": {
+  "ac": 12630,
+  "title": "Raccrochez, c'est une erreur!",
+  "duration": 89,
+  "genre": "Drama, thriller",
+  "year": "1948",
+  "dir": "Anatole Litvak",
+  "cast": "Burt Lancaster, Barbara Stanwyck, Ed Begley",
+  "origin": "USA",
+  "spect": 3.5,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/72/01/63/20460937.jpg",
+  "checked": "2026-12-02"
  },
  "rep-1323": {
   "ac": 1323,
@@ -318,6 +433,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/23/07/19/16/06/2104624.jpg",
   "checked": "2026-11-26"
  },
+ "rep-134711": {
+  "ac": 134711,
+  "title": "The Chaser",
+  "duration": 123,
+  "genre": "Thriller",
+  "year": "2008",
+  "dir": "Na Hong-jin",
+  "cast": "Yun-seok Kim, Jung-woo Ha, Yeong-hie Seo",
+  "origin": "USA, South Korea",
+  "press": 4.1,
+  "spect": 4.2,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/66/47/10/19031357.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-135082": {
   "ac": 135082,
   "title": "Drive",
@@ -331,6 +460,32 @@
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/83/93/95/19803697.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-13705": {
+  "ac": 13705,
+  "title": "Rome désolée",
+  "duration": 70,
+  "genre": "Drama",
+  "year": "1995",
+  "dir": "Vincent Dieutre",
+  "origin": "France",
+  "spect": 2.6,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/c2/57/c257e529b34ecb31a944814cac778f9f.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-14178": {
+  "ac": 14178,
+  "title": "Casino",
+  "duration": 178,
+  "genre": "Drama, crime",
+  "year": "1995",
+  "dir": "Martin Scorsese",
+  "cast": "Robert De Niro, Sharon Stone, Joe Pesci",
+  "origin": "USA, France",
+  "press": 4.4,
+  "spect": 4.3,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/09/02/15/06/131985.jpg",
+  "checked": "2026-12-02"
  },
  "rep-1422": {
   "ac": 1422,
@@ -346,6 +501,20 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/16/04/13/09/09/545087.jpg",
   "checked": "2026-11-26"
  },
+ "rep-144685": {
+  "ac": 144685,
+  "title": "Ça",
+  "duration": 132,
+  "genre": "Horror, thriller",
+  "year": "2017",
+  "dir": "Andy Muschietti",
+  "cast": "Bill Skarsgård, Jaeden Martell, Finn Wolfhard",
+  "origin": "USA",
+  "press": 3.3,
+  "spect": 3.6,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/03/29/14/40/513263.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-14790": {
   "ac": 14790,
   "title": "Mon voisin Totoro",
@@ -359,6 +528,19 @@
   "spect": 4.3,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/06/12/12/17/5068927.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-1535": {
+  "ac": 1535,
+  "title": "La Troisième génération",
+  "duration": 107,
+  "genre": "Drama, crime",
+  "year": "1979",
+  "dir": "Rainer Werner Fassbinder",
+  "cast": "Volker Spengler, Bulle Ogier, Eddie Constantine",
+  "origin": "West Germany",
+  "spect": 3.0,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/44/07/19184925.jpg",
+  "checked": "2026-12-02"
  },
  "rep-15911": {
   "ac": 15911,
@@ -374,6 +556,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/05/03/11/49/3270246.png",
   "checked": "2026-11-26"
  },
+ "rep-1617": {
+  "ac": 1617,
+  "title": "Manhattan",
+  "duration": 96,
+  "genre": "Comedy-drama, romance",
+  "year": "1979",
+  "dir": "Woody Allen",
+  "cast": "Woody Allen, Diane Keaton, Michael Murphy",
+  "origin": "USA",
+  "press": 4.6,
+  "spect": 4.0,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/00/33/51/003351_af.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-1681": {
   "ac": 1681,
   "title": "Maine Océan",
@@ -388,6 +584,18 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/34/c6/34c630239df81789436fea386a8b31d4.jpg",
   "checked": "2026-11-26"
  },
+ "rep-17271": {
+  "ac": 17271,
+  "title": "Il était une fois l'Amérique : Juvenile Court",
+  "duration": 143,
+  "genre": "Documentary",
+  "year": "1973",
+  "dir": "Frederick Wiseman",
+  "origin": "USA",
+  "spect": 4.1,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/56/6e/566e517fa16b3a412da782036b5b57e9.png",
+  "checked": "2026-12-02"
+ },
  "rep-1780": {
   "ac": 1780,
   "title": "My Own Private Idaho",
@@ -400,6 +608,46 @@
   "spect": 3.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/71/10/89/19154515.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-1787": {
+  "ac": 1787,
+  "title": "After Hours",
+  "duration": 98,
+  "genre": "Comedy",
+  "year": "1985",
+  "dir": "Martin Scorsese",
+  "cast": "Griffin Dunne, Rosanna Arquette, Verna Bloom",
+  "origin": "USA",
+  "spect": 3.9,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/82/56/24/19627373.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-179616": {
+  "ac": 179616,
+  "title": "Godzilla",
+  "duration": 123,
+  "genre": "Action, adventure, sci-fi",
+  "year": "2014",
+  "dir": "Gareth Edwards",
+  "cast": "Aaron Taylor-Johnson, Bryan Cranston, Ken Watanabe",
+  "origin": "USA",
+  "press": 3.5,
+  "spect": 2.9,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/14/03/25/14/43/167915.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-183": {
+  "ac": 183,
+  "title": "Eraserhead",
+  "duration": 89,
+  "genre": "Drama, horror, fantasy",
+  "year": "1977",
+  "dir": "David Lynch",
+  "cast": "Jack Nance, Charlotte Stewart, Allen Joseph",
+  "origin": "USA",
+  "spect": 3.5,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/05/04/15/15/200444.jpg",
+  "checked": "2026-12-02"
  },
  "rep-1832": {
   "ac": 1832,
@@ -414,6 +662,19 @@
   "spect": 4.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/06/24/15/20/3404746.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-183976": {
+  "ac": 183976,
+  "title": "En promenade...",
+  "duration": 36,
+  "genre": "Animation",
+  "year": "2010",
+  "dir": "Siri Melchior, Jutta Schünemann, Uzi Geffenblad",
+  "origin": "Denmark, Sweden, Latvia, Germany, Netherlands",
+  "press": 2.5,
+  "spect": 2.7,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/79/63/07/19511495.jpg",
+  "checked": "2026-12-02"
  },
  "rep-184188": {
   "ac": 184188,
@@ -527,6 +788,20 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/210/046/21004688_20130510141914457.jpg",
   "checked": "2026-11-26"
  },
+ "rep-22015": {
+  "ac": 22015,
+  "title": "Belladonna",
+  "duration": 93,
+  "genre": "Animation, drama, erotic, fantasy",
+  "year": "1973",
+  "dir": "Eiichi Yamamoto",
+  "cast": "Tatsuya Nakadai, Katsuyuki Itô, Aiko Nagayama",
+  "origin": "Japan",
+  "press": 4.6,
+  "spect": 3.9,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/04/28/15/16/259768.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-221387": {
   "ac": 221387,
   "title": "John Wick",
@@ -540,6 +815,48 @@
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/10/08/11/49/255061.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-22159": {
+  "ac": 22159,
+  "title": "Princes et princesses",
+  "duration": 70,
+  "genre": "Animation",
+  "year": "1999",
+  "dir": "Michel Ocelot",
+  "cast": "Arlette Mirapeu, Philippe Cheytion, François Voisin",
+  "origin": "France",
+  "press": 4.1,
+  "spect": 4.1,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/04/59/21/045921_af.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-223754": {
+  "ac": 223754,
+  "title": "The Lost City of Z",
+  "duration": 141,
+  "genre": "Adventure",
+  "year": "2016",
+  "dir": "James Gray",
+  "cast": "Charlie Hunnam, Sienna Miller, Tom Holland",
+  "origin": "USA",
+  "press": 4.5,
+  "spect": 3.9,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/17/02/15/10/45/490751.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-2256": {
+  "ac": 2256,
+  "title": "Les Lumières de la ville",
+  "duration": 87,
+  "genre": "Comedy-drama, romance",
+  "year": "1931",
+  "dir": "Charles Chaplin",
+  "cast": "Charles Chaplin, Virginia Cherrill, Harry Myers",
+  "origin": "USA",
+  "press": 4.5,
+  "spect": 4.4,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/06/24/15/19/3312868.jpg",
+  "checked": "2026-12-02"
  },
  "rep-228463": {
   "ac": 228463,
@@ -568,6 +885,20 @@
   "spect": 3.9,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/16/05/03/10/18/265733.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-245010": {
+  "ac": 245010,
+  "title": "3 Billboards, Les Panneaux de la vengeance",
+  "duration": 116,
+  "genre": "Comedy, drama, crime",
+  "year": "2017",
+  "dir": "Martin McDonagh",
+  "cast": "Frances McDormand, Woody Harrelson, Sam Rockwell",
+  "origin": "UK, USA",
+  "press": 3.9,
+  "spect": 4.2,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/03/06/09/09/1117374.jpg",
+  "checked": "2026-12-02"
  },
  "rep-2461": {
   "ac": 2461,
@@ -623,6 +954,18 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/08/13/14/44/4638430.jpg",
   "checked": "2026-11-26"
  },
+ "rep-252734": {
+  "ac": 252734,
+  "title": "Quel cirque !",
+  "duration": 35,
+  "genre": "Animation",
+  "year": "1973",
+  "origin": "Czechoslovakia",
+  "press": 3.8,
+  "spect": 2.9,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/07/19/15/54/461210.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-260353": {
   "ac": 260353,
   "title": "Les Oiseaux de passage",
@@ -649,6 +992,34 @@
   "spect": 4.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/45/70/45701998fb5c9eb310e407762a8066bb.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-264668": {
+  "ac": 264668,
+  "title": "Midsommar",
+  "duration": 147,
+  "genre": "Horror",
+  "year": "2019",
+  "dir": "Ari Aster",
+  "cast": "Florence Pugh, Jack Reynor, Will Poulter",
+  "origin": "USA",
+  "press": 3.7,
+  "spect": 3.5,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/06/21/16/39/3513823.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-268384": {
+  "ac": 268384,
+  "title": "Le Robot Sauvage",
+  "duration": 102,
+  "genre": "Animation, adventure, comedy, family",
+  "year": "2024",
+  "dir": "Chris Sanders",
+  "cast": "Lupita Nyong'o, Pedro Pascal, Kit Connor",
+  "origin": "USA",
+  "press": 3.8,
+  "spect": 4.4,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/7a/10/7a1098f21c765b7d4935240e1af094ed.jpg",
+  "checked": "2026-12-02"
  },
  "rep-270163": {
   "ac": 270163,
@@ -730,6 +1101,19 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/62/89/21/20414283.jpg",
   "checked": "2026-11-26"
  },
+ "rep-27604": {
+  "ac": 27604,
+  "title": "Sonate d'automne",
+  "duration": 94,
+  "genre": "Drama, musical",
+  "year": "1978",
+  "dir": "Ingmar Bergman",
+  "cast": "Ingrid Bergman, Liv Ullmann, Lena Nyman",
+  "origin": "France, West Germany, Sweden",
+  "spect": 4.2,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/14/02/10/10/13/072958.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-279360": {
   "ac": 279360,
   "title": "Les Reines du drame",
@@ -786,6 +1170,20 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/91/04/20183103.jpg",
   "checked": "2026-11-26"
  },
+ "rep-281443": {
+  "ac": 281443,
+  "title": "Sirocco et le royaume des courants d'air",
+  "duration": 80,
+  "genre": "Animation",
+  "year": "2023",
+  "dir": "Benoît Chieux",
+  "cast": "Loïse Charpentier, Maryne Bertieaux, Aurélie Konaté",
+  "origin": "France, Belgium",
+  "press": 3.7,
+  "spect": 4.1,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/09/11/17/50/0782808.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-28367": {
   "ac": 28367,
   "title": "2046",
@@ -826,6 +1224,20 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/62/91/39/18659056.jpg",
   "checked": "2026-11-26"
  },
+ "rep-29": {
+  "ac": 29,
+  "title": "À bout de souffle",
+  "duration": 90,
+  "genre": "Drama, crime, romance",
+  "year": "1960",
+  "dir": "Jean-Luc Godard",
+  "cast": "Jean Seberg, Jean-Paul Belmondo, Daniel Boulanger",
+  "origin": "France",
+  "press": 5.0,
+  "spect": 3.8,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/20/10/20/15/09/5257069.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-293309": {
   "ac": 293309,
   "title": "Freda",
@@ -839,6 +1251,19 @@
   "spect": 3.8,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/21/08/20/12/40/5914375.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-29699": {
+  "ac": 29699,
+  "title": "L'Homme au bras d'or",
+  "duration": 119,
+  "genre": "Drama",
+  "year": "1955",
+  "dir": "Otto Preminger",
+  "cast": "Frank Sinatra, Kim Novak, Eleanor Parker",
+  "origin": "USA",
+  "spect": 4.0,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/06/14/16/01/2527940.jpg",
+  "checked": "2026-12-02"
  },
  "rep-297231": {
   "ac": 297231,
@@ -867,6 +1292,20 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a9/ba/a9ba756ef642319af538828b38dae49a.jpg",
   "checked": "2026-11-27"
  },
+ "rep-300678": {
+  "ac": 300678,
+  "title": "Le Règne animal",
+  "duration": 130,
+  "genre": "Adventure, drama, fantasy",
+  "year": "2023",
+  "dir": "Thomas Cailley",
+  "cast": "Romain Duris, Paul Kircher, Adèle Exarchopoulos",
+  "origin": "France",
+  "press": 4.3,
+  "spect": 3.9,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/08/28/10/29/4138047.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-300680": {
   "ac": 300680,
   "title": "The Substance",
@@ -880,6 +1319,19 @@
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/dc/5e/dc5e71f5a015d5d24f0135ee600ac27b.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-30153": {
+  "ac": 30153,
+  "title": "Profession : reporter",
+  "duration": 125,
+  "genre": "Drama, thriller",
+  "year": "1975",
+  "dir": "Michelangelo Antonioni",
+  "cast": "Jack Nicholson, Maria Schneider, José Maria Caffarel",
+  "origin": "France, Spain, Italy",
+  "spect": 3.8,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/06/12/09/42/305078.jpg",
+  "checked": "2026-12-02"
  },
  "rep-303803": {
   "ac": 303803,
@@ -908,6 +1360,45 @@
   "spect": 3.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/72/22/32/19183237.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-309927": {
+  "ac": 309927,
+  "title": "Qui sera tué demain ?",
+  "duration": 96,
+  "genre": "Comedy, thriller",
+  "year": "1977",
+  "dir": "Luigi Zampa",
+  "cast": "Johnny Dorelli, Sydne Rome, Yves Beneyton",
+  "origin": "Italy",
+  "spect": 2.8,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/53/ee/53ee775436f03db57b6120193960fff4.jpeg",
+  "checked": "2026-12-02"
+ },
+ "rep-309996": {
+  "ac": 309996,
+  "title": "La Guerre des Dieux - New Gods: Yang Jian",
+  "duration": 128,
+  "genre": "Action, animation, adventure, fantasy",
+  "year": "2023",
+  "dir": "Ji Zhao",
+  "cast": "Maxime Van Santfoort, Kai Wang",
+  "origin": "China",
+  "press": 3.3,
+  "spect": 3.6,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/07/07/11/07/3797130.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-310933": {
+  "ac": 310933,
+  "title": "Serengeti : un voyage au coeur de l'Afrique",
+  "duration": 45,
+  "genre": "Documentary",
+  "year": "2022",
+  "dir": "Michael Dalton-Smith, Paul Phelan",
+  "origin": "Australia",
+  "spect": 3.1,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/e0/8d/e08ddeba959706d065f2ddf02524b86d.jpg",
+  "checked": "2026-12-02"
  },
  "rep-311183": {
   "ac": 311183,
@@ -949,6 +1440,19 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/10/19/17/23/3002976.jpg",
   "checked": "2026-11-26"
  },
+ "rep-319701": {
+  "ac": 319701,
+  "title": "Les baleines bleues : le retour des géants",
+  "duration": 45,
+  "genre": "Documentary",
+  "year": "2023",
+  "dir": "Hugh Pearson",
+  "cast": "Andy Serkis",
+  "origin": "USA",
+  "spect": 3.7,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/d2/c0/d2c0dbc44cf590682488c49d61655faa.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-3235": {
   "ac": 3235,
   "title": "Une journée particulière",
@@ -963,6 +1467,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/c5/e2/c5e26b4cbb4969af942dd929761de6b5.jpg",
   "checked": "2026-11-26"
  },
+ "rep-327346": {
+  "ac": 327346,
+  "title": "Hola Frida!",
+  "duration": 82,
+  "genre": "Animation, family",
+  "year": "2025",
+  "dir": "André Kadi, Karine Vézina",
+  "cast": "Olivia Ruiz, Emma Rodriguez, Rebecca Gonzalez",
+  "origin": "France, Canada",
+  "press": 3.1,
+  "spect": 3.5,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/b8/8a/b88af4a1cfcf0df8e8a53cb6ce25055b.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-327723": {
   "ac": 327723,
   "title": "Le Seigneur des anneaux : les deux tours (version longue)",
@@ -975,6 +1493,19 @@
   "spect": 4.6,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/54/95/affiche2.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-328137": {
+  "ac": 328137,
+  "title": "Deep Sky",
+  "duration": 40,
+  "genre": "Documentary",
+  "year": "2024",
+  "dir": "Nathaniel Kahn",
+  "cast": "Michelle Williams",
+  "origin": "USA",
+  "spect": 3.0,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/36/9a/369aeb980e78ccf91c1c728c18ce4aac.jpg",
+  "checked": "2026-12-02"
  },
  "rep-33941": {
   "ac": 33941,
@@ -1061,6 +1592,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/23/05/15/09/18/0979865.jpg",
   "checked": "2026-11-26"
  },
+ "rep-4019": {
+  "ac": 4019,
+  "title": "Piège de cristal",
+  "duration": 132,
+  "genre": "Action",
+  "year": "1988",
+  "dir": "John McTiernan",
+  "cast": "Bruce Willis, Alan Rickman, Alexander Godunov",
+  "origin": "USA",
+  "press": 3.6,
+  "spect": 4.2,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/08/14/12/00/419467.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-41046": {
   "ac": 41046,
   "title": "Metropolis",
@@ -1116,6 +1661,20 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/00/02/29/95/aff.jpg",
   "checked": "2026-11-26"
  },
+ "rep-4397": {
+  "ac": 4397,
+  "title": "Persona",
+  "duration": 83,
+  "genre": "Drama, thriller",
+  "year": "1966",
+  "dir": "Ingmar Bergman",
+  "cast": "Bibi Andersson, Liv Ullmann, Margaretha Krook",
+  "origin": "Sweden",
+  "press": 5.0,
+  "spect": 4.2,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/02/10/10/11/442672.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-4499": {
   "ac": 4499,
   "title": "Les Sentiers de la gloire",
@@ -1129,6 +1688,19 @@
   "spect": 4.4,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/35/35/59/19658149.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-47606": {
+  "ac": 47606,
+  "title": "Le Cheik",
+  "duration": 80,
+  "genre": "Adventure, drama, romance",
+  "year": "1921",
+  "dir": "George Melford",
+  "cast": "Rudolph Valentino, Agnes Ayres, Patsy Ruth Miller",
+  "origin": "USA",
+  "spect": 3.1,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/76/60/31/19293093.jpg",
+  "checked": "2026-12-02"
  },
  "rep-4805": {
   "ac": 4805,
@@ -1172,6 +1744,34 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/06/03/15/09/279596.jpg",
   "checked": "2026-11-26"
  },
+ "rep-5280": {
+  "ac": 5280,
+  "title": "Le Cercle des poètes disparus",
+  "duration": 128,
+  "genre": "Comedy, comedy-drama, drama",
+  "year": "1989",
+  "dir": "Peter Weir",
+  "cast": "Robin Williams, Ethan Hawke, Robert Sean Leonard",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 4.3,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/00/02/48/82/affiche.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-53779": {
+  "ac": 53779,
+  "title": "Le Retour",
+  "duration": 106,
+  "genre": "Drama",
+  "year": "2003",
+  "dir": "Andreï Zviaguintsev",
+  "cast": "Vladimir Garine, Ivan Dobronravov, Konstantin Lavronenko",
+  "origin": "Russia",
+  "press": 4.2,
+  "spect": 3.7,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/14/24/18364888.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-548": {
   "ac": 548,
   "title": "Le Septième Sceau",
@@ -1185,6 +1785,19 @@
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/02/10/10/09/442151.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-5534": {
+  "ac": 5534,
+  "title": "Belle de Jour",
+  "duration": 100,
+  "genre": "Drama",
+  "year": "1967",
+  "dir": "Luis Buñuel",
+  "cast": "Catherine Deneuve, Jean Sorel, Michel Piccoli",
+  "origin": "France, Italy",
+  "spect": 3.6,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/07/06/14/21/552889.jpg",
+  "checked": "2026-12-02"
  },
  "rep-57392": {
   "ac": 57392,
@@ -1226,6 +1839,32 @@
   "spect": 4.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/09/27/16/15/3564960.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-6058": {
+  "ac": 6058,
+  "title": "Vampyr",
+  "duration": 83,
+  "genre": "Fantasy",
+  "year": "1932",
+  "dir": "Carl Theodor Dreyer",
+  "cast": "Maurice Schutz, Julian West, Sybille Schmitz",
+  "origin": "Germany",
+  "spect": 3.9,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/97/60/19161654.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-6432": {
+  "ac": 6432,
+  "title": "Misery",
+  "duration": 107,
+  "genre": "Drama, thriller",
+  "year": "1990",
+  "dir": "Rob Reiner",
+  "cast": "James Caan, Kathy Bates, Lauren Bacall",
+  "origin": "USA",
+  "spect": 4.1,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/06/06/08/36/5009706.jpg",
+  "checked": "2026-12-02"
  },
  "rep-6787": {
   "ac": 6787,
@@ -1294,6 +1933,20 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/49/59/18467401.jpg",
   "checked": "2026-11-26"
  },
+ "rep-7120": {
+  "ac": 7120,
+  "title": "Rosemary's Baby",
+  "duration": 136,
+  "genre": "Drama, horror, thriller",
+  "year": "1968",
+  "dir": "Roman Polanski",
+  "cast": "Mia Farrow, John Cassavetes, Ruth Gordon",
+  "origin": "USA",
+  "press": 4.9,
+  "spect": 4.1,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/09/09/10/21/189739.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-72": {
   "ac": 72,
   "title": "Amerika – Rapports de classe",
@@ -1306,6 +1959,32 @@
   "spect": 3.4,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/22/12/23/16/40/0403686.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-81258": {
+  "ac": 81258,
+  "title": "Cet obscur objet du désir",
+  "duration": 105,
+  "genre": "Drama, romance",
+  "year": "1977",
+  "dir": "Luis Buñuel",
+  "cast": "Fernando Rey, Carole Bouquet, Ángela Molina",
+  "origin": "Spain, France",
+  "spect": 3.7,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/07/19/15/42/457101.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-82": {
+  "ac": 82,
+  "title": "L'Ange bleu",
+  "duration": 124,
+  "genre": "Musical, drama",
+  "year": "1930",
+  "dir": "Josef von Sternberg",
+  "cast": "Marlene Dietrich, Emil Jannings, Kurt Gerron",
+  "origin": "Germany",
+  "spect": 3.8,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/14/03/03/17/15/278375.jpg",
+  "checked": "2026-12-02"
  },
  "rep-8291": {
   "ac": 8291,
@@ -1332,6 +2011,20 @@
   "spect": 3.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/06/27/10/30/4967605.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-836": {
+  "ac": 836,
+  "title": "Boulevard du crépuscule",
+  "duration": 110,
+  "genre": "Drama, romance",
+  "year": "1950",
+  "dir": "Billy Wilder",
+  "cast": "William Holden, Gloria Swanson, Erich Von Stroheim",
+  "origin": "USA",
+  "press": 4.4,
+  "spect": 4.3,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/41/a5/41a5aa49075bc9c533f295c5e22f795b.jpg",
+  "checked": "2026-12-02"
  },
  "rep-863": {
   "ac": 863,
@@ -1360,6 +2053,34 @@
   "spect": 3.8,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/16/10/19/11/09/427687.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-89485": {
+  "ac": 89485,
+  "title": "Le Festin de Babette",
+  "duration": 102,
+  "genre": "Drama",
+  "year": "1987",
+  "dir": "Gabriel Axel",
+  "cast": "Stéphane Audran, Bodil Kjer, Birgitte Federspiel",
+  "origin": "Denmark",
+  "press": 4.0,
+  "spect": 3.7,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/93/75/79/20275758.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-929": {
+  "ac": 929,
+  "title": "Et pour quelques dollars de plus",
+  "duration": 130,
+  "genre": "Western",
+  "year": "1965",
+  "dir": "Sergio Leone",
+  "cast": "Clint Eastwood, Lee Van Cleef, Gian Maria Volontè",
+  "origin": "Spain, West Germany, Italy",
+  "press": 3.7,
+  "spect": 4.3,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/64/43/31/19182254.jpg",
+  "checked": "2026-12-02"
  },
  "rep-942": {
   "ac": 942,
