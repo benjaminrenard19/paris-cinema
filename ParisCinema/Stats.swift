@@ -454,6 +454,10 @@ struct StoryView: View {
     @State private var posters: [String: UIImage] = [:]
     @State private var images: [Image] = []
     @State private var choosing = false
+    @State private var quizURL: URL?
+    @State private var quizCount = 0
+    @State private var showQuiz = false
+    @State private var quizClosed = false
 
     private var stats: StatsSummary { store.stats(period) }
 
@@ -529,6 +533,23 @@ struct StoryView: View {
                 }
             }
             .toolbarBackground(.black, for: .navigationBar)
+            // The last card ends with the quiz for friends
+            .overlay(alignment: .bottom) {
+                if showQuiz, let url = quizURL {
+                    QuizOffer(url: url, period: period.name, questions: quizCount) {
+                        withAnimation(.spring) { showQuiz = false; quizClosed = true }
+                    }
+                    .padding(.bottom, 6)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .onChange(of: page) { _, p in
+                guard p == pages.count - 1, pages.last == .recap, quizURL != nil, !quizClosed else { return }
+                Task {
+                    try? await Task.sleep(for: .seconds(1.2))
+                    if page == pages.count - 1 { withAnimation(.spring) { showQuiz = true } }
+                }
+            }
             .sheet(isPresented: $choosing) {
                 PeriodListView(selected: $period).environment(store)
             }
@@ -546,7 +567,11 @@ struct StoryView: View {
     private func prepare() async {
         page = 0
         images = []
+        showQuiz = false
+        quizClosed = false
         let s = stats
+        quizCount = store.quizQuestions(s).count
+        quizURL = store.quizLink(s, name: userName)
         let urls = Set(s.films.compactMap { $0.poster }).subtracting(posters.keys)
         for u in urls {
             guard let url = URL(string: u) else { continue }

@@ -6,17 +6,47 @@ struct PlanTarget: Identifiable {
     let filmId: String?
 }
 
-// MARK: - My week: where and when you'll see each film
+// MARK: - My films: the week (where and when you'll see each film), a month, a year
 
 struct WeekPlanView: View {
     @Environment(Store.self) private var store
     @State private var week = D.weekOf(D.today)
     @State private var target: PlanTarget?
     @State private var inviting: EditTarget?
+    @AppStorage("filmsScope") private var scopeRaw = FilmsScope.week.rawValue
+    @State private var month = String(D.today.prefix(8)) + "01"
+    @State private var year = Int(D.today.prefix(4)) ?? 2026
+    @State private var planningWeek = false
+    @State private var invitingWeek = false
+
+    private var scope: FilmsScope { FilmsScope(rawValue: scopeRaw) ?? .week }
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Picker("Show", selection: $scopeRaw) {
+                        ForEach(FilmsScope.allCases) { s in Text(s.title).tag(s.rawValue) }
+                    }
+                    .pickerStyle(.segmented)
+                }
+                switch scope {
+                case .month: MonthFilmsSections(month: $month)
+                case .year: YearFilmsSections(year: $year)
+                case .week: weekSections
+                }
+            }
+            .navigationTitle("🎬 " + String(localized: "My films"))
+            .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
+            .sheet(item: $target) { t in AddPlanView(target: t).environment(store) }
+            .sheet(item: $inviting) { t in InviteSheet(filmId: t.id).environment(store) }
+            .sheet(isPresented: $planningWeek) { PlanMyWeekView(week: week).environment(store) }
+            .sheet(isPresented: $invitingWeek) { WeekInviteSheet(week: week).environment(store) }
+        }
+    }
+
+    @ViewBuilder
+    private var weekSections: some View {
                 let due = store.duePlans
                 if !due.isEmpty {
                     Section("Did you go?") {
@@ -39,7 +69,22 @@ struct WeekPlanView: View {
                     }
                 }
 
-                Section { weekHeader }
+                Section {
+                    weekHeader
+                    HStack(spacing: 10) {
+                        Button { planningWeek = true } label: {
+                            Label("Plan my week", systemImage: "wand.and.stars")
+                                .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 8)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        Button { invitingWeek = true } label: {
+                            Label("Invite", systemImage: "person.2.wave.2")
+                                .font(.subheadline.weight(.semibold)).padding(.vertical, 8)
+                        }
+                        .buttonStyle(.bordered)
+                        .disabled(store.plannedFilms.filter { $0.1.d >= week && $0.1.d <= D.addDays(week, 6) }.isEmpty)
+                    }
+                }
 
                 ForEach(0..<7, id: \.self) { i in
                     let day = D.addDays(week, i)
@@ -97,12 +142,6 @@ struct WeekPlanView: View {
                         }
                     }
                 }
-            }
-            .navigationTitle("🗓️ " + weekTitle)
-            .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
-            .sheet(item: $target) { t in AddPlanView(target: t).environment(store) }
-            .sheet(item: $inviting) { t in InviteSheet(filmId: t.id).environment(store) }
-        }
     }
 
     /// "My week", "Next week", "Last week", else "Week of 9 – 15 Dec".
@@ -125,7 +164,9 @@ struct WeekPlanView: View {
             .accessibilityLabel("Previous week")
             Spacer()
             VStack(spacing: 2) {
+                Text(weekTitle).font(.headline)
                 Text(D.weekRange(week)).font(.subheadline.weight(.semibold))
+                Text(store.periodCounts(from: week, to: D.addDays(week, 6))).font(.caption).foregroundStyle(.secondary)
                 if week != D.weekOf(D.today) {
                     Button("Back to my week") { week = D.weekOf(D.today) }.font(.caption)
                 }

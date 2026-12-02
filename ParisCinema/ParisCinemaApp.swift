@@ -77,7 +77,7 @@ struct ContentView: View {
             WeeksView()
                 .tabItem { Label("Films", systemImage: "film") }
             WeekPlanView()
-                .tabItem { Label("My week", systemImage: "calendar") }
+                .tabItem { Label("My films", systemImage: "calendar") }
             MyListView()
                 .tabItem { Label("OTW", systemImage: "popcorn") }
             HallOfFameView()

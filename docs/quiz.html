@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz ciné · Sloth Cinema</title>
+<meta property="og:title" content="Quiz ciné · Sloth Cinema">
+<meta property="og:description" content="Tu connais vraiment son année au cinéma ? Réponds au quiz.">
+<meta property="og:image" content="https://benjaminrenard19.github.io/paris-cinema/icon.png">
+<meta name="theme-color" content="#a3142f">
+<style>
+  :root { color-scheme: dark; --accent: #a3142f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#a3142f, #3d0712 55%, #000) fixed; color: #fff;
+         font-family: -apple-system, system-ui, sans-serif; display: flex; justify-content: center; }
+  main { width: min(400px, 92vw); display: flex; flex-direction: column; gap: 16px; padding: 36px 0 48px; }
+  .icon { width: 72px; height: 72px; border-radius: 17px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  h1 { font-size: 26px; line-height: 1.2; text-align: center; margin: 4px 0 0; }
+  p { margin: 0; }
+  .lead { text-align: center; color: rgba(255,255,255,.8); font-size: 16px; line-height: 1.45; }
+  .bar { height: 6px; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: #fff; transition: width .3s; }
+  .step { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.7); text-align: center; }
+  .card { background: rgba(0,0,0,.35); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .q { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  button { font: inherit; border: 0; cursor: pointer; }
+  .opt { width: 100%; text-align: left; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.12);
+         color: #fff; font-size: 16px; font-weight: 600; transition: background .2s, transform .1s; }
+  .opt:active { transform: scale(.98); }
+  .opt.right { background: #1f9d55; }
+  .opt.wrong { background: #c0392b; }
+  .opt[disabled] { cursor: default; }
+  .main { display: block; width: 100%; background: #fff; color: var(--accent); font-weight: 700; font-size: 17px;
+          border-radius: 28px; padding: 15px; text-align: center; text-decoration: none; }
+  .ghost { background: transparent; color: #fff; font-weight: 600; font-size: 15px; padding: 8px; }
+  .score { font-size: 64px; font-weight: 900; text-align: center; line-height: 1; }
+  .feedback { font-size: 15px; font-weight: 600; min-height: 20px; }
+  .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; text-align: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+
+  <section id="start">
+    <h1 id="title"></h1>
+    <p class="lead" id="lead" style="margin: 12px 0 20px"></p>
+    <button class="main" id="go"></button>
+  </section>
+
+  <section id="play" class="hidden">
+    <div class="bar"><div id="progress"></div></div>
+    <p class="step" id="step" style="margin-top: 10px"></p>
+    <div class="card" style="margin-top: 12px">
+      <div class="q" id="question"></div>
+      <div id="options" style="display: flex; flex-direction: column; gap: 10px"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <button class="main hidden" id="next" style="margin-top: 16px"></button>
+  </section>
+
+  <section id="end" class="hidden">
+    <p class="step" id="endLabel"></p>
+    <div class="score" id="score" style="margin: 10px 0"></div>
+    <p class="lead" id="verdict"></p>
+    <button class="main" id="send" style="margin-top: 20px"></button>
+    <button class="ghost" id="again" style="width: 100%; margin-top: 6px"></button>
+  </section>
+
+  <section id="broken" class="hidden">
+    <h1 id="brokenTitle"></h1>
+    <p class="lead" id="brokenText" style="margin-top: 12px"></p>
+  </section>
+
+  <p class="small">Sloth Cinema 🦥</p>
+</main>
+<script>
+  // The quiz is in the address, after the # (base64url JSON: {n: name, p: period, q: [[kind, right, wrong…]]}),
+  // so it never reaches a server. The first answer is the right one; the page shuffles them.
+  const fr = (navigator.language || 'fr').toLowerCase().startsWith('fr');
+  const T = fr ? {
+    friend: 'Ton ami·e', go: 'C’est parti', next: 'Question suivante', last: 'Voir mon score',
+    title: n => `${n} te met au défi`,
+    lead: (n, p, c) => `${c} questions sur ${n} au cinéma en ${p}. Tu le ou la connais vraiment ?`,
+    step: (i, c) => `Question ${i} sur ${c}`,
+    right: ['Bien vu ! 🎯', 'Exactement 👏', 'Bravo 🍿'], wrong: r => `Raté : c’était ${r}`,
+    endLabel: 'Ton score', send: n => `Envoyer mon score à ${n}`, again: 'Rejouer',
+    verdict: s => s >= .85 ? 'Meilleur·e ami·e ciné, sans discussion 🏆' : s >= .6 ? 'Tu suis ses séances de près 👀' : s >= .35 ? 'Pas mal, mais il va falloir l’accompagner plus souvent 🎟️' : 'Une toile ensemble s’impose 😅',
+    share: (n, s, c) => `J’ai eu ${s}/${c} à ton quiz ciné Sloth Cinema, ${n} 🍿`,
+    brokenTitle: 'Ce quiz est illisible', brokenText: 'Le lien a peut-être été coupé. Demande à ton ami·e de le renvoyer.',
+    days: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+    q: {
+      count: (n, p) => `Combien de films ${n} a vus au cinéma en ${p} ?`,
+      top: (n, p) => `Quel film ${n} a le mieux noté en ${p} ?`,
+      cinema: n => `Quel cinéma ${n} fréquente le plus ?`,
+      genre: n => `Quel genre ${n} a le plus regardé ?`,
+      actor: n => `Quel acteur ou actrice ${n} a vu le plus souvent à l’écran ?`,
+      day: n => `Quel jour ${n} va le plus souvent au cinéma ?`,
+      director: n => `De quel cinéaste ${n} a vu le plus de films ?`,
+      first: (n, p) => `Quel a été le premier film de ${n} en ${p} ?`,
+      hours: (n, p) => `Combien d’heures ${n} a passé devant le grand écran en ${p} ?`,
+      rating: n => `Quelle note ${n} donne en moyenne aux films ?`
+    }
+  } : {
+    friend: 'Your friend', go: 'Let’s go', next: 'Next question', last: 'See my score',
+    title: n => `${n} challenges you`,
+    lead: (n, p, c) => `${c} questions about ${n} at the cinema in ${p}. How well do you know them?`,
+    step: (i, c) => `Question ${i} of ${c}`,
+    right: ['Spot on! 🎯', 'Exactly 👏', 'Well done 🍿'], wrong: r => `Missed: it was ${r}`,
+    endLabel: 'Your score', send: n => `Send my score to ${n}`, again: 'Play again',
+    verdict: s => s >= .85 ? 'Cinema best friend, no question 🏆' : s >= .6 ? 'You follow their screenings closely 👀' : s >= .35 ? 'Not bad, but you should go along more often 🎟️' : 'Time for a film together 😅',
+    share: (n, s, c) => `I got ${s}/${c} on your Sloth Cinema quiz, ${n} 🍿`,
+    brokenTitle: 'This quiz can’t be read', brokenText: 'The link may have been cut. Ask your friend to send it again.',
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    q: {
+      count: (n, p) => `How many films did ${n} see at the cinema in ${p}?`,
+      top: (n, p) => `Which film did ${n} rate highest in ${p}?`,
+      cinema: n => `Which cinema does ${n} go to most?`,
+      genre: n => `Which genre did ${n} watch most?`,
+      actor: n => `Which actor did ${n} see most often on screen?`,
+      day: n => `Which day does ${n} go to the cinema most often?`,
+      director: n => `Which director did ${n} see the most films by?`,
+      first: (n, p) => `What was ${n}’s first film of ${p}?`,
+      hours: (n, p) => `How many hours did ${n} spend in front of the big screen in ${p}?`,
+      rating: n => `What rating does ${n} give films on average?`
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const show = id => ['start', 'play', 'end', 'broken'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+
+  function decode(code) {
+    const b64 = code.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((code.length + 3) % 4);
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function label(kind, v) {
+    if (kind === 'day') return T.days[(parseInt(v, 10) - 1 + 7) % 7] || v;
+    if (kind === 'rating') return (fr ? v.replace('.', ',') : v) + ' ★';
+    if (kind === 'hours') return v + (fr ? ' h' : ' h');
+    return v;
+  }
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  let quiz, name, period, i = 0, score = 0;
+  try {
+    quiz = decode(location.hash.slice(1));
+    if (!Array.isArray(quiz.q) || quiz.q.length === 0) throw new Error('empty');
+    quiz.q = quiz.q.filter(x => Array.isArray(x) && x.length >= 3 && T.q[x[0]]);
+    if (quiz.q.length === 0) throw new Error('unknown');
+  } catch (e) {
+    $('brokenTitle').textContent = T.brokenTitle;
+    $('brokenText').textContent = T.brokenText;
+    show('broken');
+    quiz = null;
+  }
+
+  if (quiz) {
+    name = (quiz.n || '').trim() || T.friend;
+    period = String(quiz.p || '').trim() || new Date().getFullYear();
+    $('title').textContent = T.title(name);
+    $('lead').textContent = T.lead(name, period, quiz.q.length);
+    $('go').textContent = T.go;
+    $('go').onclick = () => { show('play'); ask(); };
+    $('next').onclick = () => { i += 1; i < quiz.q.length ? ask() : finish(); };
+    $('again').textContent = T.again;
+    $('again').onclick = () => { i = 0; score = 0; show('play'); ask(); };
+    show('start');
+  }
+
+  function ask() {
+    const [kind, right, ...wrong] = quiz.q[i];
+    $('progress').style.width = (100 * i / quiz.q.length) + '%';
+    $('step').textContent = T.step(i + 1, quiz.q.length);
+    $('question').textContent = T.q[kind](name, period);
+    $('feedback').textContent = '';
+    $('next').classList.add('hidden');
+    $('next').textContent = i === quiz.q.length - 1 ? T.last : T.next;
+    const box = $('options');
+    box.innerHTML = '';
+    shuffle([right, ...wrong]).forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = label(kind, v);
+      b.onclick = () => {
+        const ok = v === right;
+        if (ok) score += 1;
+        [...box.children].forEach((c, k) => { c.disabled = true; });
+        [...box.children].forEach(c => { if (c.dataset.v === right) c.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        $('feedback').textContent = ok ? T.right[Math.floor(Math.random() * T.right.length)] : T.wrong(label(kind, right));
+        $('next').classList.remove('hidden');
+        $('progress').style.width = (100 * (i + 1) / quiz.q.length) + '%';
+      };
+      b.dataset.v = v;
+      box.appendChild(b);
+    });
+  }
+
+  function finish() {
+    const c = quiz.q.length;
+    $('endLabel').textContent = T.endLabel;
+    $('score').textContent = `${score}/${c}`;
+    $('verdict').textContent = T.verdict(score / c);
+    $('send').textContent = T.send(name);
+    $('send').onclick = async () => {
+      const text = T.share(name, score, c);
+      if (navigator.share) {
+        try { await navigator.share({ text }); } catch (e) {}
+      } else {
+        location.href = 'sms:?&body=' + encodeURIComponent(text);
+      }
+    };
+    show('end');
+  }
+</script>
+</body>
+</html>
