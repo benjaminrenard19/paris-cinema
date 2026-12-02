@@ -726,5 +726,19 @@
   "address": "211 av. Jean-Jaurès, 75019",
   "lat": 48.8915,
   "lng": 2.391
+ },
+ {
+  "name": "Pathé Carré Sénart",
+  "type": "Multiplex",
+  "address": "3 allée du Préambule, 77127 Lieusaint",
+  "lat": 48.6158,
+  "lng": 2.546
+ },
+ {
+  "name": "Le Normandy (Neufchâtel-en-Bray)",
+  "type": "Art-house",
+  "address": "rue Poissonnière, 76270 Neufchâtel-en-Bray",
+  "lat": 49.7339,
+  "lng": 1.4402
  }
 ]

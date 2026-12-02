@@ -572,5 +572,19 @@
   "codes": [
    "W7501"
   ]
+ },
+ {
+  "name": "Pathé Carré Sénart",
+  "codes": [
+   "B1139"
+  ],
+  "address": "3 allée du Préambule, 77127 Lieusaint"
+ },
+ {
+  "name": "Le Normandy (Neufchâtel-en-Bray)",
+  "codes": [
+   "P0801"
+  ],
+  "address": "rue Poissonnière, 76270 Neufchâtel-en-Bray"
  }
 ]
