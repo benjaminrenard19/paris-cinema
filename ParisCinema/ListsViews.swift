@@ -429,6 +429,7 @@ struct DataView: View {
                 NotificationSettings()
 
                 BackupSettings()
+                CommunitySettings()
 
                 // Manual refreshing
                 Section {

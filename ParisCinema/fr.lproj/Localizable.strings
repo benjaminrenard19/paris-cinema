@@ -860,3 +860,22 @@
 "Films you saw while they were out in cinemas (up to a month after release)." = "Les films vus pendant qu’ils étaient à l’affiche (jusqu’à un mois après leur sortie).";
 "Films you saw while they were out in cinemas (up to a month after release): 1 older film isn't counted." = "Les films vus pendant qu’ils étaient à l’affiche (jusqu’à un mois après leur sortie) : 1 film plus ancien n’est pas compté.";
 "Films you saw while they were out in cinemas (up to a month after release): %lld older films aren't counted." = "Les films vus pendant qu’ils étaient à l’affiche (jusqu’à un mois après leur sortie) : %lld films plus anciens ne sont pas comptés.";
+/* Step 4: Sloth Cinema users' ratings */
+"Sloth Cinema users' rating" = "Note des utilisateurs de Sloth Cinema";
+"Sloth Cinema users" = "Utilisateurs de Sloth Cinema";
+"1 rating" = "1 note";
+"%lld ratings" = "%lld notes";
+"No rating yet: be the first" = "Pas encore de note : soyez le premier";
+"Show Sloth Cinema users' ratings" = "Afficher les notes des utilisateurs";
+"Share my ratings, anonymously" = "Partager mes notes, anonymement";
+"Users who rated" = "Utilisateurs qui ont noté";
+"Last update" = "Dernière mise à jour";
+"Sloth Cinema users' ratings" = "Notes des utilisateurs de Sloth Cinema";
+"Your stars are shared without your name, and the average of everyone's shows on each film, as a sort order and in your year recap. Hide them, or stop sharing, at any time." = "Vos étoiles sont partagées sans votre nom, et la moyenne de tous s’affiche sur chaque film, comme ordre de tri et dans votre récap de l’année. Masquez-les ou arrêtez de partager à tout moment.";
+"Couldn't reach the shared ratings. They'll update next time." = "Impossible de joindre les notes partagées. Elles se mettront à jour la prochaine fois.";
+"The app's favourite" = "Le favori de l’app";
+"from 1 Sloth Cinema user" = "d’1 utilisateur de Sloth Cinema";
+"from %lld Sloth Cinema users" = "de %lld utilisateurs de Sloth Cinema";
+"You gave it %@★" = "Vous lui avez donné %@★";
+"You saw it too" = "Vous l’avez vu aussi";
+"Not seen yet: one for your list?" = "Pas encore vu : à ajouter à votre liste ?";

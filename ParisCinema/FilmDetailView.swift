@@ -33,6 +33,7 @@ struct FilmDetailView: View {
 
             Section {
                 ratingsCard(f)
+                CommunityLine(filmId: f.id)
             } header: {
                 Text("Ratings")
             } footer: {

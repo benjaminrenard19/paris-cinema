@@ -201,8 +201,9 @@ struct MonthFilmsSections: View {
 // MARK: Year
 
 enum YearSort: String, CaseIterable, Identifiable {
-    case lastSeen, firstSeen, rating, title, release
+    case lastSeen, firstSeen, rating, title, release, community
     var id: String { rawValue }
+    static var visibleCases: [YearSort] { allCases.filter { $0 != .community || CommunityCache.visible } }
     var label: String {
         switch self {
         case .lastSeen: return String(localized: "Last seen first")
@@ -210,6 +211,7 @@ enum YearSort: String, CaseIterable, Identifiable {
         case .rating: return String(localized: "Your rating")
         case .title: return String(localized: "Title")
         case .release: return String(localized: "Release date")
+        case .community: return String(localized: "Sloth Cinema users' rating")
         }
     }
 }
@@ -240,7 +242,7 @@ struct YearFilmsSections: View {
             }
             .buttonStyle(.borderless)
             Picker("Sort", selection: $sortRaw) {
-                ForEach(YearSort.allCases) { s in Text(s.label).tag(s.rawValue) }
+                ForEach(YearSort.visibleCases) { s in Text(s.label).tag(s.rawValue) }
             }
         }
         Section(String(localized: "Seen (\(seenItems.count))")) {
@@ -272,6 +274,8 @@ struct YearFilmsSections: View {
         case .release:
             func rel(_ i: FilmDay) -> String { store.index[i.id]?.date ?? i.seen?.fd ?? "" }
             return list.sorted { rel($0) > rel($1) }
+        case .community:
+            return list.sorted { (CommunityCache.ratings[$0.id]?.average ?? 0) > (CommunityCache.ratings[$1.id]?.average ?? 0) }
         }
     }
 }

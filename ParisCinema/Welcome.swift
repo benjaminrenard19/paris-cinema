@@ -112,7 +112,7 @@ struct WelcomeView: View {
                 Text("Also used for the weekly releases slideshow. One tap on Films changes it.")
             }
             Section {
-                ForEach(WeekSort.allCases) { s in
+                ForEach(WeekSort.visibleCases) { s in
                     Button { sortRaw = s.rawValue } label: {
                         HStack {
                             Text(s.label).foregroundStyle(.primary)
@@ -242,7 +242,7 @@ struct ProfileView: View {
                     ForEach(FilmsShow.allCases) { m in Text(m.label).tag(m.rawValue) }
                 }
                 Picker("Films page order", selection: $sortRaw) {
-                    ForEach(WeekSort.allCases) { s in Text(s.label).tag(s.rawValue) }
+                    ForEach(WeekSort.visibleCases) { s in Text(s.label).tag(s.rawValue) }
                 }
             }
             Section {

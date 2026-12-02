@@ -216,6 +216,7 @@ final class Store {
             }
             scheduleReleaseAlerts()
             prefetchPosters()
+            syncCommunity(now: true)
         } catch {
             feedStatus = String(localized: "Couldn't reach GitHub. Check your connection.")
         }
@@ -255,6 +256,7 @@ final class Store {
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
         if let data = try? enc.encode(u) { try? data.write(to: userURL, options: .atomic) }
         autoBackup()
+        syncCommunity()
         syncNotifications()
         syncCalendar()
     }

@@ -265,6 +265,7 @@ struct FilmRow: View {
         if let d = film.durationText { parts.append(d) }
         if let p = film.press { parts.append(String(localized: "Critics \(String(format: "%.1f", p))")) }
         if let s = film.spect { parts.append(String(localized: "Audience \(String(format: "%.1f", s))")) }
+        if let c = store.communityRating(film.id) { parts.append("🦥 " + String(format: "%.1f", c.average)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 

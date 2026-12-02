@@ -10,7 +10,11 @@ enum WeekSort: String, CaseIterable, Identifiable {
     case avg = "Average of both ratings"
     case short = "Running time, shortest first"
     case long = "Running time, longest first"
+    case community = "Sloth Cinema users' rating"
     var id: String { rawValue }
+
+    /// The orders on offer: users' ratings only when they're shown.
+    static var visibleCases: [WeekSort] { allCases.filter { $0 != .community || CommunityCache.visible } }
     var label: String { NSLocalizedString(rawValue, comment: "Sort order") }
 
     static var current: WeekSort { WeekSort(rawValue: UserDefaults.standard.string(forKey: "weekSort") ?? "") ?? .standard }
@@ -44,6 +48,9 @@ enum WeekSort: String, CaseIterable, Identifiable {
         case .avg: return highFirst { $0.average }
         case .short: return lowFirst { $0.duration.map { Double($0) } }
         case .long: return highFirst { $0.duration.map { Double($0) } }
+        case .community:
+            guard CommunityCache.visible else { return list }
+            return highFirst { CommunityCache.ratings[$0.id]?.average }
         }
     }
 }
@@ -235,7 +242,7 @@ struct WeeksView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
                         Picker("Sort films", selection: $sortRaw) {
-                            ForEach(WeekSort.allCases) { s in Text(s.label).tag(s.rawValue) }
+                            ForEach(WeekSort.visibleCases) { s in Text(s.label).tag(s.rawValue) }
                         }
                     } label: {
                         Image(systemName: "arrow.up.arrow.down.circle")

@@ -111,6 +111,8 @@ struct StatsSummary {
     var directors: [(name: String, count: Int)] = []
     var producers: [(name: String, count: Int)] = []
     var genres: [(name: String, count: Int)] = []
+    /// The year's release Sloth Cinema users rated best (year recaps, when shared ratings are shown).
+    var communityBest: (film: Film, rating: CommunityRating)?
 
     var count: Int { films.count }
     var hours: Int { Int((Double(minutes) / 60).rounded()) }
@@ -152,6 +154,7 @@ extension Store {
         s.directors = ranked(s.films.compactMap { $0.director }).map { (name: $0.0, count: $0.1) }
         s.producers = ranked(s.films.flatMap { Store.names($0.film?.prod) }).map { (name: $0.0, count: $0.1) }
         s.genres = ranked(s.films.flatMap { $0.film?.genres ?? [] }).map { (name: Film.genreLabel($0.0), count: $0.1) }
+        if case let .year(y) = period { s.communityBest = communityBest(year: y) }
         s.early = earlyBird(s)
         s.facts = funFacts(s)
         if let e = s.early { s.facts.insert(e.text, at: 0) }
@@ -236,7 +239,7 @@ extension Store {
 // MARK: - Story (Instagram story format, 9:16)
 
 enum StoryPage: Hashable {
-    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, recap
+    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, community, recap
 }
 
 /// One 9:16 card of the story. Posters are passed as images so the card can be saved as a picture.
@@ -378,6 +381,34 @@ struct StoryCard: View {
                 }
                 Spacer()
             }
+        case .community:
+            VStack(spacing: 14) {
+                Spacer()
+                Text("The app's favourite").font(.system(size: 18, weight: .semibold)).textCase(.uppercase).tracking(3).opacity(0.85)
+                if let b = stats.communityBest {
+                    Group {
+                        if let u = b.film.poster, let img = posters[u] {
+                            Image(uiImage: img).resizable().scaledToFill()
+                        } else {
+                            PosterTile(title: b.film.title, cat: b.film.category, width: 150)
+                        }
+                    }
+                    .frame(width: 150, height: 218)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .shadow(radius: 10)
+                    Text(b.film.title).font(.system(size: 26, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(3)
+                    Text(String(format: "%.1f★", b.rating.average)).font(.system(size: 40, weight: .black, design: .rounded))
+                    Text(b.rating.count == 1 ? String(localized: "from 1 Sloth Cinema user") : String(localized: "from \(b.rating.count) Sloth Cinema users"))
+                        .font(.system(size: 17, weight: .medium)).opacity(0.9)
+                    if let mine = stats.films.first(where: { $0.id == b.film.id }) {
+                        Text(mine.entry.value > 0 ? String(localized: "You gave it \(String(format: "%g", mine.entry.value))★") : String(localized: "You saw it too"))
+                            .font(.subheadline.weight(.semibold)).opacity(0.85)
+                    } else {
+                        Text("Not seen yet: one for your list?").font(.subheadline.weight(.semibold)).opacity(0.85)
+                    }
+                }
+                Spacer()
+            }
         case .fact(let i):
             VStack(spacing: 20) {
                 Spacer()
@@ -481,6 +512,7 @@ struct StoryView: View {
             if s.categories.count > 1 { out.append(.genres) }
             if case .month = period {} else if s.count > 2 { out.append(.months) }
             for i in s.facts.indices.filter({ s.facts[$0] != s.early?.text && !s.facts[$0].contains("🍿") }).prefix(3) { out.append(.fact(i)) }
+            if s.communityBest != nil { out.append(.community) }
             out.append(.recap)
         }
         return out
@@ -581,7 +613,7 @@ struct StoryView: View {
         let s = stats
         quizCount = store.quizQuestions(s).count
         quizURL = store.quizLink(s, name: userName)
-        let urls = Set(s.films.compactMap { $0.poster }).subtracting(posters.keys)
+        let urls = Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }).subtracting(posters.keys)
         for u in urls {
             guard let url = URL(string: u) else { continue }
             if let result = try? await URLSession.shared.data(from: url), let img = UIImage(data: result.0) {
