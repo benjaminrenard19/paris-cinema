@@ -234,6 +234,8 @@ final class Store {
         plans = u.plans ?? [:]
         myCinemas = u.myCinemas ?? []
         extraCinemas = u.extraCinemas ?? []
+        // A film you've seen leaves One To Watch (also for lists saved before that rule)
+        favs.subtract(seen.keys)
     }
 
     /// Adds anything from the page's lists that the phone doesn't have yet.
@@ -241,6 +243,7 @@ final class Store {
         for id in u.favs ?? [] { favs.insert(id) }
         for (k, v) in u.seen ?? [:] where seen[k] == nil && D.isDay(v.d) { seen[k] = v }
         for (k, v) in u.plans ?? [:] where plans[k] == nil && seen[k] == nil && D.isDay(v.d) { plans[k] = v }
+        favs.subtract(seen.keys)
         saveUser()
     }
 
@@ -249,6 +252,7 @@ final class Store {
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
         if let data = try? enc.encode(u) { try? data.write(to: userURL, options: .atomic) }
+        autoBackup()
         syncNotifications()
         syncCalendar()
     }
@@ -266,6 +270,7 @@ final class Store {
             guard p.ok == true, let end = planEnd(entry.key, p) else { return nil }
             return PlanAlert(id: entry.key, title: p.title ?? index[entry.key]?.title ?? String(localized: "your film"), cinema: p.cn, end: end)
         }
+        // Reminders keep coming (and the app icon keeps its badge) until the film is rated or marked as seen
         Notifier.shared.schedule(alerts)
     }
 

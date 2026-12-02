@@ -37,9 +37,10 @@ extension Store {
         return wd >= 4 ? wednesday : D.addDays(wednesday, 7)
     }
 
-    /// New films of a week, biggest releases first (event screenings left out).
+    /// New films of a week, biggest releases first: first releases only (no event screenings,
+    /// re-releases or classics back on screen).
     func releases(in week: String) -> [Film] {
-        films(in: week).filter { $0.category != .E }
+        films(in: week).filter { $0.category != .E && $0.isFirstRelease }
     }
 
     /// Schedules the next four weekly notifications, each naming that week's films when known.

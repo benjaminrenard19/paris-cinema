@@ -146,6 +146,8 @@ struct Film: Identifiable, Hashable, Codable {
     }
 
     var isRepertory: Bool { rep == true }
+    /// A film out in cinemas for the first time (not a re-release, a classic or an older film back on screen).
+    var isFirstRelease: Bool { !isRepertory && category != .R }
 
     /// The synopsis in the app's language: French when the phone is in French and one is written.
     var story: String? {

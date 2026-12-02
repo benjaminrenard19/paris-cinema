@@ -26,6 +26,7 @@ struct ParisCinemaApp: App {
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .background {
+                store.autoBackup(force: true)
                 store.scheduleBackgroundRefresh()
                 ParisCinemaApp.trimMemory()
             }

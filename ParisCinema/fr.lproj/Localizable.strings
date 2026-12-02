@@ -809,3 +809,18 @@
 "Send the quiz" = "Envoyer le quiz";
 "Try it yourself" = "L’essayer vous-même";
 "1 other OTW film shows this week too." = "1 autre film OTW passe aussi cette semaine.";
+
+/* Backup, reminders */
+"Still to rate: %@" = "À noter : %@";
+"You planned it on %@ at %@. Did you go? Rate it, or pick another day." = "Prévu %1$@ à %2$@ : vous y êtes allé ? Notez-le, ou choisissez un autre jour.";
+"Backup" = "Sauvegarde";
+"Save a backup of my profile" = "Enregistrer une sauvegarde de mon profil";
+"Back up automatically to a folder…" = "Sauvegarder automatiquement dans un dossier…";
+"Change the backup folder…" = "Changer le dossier de sauvegarde…";
+"Backup folder" = "Dossier de sauvegarde";
+"Last backup" = "Dernière sauvegarde";
+"Stop the automatic backup" = "Arrêter la sauvegarde automatique";
+"Restore from a backup…" = "Restaurer une sauvegarde…";
+"Your OTW, watched films and ratings, plans, cinemas, the people you go with, your profile and settings, in one file. Keep it in iCloud Drive: on a new iPhone, after reinstalling, or with the TestFlight or App Store version, restore it here. Nothing on the phone is deleted when you restore." = "Vos films OTW, films vus et notes, projets, cinémas, les personnes avec qui vous y allez, votre profil et vos réglages, dans un seul fichier. Gardez-le dans iCloud Drive : sur un nouvel iPhone, après une réinstallation, ou avec la version TestFlight ou App Store, restaurez-le ici. Rien n’est supprimé sur le téléphone lors d’une restauration.";
+"This isn't a Sloth Cinema backup." = "Ce n’est pas une sauvegarde Sloth Cinema.";
+"Backup restored: %lld watched films, %lld in OTW, %lld plans." = "Sauvegarde restaurée : %1$lld films vus, %2$lld dans OTW, %3$lld projets.";

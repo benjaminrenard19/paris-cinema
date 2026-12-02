@@ -54,22 +54,55 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
     }
 
-    /// Replaces all scheduled reminders with one per plan in the list.
+    /// Replaces all scheduled reminders: for each confirmed plan, one when the film ends, then again
+    /// the next day at noon, two days later at 19:00 and a week later at noon, until you rate it or mark
+    /// it as seen (the plan then goes, and so do its reminders). The app icon shows how many are waiting.
     func schedule(_ alerts: [PlanAlert]) {
         let now = Date()
-        let requests: [UNNotificationRequest] = alerts.filter { $0.end > now }.map { a in
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: "How was \(a.title)?")
-            content.body = String(localized: "Did you watch it at \(a.cinema)? Rate it, or pick another day.")
-            content.sound = .default
-            content.categoryIdentifier = Self.category
-            content.userInfo = ["film": a.id]
-            let parts = D.cal.dateComponents([.timeZone, .year, .month, .day, .hour, .minute], from: a.end)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
-            return UNNotificationRequest(identifier: "plan-" + a.id, content: content, trigger: trigger)
+        let cal = D.cal
+        func at(_ base: Date, days: Int, hour: Int) -> Date? {
+            guard let d = cal.date(byAdding: .day, value: days, to: base) else { return nil }
+            return cal.date(bySettingHour: hour, minute: 0, second: 0, of: d)
         }
+        var requests: [UNNotificationRequest] = []
+        for a in alerts {
+            let times: [(String, Date?)] = [("", a.end), ("-r1", at(a.end, days: 1, hour: 12)),
+                                             ("-r2", at(a.end, days: 2, hour: 19)), ("-r3", at(a.end, days: 7, hour: 12))]
+            for (suffix, date) in times {
+                guard let date, date > now else { continue }
+                let content = UNMutableNotificationContent()
+                if suffix.isEmpty {
+                    content.title = String(localized: "How was \(a.title)?")
+                    content.body = String(localized: "Did you watch it at \(a.cinema)? Rate it, or pick another day.")
+                } else {
+                    content.title = String(localized: "Still to rate: \(a.title)")
+                    content.body = String(localized: "You planned it on \(D.fmt(D.str(a.end), "EEEE d MMMM")) at \(a.cinema). Did you go? Rate it, or pick another day.")
+                }
+                content.sound = .default
+                content.categoryIdentifier = Self.category
+                content.threadIdentifier = "plan-" + a.id
+                content.userInfo = ["film": a.id]
+                // The badge: plans whose film is over by then and still not rated
+                content.badge = NSNumber(value: alerts.filter { $0.end <= date }.count)
+                let parts = cal.dateComponents([.timeZone, .year, .month, .day, .hour, .minute], from: date)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+                requests.append(UNNotificationRequest(identifier: "plan-" + a.id + suffix, content: content, trigger: trigger))
+            }
+        }
+        let keep = Set(alerts.map { $0.id })
+        let due = alerts.filter { $0.end <= now }.count
         replace(prefix: "plan-") { center in
             for r in requests { center.add(r) }
+            // Delivered reminders stay in Notification Center until the film is rated or seen
+            center.getDeliveredNotifications { list in
+                let done = list.filter { n in
+                    let id = n.request.identifier
+                    guard id.hasPrefix("plan-"), let film = n.request.content.userInfo["film"] as? String else { return false }
+                    return !keep.contains(film)
+                }.map { $0.request.identifier }
+                center.removeDeliveredNotifications(withIdentifiers: done)
+            }
+            center.setBadgeCount(due) { _ in }
         }
     }
 

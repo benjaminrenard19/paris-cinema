@@ -428,6 +428,8 @@ struct DataView: View {
 
                 NotificationSettings()
 
+                BackupSettings()
+
                 // Manual refreshing
                 Section {
                     Button {

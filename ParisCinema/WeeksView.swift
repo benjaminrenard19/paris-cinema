@@ -83,9 +83,9 @@ enum FilmsShow: String, CaseIterable, Identifiable {
     @MainActor
     func includes(_ f: Film, store: Store) -> Bool {
         switch self {
-        case .new: return !f.isRepertory && f.date >= store.currentWeek && f.date <= D.addDays(store.currentWeek, 6)
-        case .recent: return !f.isRepertory
-        case .classics: return f.isRepertory
+        case .new: return f.isFirstRelease && f.date >= store.currentWeek && f.date <= D.addDays(store.currentWeek, 6)
+        case .recent: return f.isFirstRelease
+        case .classics: return !f.isFirstRelease
         case .all: return true
         }
     }
@@ -117,7 +117,8 @@ struct WeeksView: View {
     private var nowMode: Bool { modeRaw != "week" }
     private var show: FilmsShow { FilmsShow(rawValue: showRaw) ?? .recent }
     private var source: [Film] {
-        if !nowMode { return store.films(in: week) }
+        // A week's releases: films out for the first time (re-releases and classics are under Classics)
+        if !nowMode { return store.films(in: week).filter { $0.isFirstRelease } }
         return store.nowShowing.filter { show.includes($0, store: store) }.sorted { a, b in
             let ra = a.category == .R ? 1 : 0, rb = b.category == .R ? 1 : 0
             if ra != rb { return ra < rb }
@@ -310,7 +311,7 @@ struct WeeksView: View {
                 ForEach(months, id: \.0) { item in
                     Menu(item.0) {
                         ForEach(item.1, id: \.self) { w in
-                            Button(String(localized: "\(D.fmt(w, "d MMM")) · \(store.films(in: w).count) films")) { week = w }
+                            Button(String(localized: "\(D.fmt(w, "d MMM")) · \(store.films(in: w).filter { $0.isFirstRelease }.count) films")) { week = w }
                         }
                     }
                 }

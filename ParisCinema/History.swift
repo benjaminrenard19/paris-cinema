@@ -95,20 +95,30 @@ struct HistorySettings: View {
     }
 }
 
-/// On a watched film's page: where you saw it.
+/// On a watched film's page: where you saw it. Opens the full cinema chooser (your cinemas, near you,
+/// Apple Maps, or a cinema you add by hand).
 struct SeenCinemaPicker: View {
     @Environment(Store.self) private var store
     let id: String
 
     var body: some View {
-        Picker("Cinema", selection: Binding(get: { store.seen[id]?.cn ?? "" }, set: { store.setSeenCinema(id, $0) })) {
-            Text("Not set").tag("")
-            let current = store.seen[id]?.cn ?? ""
-            if !current.isEmpty && store.cinema(named: current) == nil { Text(current).tag(current) }
-            ForEach(store.allCinemas.map(\.name).sorted { a, b in
-                let ma = store.isPreferred(a), mb = store.isPreferred(b)
-                return ma != mb ? ma : a.localizedCaseInsensitiveCompare(b) == .orderedAscending
-            }, id: \.self) { n in Text(n).tag(n) }
+        let current = store.seen[id]?.cn ?? ""
+        NavigationLink {
+            CinemaPickerView(film: store.index[id], selected: Binding(get: { store.seen[id]?.cn ?? "" }, set: { store.setSeenCinema(id, $0) }))
+        } label: {
+            LabeledContent("Cinema") {
+                HStack(spacing: 4) {
+                    if !current.isEmpty, store.isPreferred(current) {
+                        Image(systemName: "star.fill").font(.caption).foregroundStyle(Color(hex: 0xE0A800))
+                    }
+                    Text(current.isEmpty ? String(localized: "Not set") : current).lineLimit(1)
+                }
+            }
+        }
+        .swipeActions(edge: .trailing) {
+            if !current.isEmpty {
+                Button(role: .destructive) { store.setSeenCinema(id, nil) } label: { Label("Remove", systemImage: "xmark") }
+            }
         }
     }
 }

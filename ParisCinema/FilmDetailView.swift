@@ -41,6 +41,9 @@ struct FilmDetailView: View {
                      : String(localized: "AlloCiné ratings out of 5: critics from press reviews, audience from spectators."))
             }
 
+            // Not scheduled yet: where and when it's showing comes first, just below the ratings
+            if store.plans[f.id]?.ok != true && store.seen[f.id] == nil { cinemasSection(f) }
+
             Section("Your film") {
                 Button { store.toggleFav(f) } label: {
                     Label(store.isFav(f.id) ? String(localized: "In your OTW (One To Watch)") : String(localized: "Add to OTW (One To Watch)"),
@@ -66,28 +69,8 @@ struct FilmDetailView: View {
                 planSection(f, p)
             }
 
-            if store.isOld(f.id) {
-                Section {
-                    Label("Not in cinemas now. Released \(D.fmt(f.date, "EEEE d MMMM yyyy")).", systemImage: "film.stack")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                }
-            } else if store.seen[f.id] == nil {
-                let showing = !store.cinemaListing(f.id).isEmpty
-                if showing || !store.isFav(f.id) {
-                    Section {
-                        if !store.isFav(f.id) {
-                            Button { store.toggleFav(f) } label: {
-                                Label("Add it to One To Watch (OTW) to see when the sessions are.", systemImage: "popcorn")
-                            }
-                        }
-                        if showing { FilmCinemasList(film: f, ask: $clashAsk) }
-                    } header: {
-                        if showing { Text("These cinemas have your wanted movie!") }
-                    } footer: {
-                        if showing { Text("Your cinemas in gold. Tap a time to plan it.") }
-                    }
-                }
-            }
+            // Once a session is confirmed, the cinemas come after your plan
+            if store.plans[f.id]?.ok == true || store.seen[f.id] != nil { cinemasSection(f) }
 
             if let syn = f.story, !syn.isEmpty {
                 Section("Story") { Text(syn) }
@@ -139,6 +122,33 @@ struct FilmDetailView: View {
         .sheet(item: $calendarEvent) { draft in
             EventEditor(draft: draft) { calendarEvent = nil }
                 .ignoresSafeArea()
+        }
+    }
+
+    /// The cinemas showing the film, with their sessions (or a note when it has left cinemas).
+    @ViewBuilder
+    private func cinemasSection(_ f: Film) -> some View {
+        if store.isOld(f.id) {
+            Section {
+                Label("Not in cinemas now. Released \(D.fmt(f.date, "EEEE d MMMM yyyy")).", systemImage: "film.stack")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+        } else if store.seen[f.id] == nil {
+            let showing = !store.cinemaListing(f.id).isEmpty
+            if showing || !store.isFav(f.id) {
+                Section {
+                    if !store.isFav(f.id) {
+                        Button { store.toggleFav(f) } label: {
+                            Label("Add it to One To Watch (OTW) to see when the sessions are.", systemImage: "popcorn")
+                        }
+                    }
+                    if showing { FilmCinemasList(film: f, ask: $clashAsk) }
+                } header: {
+                    if showing { Text("These cinemas have your wanted movie!") }
+                } footer: {
+                    if showing { Text("Your cinemas in gold. Tap a time to plan it.") }
+                }
+            }
         }
     }
 
