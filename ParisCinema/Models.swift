@@ -295,6 +295,27 @@ enum VersionPrefs {
     /// true: only your version for foreign films; false: yours first, the other one too.
     static var must: Bool { UserDefaults.standard.bool(forKey: "versionMust") }
 
+    /// Animated films can have their own choice ("same" = like the other films).
+    static var animPref: String { UserDefaults.standard.string(forKey: "versionPrefAnim") ?? "same" }
+    static var animMust: Bool { UserDefaults.standard.bool(forKey: "versionMustAnim") }
+
+    static func isAnimation(_ f: Film?) -> Bool {
+        guard let f else { return false }
+        return f.category == .A && (f.genre ?? "").localizedCaseInsensitiveContains("anim")
+            || (f.genre ?? "").localizedCaseInsensitiveContains("animation")
+    }
+
+    /// The version choice that applies to this film.
+    static func pref(for f: Film?) -> String {
+        if isAnimation(f), animPref != "same" { return animPref }
+        return pref
+    }
+
+    static func must(for f: Film?) -> Bool {
+        if isAnimation(f), animPref != "same" { return animMust }
+        return must
+    }
+
     static func label(_ v: String?) -> String? {
         switch v {
         case "VOST": return "VOST"

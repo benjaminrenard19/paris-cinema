@@ -325,10 +325,10 @@ final class Store {
 
     /// Applies your version preference to a film's sessions.
     func ordered(_ all: [Session], for id: String) -> [Session] {
-        let pref = VersionPrefs.pref
+        let pref = VersionPrefs.pref(for: index[id])
         guard pref != "any", index[id]?.isFrench != true else { return all }
         func wanted(_ s: Session) -> Bool { pref == "vo" ? s.isOriginal : s.version == "VF" }
-        if VersionPrefs.must {
+        if VersionPrefs.must(for: index[id]) {
             return all.filter { $0.version == nil || wanted($0) }
         }
         return all.filter { wanted($0) } + all.filter { !wanted($0) }
@@ -336,7 +336,7 @@ final class Store {
 
     /// Sessions in the version you prefer when there are some, otherwise all of them.
     func preferredPool(_ all: [Session], for id: String) -> [Session] {
-        let pref = VersionPrefs.pref
+        let pref = VersionPrefs.pref(for: index[id])
         guard pref != "any", index[id]?.isFrench != true else { return all }
         let mine = all.filter { pref == "vo" ? $0.isOriginal : $0.version == "VF" }
         return mine.isEmpty ? all : mine
@@ -537,6 +537,7 @@ final class Store {
         let p = plans[f.id]
         let old = seen[f.id]
         plans[f.id] = nil
+        favs.remove(f.id)          // seen: it leaves One To Watch
         seen[f.id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: f.title, fd: f.date, c: f.cat, dir: f.dir, o: f.origin, orig: f.orig,
                                cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w)
         saveUser()

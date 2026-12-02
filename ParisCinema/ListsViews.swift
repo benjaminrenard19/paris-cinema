@@ -413,7 +413,7 @@ struct DataView: View {
                 // Watching
                 Section {
                     NavigationLink {
-                        List { VersionQuestions() }
+                        List { VersionQuestions(showAnimation: true) }
                             .navigationTitle("VO or VF")
                             .navigationBarTitleDisplayMode(.inline)
                     } label: {

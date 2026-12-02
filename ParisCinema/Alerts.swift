@@ -244,7 +244,9 @@ struct FilmSlides: View {
     @State private var runStart = Date()     // when the current run on this page started
     @State private var doneBefore: TimeInterval = 0   // time already spent on `donePage` before a pause
     @State private var donePage = -1
-    static let seconds: TimeInterval = 7
+    @State private var held = false          // finger held on the poster: paused until released
+    @State private var pressing = false
+    static let seconds: TimeInterval = 2
 
     private var spent: TimeInterval { donePage == page ? doneBefore : 0 }
 
@@ -308,6 +310,30 @@ struct FilmSlides: View {
         playing = false
     }
 
+    private func next() {
+        guard page + 1 < films.count else { return }
+        withAnimation(.easeInOut(duration: 0.3)) { page += 1 }
+    }
+
+    private func previous() {
+        guard page > 0 else { return }
+        withAnimation(.easeInOut(duration: 0.3)) { page -= 1 }
+    }
+
+    /// Holding the poster stops the show on this film; letting go starts it again.
+    private func pressChanged(_ down: Bool) {
+        pressing = down
+        if down {
+            Task {
+                try? await Task.sleep(nanoseconds: 300_000_000)
+                if pressing && playing { held = true; pause() }
+            }
+        } else if held {
+            held = false
+            playing = true
+        }
+    }
+
     private func slide(_ f: Film) -> some View {
         let gold = Color(hex: 0xE0A800)
         let cinemas = store.cinemaListing(f.id)
@@ -317,7 +343,7 @@ struct FilmSlides: View {
                     .shadow(color: f.category.color.opacity(0.5), radius: 24, y: 8)
                     .overlay {
                         if !playing {
-                            Image(systemName: "play.circle.fill")
+                            Image(systemName: "pause.circle.fill")
                                 .font(.system(size: 54))
                                 .foregroundStyle(.white.opacity(0.9))
                                 .shadow(radius: 8)
@@ -325,9 +351,16 @@ struct FilmSlides: View {
                     }
                     .padding(.top, 22)
                     .contentShape(Rectangle())
-                    .onTapGesture { togglePlay() }
+                    // Right half: next film. Left half: the one before. Hold: stay on this one.
+                    .onTapGesture(coordinateSpace: .local) { loc in
+                        if loc.x < 115 { previous() } else { next() }
+                    }
+                    .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 30, perform: {}, onPressingChanged: pressChanged)
                     .accessibilityAddTraits(.isButton)
-                    .accessibilityLabel(playing ? String(localized: "Pause") : String(localized: "Play"))
+                    .accessibilityLabel(f.title)
+                    .accessibilityHint(String(localized: "Hold to stay on this film"))
+                    .accessibilityAction(named: Text("Next film")) { next() }
+                    .accessibilityAction(named: Text("Previous film")) { previous() }
                 VStack(spacing: 6) {
                     Text(f.title).font(.title2.weight(.bold)).multilineTextAlignment(.center)
                     if !f.genres.isEmpty {
@@ -346,8 +379,8 @@ struct FilmSlides: View {
                         if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", a))")).font(.caption.weight(.semibold)) }
                     }
                     .foregroundStyle(.white.opacity(0.85))
-                    Text(playing ? String(localized: "Tap the poster to pause · scroll for cinemas and story")
-                                 : String(localized: "Paused · tap the poster to play"))
+                    Text(playing ? String(localized: "Tap right for the next film, left for the one before · hold to stay")
+                                 : String(localized: "Paused · ▶ at the top to play again"))
                         .font(.caption2).foregroundStyle(.white.opacity(0.5)).padding(.top, 2)
                 }
                 .foregroundStyle(.white)
@@ -542,6 +575,10 @@ struct NotificationSettings: View {
 struct VersionQuestions: View {
     @AppStorage("versionPref") private var pref = "any"
     @AppStorage("versionMust") private var must = false
+    @AppStorage("versionPrefAnim") private var animPref = "same"
+    @AppStorage("versionMustAnim") private var animMust = false
+    /// Settings shows the animated films question too; the first launch keeps it short.
+    var showAnimation = false
 
     var body: some View {
         Section {
@@ -561,6 +598,21 @@ struct VersionQuestions: View {
                 Text(pref == "vo" ? "For an English-language film, is VO a must?" : "For a foreign film, is VF a must?")
             } footer: {
                 Text("French films always show every session. VF, VO and VOST appear under each time. You can change this in Settings.")
+            }
+        }
+        if showAnimation {
+            Section {
+                option(String(localized: "Same as other films"), String(localized: "Your choice above applies"), on: animPref == "same") { animPref = "same"; animMust = false }
+                option(String(localized: "Original version"), String(localized: "VO or VOST for animated films"), on: animPref == "vo") { animPref = "vo" }
+                option(String(localized: "French version"), String(localized: "VF for animated films, handy with children"), on: animPref == "vf") { animPref = "vf" }
+                option(String(localized: "No preference"), String(localized: "Every session, in time order"), on: animPref == "any") { animPref = "any"; animMust = false }
+                if animPref == "vo" || animPref == "vf" {
+                    Toggle(animPref == "vo" ? String(localized: "Only the original version") : String(localized: "Only VF"), isOn: $animMust)
+                }
+            } header: {
+                Text("Animated films")
+            } footer: {
+                Text("A separate choice for animation, whatever you prefer for other films.")
             }
         }
     }

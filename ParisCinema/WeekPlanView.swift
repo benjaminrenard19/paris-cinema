@@ -44,6 +44,14 @@ struct WeekPlanView: View {
                 ForEach(0..<7, id: \.self) { i in
                     let day = D.addDays(week, i)
                     Section {
+                        // Films you saw that day stay in the week, with your rating
+                        ForEach(seen(on: day), id: \.id) { item in
+                            if store.index[item.id] != nil {
+                                NavigationLink(value: item.id) { seenRow(item.id, item.entry) }
+                            } else {
+                                seenRow(item.id, item.entry)
+                            }
+                        }
                         ForEach(plans(on: day), id: \.0.id) { item in
                             NavigationLink(value: item.0.id) { planRow(item.0, item.1) }
                                 .swipeActions(edge: .trailing) {
@@ -134,6 +142,35 @@ struct WeekPlanView: View {
 
     private func plans(on day: String) -> [(Film, Plan)] {
         store.plannedFilms.filter { $0.1.d == day }
+    }
+
+    private func seen(on day: String) -> [(id: String, entry: SeenEntry)] {
+        store.seen.filter { $0.value.d == day }
+            .map { (id: $0.key, entry: $0.value) }
+            .sorted { ($0.entry.tm ?? "99") < ($1.entry.tm ?? "99") }
+    }
+
+    /// A film you have seen: when, your stars, where.
+    private func seenRow(_ id: String, _ s: SeenEntry) -> some View {
+        let f = store.index[id]
+        let title = f?.title ?? s.t ?? ""
+        return HStack(spacing: 12) {
+            Text(s.tm ?? "✓").font(.headline.monospacedDigit()).foregroundStyle(.secondary).frame(width: 52, alignment: .leading)
+            PosterTile(title: title, cat: f?.category ?? Cat.from(s.c), width: 34, url: f?.poster ?? s.p)
+                .opacity(0.85)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.headline).lineLimit(2)
+                HStack(spacing: 6) {
+                    Label("Seen", systemImage: "checkmark.circle.fill")
+                        .font(.caption.weight(.semibold)).foregroundStyle(.green)
+                    if s.r > 0 { Stars(rating: s.r, size: 10) }
+                }
+                if let cn = s.cn, !cn.isEmpty {
+                    Text(cn).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func planRow(_ f: Film, _ p: Plan) -> some View {

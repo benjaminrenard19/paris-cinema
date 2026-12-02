@@ -187,11 +187,18 @@ struct InARowRow: View {
     let film: Film
     let plan: Plan
 
+    /// Films booked or already seen that day at this cinema, this one included.
+    private var sameEvening: Int {
+        store.plans.values.filter { $0.d == plan.d && store.sameCinema($0.cn, plan.cn) && $0.ok == true }.count
+            + store.seen.values.filter { $0.d == plan.d && store.sameCinema($0.cn ?? "", plan.cn) }.count
+    }
+
     var body: some View {
-        let list = store.inARow(film.id, plan)
+        let n = sameEvening
+        let list = n >= 3 ? [] : store.inARow(film.id, plan)
         if !list.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                Text("🍿 Make it a double, same cinema")
+                Text(n >= 2 ? String(localized: "🍿🍿 Make it a triple, same cinema") : String(localized: "🍿 Make it a double, same cinema"))
                     .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
