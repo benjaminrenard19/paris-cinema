@@ -428,5 +428,149 @@
   "codes": [
    "C1559"
   ]
+ },
+ {
+  "name": "mk2 Bibliothèque x Centre Pompidou",
+  "codes": [
+   "C0127"
+  ]
+ },
+ {
+  "name": "Club de l'Étoile",
+  "codes": [
+   "W7517"
+  ]
+ },
+ {
+  "name": "Royal Monceau Cinéma",
+  "codes": [
+   "G0FQ4"
+  ]
+ },
+ {
+  "name": "Théâtre du Marais",
+  "codes": [
+   "W7500"
+  ]
+ },
+ {
+  "name": "Institut finlandais",
+  "codes": [
+   "C0014"
+  ]
+ },
+ {
+  "name": "Maison de la culture du Japon",
+  "codes": [
+   "C0178"
+  ]
+ },
+ {
+  "name": "Centre Wallonie-Bruxelles",
+  "codes": [
+   "C0059"
+  ]
+ },
+ {
+  "name": "Cité des sciences",
+  "codes": [
+   "C0056"
+  ]
+ },
+ {
+  "name": "Centre culturel irlandais",
+  "codes": [
+   "C2756"
+  ]
+ },
+ {
+  "name": "Jeu de Paume",
+  "codes": [
+   "W7588"
+  ]
+ },
+ {
+  "name": "Institut du monde arabe",
+  "codes": [
+   "W7523"
+  ]
+ },
+ {
+  "name": "La Gaîté lyrique",
+  "codes": [
+   "W7503"
+  ]
+ },
+ {
+  "name": "Auditorium du musée d'Orsay",
+  "codes": [
+   "C0030"
+  ]
+ },
+ {
+  "name": "Cité de l'architecture",
+  "codes": [
+   "W7616"
+  ]
+ },
+ {
+  "name": "Auditorium du Louvre",
+  "codes": [
+   "C0169"
+  ]
+ },
+ {
+  "name": "Palais de la Porte Dorée",
+  "codes": [
+   "P5012"
+  ]
+ },
+ {
+  "name": "Cité de la musique",
+  "codes": [
+   "C0403"
+  ]
+ },
+ {
+  "name": "Artistic Théâtre",
+  "codes": [
+   "W1175"
+  ]
+ },
+ {
+  "name": "Institut hongrois",
+  "codes": [
+   "W7506"
+  ]
+ },
+ {
+  "name": "Musée du quai Branly",
+  "codes": [
+   "P0007"
+  ]
+ },
+ {
+  "name": "Centre culturel suisse",
+  "codes": [
+   "W0375"
+  ]
+ },
+ {
+  "name": "Musée Guimet",
+  "codes": [
+   "P5016"
+  ]
+ },
+ {
+  "name": "Goethe-Institut",
+  "codes": [
+   "W1675"
+  ]
+ },
+ {
+  "name": "Cinéma en plein air de la Villette",
+  "codes": [
+   "W7501"
+  ]
  }
 ]

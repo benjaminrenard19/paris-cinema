@@ -217,6 +217,7 @@ struct AddPlanView: View {
     @State private var showCalendar = false
     @State private var ready = false
     @State private var clashAsk: ClashQuestion?
+    @State private var addingCinema = false
 
     private var film: Film? { filmId.flatMap { store.index[$0] } }
     private var days: [String] { (0..<14).map { D.addDays(D.today, $0) } }
@@ -349,6 +350,15 @@ struct AddPlanView: View {
                     .padding(.vertical, 2)
                 }
             }
+            Button { addingCinema = true } label: {
+                Label("Add a cinema by hand", systemImage: "plus.circle")
+            }
+            .sheet(isPresented: $addingCinema) {
+                ManualCinemaForm { c in
+                    store.addExtra(c)
+                    cinemaName = c.name
+                }
+            }
         } header: {
             Text("1. Cinema")
         } footer: {
@@ -424,6 +434,15 @@ struct AddPlanView: View {
             }
         } else if !cinemaName.isEmpty {
             Text("No session times known there for the next two weeks.").font(.footnote).foregroundStyle(.secondary)
+        }
+        // Sessions not listed: type the time yourself
+        if !cinemaName.isEmpty {
+            DatePicker("Your own time", selection: Binding(get: { D.stamp(day: day, time: time) ?? Date() },
+                                                            set: { time = D.stampString($0).time }),
+                       displayedComponents: .hourAndMinute)
+                .environment(\.timeZone, D.paris)
+            Text("Not listed in Sloth Cinema? Type the time you'll go: it's saved like any plan.")
+                .font(.footnote).foregroundStyle(.secondary)
         }
         let others = Array(otherCinemasThatDay.prefix(4))
         if !others.isEmpty {

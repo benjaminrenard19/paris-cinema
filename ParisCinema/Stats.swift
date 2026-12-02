@@ -105,6 +105,10 @@ struct StatsSummary {
     var facts: [String] = []
     var early: EarlyBird?
     var buddies: [(name: String, count: Int)] = []
+    var actors: [(name: String, count: Int)] = []
+    var directors: [(name: String, count: Int)] = []
+    var producers: [(name: String, count: Int)] = []
+    var genres: [(name: String, count: Int)] = []
 
     var count: Int { films.count }
     var hours: Int { Int((Double(minutes) / 60).rounded()) }
@@ -134,6 +138,11 @@ extension Store {
         let monthCounts = Dictionary(s.films.compactMap { Int($0.entry.d.dropFirst(5).prefix(2)) }.map { ($0, 1) }, uniquingKeysWith: +)
         s.months = (1...12).map { (month: $0, count: monthCounts[$0] ?? 0) }
         s.buddies = ranked(s.films.flatMap { $0.entry.w ?? [] }).map { (name: $0.0, count: $0.1) }
+        // Who and what you watch most: the main cast (4 first names), directors, producers, genres
+        s.actors = ranked(s.films.flatMap { Array(Store.names($0.film?.cast).prefix(4)) }).map { (name: $0.0, count: $0.1) }
+        s.directors = ranked(s.films.compactMap { $0.director }).map { (name: $0.0, count: $0.1) }
+        s.producers = ranked(s.films.flatMap { Store.names($0.film?.prod) }).map { (name: $0.0, count: $0.1) }
+        s.genres = ranked(s.films.flatMap { $0.film?.genres ?? [] }).map { (name: Film.genreLabel($0.0), count: $0.1) }
         s.early = earlyBird(s)
         s.facts = funFacts(s)
         if let e = s.early { s.facts.insert(e.text, at: 0) }
@@ -599,6 +608,28 @@ struct PeriodListView: View {
 struct StatsList: View {
     let stats: StatsSummary
 
+    /// The top 3 of a ranking, one row each with "2 films" after; people open their films.
+    @ViewBuilder
+    private func top(_ title: String, _ list: [(name: String, count: Int)], role: PersonRole?) -> some View {
+        let best = Array(list.prefix(3))
+        ForEach(Array(best.enumerated()), id: \.offset) { i, e in
+            let line = HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    if i == 0 { Text(title).font(.caption).foregroundStyle(.secondary) }
+                    Text("\(i + 1). \(e.name)")
+                }
+                Spacer()
+                Text(e.count == 1 ? String(localized: "1 film") : String(localized: "\(e.count) films"))
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            if let role {
+                NavigationLink { PersonView(name: e.name, role: role) } label: { line }
+            } else {
+                line
+            }
+        }
+    }
+
     var body: some View {
         Group {
             Section {
@@ -615,6 +646,18 @@ struct StatsList: View {
                 }
             } header: {
                 Text(stats.period.title)
+            }
+            if stats.count >= 2 {
+                Section {
+                    top(String(localized: "Actors"), stats.actors, role: .actor)
+                    top(String(localized: "Directors"), stats.directors, role: .director)
+                    top(String(localized: "Producers"), stats.producers, role: nil)
+                    top(String(localized: "Genres"), stats.genres, role: nil)
+                } header: {
+                    Text("Who and what you watch most")
+                } footer: {
+                    Text("Films seen in this period. Tap a name for their best-known films.")
+                }
             }
             if !stats.facts.isEmpty {
                 Section("Fun facts") {

@@ -23,6 +23,7 @@ struct CinemaPickerView: View {
     @State private var nearby: [Cinema] = []
     @State private var mapResults: [Cinema] = []
     @State private var searchingMaps = false
+    @State private var addingByHand = false
 
     var body: some View {
         List {
@@ -73,6 +74,21 @@ struct CinemaPickerView: View {
                     }
                     .disabled(searchingMaps)
                 }
+            }
+            // Not in the list, not on Apple Maps: type it in
+            Section {
+                Button { addingByHand = true } label: {
+                    Label("Add a cinema by hand", systemImage: "plus.circle")
+                }
+            } footer: {
+                Text("For a cinema Sloth Cinema doesn't know. Its sessions aren't listed: you type the time when you plan a film there.")
+            }
+        }
+        .sheet(isPresented: $addingByHand) {
+            ManualCinemaForm { c in
+                store.addExtra(c)
+                selected = c.name
+                dismiss()
             }
         }
         .navigationTitle("Cinema")
@@ -316,5 +332,53 @@ enum PlaceSearch {
         let address = [street, p.postalCode ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")
         return Cinema(name: name, type: "Other", address: address.isEmpty ? (p.locality ?? "Paris") : address,
                       lat: p.coordinate.latitude, lng: p.coordinate.longitude)
+    }
+}
+
+// MARK: - A cinema typed in by hand
+
+struct ManualCinemaForm: View {
+    @Environment(\.dismiss) private var dismiss
+    let onAdd: (Cinema) -> Void
+    @State private var name = ""
+    @State private var address = ""
+    @State private var working = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Cinema name", text: $name)
+                        .textInputAutocapitalization(.words)
+                    TextField("Address (optional)", text: $address)
+                } footer: {
+                    Text("The address puts it on the map and gives directions.")
+                }
+            }
+            .navigationTitle("Add a cinema")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add") { Task { await add() } }
+                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || working)
+                }
+            }
+        }
+        .presentationDetents([.medium])
+    }
+
+    /// Finds the address on the map when there is one (Paris centre otherwise).
+    private func add() async {
+        working = true
+        let n = name.trimmingCharacters(in: .whitespaces)
+        let a = address.trimmingCharacters(in: .whitespaces)
+        var lat = 48.8566, lng = 2.3522
+        if !a.isEmpty, let p = try? await CLGeocoder().geocodeAddressString(a + ", France").first, let l = p.location {
+            lat = l.coordinate.latitude
+            lng = l.coordinate.longitude
+        }
+        onAdd(Cinema(name: n, type: "Other", address: a, lat: lat, lng: lng))
+        dismiss()
     }
 }

@@ -558,5 +558,173 @@
   "address": "Grand Palais, avenue Winston-Churchill, 75008",
   "lat": 48.8661,
   "lng": 2.3125
+ },
+ {
+  "name": "mk2 Bibliothèque x Centre Pompidou",
+  "type": "Art-house",
+  "address": "128-162 av. de France, 75013",
+  "lat": 48.8317,
+  "lng": 2.3773
+ },
+ {
+  "name": "Club de l'Étoile",
+  "type": "Art-house",
+  "address": "14 rue Troyon, 75017",
+  "lat": 48.877,
+  "lng": 2.295
+ },
+ {
+  "name": "Royal Monceau Cinéma",
+  "type": "Art-house",
+  "address": "37 av. Hoche, 75008",
+  "lat": 48.8768,
+  "lng": 2.3007
+ },
+ {
+  "name": "Théâtre du Marais",
+  "type": "Art-house",
+  "address": "37 rue Volta, 75003",
+  "lat": 48.8659,
+  "lng": 2.357
+ },
+ {
+  "name": "Institut finlandais",
+  "type": "Repertory",
+  "address": "60 rue des Écoles, 75005",
+  "lat": 48.85,
+  "lng": 2.3445
+ },
+ {
+  "name": "Maison de la culture du Japon",
+  "type": "Repertory",
+  "address": "101 bis quai Jacques Chirac, 75015",
+  "lat": 48.8556,
+  "lng": 2.2903
+ },
+ {
+  "name": "Centre Wallonie-Bruxelles",
+  "type": "Repertory",
+  "address": "46 rue Quincampoix, 75004",
+  "lat": 48.8613,
+  "lng": 2.3504
+ },
+ {
+  "name": "Cité des sciences",
+  "type": "Repertory",
+  "address": "30 av. Corentin-Cariou, 75019",
+  "lat": 48.8956,
+  "lng": 2.3878
+ },
+ {
+  "name": "Centre culturel irlandais",
+  "type": "Repertory",
+  "address": "5 rue des Irlandais, 75005",
+  "lat": 48.8442,
+  "lng": 2.3456
+ },
+ {
+  "name": "Jeu de Paume",
+  "type": "Repertory",
+  "address": "1 place de la Concorde, 75001",
+  "lat": 48.8659,
+  "lng": 2.324
+ },
+ {
+  "name": "Institut du monde arabe",
+  "type": "Repertory",
+  "address": "1 rue des Fossés-Saint-Bernard, 75005",
+  "lat": 48.849,
+  "lng": 2.357
+ },
+ {
+  "name": "La Gaîté lyrique",
+  "type": "Repertory",
+  "address": "3 bis rue Papin, 75003",
+  "lat": 48.8667,
+  "lng": 2.3533
+ },
+ {
+  "name": "Auditorium du musée d'Orsay",
+  "type": "Repertory",
+  "address": "1 rue de la Légion-d'Honneur, 75007",
+  "lat": 48.86,
+  "lng": 2.3266
+ },
+ {
+  "name": "Cité de l'architecture",
+  "type": "Repertory",
+  "address": "7 av. Albert de Mun, 75116",
+  "lat": 48.8622,
+  "lng": 2.2887
+ },
+ {
+  "name": "Auditorium du Louvre",
+  "type": "Repertory",
+  "address": "Musée du Louvre, 75001",
+  "lat": 48.861,
+  "lng": 2.3358
+ },
+ {
+  "name": "Palais de la Porte Dorée",
+  "type": "Repertory",
+  "address": "293 av. Daumesnil, 75012",
+  "lat": 48.8352,
+  "lng": 2.4093
+ },
+ {
+  "name": "Cité de la musique",
+  "type": "Repertory",
+  "address": "221 av. Jean-Jaurès, 75019",
+  "lat": 48.8893,
+  "lng": 2.3937
+ },
+ {
+  "name": "Artistic Théâtre",
+  "type": "Repertory",
+  "address": "45 bis bd Richard-Lenoir, 75011",
+  "lat": 48.859,
+  "lng": 2.3712
+ },
+ {
+  "name": "Institut hongrois",
+  "type": "Repertory",
+  "address": "92 rue Bonaparte, 75006",
+  "lat": 48.848,
+  "lng": 2.3335
+ },
+ {
+  "name": "Musée du quai Branly",
+  "type": "Repertory",
+  "address": "37 quai Branly, 75007",
+  "lat": 48.8609,
+  "lng": 2.2977
+ },
+ {
+  "name": "Centre culturel suisse",
+  "type": "Repertory",
+  "address": "38 rue des Francs-Bourgeois, 75003",
+  "lat": 48.8585,
+  "lng": 2.3592
+ },
+ {
+  "name": "Musée Guimet",
+  "type": "Repertory",
+  "address": "6 place d'Iéna, 75116",
+  "lat": 48.865,
+  "lng": 2.2936
+ },
+ {
+  "name": "Goethe-Institut",
+  "type": "Repertory",
+  "address": "17 av. d'Iéna, 75116",
+  "lat": 48.867,
+  "lng": 2.2955
+ },
+ {
+  "name": "Cinéma en plein air de la Villette",
+  "type": "Landmark",
+  "address": "211 av. Jean-Jaurès, 75019",
+  "lat": 48.8915,
+  "lng": 2.391
  }
 ]

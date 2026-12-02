@@ -213,6 +213,7 @@ final class Store {
                 feedStatus = String(localized: "Already up to date.")
             }
             scheduleReleaseAlerts()
+            prefetchPosters()
         } catch {
             feedStatus = String(localized: "Couldn't reach GitHub. Check your connection.")
         }

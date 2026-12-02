@@ -94,8 +94,8 @@ struct FilmDetailView: View {
             }
 
             Section("Credits") {
-                row("Director", f.dir)
-                row("Cast", f.cast)
+                PeopleLinks(label: "Director", names: f.dir, role: .director, limit: 2)
+                PeopleLinks(label: "Cast", names: f.cast, role: .actor)
                 if !f.isRepertory && !store.isOld(f.id) { row("Producers", f.prod ?? String(localized: "Not listed yet. The Tuesday update adds them.")) }
                 row("Genres", f.genreText)
                 row("Origin", f.originText)
