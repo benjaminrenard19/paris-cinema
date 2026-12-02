@@ -87,6 +87,14 @@ struct ContentView: View {
                 .tabItem { Label("Cinemas", systemImage: "map") }
         }
         .tint(theme.color)
+        .overlay {
+            if let m = store.milestone {
+                MilestoneCelebration(milestone: m) {
+                    withAnimation(.easeOut(duration: 0.3)) { if store.milestone?.id == m.id { store.milestone = nil } }
+                }
+                .transition(.opacity)
+            }
+        }
         .onAppear { theme.apply(); theme.scheduleIcon() }
         .sheet(item: $model.checkIn) { c in
             CheckInView(checkIn: c).environment(store)

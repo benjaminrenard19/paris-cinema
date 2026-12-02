@@ -4,8 +4,12 @@ import SwiftUI
 /// a sloth hanging from the curtain rod, and your name.
 struct StageHeader: View {
     let name: String
+    /// Films seen this year, written large at the back of the stage (nil: not shown).
+    var count: Int? = nil
     @AppStorage("animal") private var animal = Animal.sloth
     @AppStorage("animalOnStage") private var animalOnStage = true
+    @AppStorage("animalPose") private var pose = "rod"
+    @AppStorage("stageCount") private var showCount = true
     @AppStorage("birthday") private var birthday = ""
 
     private var mood: StageMood { StageMood.now(birthday: birthday) }
@@ -33,6 +37,18 @@ struct StageHeader: View {
                 LinearGradient(colors: [Color(white: 0.02), Color(white: 0.09)], startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
                                center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
+                // Your films this year, large and faint at the back of the stage.
+                if showCount, let n = count, n > 0 {
+                    VStack(spacing: -6) {
+                        Text(verbatim: String(n))
+                            .font(.system(size: 92, weight: .black, design: .rounded))
+                            .monospacedDigit()
+                        Text("films in \(String(D.today.prefix(4)))")
+                            .font(.system(size: 10, weight: .bold)).textCase(.uppercase).tracking(2)
+                    }
+                    .foregroundStyle(Color(hex: 0xE8B931).opacity(0.13))
+                    .position(x: w / 2, y: h * 0.47)
+                }
                 // The boards.
                 VStack(spacing: 0) {
                     Spacer()
@@ -63,7 +79,11 @@ struct StageHeader: View {
                 ForEach([w * 0.17, w * 0.83], id: \.self) { x in
                     Circle().fill(Color(hex: 0xE8B931)).frame(width: 9, height: 9).position(x: x, y: h * 0.205)
                 }
-                if animal != Animal.sloth && animalOnStage {
+                if pose == "stage" {
+                    // Waiting on the boards, by the right-hand curtain
+                    StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth)
+                        .position(x: w * 0.76, y: h * 0.86 - 19)
+                } else if animal != Animal.sloth && animalOnStage {
                     HangingAnimal(emoji: animal)
                         .frame(width: 54, height: 64)
                         .position(x: w / 2, y: h * 0.205 - 1 + 30)

@@ -4,7 +4,24 @@ import SwiftUI
 
 /// Your animal: your profile picture and, if you like, it hangs from the curtain rod instead of the sloth.
 enum Animal {
-    static let all = ["🦥", "🐼", "🦊", "🐨", "🐯", "🦁", "🐸", "🐵", "🐧", "🦉", "🐙", "🐶", "🐱", "🐰", "🦄", "🐢", "🦦", "🐻"]
+    static let all = [
+        // The first 18, shown straight away
+        "🦥", "🐼", "🦊", "🐨", "🐯", "🦁", "🐸", "🐵", "🐧", "🦉", "🐙", "🐶", "🐱", "🐰", "🦄", "🐢", "🦦", "🐻",
+        // Forest and countryside
+        "🐻‍❄️", "🐹", "🐭", "🐿️", "🦔", "🦝", "🦡", "🦨", "🦫", "🐺", "🦌", "🫎", "🐗", "🦇",
+        // Farm
+        "🐮", "🐷", "🐔", "🐣", "🐥", "🦆", "🪿", "🐑", "🐐", "🐴", "🫏", "🐕", "🐩", "🐈‍⬛", "🐓", "🦃",
+        // Savannah and jungle
+        "🐘", "🦒", "🦓", "🦏", "🦛", "🐪", "🦘", "🦍", "🦧", "🐆", "🐊", "🦎", "🐍", "🦙",
+        // Birds
+        "🦜", "🦩", "🦚", "🦢", "🦅", "🐦", "🐦‍⬛", "🕊️", "🦤",
+        // Sea
+        "🐳", "🐬", "🦭", "🦈", "🐠", "🐡", "🐟", "🦀", "🦞", "🦐", "🦑", "🪼",
+        // Small creatures
+        "🐝", "🐞", "🦋", "🐌", "🐛", "🐜", "🦗", "🕷️", "🦂",
+        // Legends and dinosaurs
+        "🐉", "🐲", "🦕", "🦖", "🦣", "🐦‍🔥",
+    ]
     static let sloth = "🦥"
 }
 
@@ -170,12 +187,22 @@ struct HangingAnimal: View {
 struct AnimalAndBirthdayFields: View {
     @AppStorage("animal") private var animal = Animal.sloth
     @AppStorage("animalOnStage") private var onStage = true
+    @AppStorage("animalPose") private var pose = "rod"
+    @AppStorage("stageCount") private var stageCount = true
     @AppStorage("birthday") private var birthday = ""
+    @State private var allAnimals = false
+
+    /// The first 18, plus yours if it's further down; or every animal.
+    private var shown: [String] {
+        if allAnimals { return Animal.all }
+        let first = Array(Animal.all.prefix(18))
+        return first.contains(animal) ? first : first + [animal]
+    }
 
     var body: some View {
         Section {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 10) {
-                ForEach(Animal.all, id: \.self) { a in
+                ForEach(shown, id: \.self) { a in
                     Button { animal = a } label: {
                         Text(a).font(.system(size: 30))
                             .frame(width: 46, height: 46)
@@ -187,13 +214,21 @@ struct AnimalAndBirthdayFields: View {
                 }
             }
             .padding(.vertical, 6)
-            if animal != Animal.sloth {
-                Toggle("Hang it from the curtain rod instead of the sloth", isOn: $onStage)
+            Button(allAnimals ? String(localized: "Fewer animals") : String(localized: "Show all \(Animal.all.count) animals")) {
+                withAnimation { allAnimals.toggle() }
             }
+            if animal != Animal.sloth {
+                Toggle("Put it on the stage instead of the sloth", isOn: $onStage)
+            }
+            Picker("On the stage", selection: $pose) {
+                Text("Hanging from the curtain rod").tag("rod")
+                Text("Waiting on the stage").tag("stage")
+            }
+            Toggle("My film count at the back of the stage", isOn: $stageCount)
         } header: {
             Text("Your animal")
         } footer: {
-            Text("It's your profile picture, and it can take the sloth's place on the stage of the Films page.")
+            Text("It's your profile picture, and it can take the sloth's place on the stage of the Films page: hanging from the curtain rod, or sitting on the boards with its popcorn, waiting for the film.")
         }
         Section {
             Toggle("Tell Sloth Cinema my birthday", isOn: Binding(get: { !birthday.isEmpty }, set: { birthday = $0 ? (birthday.isEmpty ? "01-01" : birthday) : "" }))

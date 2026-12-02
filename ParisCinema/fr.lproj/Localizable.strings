@@ -824,3 +824,27 @@
 "Your OTW, watched films and ratings, plans, cinemas, the people you go with, your profile and settings, in one file. Keep it in iCloud Drive: on a new iPhone, after reinstalling, or with the TestFlight or App Store version, restore it here. Nothing on the phone is deleted when you restore." = "Vos films OTW, films vus et notes, projets, cinémas, les personnes avec qui vous y allez, votre profil et vos réglages, dans un seul fichier. Gardez-le dans iCloud Drive : sur un nouvel iPhone, après une réinstallation, ou avec la version TestFlight ou App Store, restaurez-le ici. Rien n’est supprimé sur le téléphone lors d’une restauration.";
 "This isn't a Sloth Cinema backup." = "Ce n’est pas une sauvegarde Sloth Cinema.";
 "Backup restored: %lld watched films, %lld in OTW, %lld plans." = "Sauvegarde restaurée : %1$lld films vus, %2$lld dans OTW, %3$lld projets.";
+
+/* Milestones, stage */
+"Your first film of %@!" = "Votre premier film de %@ !";
+"%lld films in %@!" = "%1$lld films en %2$@ !";
+"%lld films with Sloth Cinema!" = "%lld films avec Sloth Cinema !";
+"A true cinephile. The front row is yours 🏆" = "Un vrai cinéphile. Le premier rang est à vous 🏆";
+"The new season starts now 🎬" = "La nouvelle saison commence maintenant 🎬";
+"Ten already. The popcorn budget is holding up 🍿" = "Déjà dix. Le budget pop-corn tient bon 🍿";
+"A quarter of a hundred. Serious cinephile 🎟️" = "Un quart de centaine. Cinéphile sérieux 🎟️";
+"Fifty! Half a century of cinema 🎬" = "Cinquante ! Un demi-siècle de cinéma 🎬";
+"Seventy-five: the ushers know your name 💺" = "Soixante-quinze : les ouvreuses connaissent votre nom 💺";
+"A hundred films! They should name a seat after you 🏆" = "Cent films ! Un fauteuil devrait porter votre nom 🏆";
+"A film for every day of the year 🤯" = "Un film pour chaque jour de l’année 🤯";
+"%lld films. Legendary 🌟" = "%lld films. Légendaire 🌟";
+"Tap to carry on" = "Touchez pour continuer";
+"films in %@" = "films en %@";
+"Fewer animals" = "Moins d’animaux";
+"Show all %lld animals" = "Voir les %lld animaux";
+"Put it on the stage instead of the sloth" = "Le mettre sur scène à la place du paresseux";
+"On the stage" = "Sur scène";
+"Hanging from the curtain rod" = "Accroché à la tringle";
+"Waiting on the stage" = "Qui attend sur scène";
+"My film count at the back of the stage" = "Mon nombre de films au fond de la scène";
+"It's your profile picture, and it can take the sloth's place on the stage of the Films page: hanging from the curtain rod, or sitting on the boards with its popcorn, waiting for the film." = "C’est votre photo de profil, et il peut prendre la place du paresseux sur la scène de la page Films : accroché à la tringle, ou assis sur les planches avec son pop-corn, en attendant le film.";

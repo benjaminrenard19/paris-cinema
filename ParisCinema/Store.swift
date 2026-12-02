@@ -50,6 +50,8 @@ final class Store {
     var inboxVersion = 0
     /// An invitation opened from a slothcinema://invite link, shown as a sheet.
     var receivedInvite: ReceivedInvite?
+    /// A milestone just reached (the 10th, 50th, 100th… film), shown full screen.
+    var milestone: Milestone?
     var linkedFileName: String? = UserDefaults.standard.string(forKey: "linkedName")
     var message: String?
     var lastFeedCheck: Date? = UserDefaults.standard.object(forKey: "lastFeedCheck") as? Date
@@ -547,6 +549,7 @@ final class Store {
         seen[f.id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: f.title, fd: f.date, c: f.cat, dir: f.dir, o: f.origin, orig: f.orig,
                                cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w)
         saveUser()
+        if old == nil { checkMilestones() }
         updateDoneCinemas(notify: false)
     }
 
@@ -566,6 +569,7 @@ final class Store {
         seen[id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: t, fd: nil, c: category.rawValue, dir: nil, o: nil, orig: nil, p: poster,
                              h: half ? true : nil)
         saveUser()
+        checkMilestones()
         return id
     }
 
