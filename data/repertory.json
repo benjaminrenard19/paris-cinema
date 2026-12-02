@@ -189,6 +189,17 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a7/4a/a74aa3bbb1ff2a51e580839af7e5a478.jpg",
   "checked": "2026-12-02"
  },
+ "rep-1000053725": {
+  "ac": 1000053725,
+  "title": "L'amour aurait suffi même à Nietzsche",
+  "genre": "Miscellaneous",
+  "year": "2026",
+  "dir": "Pierre Creton",
+  "cast": "Mathilde Girard, Françoise Lebrun",
+  "origin": "France",
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/e5/ee/e5ee2940d7b5950c894be27d51aae573.png",
+  "checked": "2026-12-02"
+ },
  "rep-1000054581": {
   "ac": 1000054581,
   "title": "Heddas Rache",
@@ -270,6 +281,31 @@
   "spect": 3.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ef/63/ef633baf8aba1840cf329258f19d5e83.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-108901": {
+  "ac": 108901,
+  "title": "Y a erreur !",
+  "genre": "Comedy",
+  "year": "1929",
+  "dir": "Leo McCarey",
+  "cast": "Stan Laurel, Oliver Hardy, Harry Bernard",
+  "origin": "USA",
+  "spect": 3.1,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/77/96/04/19441081.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-10931": {
+  "ac": 10931,
+  "title": "L'Effroyable secret du Docteur Hichcock",
+  "duration": 88,
+  "genre": "Horror",
+  "year": "1962",
+  "dir": "Riccardo Freda",
+  "cast": "Barbara Steele, Robert Flemyng, Silvano Tranquilli",
+  "origin": "Italy",
+  "spect": 2.3,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/96/87/61/20494130.jpg",
+  "checked": "2026-12-02"
  },
  "rep-10954": {
   "ac": 10954,
@@ -366,6 +402,19 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/12/02/16/05/423695.jpg",
   "checked": "2026-11-26"
  },
+ "rep-11886": {
+  "ac": 11886,
+  "title": "Chungking Express",
+  "duration": 97,
+  "genre": "Comedy, drama, crime",
+  "year": "1994",
+  "dir": "Wong Kar-Wai",
+  "cast": "Brigitte Lin Ching-hsia, Tony Leung Chiu-Wai, Faye Wong",
+  "origin": "China, Hong-kong",
+  "spect": 4.0,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-12025": {
   "ac": 12025,
   "title": "Happy Together",
@@ -404,6 +453,18 @@
   "press": 4.2,
   "spect": 3.9,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/05/10/16/12/118179.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-124659": {
+  "ac": 124659,
+  "title": "The Delicious Little Devil",
+  "duration": 75,
+  "genre": "Miscellaneous",
+  "year": "1919",
+  "dir": "Robert Z. Leonard",
+  "cast": "Mae Murray, Harry Rattenberry, Richard Cummings",
+  "origin": "USA",
+  "spect": 3.1,
   "checked": "2026-12-02"
  },
  "rep-12630": {
@@ -596,6 +657,18 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/56/6e/566e517fa16b3a412da782036b5b57e9.png",
   "checked": "2026-12-02"
  },
+ "rep-177770": {
+  "ac": 177770,
+  "title": "Oeil pour oeil",
+  "genre": "Comedy, family",
+  "year": "1929",
+  "dir": "Leo McCarey, James W. Horne",
+  "cast": "Stan Laurel, Oliver Hardy, James Finlayson",
+  "origin": "USA",
+  "spect": 3.6,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/06/03/14/16/598104.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-1780": {
   "ac": 1780,
   "title": "My Own Private Idaho",
@@ -704,6 +777,18 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/82/79/34/19637299.jpg",
   "checked": "2026-11-26"
  },
+ "rep-19191": {
+  "ac": 19191,
+  "title": "C'est ma femme",
+  "genre": "Comedy",
+  "year": "1929",
+  "dir": "Lloyd French",
+  "cast": "Stan Laurel, Oliver Hardy, Jimmy Aubrey",
+  "origin": "USA",
+  "spect": 3.2,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/74/15/30/19240938.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-1975": {
   "ac": 1975,
   "title": "Blade Runner",
@@ -717,6 +802,20 @@
   "spect": 4.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/09/23/11/37/330370.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-199070": {
+  "ac": 199070,
+  "title": "Spring Breakers",
+  "duration": 94,
+  "genre": "Drama, crime",
+  "year": "2012",
+  "dir": "Harmony Korine",
+  "cast": "James Franco, Vanessa Hudgens, Selena Gomez",
+  "origin": "USA",
+  "press": 3.7,
+  "spect": 2.2,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/90/56/90/20462006.jpg",
+  "checked": "2026-12-02"
  },
  "rep-203607": {
   "ac": 203607,
@@ -1531,6 +1630,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/76/37/64/19284707.jpg",
   "checked": "2026-11-26"
  },
+ "rep-34437": {
+  "ac": 34437,
+  "title": "Miami vice - Deux flics à Miami",
+  "duration": 135,
+  "genre": "Action, crime, thriller",
+  "year": "2005",
+  "dir": "Michael Mann",
+  "cast": "Colin Farrell, Jamie Foxx, Gong Li",
+  "origin": "USA, Germany",
+  "press": 3.6,
+  "spect": 2.8,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/21/61/18656844.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-381": {
   "ac": 381,
   "title": "L'Inspecteur Harry",
@@ -1555,6 +1668,19 @@
   "spect": 2.9,
   "checked": "2026-11-26"
  },
+ "rep-38610": {
+  "ac": 38610,
+  "title": "La Femme insecte",
+  "duration": 123,
+  "genre": "Drama",
+  "year": "1963",
+  "dir": "Shôhei Imamura",
+  "cast": "Masumi Harukawa, Sachiko Hidari, Seizaburo Kawazu",
+  "origin": "Japan",
+  "spect": 3.8,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/04/26/11/48/5024165.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-38731": {
   "ac": 38731,
   "title": "Johnny le batard",
@@ -1563,6 +1689,19 @@
   "origin": "Italy",
   "spect": 2.9,
   "checked": "2026-11-26"
+ },
+ "rep-38840": {
+  "ac": 38840,
+  "title": "Joe Limonade",
+  "duration": 95,
+  "genre": "Comedy, musical, western",
+  "year": "1964",
+  "dir": "Oldrich Lipský",
+  "cast": "Karel Fiala, Rudolf Deyl, Miloš Kopecký",
+  "origin": "Czechoslovakia",
+  "spect": 3.7,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/16/07/05/22/02/582811.jpg",
+  "checked": "2026-12-02"
  },
  "rep-39": {
   "ac": 39,
@@ -1689,6 +1828,20 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/35/35/59/19658149.jpg",
   "checked": "2026-11-26"
  },
+ "rep-4534": {
+  "ac": 4534,
+  "title": "Le Criminel",
+  "duration": 95,
+  "genre": "Drama, crime, thriller",
+  "year": "1946",
+  "dir": "Orson Welles",
+  "cast": "Orson Welles, Edward G. Robinson, Loretta Young",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 3.8,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/75/51/20190148.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-47606": {
   "ac": 47606,
   "title": "Le Cheik",
@@ -1743,6 +1896,19 @@
   "spect": 4.2,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/06/03/15/09/279596.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-5264": {
+  "ac": 5264,
+  "title": "Sainte-Jeanne",
+  "duration": 110,
+  "genre": "Biopic, drama, historical",
+  "year": "1957",
+  "dir": "Otto Preminger",
+  "cast": "Jean Seberg, Richard Widmark, Richard Todd",
+  "origin": "USA, UK",
+  "spect": 3.1,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/66/28/00/18923886.jpg",
+  "checked": "2026-12-02"
  },
  "rep-5280": {
   "ac": 5280,
@@ -1853,6 +2019,45 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/97/60/19161654.jpg",
   "checked": "2026-12-02"
  },
+ "rep-6211": {
+  "ac": 6211,
+  "title": "Tilaï",
+  "duration": 83,
+  "genre": "Drama",
+  "year": "1990",
+  "dir": "Idrissa Ouedraogo",
+  "cast": "Rasmané Ouédraogo, Roukietou Barry, Ina Cissé",
+  "origin": "Burkina Faso",
+  "spect": 3.0,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/49/18/4918f8d093610714a75c096b69d4f12e.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-62397": {
+  "ac": 62397,
+  "title": "Killer of Sheep",
+  "duration": 75,
+  "genre": "Drama",
+  "year": "1977",
+  "dir": "Charles Burnett",
+  "cast": "Kaycee Moore, Angela Burnett, Jack Drummond",
+  "origin": "USA",
+  "press": 4.2,
+  "spect": 3.1,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/6a/96/6a96af610984f98b3795ac96ab9afe28.jpg",
+  "checked": "2026-12-02"
+ },
+ "rep-6386": {
+  "ac": 6386,
+  "title": "Son Altesse Royale",
+  "genre": "Comedy",
+  "year": "1929",
+  "dir": "Lewis R. Foster",
+  "cast": "Stan Laurel, Oliver Hardy",
+  "origin": "USA",
+  "spect": 3.1,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/21/05/03/18/36/4092128.jpg",
+  "checked": "2026-12-02"
+ },
  "rep-6432": {
   "ac": 6432,
   "title": "Misery",
@@ -1959,6 +2164,19 @@
   "spect": 3.4,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/22/12/23/16/40/0403686.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-78": {
+  "ac": 78,
+  "title": "L'Amour à mort",
+  "duration": 92,
+  "genre": "Drama",
+  "year": "1984",
+  "dir": "Alain Resnais",
+  "cast": "Pierre Arditi, Sabine Azéma, Fanny Ardant",
+  "origin": "France",
+  "spect": 3.2,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/00/02/59/03/affiche.jpg",
+  "checked": "2026-12-02"
  },
  "rep-81258": {
   "ac": 81258,
