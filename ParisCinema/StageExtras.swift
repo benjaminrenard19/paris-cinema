@@ -225,6 +225,8 @@ struct AnimalAndBirthdayFields: View {
                 Text("Waiting on the stage").tag("stage")
             }
             Toggle("My film count at the back of the stage", isOn: $stageCount)
+            Text("The back of the stage changes colour as your year fills up: midnight blue at 10 films, purple at 25, green at 50, bronze at 75, silver at 100, gold at 150.")
+                .font(.footnote).foregroundStyle(.secondary)
         } header: {
             Text("Your animal")
         } footer: {

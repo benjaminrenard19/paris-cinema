@@ -33,8 +33,8 @@ struct StageHeader: View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             ZStack {
-                // The dark stage, lit from above.
-                LinearGradient(colors: [Color(white: 0.02), Color(white: 0.09)], startPoint: .top, endPoint: .bottom)
+                // The back of the stage, lit from above: its colour changes as your year at the cinema fills up.
+                LinearGradient(colors: StageTier.colors(count ?? 0), startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
                                center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
                 // Your films this year, large and faint at the back of the stage.
@@ -227,5 +227,25 @@ struct HangingSloth: View {
             withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) { swing = true }
         }
         .accessibilityHidden(true)
+    }
+}
+
+/// The back wall of the stage by films seen this year: black, then midnight blue at 10, velvet purple at 25,
+/// emerald at 50, bronze at 75, silver at 100 and gold at 150.
+enum StageTier {
+    static let steps = [10, 25, 50, 75, 100, 150]
+
+    static func colors(_ n: Int) -> [Color] {
+        let pair: (UInt32, UInt32)
+        switch n {
+        case ..<10: return [Color(white: 0.02), Color(white: 0.09)]
+        case 10..<25: pair = (0x040818, 0x15264F)
+        case 25..<50: pair = (0x0F0519, 0x3A1658)
+        case 50..<75: pair = (0x02110C, 0x0F4430)
+        case 75..<100: pair = (0x160A03, 0x553014)
+        case 100..<150: pair = (0x0B0C0F, 0x48505F)
+        default: pair = (0x171003, 0x6B5013)
+        }
+        return [Color(hex: pair.0), Color(hex: pair.1)]
     }
 }
