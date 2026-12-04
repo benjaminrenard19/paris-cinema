@@ -6,7 +6,7 @@ import SwiftUI
 /// what protects the data is the Firestore rules (each phone can only write its own ratings).
 /// While these are empty, everything about shared ratings stays hidden.
 enum FirebaseConfig {
-    static let projectId = ""
+    static let projectId = "sloth-cinema"
     static let apiKey = ""
     static var isSet: Bool { !projectId.isEmpty && !apiKey.isEmpty }
 }
