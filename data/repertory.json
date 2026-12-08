@@ -32,6 +32,20 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/30/e8/30e865dbd7082d093fb6d93f525f3908.JPG",
   "checked": "2026-11-26"
  },
+ "rep-1000007242": {
+  "ac": 1000007242,
+  "title": "Escape From the 21st Century",
+  "duration": 98,
+  "genre": "Action, adventure, sci-fi",
+  "year": "2024",
+  "dir": "Yang Li",
+  "cast": "Ruoyun Zhang, Yang Song, Manzi Zhuyan",
+  "origin": "China",
+  "press": 3.8,
+  "spect": 3.5,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/e7/bd/e7bd80044c78b9a7de0edcb122c9e632.jpeg",
+  "checked": "2026-12-08"
+ },
  "rep-1000010267": {
   "ac": 1000010267,
   "title": "C'est pas la taille qui compte",
@@ -204,6 +218,29 @@
   "origin": "Philippines",
   "checked": "2026-12-06"
  },
+ "rep-1000037622": {
+  "ac": 1000037622,
+  "title": "Freaks Part II",
+  "duration": 114,
+  "genre": "Sci-fi, thriller",
+  "year": "2026",
+  "dir": "Zach Lipovsky, Adam Stein",
+  "cast": "Lorelei Olivia Mote, Amanda Crew, Lili Taylor",
+  "origin": "USA",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ee/65/ee654f1613ab667c78df339c4bec3ec6.jpg",
+  "checked": "2026-12-08"
+ },
+ "rep-1000038054": {
+  "ac": 1000038054,
+  "title": "Uyariy",
+  "duration": 90,
+  "genre": "Documentary",
+  "year": "2025",
+  "dir": "Javier Corcuera",
+  "origin": "Peru",
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/36/2a/362a54afb03e16da0433549de789ff15.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-1000038670": {
   "ac": 1000038670,
   "title": "Puella Magi Madoka Magica Le Film - La Nuit de Walpurgis : Ressuscitée",
@@ -252,6 +289,18 @@
   "origin": "Kazakhstan",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/00/07/0007bcc3836305440b6948eef5184225.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-1000043346": {
+  "ac": 1000043346,
+  "title": "Ben'imana",
+  "duration": 101,
+  "genre": "Drama",
+  "year": "2026",
+  "dir": "Marie Clémentine Dusabejambo",
+  "cast": "Clémentine U. Nyirinkindi, Isabelle Kabano, Kesia Kelly Nishimwe",
+  "origin": "Rwanda, Gabon, France, Norway",
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/45/4c/454c0d4ccedff4453eb357db61eb2fa5.jpg",
+  "checked": "2026-12-08"
  },
  "rep-1000044335": {
   "ac": 1000044335,
@@ -332,6 +381,17 @@
   "cast": "Hoda Taheri, Boris Hadžija, Branka Hadžija",
   "origin": "Serbia, Germany",
   "checked": "2026-12-07"
+ },
+ "rep-1000049605": {
+  "ac": 1000049605,
+  "title": "The Road to Jericho",
+  "duration": 90,
+  "genre": "Documentary",
+  "year": "2026",
+  "dir": "Amos Gitaï",
+  "cast": "Irène Jacob, Jeanne Moreau, Arthur Miller",
+  "origin": "Israel, France, UK",
+  "checked": "2026-12-08"
  },
  "rep-1000050925": {
   "ac": 1000050925,
@@ -626,6 +686,20 @@
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/35/34/18857550.jpg",
   "checked": "2026-12-03"
+ },
+ "rep-110204": {
+  "ac": 110204,
+  "title": "Persepolis",
+  "duration": 95,
+  "genre": "Animation, biopic",
+  "year": "2007",
+  "dir": "Marjane Satrapi, Vincent Paronnaud",
+  "cast": "Chiara Mastroianni, Catherine Deneuve, Simon Abkarian",
+  "origin": "France, USA",
+  "press": 4.6,
+  "spect": 4.1,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/06/29/16/56/0819147.jpg",
+  "checked": "2026-12-08"
  },
  "rep-110254": {
   "ac": 110254,
@@ -961,6 +1035,31 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/72/01/63/20460937.jpg",
   "checked": "2026-12-02"
  },
+ "rep-12704": {
+  "ac": 12704,
+  "title": "Suspiria",
+  "duration": 95,
+  "genre": "Horror, thriller",
+  "year": "1977",
+  "dir": "Dario Argento",
+  "cast": "Jessica Harper, Joan Bennett, Stefania Casini",
+  "origin": "Italy",
+  "spect": 3.7,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/20/18/18836278.jpg",
+  "checked": "2026-12-08"
+ },
+ "rep-127704": {
+  "ac": 127704,
+  "title": "Camille",
+  "duration": 85,
+  "genre": "Comedy, drama",
+  "year": "1921",
+  "dir": "Ray C. Smallwood",
+  "cast": "Alla Nazimova, Rudolph Valentino, Arthur Hoyt",
+  "origin": "USA",
+  "spect": 2.4,
+  "checked": "2026-12-08"
+ },
  "rep-12837": {
   "ac": 12837,
   "title": "Usual Suspects",
@@ -1002,6 +1101,20 @@
   "spect": 4.3,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/67/57/84/19026767.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-130773": {
+  "ac": 130773,
+  "title": "Two Lovers",
+  "duration": 110,
+  "genre": "Drama, romance",
+  "year": "2008",
+  "dir": "James Gray",
+  "cast": "Joaquin Phoenix, Gwyneth Paltrow, Vinessa Shaw",
+  "origin": "USA",
+  "press": 4.4,
+  "spect": 3.7,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/66/51/56/18984918.jpg",
+  "checked": "2026-12-08"
  },
  "rep-132244": {
   "ac": 132244,
@@ -1352,6 +1465,20 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/00/33/51/003351_af.jpg",
   "checked": "2026-12-02"
  },
+ "rep-1621": {
+  "ac": 1621,
+  "title": "Un après-midi de chien",
+  "duration": 130,
+  "genre": "Crime, thriller",
+  "year": "1975",
+  "dir": "Sidney Lumet",
+  "cast": "Al Pacino, John Cazale, James Broderick",
+  "origin": "USA",
+  "press": 4.1,
+  "spect": 4.1,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/64/05/23/18758943.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-1625": {
   "ac": 1625,
   "title": "Des filles disparaissent",
@@ -1576,6 +1703,17 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/06/24/15/20/3404746.jpg",
   "checked": "2026-11-26"
  },
+ "rep-183286": {
+  "ac": 183286,
+  "title": "The Married Virgin",
+  "duration": 71,
+  "genre": "Miscellaneous",
+  "year": "1918",
+  "cast": "Rudolph Valentino, Kathleen Kirkham",
+  "origin": "Inconnue",
+  "spect": 3.0,
+  "checked": "2026-12-08"
+ },
  "rep-183976": {
   "ac": 183976,
   "title": "En promenade...",
@@ -1771,6 +1909,19 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/66/03/68/20187038.jpg",
   "checked": "2026-12-07"
  },
+ "rep-20237": {
+  "ac": 20237,
+  "title": "Point limite",
+  "duration": 112,
+  "genre": "Crime",
+  "year": "1964",
+  "dir": "Sidney Lumet",
+  "cast": "Henry Fonda, Walter Matthau, Fritz Weaver",
+  "origin": "USA",
+  "spect": 4.1,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/62/10/19209363.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-203607": {
   "ac": 203607,
   "title": "Conjuring : Les dossiers Warren",
@@ -1959,6 +2110,19 @@
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/01/24/16/14/1655970.jpg",
   "checked": "2026-12-03"
+ },
+ "rep-2147": {
+  "ac": 2147,
+  "title": "Bunny Lake a disparu",
+  "duration": 107,
+  "genre": "Drama, crime, thriller",
+  "year": "1965",
+  "dir": "Otto Preminger",
+  "cast": "Carol Lynley, Keir Dullea, Martita Hunt",
+  "origin": "USA, UK",
+  "spect": 4.1,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/08/25/10/29/306229.jpg",
+  "checked": "2026-12-08"
  },
  "rep-214860": {
   "ac": 214860,
@@ -2344,6 +2508,20 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/05/15/12/39/312377.jpg",
   "checked": "2026-12-06"
  },
+ "rep-252205": {
+  "ac": 252205,
+  "title": "Jessica Forever",
+  "duration": 97,
+  "genre": "Drama, fantasy",
+  "year": "2018",
+  "dir": "Caroline Poggi, Jonathan Vinel",
+  "cast": "Aomi Muyock, Sebastian Urzendowsky, Augustin Raguenet",
+  "origin": "France",
+  "press": 3.5,
+  "spect": 1.7,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/19/03/26/13/47/5414029.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-252734": {
   "ac": 252734,
   "title": "Quel cirque !",
@@ -2631,6 +2809,19 @@
   "spect": 2.7,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/05/07/12/050712_af.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-2682": {
+  "ac": 2682,
+  "title": "Les Ailes du désir",
+  "duration": 128,
+  "genre": "Drama, fantasy, romance",
+  "year": "1987",
+  "dir": "Wim Wenders",
+  "cast": "Bruno Ganz, Solveig Dommartin, Otto Sander",
+  "origin": "West Germany, France",
+  "spect": 3.9,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/03/28/17/03/1557011.jpg",
+  "checked": "2026-12-08"
  },
  "rep-268384": {
   "ac": 268384,
@@ -3241,6 +3432,17 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/dc/5e/dc5e71f5a015d5d24f0135ee600ac27b.jpg",
   "checked": "2026-11-26"
  },
+ "rep-301039": {
+  "ac": 301039,
+  "title": "Ray Gunn",
+  "duration": 119,
+  "genre": "Animation, crime",
+  "year": "2026",
+  "dir": "Brad Bird",
+  "cast": "Sam Rockwell, Scarlett Johansson, Tom Waits",
+  "origin": "USA",
+  "checked": "2026-12-08"
+ },
  "rep-30153": {
   "ac": 30153,
   "title": "Profession : reporter",
@@ -3421,6 +3623,19 @@
   "spect": 3.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/18/03/19/10/00/2118177.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-314182": {
+  "ac": 314182,
+  "title": "Your Monster",
+  "duration": 102,
+  "genre": "Comedy, horror, romance",
+  "year": "2024",
+  "dir": "Caroline Lindy",
+  "cast": "Melissa Barrera, Tommy Dewey, Edmund Donovan",
+  "origin": "USA",
+  "spect": 3.0,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ba/78/ba78dba2735e87af18104f7e0e871fcd.jpg",
+  "checked": "2026-12-08"
  },
  "rep-314885": {
   "ac": 314885,
@@ -4227,6 +4442,20 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/06/03/15/09/279596.jpg",
   "checked": "2026-11-26"
  },
+ "rep-50325": {
+  "ac": 50325,
+  "title": "Les Choristes",
+  "duration": 97,
+  "genre": "Comedy-drama, musical",
+  "year": "2003",
+  "dir": "Christophe Barratier",
+  "cast": "Gérard Jugnot, François Berléand, Jacques Perrin",
+  "origin": "France, Switzerland, Germany",
+  "press": 3.6,
+  "spect": 3.7,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/24/03/20/17/00/0381736.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-50831": {
   "ac": 50831,
   "title": "Association de malfaiteurs",
@@ -4513,6 +4742,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/01/12/11/43/553073.jpg",
   "checked": "2026-12-03"
  },
+ "rep-58911": {
+  "ac": 58911,
+  "title": "V pour Vendetta",
+  "duration": 130,
+  "genre": "Action, sci-fi",
+  "year": "2006",
+  "dir": "James McTeigue",
+  "cast": "Natalie Portman, Hugo Weaving, Stephen Rea",
+  "origin": "USA, Germany, UK",
+  "press": 3.1,
+  "spect": 4.1,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/36/31/71/18479867.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-59320": {
   "ac": 59320,
   "title": "Zodiac",
@@ -4540,6 +4783,19 @@
   "spect": 3.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/51/06/18747736.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-59996": {
+  "ac": 59996,
+  "title": "Phantom of the paradise",
+  "duration": 92,
+  "genre": "Comedy, musical, horror",
+  "year": "1974",
+  "dir": "Brian De Palma",
+  "cast": "William Finley, Paul Williams, Jessica Harper",
+  "origin": "USA",
+  "spect": 4.0,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/01/16/16/45/514085.jpg",
+  "checked": "2026-12-08"
  },
  "rep-60": {
   "ac": 60,
@@ -4741,6 +4997,20 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/08/21/18/40/0858104.jpg",
   "checked": "2026-12-07"
  },
+ "rep-6641": {
+  "ac": 6641,
+  "title": "Le Silence des agneaux",
+  "duration": 118,
+  "genre": "Horror, crime, thriller",
+  "year": "1991",
+  "dir": "Jonathan Demme",
+  "cast": "Anthony Hopkins, Jodie Foster, Scott Glenn",
+  "origin": "USA",
+  "press": 4.8,
+  "spect": 4.4,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/20/09/07/15/49/4218638.jpg",
+  "checked": "2026-12-08"
+ },
  "rep-675": {
   "ac": 675,
   "title": "La Nuit",
@@ -4914,6 +5184,20 @@
   "spect": 3.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/30/15/19197426.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-7704": {
+  "ac": 7704,
+  "title": "Beignets de tomates vertes",
+  "duration": 130,
+  "genre": "Comedy, comedy-drama, drama",
+  "year": "1991",
+  "dir": "Jon Avnet",
+  "cast": "Kathy Bates, Mary Stuart Masterson, Mary-Louise Parker",
+  "origin": "USA",
+  "press": 3.3,
+  "spect": 4.0,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/97/38/19253713.jpg",
+  "checked": "2026-12-08"
  },
  "rep-78": {
   "ac": 78,
@@ -5194,6 +5478,19 @@
   "spect": 3.5,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/05/29/19048906.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-9078": {
+  "ac": 9078,
+  "title": "Le Fils du cheik",
+  "duration": 103,
+  "genre": "Adventure, drama",
+  "year": "1926",
+  "dir": "George Fitzmaurice",
+  "cast": "Rudolph Valentino, Vilma Banky, Karl Dane",
+  "origin": "USA",
+  "spect": 2.9,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/37/02/18857224.jpg",
+  "checked": "2026-12-08"
  },
  "rep-929": {
   "ac": 929,
