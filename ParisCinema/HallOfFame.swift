@@ -191,6 +191,15 @@ struct HallOfFameView: View {
                     if !rated.isEmpty {
                         LabeledContent("Average rating", value: String(format: "%.1f ★", rated.reduce(0, +) / Double(rated.count)))
                     }
+                    if hasTies {
+                        Button { reordering = true } label: {
+                            Label("Order films with the same rating", systemImage: "arrow.up.arrow.down")
+                        }
+                    }
+                } footer: {
+                    if hasTies {
+                        Text("Or hold a film: Move up / Move down swaps it with its neighbour when they share a rating.")
+                    }
                 }
                 if list.isEmpty {
                     ContentUnavailableView("Nothing watched yet", systemImage: "trophy",
@@ -279,6 +288,7 @@ struct HallOfFameView: View {
                 }
                 .buttonStyle(.borderless)
                 .frame(maxWidth: .infinity)
+                .contextMenu { swapMenu(item.0) }
                 .accessibilityLabel(String(localized: "Number \(rank + 1): \(title(item))"))
             }
         }
@@ -300,6 +310,22 @@ struct HallOfFameView: View {
         }
         .swipeActions {
             Button(role: .destructive) { store.removeSeen(item.0) } label: { Label("Remove", systemImage: "trash") }
+        }
+        .contextMenu { swapMenu(item.0) }
+    }
+
+    /// Swap with the film just above or below that has the same rating.
+    @ViewBuilder
+    private func swapMenu(_ id: String) -> some View {
+        if store.canSwapInHall(year: year, id: id, up: true) {
+            Button { withAnimation { store.swapInHall(year: year, id: id, up: true) } } label: {
+                Label("Move up (same rating)", systemImage: "arrow.up")
+            }
+        }
+        if store.canSwapInHall(year: year, id: id, up: false) {
+            Button { withAnimation { store.swapInHall(year: year, id: id, up: false) } } label: {
+                Label("Move down (same rating)", systemImage: "arrow.down")
+            }
         }
     }
 
@@ -349,6 +375,24 @@ extension Store {
         var order = (hallOrder[key] ?? []).filter { !group.contains($0) }
         order.append(contentsOf: group)
         hallOrder[key] = order
+    }
+
+    /// Swaps a film with its neighbour above (or below) when both have the same rating.
+    func swapInHall(year: Int?, id: String, up: Bool) {
+        guard let rating = seen[id]?.value else { return }
+        let group = hallRanking(year: year).filter { $0.1.value == rating }.map(\.0)
+        guard let i = group.firstIndex(of: id) else { return }
+        let j = up ? i - 1 : i + 1
+        guard group.indices.contains(j) else { return }
+        moveInHall(year: year, rating: rating, from: IndexSet(integer: i), to: up ? j : j + 1)
+    }
+
+    /// Whether a film can move up (or down) among films with the same rating.
+    func canSwapInHall(year: Int?, id: String, up: Bool) -> Bool {
+        guard let rating = seen[id]?.value else { return false }
+        let group = hallRanking(year: year).filter { $0.1.value == rating }.map(\.0)
+        guard let i = group.firstIndex(of: id) else { return false }
+        return group.indices.contains(up ? i - 1 : i + 1)
     }
 
     func resetHallOrder(year: Int?) {

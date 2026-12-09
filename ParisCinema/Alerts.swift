@@ -340,6 +340,7 @@ struct FilmSlides: View {
         let cinemas = store.cinemaListing(f.id)
         return ScrollView {
             VStack(spacing: 14) {
+                VStack(spacing: 14) {
                 PosterTile(title: f.title, cat: f.category, width: 230, url: f.poster)
                     .shadow(color: f.category.color.opacity(0.5), radius: 24, y: 8)
                     .overlay {
@@ -351,12 +352,6 @@ struct FilmSlides: View {
                         }
                     }
                     .padding(.top, 22)
-                    .contentShape(Rectangle())
-                    // Right half: next film. Left half: the one before. Hold: stay on this one.
-                    .onTapGesture(coordinateSpace: .local) { loc in
-                        if loc.x < 115 { previous() } else { next() }
-                    }
-                    .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 30, perform: {}, onPressingChanged: pressChanged)
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel(f.title)
                     .accessibilityHint(String(localized: "Hold to stay on this film"))
@@ -380,12 +375,24 @@ struct FilmSlides: View {
                         if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", a))")).font(.caption.weight(.semibold)) }
                     }
                     .foregroundStyle(.white.opacity(0.85))
-                    Text(playing ? String(localized: "Tap right for the next film, left for the one before · hold to stay")
+                    Text(playing ? String(localized: "Tap the right of the screen for the next film, the left for the one before · hold to stay")
                                  : String(localized: "Paused · ▶ at the top to play again"))
                         .font(.caption2).foregroundStyle(.white.opacity(0.5)).padding(.top, 2)
                 }
                 .foregroundStyle(.white)
                 .padding(.horizontal, 24)
+                }
+                .frame(maxWidth: .infinity)
+                // Across the whole screen: right half for the next film, left half for the one before,
+                // and holding stays on this one.
+                .overlay {
+                    HStack(spacing: 0) {
+                        Color.clear.contentShape(Rectangle()).onTapGesture { previous() }
+                        Color.clear.contentShape(Rectangle()).onTapGesture { next() }
+                    }
+                    .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 30, perform: {}, onPressingChanged: pressChanged)
+                    .accessibilityHidden(true)
+                }
                 HStack(spacing: 12) {
                     Button { store.toggleFav(f) } label: {
                         Label(store.isFav(f.id) ? "In OTW" : "Add to OTW", systemImage: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
