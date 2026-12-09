@@ -255,12 +255,97 @@ struct AddPlanView: View {
     @State private var day = D.today
     @State private var time = "20:00"
     @State private var cinemaName = ""
-    @State private var showCalendar = false
     @State private var ready = false
     @State private var clashAsk: ClashQuestion?
-    @State private var addingCinema = false
 
     private var film: Film? { filmId.flatMap { store.index[$0] } }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Film") {
+                    NavigationLink {
+                        FilmChooserView(selected: $filmId)
+                    } label: {
+                        if let f = film {
+                            HStack(spacing: 12) {
+                                PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(f.title).font(.headline)
+                                    Text([String(localized: "In cinemas from \(D.fmt(f.date, "d MMM"))"), f.durationText].compactMap { $0 }.joined(separator: " · "))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        } else {
+                            Label("Choose a film", systemImage: "film")
+                        }
+                    }
+                }
+
+                if let f = film {
+                    PlanPicker(filmId: f.id, preferDay: target.filmId == nil ? target.day : nil,
+                               day: $day, time: $time, cinemaName: $cinemaName)
+                    Section {
+                        Label("\(D.fmt(day, "EEE d MMM")) · \(time)\(cinemaName.isEmpty ? "" : " · " + cinemaName)", systemImage: "ticket")
+                            .font(.headline)
+                    } footer: {
+                        Text("After the film you'll get a notification to say how it was, or to pick another day.")
+                    }
+                }
+            }
+            .navigationTitle("Plan a film")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { save() }.disabled(film == nil || cinemaName.isEmpty)
+                }
+            }
+            .onAppear(perform: setUp)
+        }
+        .clashQuestion($clashAsk) { dismiss() }
+    }
+
+    private func setUp() {
+        guard !ready else { return }
+        ready = true
+        day = max(target.day, D.today)
+        filmId = target.filmId
+        // A confirmed plan opens on its own session; otherwise the picker suggests one
+        if let id = target.filmId, let existing = store.plans[id], existing.ok == true {
+            day = existing.d
+            time = existing.t
+            cinemaName = existing.cn
+        }
+    }
+
+    private func save() {
+        guard let f = film else { return }
+        if let q = store.requestPlan(f, day: day, time: time, cinemaName: cinemaName) {
+            clashAsk = q
+        } else {
+            dismiss()
+        }
+    }
+}
+
+/// Choosing where and when to see a film: the cinema (your favourites, the ones showing it, or one
+/// you add by hand), then the day and one of its sessions. Used to plan a film and to plan it again.
+struct PlanPicker: View {
+    @Environment(Store.self) private var store
+    let filmId: String
+    /// Planning from a day of the week: start on that day when a cinema shows the film then.
+    var preferDay: String? = nil
+    @Binding var day: String
+    @Binding var time: String
+    @Binding var cinemaName: String
+
+    @State private var showCalendar = false
+    @State private var addingCinema = false
+    @State private var ready = false
+
+    private var film: Film? { store.index[filmId] }
+    private var filmIdOptional: String? { filmId }
     private var days: [String] { (0..<14).map { D.addDays(D.today, $0) } }
     private var usualTime: String { store.habits.usualTime ?? "20:00" }
 
@@ -307,54 +392,20 @@ struct AddPlanView: View {
     private func isFavourite(_ name: String) -> Bool { store.myCinemas.contains { store.sameCinema($0, name) } }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("Film") {
-                    NavigationLink {
-                        FilmChooserView(selected: $filmId)
-                    } label: {
-                        if let f = film {
-                            HStack(spacing: 12) {
-                                PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(f.title).font(.headline)
-                                    Text([String(localized: "In cinemas from \(D.fmt(f.date, "d MMM"))"), f.durationText].compactMap { $0 }.joined(separator: " · "))
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                        } else {
-                            Label("Choose a film", systemImage: "film")
-                        }
-                    }
-                }
-
-                if film != nil {
-                    cinemaSection
-                    sessionSection
-                    Section {
-                        Label("\(D.fmt(day, "EEE d MMM")) · \(time)\(cinemaName.isEmpty ? "" : " · " + cinemaName)", systemImage: "ticket")
-                            .font(.headline)
-                    } footer: {
-                        Text("After the film you'll get a notification to say how it was, or to pick another day.")
-                    }
-                }
-            }
-            .navigationTitle("Plan a film")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { save() }.disabled(film == nil || cinemaName.isEmpty)
-                }
-            }
-            .onAppear(perform: setUp)
-            .onChange(of: filmId) { old, _ in
-                // The first change is the film this sheet opened with; setUp already handled it.
-                if old != nil || target.filmId == nil { chooseBest(preferDay: target.filmId == nil ? target.day : nil) }
-            }
-            .onChange(of: cinemaName) { _, _ in pickTime() }
+        Group {
+            cinemaSection
+            sessionSection
         }
-        .clashQuestion($clashAsk) { dismiss() }
+        .onAppear(perform: setUp)
+        .onChange(of: filmId) { _, _ in chooseBest(preferDay: preferDay) }
+        .onChange(of: cinemaName) { _, _ in pickTime() }
+    }
+
+    /// No cinema yet: the best suggestion. A cinema already chosen: its next day with a session.
+    private func setUp() {
+        guard !ready else { return }
+        ready = true
+        if cinemaName.isEmpty { chooseBest(preferDay: preferDay) } else { jumpToFirstSession() }
     }
 
     // MARK: Cinema
@@ -438,7 +489,7 @@ struct AddPlanView: View {
                     ForEach(times) { s in
                         Button { time = s.time } label: {
                             TimeChip(time: s.time, selected: s.time == time, version: s.version,
-                                     clash: filmId.map { !store.clashes($0, day: day, time: s.time, cinema: cinemaName).isEmpty } ?? false)
+                                     clash: filmIdOptional.map { !store.clashes($0, day: day, time: s.time, cinema: cinemaName).isEmpty } ?? false)
                         }
                             .buttonStyle(.plain)
                     }
@@ -505,7 +556,7 @@ struct AddPlanView: View {
                                         time = s.time
                                     } label: {
                                         TimeChip(time: s.time, selected: false, version: s.version,
-                                                 clash: filmId.map { !store.clashes($0, day: day, time: s.time, cinema: name).isEmpty } ?? false)
+                                                 clash: filmIdOptional.map { !store.clashes($0, day: day, time: s.time, cinema: name).isEmpty } ?? false)
                                     }
                                     .buttonStyle(.plain)
                                 }
@@ -563,29 +614,6 @@ struct AddPlanView: View {
             time = usualTime
         }
         pickTime()
-    }
-
-    private func setUp() {
-        guard !ready else { return }
-        ready = true
-        day = max(target.day, D.today)
-        filmId = target.filmId
-        if let id = target.filmId, let existing = store.plans[id], existing.ok == true {
-            day = existing.d
-            time = existing.t
-            cinemaName = existing.cn
-        } else {
-            chooseBest(preferDay: target.filmId == nil ? day : nil)
-        }
-    }
-
-    private func save() {
-        guard let f = film else { return }
-        if let q = store.requestPlan(f, day: day, time: time, cinemaName: cinemaName) {
-            clashAsk = q
-        } else {
-            dismiss()
-        }
     }
 }
 
@@ -726,7 +754,8 @@ struct CheckInView: View {
     @State private var rating = 0.0
     @State private var with: [String] = []
     @State private var watchedOn = Date()
-    @State private var newStart = Date()
+    @State private var newDay = D.today
+    @State private var newTime = "20:00"
     @State private var cinemaName = ""
     @State private var ready = false
     @State private var clashAsk: ClashQuestion?
@@ -767,21 +796,11 @@ struct CheckInView: View {
                                 .environment(\.timeZone, D.paris)
                         }
                     } else {
+                        // The same choice as when you plan a film: cinema, day, then one of its sessions
+                        PlanPicker(filmId: f.id, day: $newDay, time: $newTime, cinemaName: $cinemaName)
                         Section {
-                            DatePicker("New day and time", selection: $newStart, in: Date()..., displayedComponents: [.date, .hourAndMinute])
-                                .environment(\.timeZone, D.paris)
-                            if let f = film {
-                                let st = D.stampString(newStart)
-                                ExitTimeLine(id: f.id, day: st.day, time: st.time, cinema: cinemaName)
-                                    .font(.subheadline)
-                            }
-                            NavigationLink {
-                                CinemaPickerView(film: f, selected: $cinemaName)
-                            } label: {
-                                LabeledContent("Cinema", value: cinemaName)
-                            }
-                        } header: {
-                            Text("When will you go?")
+                            Label("\(D.fmt(newDay, "EEE d MMM")) · \(newTime)\(cinemaName.isEmpty ? "" : " · " + cinemaName)", systemImage: "ticket")
+                                .font(.headline)
                         } footer: {
                             Text("You'll get another notification after the new date.")
                         }
@@ -800,7 +819,7 @@ struct CheckInView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Later") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.disabled(film == nil) }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.disabled(film == nil || (!watched && cinemaName.isEmpty)) }
             }
             .onAppear(perform: setUp)
         }
@@ -814,8 +833,10 @@ struct CheckInView: View {
         let p = store.plans[checkIn.id]
         let planned = p.flatMap { D.date($0.d) } ?? Date()
         watchedOn = min(planned, Date())
-        newStart = D.stamp(day: D.saturdayAfter(D.addDays(D.today, 1)), time: p?.t ?? "20:00") ?? Date()
-        cinemaName = p?.cn ?? film.map { store.defaultCinema(for: $0).name } ?? ""
+        // Same cinema and time as before; the picker moves to its next day with a session
+        newDay = D.today
+        newTime = p?.t ?? "20:00"
+        cinemaName = p?.cn ?? ""
         with = p?.w ?? []
     }
 
@@ -825,8 +846,7 @@ struct CheckInView: View {
             store.setSeen(f, value: rating, on: D.str(watchedOn))
             store.setCompanions(f.id, with)
         } else {
-            let s = D.stampString(newStart)
-            if let q = store.requestPlan(f, day: s.day, time: s.time, cinemaName: cinemaName) {
+            if let q = store.requestPlan(f, day: newDay, time: newTime, cinemaName: cinemaName) {
                 clashAsk = q
                 return
             }
