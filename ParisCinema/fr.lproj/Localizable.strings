@@ -855,3 +855,8 @@
 "Or hold a film: Move up / Move down swaps it with its neighbour when they share a rating." = "Ou maintenez un film : Monter / Descendre l’échange avec son voisin quand ils ont la même note.";
 "Move up (same rating)" = "Monter (même note)";
 "Move down (same rating)" = "Descendre (même note)";
+
+/* Monthly review */
+"Films that came out this month." = "Les films sortis ce mois-ci.";
+"Films that came out this month: 1 older film you saw then isn't counted." = "Les films sortis ce mois-ci : 1 film plus ancien vu ce mois-là n’est pas compté.";
+"Films that came out this month: %lld older films you saw then aren't counted." = "Les films sortis ce mois-ci : %lld films plus anciens vus ce mois-là ne sont pas comptés.";

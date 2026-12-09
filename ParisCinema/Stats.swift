@@ -102,6 +102,8 @@ struct StatsSummary {
     var weekdays: [(day: Int, count: Int)] = []
     var months: [(month: Int, count: Int)] = []
     var planned = 0
+    /// A month counts only films released that month: how many others you saw then (older films).
+    var olderLeftOut = 0
     var facts: [String] = []
     var early: EarlyBird?
     var buddies: [(name: String, count: Int)] = []
@@ -120,6 +122,12 @@ extension Store {
         s.films = seen.filter { period.contains($0.value.d) }
             .map { WatchedFilm(id: $0.key, entry: $0.value, film: index[$0.key]) }
             .sorted { $0.entry.d < $1.entry.d }
+        // A month's review: only the films that came out that month
+        if case .month = period {
+            let all = s.films.count
+            s.films = s.films.filter { $0.release.map { period.contains($0) } ?? false }
+            s.olderLeftOut = all - s.films.count
+        }
         s.planned = plans.filter { period.contains($0.value.d) && seen[$0.key] == nil }.count
         s.minutes = s.films.compactMap { $0.duration }.reduce(0, +)
         let rated = s.films.filter { $0.entry.value > 0 }
@@ -671,6 +679,12 @@ struct StatsList: View {
                 }
             } header: {
                 Text(stats.period.title)
+            } footer: {
+                if case .month = stats.period {
+                    Text(stats.olderLeftOut == 0 ? String(localized: "Films that came out this month.")
+                         : stats.olderLeftOut == 1 ? String(localized: "Films that came out this month: 1 older film you saw then isn't counted.")
+                         : String(localized: "Films that came out this month: \(stats.olderLeftOut) older films you saw then aren't counted."))
+                }
             }
             if stats.count >= 2 {
                 Section {
