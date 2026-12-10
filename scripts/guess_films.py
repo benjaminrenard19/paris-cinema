@@ -298,7 +298,7 @@ def synopses():
     """Plot summaries (French and English Wikipedia) for the films planned as answers."""
     cache = load(SYNOPSES, {})
     todo = [q for q in load(DAILY, []) if q and q.startswith("Q") and q not in cache]
-    print(len(todo), "films to look up")
+    print(len(todo), "films to look up", flush=True)
     # Their Wikipedia page names, from QLever's copy of Wikidata (Wikidata's own API rate-limits long runs)
     titles = {}
     for i in range(0, len(todo), 200):
@@ -313,16 +313,22 @@ def synopses():
         entry = {}
         for lang, title in (titles.get(q) or {}).items():
             url = f"https://{lang}.wikipedia.org/api/rest_v1/page/html/" + urllib.parse.quote(title.replace(" ", "_"), safe="")
-            try:
-                page = urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=60).read().decode()
-            except Exception as ex:
-                print(q, lang, ex, file=sys.stderr)
-                time.sleep(2)
+            page = None
+            for wait in (60, 180, 600):  # Wikipedia answers 429 when asked too often: wait and ask again
+                try:
+                    page = urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=60).read().decode()
+                    break
+                except Exception as ex:
+                    print(q, lang, ex, file=sys.stderr, flush=True)
+                    if "429" not in str(ex):
+                        break
+                    time.sleep(wait)
+            if page is None:
                 continue
             plot = plot_from_html(page, lang)
             if plot:
                 entry[lang] = plot
-            time.sleep(0.3)
+            time.sleep(1.5)
         cache[q] = entry
         if n % 25 == 0:
             save(SYNOPSES, cache)

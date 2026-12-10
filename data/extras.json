@@ -4055,20 +4055,29 @@
   "press": 3.2,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-07-31_danser-pour-exister": {
   "ac": 1000051460,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/0f/42/0f423ac1f63070f82639e05d62991cbe.jpg",
   "checked": "2026-11-26",
-  "duration": 58
+  "duration": 58,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-05_antonia-et-ses-filles": {
   "ac": 29758,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d1/18/d1186418b0cee465ee2677e7aee7dd8e.jpg",
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "nl"
+  ]
  },
  "2026-08-05_cotton-queen": {
   "ac": 305836,
@@ -4076,7 +4085,10 @@
   "press": 3.5,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-08-05_des-fleurs-pour-tokyo": {
   "ac": 1000023007,
@@ -4084,14 +4096,20 @@
   "press": 3.3,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-05_enamorada": {
   "ac": 44940,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/11/d6/11d6883dae668dc43c693fab70fb3f91.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "es"
+  ]
  },
  "2026-08-05_girl": {
   "ac": 1000027856,
@@ -4099,14 +4117,20 @@
   "press": 3.7,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 124
+  "duration": 124,
+  "lang": [
+   "zh"
+  ]
  },
  "2026-08-05_jour-de-chasse": {
   "ac": 1000008200,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/35/3b/353b59257536f075dcca1f42e0dd758e.jpg",
   "spect": 1.8,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-05_kyma-l-onde-mysterieuse": {
   "ac": 1000012952,
@@ -4114,7 +4138,10 @@
   "press": 2.7,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-05_la-pat-patrouille-le-film-mission-dino": {
   "ac": 320681,
@@ -4122,7 +4149,10 @@
   "press": 3.1,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-05_le-bon-la-brute-et-le-truand": {
   "ac": 19395,
@@ -4130,14 +4160,21 @@
   "press": 4.1,
   "spect": 4.5,
   "checked": "2026-11-26",
-  "duration": 180
+  "duration": 180,
+  "lang": [
+   "en",
+   "it"
+  ]
  },
  "2026-08-05_le-chantier": {
   "ac": 1000027224,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/be/31/be31eca8db2d3a7b6ebf6e291a3f82fb.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "noDuration": true
+  "noDuration": true,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-05_les-gendarmes": {
   "ac": 1000022546,
@@ -4145,7 +4182,10 @@
   "press": 2.3,
   "spect": 2.0,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-05_les-silences-de-riyad": {
   "ac": 1000019673,
@@ -4153,26 +4193,40 @@
   "press": 2.6,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-08-05_venise-la-lune-et-toi": {
   "ac": 51536,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/69/04/6904c06e8192e2a94d3a374a85d7d320.jpg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 107
+  "duration": 107,
+  "lang": [
+   "it"
+  ]
  },
  "2026-08-06_ateez-light-the-way-in-cinemas": {
   "ac": 1000048132,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/51/34/5134698bb71b406e2edddc97e629e7d6.jpg",
   "checked": "2026-11-26",
-  "duration": 70
+  "duration": 70,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-08-08_le-concert-d-ete-2026-d-andre-rieu-viva-maastricht": {
   "ac": 1000039379,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/9c/0c/9c0c676cc8095bac0f38e5515eec5995.jpg",
   "checked": "2026-11-26",
-  "duration": 165
+  "duration": 165,
+  "lang": [
+   "nl",
+   "en",
+   "fr"
+  ]
  },
  "2026-08-12_arcobaleno": {
   "ac": 1000042782,
@@ -4180,7 +4234,10 @@
   "press": 3.4,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 81
+  "duration": 81,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-12_chicas-tristes": {
   "ac": 1000029301,
@@ -4188,7 +4245,10 @@
   "press": 3.7,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "es"
+  ]
  },
  "2026-08-12_juste-pour-une-nuit": {
   "ac": 1000019899,
@@ -4196,7 +4256,10 @@
   "press": 2.3,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-12_l-ile": {
   "ac": 34022,
@@ -4204,7 +4267,10 @@
   "press": 3.6,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-08-12_la-fin-d-oak-street": {
   "ac": 314503,
@@ -4212,21 +4278,30 @@
   "press": 3.2,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-12_la-forteresse-cachee": {
   "ac": 12977,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/87/7d/877d43d948246c5a4e7c91bcb8f9bba6.jpg",
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 139
+  "duration": 139,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-12_le-chateau-de-l-araignee": {
   "ac": 1581,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/20/aa/20aabb81d89d08d46a4393e859ae85f8.jpg",
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-12_lydia-et-le-vaisseau-des-tempetes": {
   "ac": 327754,
@@ -4234,14 +4309,21 @@
   "press": 2.7,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  "2026-08-12_sanjuro": {
   "ac": 12056,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/eb/16/eb16086052567a19316237a0e381aa09.jpg",
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-12_soudain": {
   "ac": 1000024105,
@@ -4249,14 +4331,22 @@
   "press": 4.3,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 195
+  "duration": 195,
+  "lang": [
+   "en",
+   "fr",
+   "ja"
+  ]
  },
  "2026-08-12_the-quiet-family": {
   "ac": 56608,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/e6/2c/e62c0eb1e040ae358917055329dc75a7.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-08-12_tombe-du-ciel": {
   "ac": 1000032856,
@@ -4264,7 +4354,10 @@
   "press": 2.6,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-12_un-grand-raccourci": {
   "ac": 1000041528,
@@ -4272,7 +4365,10 @@
   "press": 3.6,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 81
+  "duration": 81,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-12_undertone": {
   "ac": 1000020491,
@@ -4280,7 +4376,10 @@
   "press": 2.9,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-12_une-affaire-turque": {
   "ac": 1000034332,
@@ -4288,7 +4387,10 @@
   "press": 3.2,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-12_une-aube-nouvelle": {
   "ac": 1000019382,
@@ -4296,28 +4398,40 @@
   "press": 3.2,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 76
+  "duration": 76,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-15_katseye-wild-hearts": {
   "ac": 1000047303,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/54/0e/540e68c476dc3949677ab7a73375fa37.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-19_allons-donc-papa": {
   "ac": 11861,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/71/18/71180fc287805bf1e1b96733626df985.jpg",
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 82
+  "duration": 82,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-19_des-jours-et-des-nuits-dans-la-foret": {
   "ac": 96113,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/4f/39/4f39271e855277a007ff030afca50a12.jpg",
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "hi"
+  ]
  },
  "2026-08-19_fjord": {
   "ac": 188280,
@@ -4325,7 +4439,13 @@
   "press": 4.0,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 146
+  "duration": 146,
+  "lang": [
+   "en",
+   "no",
+   "ro",
+   "sv"
+  ]
  },
  "2026-08-19_insidious-l-invasion-du-lointain": {
   "ac": 1000016503,
@@ -4333,7 +4453,10 @@
   "press": 2.0,
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 106
+  "duration": 106,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-19_la-fille-condor": {
   "ac": 1000022452,
@@ -4341,7 +4464,10 @@
   "press": 3.4,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 103
+  "duration": 103,
+  "lang": [
+   "es"
+  ]
  },
  "2026-08-19_la-nirvana": {
   "ac": 1000033718,
@@ -4349,7 +4475,10 @@
   "press": 2.3,
   "spect": 2.2,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-19_la-providence-et-la-guitare": {
   "ac": 1000037432,
@@ -4357,28 +4486,40 @@
   "press": 2.7,
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 125
+  "duration": 125,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-08-19_lost-paradise": {
   "ac": 121982,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/23/05/23/12/04/4910577.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-19_main-theme": {
   "ac": 1000010367,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ab/f3/abf3c954d2ce44877765caf8e6588842.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-19_marius-et-le-royaume-des-mers": {
   "ac": 1000022217,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/de/07/de07c88f2baa5a2d8f890dc5d7b39326.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "no"
+  ]
  },
  "2026-08-19_mutiny": {
   "ac": 1000002942,
@@ -4386,7 +4527,10 @@
   "press": 2.2,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 95
+  "duration": 95,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-19_oklahoma-honey": {
   "ac": 316021,
@@ -4394,7 +4538,10 @@
   "press": 3.4,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 130
+  "duration": 130,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-19_paradise": {
   "ac": 308394,
@@ -4402,55 +4549,77 @@
   "press": 3.3,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-19_que-ton-regne-vienne-une-histoire-du-satanisme-en-france": {
   "ac": 1000030962,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ed/66/ed660def72f4083581133fe4a31e95d4.jpg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-19_south-bound": {
   "ac": 1000037129,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/68/61/6861543f198360c497908471bc27bfe4.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-19_the-black-house": {
   "ac": 316499,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/05/23/11/53/0044552.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 118
+  "duration": 118,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-08-19_wake-in-fright": {
   "ac": 6796,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a4/f8/a4f8b6f57f8f10a497a0aa7cd09b87cc.jpg",
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 109
+  "duration": 109,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-20_khalifa": {
   "ac": 1000033875,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 159
+  "duration": 159,
+  "noLang": true
  },
  "2026-08-21_irumudi": {
   "ac": 1000040592,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/96/4c/964cf75fc5edcf778e82887c2af2b087.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 160
+  "duration": 160,
+  "lang": [
+   "te"
+  ]
  },
  "2026-08-21_modha-rathiri": {
   "ac": 1000049968,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/59/40/594054eb2b53d18ba22b1c156a615e7d.jpg",
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 150
+  "duration": 150,
+  "lang": [
+   "ta"
+  ]
  },
  "2026-08-26_bombonera": {
   "ac": 321617,
@@ -4458,7 +4627,10 @@
   "press": 3.0,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-26_decorado": {
   "ac": 318365,
@@ -4466,7 +4638,10 @@
   "press": 3.5,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 95
+  "duration": 95,
+  "lang": [
+   "es"
+  ]
  },
  "2026-08-26_degel": {
   "ac": 1000039625,
@@ -4474,7 +4649,10 @@
   "press": 3.5,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "es"
+  ]
  },
  "2026-08-26_djib": {
   "ac": 26761,
@@ -4482,7 +4660,10 @@
   "press": 2.8,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 77
+  "duration": 77,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-26_face-a-la-mer": {
   "ac": 1000032278,
@@ -4490,7 +4671,10 @@
   "press": 2.8,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 116
+  "duration": 116,
+  "lang": [
+   "en"
+  ]
  },
  "2026-08-26_l-inconnue": {
   "ac": 327993,
@@ -4498,7 +4682,10 @@
   "press": 3.6,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 140
+  "duration": 140,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-08-26_les-hommes-du-president": {
   "ac": 3690,
