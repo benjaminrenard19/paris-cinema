@@ -122,10 +122,11 @@ extension Store {
         s.films = seen.filter { period.contains($0.value.d) }
             .map { WatchedFilm(id: $0.key, entry: $0.value, film: index[$0.key]) }
             .sorted { $0.entry.d < $1.entry.d }
-        // A month's review: only the films that came out that month
+        // A month's review: only films that were out in cinemas the day you watched them (from a
+        // preview up to a month before release, to two months after it); older films are left out
         if case .month = period {
             let all = s.films.count
-            s.films = s.films.filter { $0.release.map { period.contains($0) } ?? false }
+            s.films = s.films.filter { $0.daysAfterRelease.map { $0 >= -30 && $0 <= 60 } ?? false }
             s.olderLeftOut = all - s.films.count
         }
         s.planned = plans.filter { period.contains($0.value.d) && seen[$0.key] == nil }.count
@@ -681,9 +682,9 @@ struct StatsList: View {
                 Text(stats.period.title)
             } footer: {
                 if case .month = stats.period {
-                    Text(stats.olderLeftOut == 0 ? String(localized: "Films that came out this month.")
-                         : stats.olderLeftOut == 1 ? String(localized: "Films that came out this month: 1 older film you saw then isn't counted.")
-                         : String(localized: "Films that came out this month: \(stats.olderLeftOut) older films you saw then aren't counted."))
+                    Text(stats.olderLeftOut == 0 ? String(localized: "Films you saw while they were out in cinemas (up to two months after release).")
+                         : stats.olderLeftOut == 1 ? String(localized: "Films you saw while they were out in cinemas (up to two months after release): 1 older film isn't counted.")
+                         : String(localized: "Films you saw while they were out in cinemas (up to two months after release): \(stats.olderLeftOut) older films aren't counted."))
                 }
             }
             if stats.count >= 2 {

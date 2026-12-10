@@ -857,6 +857,6 @@
 "Move down (same rating)" = "Descendre (même note)";
 
 /* Monthly review */
-"Films that came out this month." = "Les films sortis ce mois-ci.";
-"Films that came out this month: 1 older film you saw then isn't counted." = "Les films sortis ce mois-ci : 1 film plus ancien vu ce mois-là n’est pas compté.";
-"Films that came out this month: %lld older films you saw then aren't counted." = "Les films sortis ce mois-ci : %lld films plus anciens vus ce mois-là ne sont pas comptés.";
+"Films you saw while they were out in cinemas (up to two months after release)." = "Les films vus pendant qu’ils étaient à l’affiche (jusqu’à deux mois après leur sortie).";
+"Films you saw while they were out in cinemas (up to two months after release): 1 older film isn't counted." = "Les films vus pendant qu’ils étaient à l’affiche (jusqu’à deux mois après leur sortie) : 1 film plus ancien n’est pas compté.";
+"Films you saw while they were out in cinemas (up to two months after release): %lld older films aren't counted." = "Les films vus pendant qu’ils étaient à l’affiche (jusqu’à deux mois après leur sortie) : %lld films plus anciens ne sont pas comptés.";
