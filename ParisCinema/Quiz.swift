@@ -84,17 +84,30 @@ extension Store {
         return out.prefix(3).map { String($0) }
     }
 
-    /// https://…/quiz.html#… with the questions packed in the address (after the #, so no server ever sees them).
+    /// https://…/quiz.html#z… with the questions packed in the address (after the #, so no server ever
+    /// sees them): name, period and questions as plain text, compressed, so the link stays short enough
+    /// for every messaging app to make it tappable.
     func quizLink(_ s: StatsSummary, name: String) -> URL? {
         let q = quizQuestions(s)
         guard q.count >= 3 else { return nil }
-        let payload: [String: Any] = ["n": name.trimmingCharacters(in: .whitespaces), "p": s.period.name, "q": q]
-        guard let data = try? JSONSerialization.data(withJSONObject: payload) else { return nil }
-        let code = data.base64EncodedString()
+        let codes = ["count": "c", "top": "t", "cinema": "m", "genre": "g", "actor": "a", "day": "d",
+                     "director": "r", "first": "f", "hours": "h", "rating": "s"]
+        func clean(_ t: String) -> String {
+            t.replacingOccurrences(of: "\u{1D}", with: " ").replacingOccurrences(of: "\u{1E}", with: " ")
+                .replacingOccurrences(of: "\u{1F}", with: " ")
+        }
+        let body = q.compactMap { item -> String? in
+            guard let k = codes[item[0]] else { return nil }
+            return ([k] + item.dropFirst().map(clean)).joined(separator: "\u{1D}")
+        }.joined(separator: "\u{1E}")
+        let text = [clean(name.trimmingCharacters(in: .whitespaces)), clean(s.period.name), body].joined(separator: "\u{1F}")
+        // Apple's zlib is raw DEFLATE, which the page reads with DecompressionStream("deflate-raw")
+        guard let raw = text.data(using: .utf8), let packed = try? (raw as NSData).compressed(using: .zlib) as Data else { return nil }
+        let code = packed.base64EncodedString()
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")
-        return URL(string: Store.quizWeb + "#" + code)
+        return URL(string: Store.quizWeb + "#z" + code)
     }
 }
 

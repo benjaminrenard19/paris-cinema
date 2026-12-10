@@ -130,10 +130,22 @@
   const $ = id => document.getElementById(id);
   const show = id => ['start', 'play', 'end', 'broken'].forEach(s => $(s).classList.toggle('hidden', s !== id));
 
-  function decode(code) {
+  function bytesOf(code) {
     const b64 = code.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((code.length + 3) % 4);
-    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes));
+    return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  }
+
+  // Two link formats: "#z…" (short: compressed text, what the app sends now) and "#eyJ…" (the first links: JSON).
+  async function decode(code) {
+    if (code.startsWith('z')) {
+      const stream = new Blob([bytesOf(code.slice(1))]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      const text = await new Response(stream).text();
+      const [n, p, body] = text.split('\x1f');
+      const kinds = { c: 'count', t: 'top', m: 'cinema', g: 'genre', a: 'actor', d: 'day', r: 'director', f: 'first', h: 'hours', s: 'rating' };
+      const q = (body || '').split('\x1e').map(x => { const parts = x.split('\x1d'); return [kinds[parts[0]], ...parts.slice(1)]; });
+      return { n, p, q };
+    }
+    return JSON.parse(new TextDecoder().decode(bytesOf(code)));
   }
 
   function label(kind, v) {
@@ -146,8 +158,9 @@
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   let quiz, name, period, i = 0, score = 0;
+  (async () => {
   try {
-    quiz = decode(location.hash.slice(1));
+    quiz = await decode(location.hash.slice(1));
     if (!Array.isArray(quiz.q) || quiz.q.length === 0) throw new Error('empty');
     quiz.q = quiz.q.filter(x => Array.isArray(x) && x.length >= 3 && T.q[x[0]]);
     if (quiz.q.length === 0) throw new Error('unknown');
@@ -170,6 +183,7 @@
     $('again').onclick = () => { i = 0; score = 0; show('play'); ask(); };
     show('start');
   }
+  })();
 
   function ask() {
     const [kind, right, ...wrong] = quiz.q[i];
