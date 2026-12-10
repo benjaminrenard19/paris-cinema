@@ -160,7 +160,15 @@
   let quiz, name, period, i = 0, score = 0;
   (async () => {
   try {
-    quiz = await decode(location.hash.slice(1));
+    // A short link (?k=abc1234) points to a quiz saved in Sloth Cinema's database; otherwise the quiz is in the link
+    const key = new URLSearchParams(location.search).get('k');
+    let code = location.hash.slice(1);
+    if (key && /^[a-z0-9]{4,12}$/.test(key)) {
+      const r = await fetch(`https://sloth-cinema-default-rtdb.europe-west1.firebasedatabase.app/quizzes/${key}.json`);
+      code = r.ok ? await r.json() : null;
+      if (typeof code !== 'string') throw new Error('missing');
+    }
+    quiz = await decode(code);
     if (!Array.isArray(quiz.q) || quiz.q.length === 0) throw new Error('empty');
     quiz.q = quiz.q.filter(x => Array.isArray(x) && x.length >= 3 && T.q[x[0]]);
     if (quiz.q.length === 0) throw new Error('unknown');

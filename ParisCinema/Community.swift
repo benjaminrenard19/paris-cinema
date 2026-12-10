@@ -1,12 +1,13 @@
 import SwiftUI
 
-// MARK: - Ratings shared between Sloth Cinema users (Firebase: anonymous sign-in + Firestore, over REST)
+// MARK: - Ratings shared between Sloth Cinema users (Firebase: anonymous sign-in + Realtime Database, over REST)
 
 /// The Firebase project (console › Project settings › General). The web API key isn't a secret:
-/// what protects the data is the Firestore rules (each phone can only write its own ratings).
-/// While these are empty, everything about shared ratings stays hidden.
+/// what protects the data is the database rules (each phone can only write its own ratings).
+/// While the key is empty, everything about shared ratings stays hidden.
 enum FirebaseConfig {
     static let projectId = "sloth-cinema"
+    static let databaseURL = "https://sloth-cinema-default-rtdb.europe-west1.firebasedatabase.app"
     static let apiKey = ""
     static var isSet: Bool { !projectId.isEmpty && !apiKey.isEmpty }
 }
@@ -114,69 +115,70 @@ final class Community {
         return t
     }
 
-    // MARK: Firestore
+    // MARK: Realtime Database
 
-    private var base: String {
-        "https://firestore.googleapis.com/v1/projects/\(FirebaseConfig.projectId)/databases/(default)/documents/ratings"
+    /// ratings/<your anonymous id>.json?auth=<token>
+    private func url(_ path: String, token: String) -> URL? {
+        var c = URLComponents(string: FirebaseConfig.databaseURL + "/" + path + ".json")
+        c?.queryItems = [URLQueryItem(name: "auth", value: token)]
+        return c?.url
     }
 
-    /// ratings/<your anonymous id> = {r: {film id: stars}, ts}
+    /// ratings/<your anonymous id> = {r: {film id: stars}, ts: time in ms}
     private func upload(_ mine: [String: Double], uid: String, token: String) async throws {
-        var req = URLRequest(url: URL(string: base + "/" + uid)!)
-        req.httpMethod = "PATCH"
-        req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        guard let u = url("ratings/" + uid, token: token) else { return }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        let map = mine.mapValues { ["doubleValue": $0] }
-        let body: [String: Any] = ["fields": [
-            "r": ["mapValue": ["fields": map]],
-            "ts": ["timestampValue": ISO8601DateFormatter().string(from: Date())]
-        ]]
-        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        req.httpBody = try JSONSerialization.data(withJSONObject: ["r": mine, "ts": Int(Date().timeIntervalSince1970 * 1000)])
         _ = try await json(req)
     }
 
     private func remove(uid: String, token: String) async throws {
-        var req = URLRequest(url: URL(string: base + "/" + uid)!)
+        guard let u = url("ratings/" + uid, token: token) else { return }
+        var req = URLRequest(url: u)
         req.httpMethod = "DELETE"
-        req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         _ = try? await json(req)
     }
 
-    /// Reads every user's ratings (a few hundred documents at most) and averages them per film.
+    /// Reads every user's ratings in one go and averages them per film.
     private func download(token: String) async throws {
+        guard let u = url("ratings", token: token) else { return }
+        let all = try await json(URLRequest(url: u))
         var sums: [String: (Double, Int)] = [:]
         var people = 0
-        var page: String?
-        repeat {
-            var c = URLComponents(string: base)!
-            c.queryItems = [URLQueryItem(name: "pageSize", value: "300")] + (page.map { [URLQueryItem(name: "pageToken", value: $0)] } ?? [])
-            var req = URLRequest(url: c.url!)
-            req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-            let j = try await json(req)
-            for doc in j["documents"] as? [[String: Any]] ?? [] {
-                let fields = doc["fields"] as? [String: Any]
-                let r = ((fields?["r"] as? [String: Any])?["mapValue"] as? [String: Any])?["fields"] as? [String: Any] ?? [:]
-                guard !r.isEmpty else { continue }
-                people += 1
-                for (id, v) in r {
-                    let d = v as? [String: Any]
-                    let x = (d?["doubleValue"] as? Double) ?? (d?["integerValue"] as? String).flatMap(Double.init)
-                    guard let x, x > 0, x <= 5 else { continue }
-                    let s = sums[id] ?? (0, 0)
-                    sums[id] = (s.0 + x, s.1 + 1)
-                }
+        for (_, doc) in all {
+            guard let r = (doc as? [String: Any])?["r"] as? [String: Any], !r.isEmpty else { continue }
+            people += 1
+            for (id, v) in r {
+                guard let x = (v as? NSNumber)?.doubleValue, x > 0, x <= 5 else { continue }
+                let s = sums[id] ?? (0, 0)
+                sums[id] = (s.0 + x, s.1 + 1)
             }
-            page = j["nextPageToken"] as? String
-        } while page != nil
+        }
         users = people
         ratings = sums.mapValues { CommunityRating(average: $0.0 / Double($0.1), count: $0.1) }
         CommunityCache.ratings = ratings
     }
 
+    /// Saves a quiz under a short random name: quiz.html?k=<name> instead of the whole quiz in the link.
+    func shortQuiz(_ code: String) async -> String? {
+        guard FirebaseConfig.isSet, let token = try? await signIn() else { return nil }
+        let letters = Array("abcdefghijkmnpqrstuvwxyz23456789")
+        let key = String((0..<7).map { _ in letters.randomElement()! })
+        guard let u = url("quizzes/" + key, token: token) else { return nil }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: code, options: .fragmentsAllowed)
+        guard (try? await json(req)) != nil else { return nil }
+        return key
+    }
+
     private func json(_ req: URLRequest) async throws -> [String: Any] {
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }
-        return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        return (try? JSONSerialization.jsonObject(with: data, options: .fragmentsAllowed)) as? [String: Any] ?? [:]
     }
 }
 

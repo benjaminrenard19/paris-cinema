@@ -613,6 +613,11 @@ struct StoryView: View {
         let s = stats
         quizCount = store.quizQuestions(s).count
         quizURL = store.quizLink(s, name: userName)
+        // With the shared database: a short link (quiz.html?k=abc1234) instead of the whole quiz in the link
+        if FirebaseConfig.isSet, let code = quizURL?.fragment,
+           let key = await Community.shared.shortQuiz(code) {
+            quizURL = URL(string: Store.quizWeb + "?k=" + key)
+        }
         let urls = Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }).subtracting(posters.keys)
         for u in urls {
             guard let url = URL(string: u) else { continue }
