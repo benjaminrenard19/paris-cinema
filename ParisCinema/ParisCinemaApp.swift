@@ -38,7 +38,8 @@ struct ParisCinemaApp: App {
                 await store.refreshFromFeed()
                 await store.loadHistory()
                 await Guess.shared.refresh()
-                await Leaderboard.shared.refresh()
+                // Joined: send your points, name and animal (they may have changed), then read everyone
+                if Leaderboard.shared.joined { await Leaderboard.shared.upload() } else { await Leaderboard.shared.refresh() }
                 Guess.shared.scheduleReminders()
                 store.keepPostersOffline()
             }

@@ -57,7 +57,9 @@ final class Leaderboard {
 
     static let joinedKey = "leaderboardJoined"
     static let nameKey = "leaderboardName"
-    var joined: Bool { UserDefaults.standard.bool(forKey: Self.joinedKey) }
+    var joined: Bool { demoJoined || UserDefaults.standard.bool(forKey: Self.joinedKey) }
+    /// Demo mode counts you in without saving it.
+    private var demoJoined = false
     var myId: String? { Community.shared.myId }
 
     // MARK: Sync
@@ -86,7 +88,7 @@ final class Leaderboard {
 
     /// Sends your points (every film of the day you finished), name and animal.
     func upload() async {
-        guard FirebaseConfig.isSet, joined else { return }
+        guard FirebaseConfig.isSet, UserDefaults.standard.bool(forKey: Self.joinedKey) else { await refresh(); return }
         let g = Guess.shared
         var s: [String: Int] = [:]
         for (day, game) in g.games where game.finished { s[day] = GuessPoints.of(game, day: day) }
@@ -111,7 +113,7 @@ final class Leaderboard {
 
     #if DEBUG
     private func demo() {
-        UserDefaults.standard.set(true, forKey: Self.joinedKey)
+        demoJoined = true
         var mine: [String: Int] = [:]
         for (day, g) in Guess.shared.games where g.finished { mine[day] = GuessPoints.of(g, day: day) }
         let names = [("Camille", "🦊"), ("Léo", "🐼"), ("Inès", "🦉"), ("Hugo", "🐯"), ("Manon", "🐸"), ("", "🐙"), ("Jules", "🦁")]
@@ -301,7 +303,7 @@ struct LeaderboardView: View {
                         Text("The leaderboard needs \"Share my ratings, anonymously\" on in Settings.")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
-                } else if !joined {
+                } else if !joined && !lb.joined {
                     joinCard
                 } else if let mine = rows.first(where: { $0.id == me }) {
                     myCard(mine, rows: rows)
