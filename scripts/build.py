@@ -119,6 +119,8 @@ def main():
                 f["duration"] = x["duration"]
             if x.get("ac"):
                 f["ac"] = x["ac"]
+            if isinstance(x.get("lang"), list) and x["lang"]:
+                f["lang"] = x["lang"][:4]
             films.append(f)
 
     # Classics and older films that cinemas are showing (scripts/allocine.py theaters).
@@ -138,6 +140,8 @@ def main():
             f["synfr"] = text(details[fid]["synopsisFr"])
         if text(e.get("poster")) and "empty" not in e["poster"]:
             f["poster"] = e["poster"]
+        if isinstance(e.get("lang"), list) and e["lang"]:
+            f["lang"] = e["lang"][:4]
         for key in ("press", "spect"):
             if isinstance(e.get(key), (int, float)) and 0 < e[key] <= 5:
                 f[key] = round(float(e[key]), 1)

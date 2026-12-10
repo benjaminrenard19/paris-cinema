@@ -83,6 +83,7 @@ struct FilmDetailView: View {
                 if !f.isRepertory && !store.isOld(f.id) { row("Producers", f.prod ?? String(localized: "Not listed yet. The Tuesday update adds them.")) }
                 row("Genres", f.genreText)
                 row("Origin", f.originText)
+                row("Languages", f.languagesText)
                 if let n = f.note, !n.isEmpty { row("Note", n) }
             }
 

@@ -119,6 +119,7 @@ struct PosterViewer: View {
             fact("In cinemas", D.fmt(film.date, "EEEE d MMMM yyyy"), symbol: "calendar")
             if let g = film.genreText { fact("Genres", g, symbol: "theatermasks") }
             if let o = film.originText { fact("Origin", o, symbol: "globe.europe.africa") }
+            if let l = film.languagesText { fact("Languages", l, symbol: "character.bubble") }
             if film.press == nil && film.spect == nil {
                 Text("No ratings yet. They appear once the film is out.").font(.footnote).foregroundStyle(.white.opacity(0.6))
             }

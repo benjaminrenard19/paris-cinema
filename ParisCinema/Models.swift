@@ -139,9 +139,10 @@ struct Film: Identifiable, Hashable, Codable {
     var duration: Int?      // minutes
     var ac: Int?            // AlloCiné film id
     var rep: Bool?          // a classic or older film still showing, not a release of the week
+    var lang: [String]?     // spoken languages, as codes ("en", "fr")
 
     enum CodingKeys: String, CodingKey {
-        case id, week, date, title, cat, genre, origin, size, dir, cast, orig, note, syn, prod, poster, press, spect, duration, ac, rep
+        case id, week, date, title, cat, genre, origin, size, dir, cast, orig, note, syn, prod, poster, press, spect, duration, ac, rep, lang
         case synFr = "synfr"
     }
 
@@ -180,6 +181,7 @@ struct Film: Identifiable, Hashable, Codable {
         duration = try? c.decodeIfPresent(Int.self, forKey: .duration)
         ac = try? c.decodeIfPresent(Int.self, forKey: .ac)
         rep = try? c.decodeIfPresent(Bool.self, forKey: .rep)
+        lang = try? c.decodeIfPresent([String].self, forKey: .lang)
     }
 
     /// Average of the press and audience ratings that exist.
@@ -219,6 +221,8 @@ struct Film: Identifiable, Hashable, Codable {
     /// Genres and countries in the app's language (the data is written in English).
     var genreText: String? { genre.map { Film.localizedList($0, lowerAfterFirst: true) } }
     var originText: String? { origin.map { Film.localizedList($0, lowerAfterFirst: false) } }
+    /// "🇺🇸 English · 🇪🇸 Spanish"
+    var languagesText: String? { Languages.text(lang, countries: (origin ?? "").components(separatedBy: ",")) }
 
     static func localizedList(_ s: String, lowerAfterFirst: Bool) -> String {
         guard D.isFrench else { return s }

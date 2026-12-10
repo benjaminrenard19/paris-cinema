@@ -31,6 +31,8 @@ struct TutorialView: View {
              text: "Star your cinemas so they come first and show today's screenings. Sort cinemas by distance from you or from any place."),
         Step(icon: "checkmark.seal.fill", emoji: false, title: "Your year at the cinema",
              text: "Watched keeps your ratings by year. My list shows films watched and, in brackets, watched plus planned: 25 (28)."),
+        Step(icon: "🕵️", emoji: true, title: "Film of the day",
+             text: "Every day, guess a famous film. Each try shows how close you are: year, genres, country, director, cast, running time. Play past days, earn badges and see how you rank among Sloth Cinema players. Tap the film icon at the top left of Films."),
         Step(icon: "📊", emoji: true, title: "Your stats, as a story",
              text: "The button at the top of Films sums up your month with fun facts, ready to share on Instagram. Swipe back through past months and years."),
         Step(icon: "🎥", emoji: true, title: "What's new",

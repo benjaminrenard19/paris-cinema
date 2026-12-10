@@ -61,6 +61,8 @@ struct ContentView: View {
     @AppStorage("tutorialSeen") private var tutorialSeen = false
     @AppStorage("welcomeDone") private var welcomeDone = false
     @AppStorage("versionAsked") private var versionAsked = false
+    /// The film of the day opens by itself once, after the first-launch screens (and once for people updating).
+    @AppStorage("guessIntroShown") private var guessIntroShown = false
 
     /// First the welcome (name, cinemas, versions, sorting), then the tutorial.
     enum Cover: String, Identifiable {
@@ -129,6 +131,12 @@ struct ContentView: View {
             InvitationReceivedView(invite: i).environment(store).tint(theme.color)
         }
         .onOpenURL { store.openInvitation($0) }
+        .onChange(of: cover == nil, initial: true) { _, ready in
+            guard ready, !guessIntroShown, Guess.shared.catalog != nil else { return }
+            guessIntroShown = true
+            // Let the first-launch cover finish closing before the game opens
+            Task { try? await Task.sleep(for: .milliseconds(700)); store.openGuess = EditTarget(id: D.today) }
+        }
         .onChange(of: store.inboxBadge, initial: true) { _, n in store.updateIconBadge(n) }
     }
 }

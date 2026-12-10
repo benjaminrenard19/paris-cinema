@@ -5,6 +5,7 @@ from AlloCiné's public weekly release pages and film pages.
   python3 scripts/allocine.py agenda 2026-12-02 2026-12-09   # those weeks
   python3 scripts/allocine.py agenda --missing 8             # the 8 weeks with most gaps
   python3 scripts/allocine.py durations 120                  # running times for up to 120 films
+  python3 scripts/allocine.py languages 200                  # spoken languages for up to 200 films
   python3 scripts/allocine.py theaters                       # session times at the cinemas in data/theaters.json
 
 data/showtimes.json: {film id: {"week", "updatedAt", "cinemas": [{"name", "address",
@@ -203,10 +204,38 @@ def durations(limit):
             m = re.search(r'thumbnail-img[^>]*src="(https://[^"]*acsta\.net/[^"]+)"', page)
             if m and "empty" not in m.group(1):
                 e["poster"] = m.group(1)
+        if languages(page):
+            e["lang"] = languages(page)
         if done % 20 == 0:
             save(extras)
     save(extras)
     print(f"running times found for {done} of {min(limit, len(todo))} films")
+
+
+def fill_languages(limit):
+    """Languages for films that don't have them yet, most recent first."""
+    extras = load()
+    todo = sorted((fid for fid, e in extras.items() if e.get("ac") and "lang" not in e and not e.get("noLang")), reverse=True)
+    done = 0
+    for n, fid in enumerate(todo[:limit], 1):
+        e = extras[fid]
+        try:
+            page = get(f"https://www.allocine.fr/film/fichefilm_gen_cfilm={e['ac']}.html")
+        except Exception as ex:
+            print(f"{fid}: {ex}", file=sys.stderr)
+            time.sleep(PAUSE)
+            continue
+        time.sleep(PAUSE)
+        langs = languages(page)
+        if langs:
+            e["lang"] = langs
+            done += 1
+        else:
+            e["noLang"] = True
+        if n % 20 == 0:
+            save(extras)
+    save(extras)
+    print(f"languages found for {done} of {min(limit, len(todo))} films")
 
 
 THEATERS = DATA / "theaters.json"
@@ -238,6 +267,36 @@ def english(names, terms, countries=False):
         return ", ".join(w.upper() if w in upper else " ".join(x[:1].upper() + x[1:] for x in w.split(" ")) for w in words)
     out = ", ".join(words)
     return out[:1].upper() + out[1:]
+
+
+# AlloCiné's language names (French) → ISO codes, which the app turns into a flag and a name
+LANG_CODES = {
+    "anglais": "en", "français": "fr", "francais": "fr", "espagnol": "es", "allemand": "de", "italien": "it",
+    "japonais": "ja", "coréen": "ko", "mandarin": "zh", "chinois": "zh", "cantonais": "yue", "russe": "ru",
+    "portugais": "pt", "arabe": "ar", "hindi": "hi", "turc": "tr", "persan": "fa", "farsi": "fa", "hébreu": "he",
+    "polonais": "pl", "néerlandais": "nl", "flamand": "nl", "suédois": "sv", "danois": "da", "norvégien": "no",
+    "finnois": "fi", "islandais": "is", "grec": "el", "roumain": "ro", "hongrois": "hu", "tchèque": "cs",
+    "slovaque": "sk", "serbe": "sr", "croate": "hr", "bosniaque": "bs", "bulgare": "bg", "ukrainien": "uk",
+    "géorgien": "ka", "arménien": "hy", "kurde": "ku", "thaï": "th", "thai": "th", "vietnamien": "vi",
+    "indonésien": "id", "tagalog": "tl", "tamoul": "ta", "télougou": "te", "bengali": "bn", "ourdou": "ur",
+    "wolof": "wo", "swahili": "sw", "amharique": "am", "berbère": "ber", "catalan": "ca", "basque": "eu",
+    "breton": "br", "corse": "co", "occitan": "oc", "gallois": "cy", "irlandais": "ga", "latin": "la",
+    "yiddish": "yi", "lituanien": "lt", "letton": "lv", "estonien": "et", "albanais": "sq", "macédonien": "mk",
+    "slovène": "sl", "mongol": "mn", "tibétain": "bo", "khmer": "km", "langue des signes": "sgn", "créole": "ht",
+}
+
+
+def languages(page):
+    """Languages spoken in the film, from the technical details of a film page ("Anglais, Espagnol")."""
+    m = re.search(r'Langues?\s*</span>\s*<span[^>]*>(.*?)</span>', page, re.S)
+    if not m:
+        return []
+    out = []
+    for name in re.split(r"[,/]", re.sub(r"\s+", " ", text(m.group(1)))):
+        code = LANG_CODES.get(name.strip().lower())
+        if code and code not in out:
+            out.append(code)
+    return out
 
 
 def film_page(ac, terms):
@@ -273,6 +332,7 @@ def film_page(ac, terms):
         v = note(page, label)
         if v and 0 < v <= 5:
             e[key] = v
+    e["lang"] = languages(page)
     m = re.search(r'thumbnail-img[^>]*src="(https://[^"]*acsta\.net/[^"]+)"', page)
     if m and "empty" not in m.group(1):
         e["poster"] = m.group(1)
@@ -433,6 +493,8 @@ if __name__ == "__main__":
             agenda(sys.argv[2:])
     elif cmd == "durations":
         durations(int(sys.argv[2]) if len(sys.argv) > 2 else 100)
+    elif cmd == "languages":
+        fill_languages(int(sys.argv[2]) if len(sys.argv) > 2 else 200)
     elif cmd == "theaters":
         theaters()
     elif cmd == "boxoffice":

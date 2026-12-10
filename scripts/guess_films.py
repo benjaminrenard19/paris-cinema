@@ -5,6 +5,7 @@
   python3 scripts/guess_films.py details      # year, length, genres, directors, cast, countries, AlloCiné id
   python3 scripts/guess_films.py facts        # worldwide box office and big awards (QLever)
   python3 scripts/guess_films.py posters 800  # AlloCiné posters and ratings for the 800 best-known films still missing one
+  python3 scripts/guess_films.py synopses     # Wikipedia plot summaries of the planned answers (a hint before giving up)
   python3 scripts/guess_films.py build        # writes ParisCinema/guess-films.json
 
 "Well known" means at least 30 Wikipedias have a page on the film. The films of the day are drawn at
@@ -19,6 +20,7 @@ days already past never change. The list is also written to data/guess-films.jso
 downloads, so new films arrive without an app update.
 """
 import datetime
+import html
 import json
 import pathlib
 import random
@@ -40,11 +42,12 @@ NAMES_PARTIAL = DATA / "guess-names.partial.json"
 POSTERS = DATA / "guess-posters.json"
 FACTS = DATA / "guess-facts.json"  # worldwide box office (USD) and big awards
 DAILY = DATA / "guess-daily.json"
+SYNOPSES = DATA / "guess-synopses.json"  # plot summaries of the planned films, from Wikipedia (CC BY-SA)
 OUT = ROOT / "ParisCinema" / "guess-films.json"
 START = "2026-11-01"
 DAILY_COUNT = 730
 MIN_LINKS = 30
-HDR = {"User-Agent": "SlothCinemaBuild/1.0"}
+HDR = {"User-Agent": "FilmQuizBuilder/1.0 (offline data build; python-urllib)"}
 
 QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
@@ -111,6 +114,16 @@ SELECT ?f (MAX(?amt) AS ?box) WHERE {
 %s
   ?f p:P2142/psv:P2142 ?v . ?v wikibase:quantityAmount ?amt . ?v wikibase:quantityUnit wd:Q4917 .
 } GROUP BY ?f"""
+LANG_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?f ?c1 ?c3 WHERE {
+%s
+  ?f wdt:P364 ?lang .
+  OPTIONAL { ?lang wdt:P218 ?c1 }
+  OPTIONAL { ?lang wdt:P219 ?c3 }
+}"""
 AWARDS = {"Q179808": "palme", "Q102427": "oscar", "Q645595": "cesar", "Q154590": "bear"}
 AWARD_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
@@ -137,8 +150,17 @@ def facts():
     for r in rows["results"]["bindings"]:
         f = out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {})
         f.setdefault("aw", []).append(AWARDS[r["a"]["value"].rsplit("/", 1)[1]])
+    # Original languages, as ISO codes ("en", "fr"; three letters when there's no two-letter code)
+    rows = fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": LANG_QUERY % flt}))
+    for r in rows["results"]["bindings"]:
+        code = (r.get("c1") or r.get("c3") or {}).get("value")
+        if code:
+            langs = out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {}).setdefault("l", [])
+            if code not in langs:
+                langs.append(code)
     save(FACTS, out)
-    print(sum(1 for v in out.values() if "box" in v), "box offices,", sum(1 for v in out.values() if "aw" in v), "award winners")
+    print(sum(1 for v in out.values() if "box" in v), "box offices,", sum(1 for v in out.values() if "aw" in v), "award winners,",
+          sum(1 for v in out.values() if "l" in v), "with languages")
 
 
 def entities(qids, props):
@@ -230,6 +252,91 @@ def posters(limit):
         time.sleep(allocine.PAUSE)
     save(POSTERS, found)
     print(sum(1 for v in found.values() if v.get("i")), "posters")
+
+
+SITELINK_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX schema: <http://schema.org/>
+SELECT ?f ?site ?t WHERE {
+  VALUES ?f { %s }
+  ?a schema:about ?f ; schema:isPartOf ?site ; schema:name ?t .
+  VALUES ?site { <https://en.wikipedia.org/> <https://fr.wikipedia.org/> }
+}"""
+
+PLOT_HEADINGS = {"en": ("plot", "synopsis", "premise", "summary", "plot summary"),
+                 "fr": ("synopsis", "résumé", "intrigue", "histoire", "résumé détaillé", "scénario")}
+
+
+def plot_section(text, lang):
+    """The first lines of the film's plot section (no lead: it names the film, its director and cast)."""
+    parts = re.split(r"\n(==+)\s*(.*?)\s*==+\n", "\n" + text)
+    for n in range(1, len(parts) - 2, 3):
+        if parts[n] == "==" and parts[n + 1].lower() in PLOT_HEADINGS[lang]:
+            body = re.sub(r"\s+", " ", parts[n + 2]).strip()
+            out = ""
+            for sent in re.split(r"(?<=[.!?])\s+", body):
+                if len(out) + len(sent) > 420 and out:
+                    break
+                out = (out + " " + sent).strip()
+            return out if len(out) > 60 else None
+    return None
+
+
+def plot_from_html(page, lang):
+    """The plot section of a Wikipedia page (REST HTML) as plain text."""
+    for sec in re.findall(r"<section[^>]*>(.*?)</section>", page, re.S):
+        m = re.match(r"\s*<h2[^>]*>(.*?)</h2>", sec, re.S)
+        if not m or re.sub(r"<[^>]+>", "", m.group(1)).strip().lower() not in PLOT_HEADINGS[lang]:
+            continue
+        paras = [re.sub(r"<[^>]+>", "", p) for p in re.findall(r"<p[^>]*>(.*?)</p>", sec, re.S)]
+        text = html.unescape(" ".join(paras))
+        text = re.sub(r"\[\d+\]|\[note \d+\]", "", text)
+        return plot_section("== Plot ==\n" + text + "\n", "en")
+    return None
+
+
+def synopses():
+    """Plot summaries (French and English Wikipedia) for the films planned as answers."""
+    cache = load(SYNOPSES, {})
+    todo = [q for q in load(DAILY, []) if q and q.startswith("Q") and q not in cache]
+    print(len(todo), "films to look up")
+    # Their Wikipedia page names, from QLever's copy of Wikidata (Wikidata's own API rate-limits long runs)
+    titles = {}
+    for i in range(0, len(todo), 200):
+        vals = " ".join("wd:" + q for q in todo[i:i + 200])
+        rows = fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": SITELINK_QUERY % vals}),
+                          )["results"]["bindings"]
+        for r in rows:
+            q = r["f"]["value"].rsplit("/", 1)[1]
+            lang = "fr" if "fr.wikipedia" in r["site"]["value"] else "en"
+            titles.setdefault(q, {})[lang] = r["t"]["value"]
+    for n, q in enumerate(todo, 1):
+        entry = {}
+        for lang, title in (titles.get(q) or {}).items():
+            url = f"https://{lang}.wikipedia.org/api/rest_v1/page/html/" + urllib.parse.quote(title.replace(" ", "_"), safe="")
+            try:
+                page = urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=60).read().decode()
+            except Exception as ex:
+                print(q, lang, ex, file=sys.stderr)
+                time.sleep(2)
+                continue
+            plot = plot_from_html(page, lang)
+            if plot:
+                entry[lang] = plot
+            time.sleep(0.3)
+        cache[q] = entry
+        if n % 25 == 0:
+            save(SYNOPSES, cache)
+            print(" ", n, "done", flush=True)
+    save(SYNOPSES, cache)
+    print(sum(1 for v in cache.values() if v), "films with a synopsis")
+
+
+def hide_title(text, *titles):
+    """Hides the film's title (and each part of a two-part title) in its synopsis."""
+    for t in sorted({x.strip() for t in titles if t for x in [t, *re.split(r"\s*[:–-]\s+", t)] if len(x.strip()) >= 3},
+                    key=len, reverse=True):
+        text = re.sub(r"(?<!\w)" + re.escape(t) + r"(?!\w)", "•••", text, flags=re.I)
+    return text
 
 
 def genres(gen_ids, names):
@@ -383,6 +490,8 @@ def recent_films(country_ids, today):
                 item[key] = f[src]
         if entries:
             item["n"] = entries
+        if f.get("lang"):
+            item["l"] = f["lang"][:4]
         out.append((item, last + datetime.timedelta(days=RECENT_DELAY), f.get("ac")))
     return out
 
@@ -436,6 +545,8 @@ def build():
             item["b"] = fx["box"]
         if fx.get("aw"):
             item["w"] = sorted(set(fx["aw"]))
+        if fx.get("l"):
+            item["l"] = fx["l"][:4]
         gen_names = " ".join(((names.get(q) or {}).get("en") or "").lower() for q in f["gen"])
         if "christmas" in gen_names or XMAS_TITLE.search(f"{fr} {en}"):
             xmas.add(f["q"])
@@ -474,7 +585,24 @@ def build():
             filled[n] = it["id"]
             placed.append(n)
     save(DAILY, filled)
-    out = {"start": START, "daily": filled, "films": films, "countries": countries}
+    # The answers' synopses (a hint before giving up): Wikipedia's plot, or the app's own summary for recent films
+    syn, details_ = load(SYNOPSES, {}), load(DATA / "details.json", {})
+    planned = set(filled)
+    for it in films:
+        if it["id"] not in planned:
+            continue
+        if it["id"].startswith("Q"):
+            sy = syn.get(it["id"]) or {}
+            en, fr = sy.get("en"), sy.get("fr")
+        else:
+            d = details_.get(it["id"]) or {}
+            en, fr = d.get("synopsis"), d.get("synopsisFr")
+        if en:
+            it["s"] = hide_title(en, it["t"], it["e"])
+        if fr:
+            it["sf"] = hide_title(fr, it["t"], it["e"])
+    out = {"start": START, "built": datetime.datetime.now().isoformat(timespec="minutes"),
+           "daily": filled, "films": films, "countries": countries}
     save(OUT, out)
     save(DATA / "guess-films.json", out)  # what the app downloads, so new films arrive without an update
     print(len(films), "films,", len(filled), "days planned,", len(xmas), "Christmas films,",
@@ -491,6 +619,8 @@ if __name__ == "__main__":
         facts()
     elif cmd == "posters":
         posters(int(sys.argv[2]) if len(sys.argv) > 2 else 800)
+    elif cmd == "synopses":
+        synopses()
     elif cmd == "build":
         build()
     else:

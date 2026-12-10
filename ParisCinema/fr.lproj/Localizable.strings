@@ -1014,3 +1014,32 @@
 "Audiences rated the film higher" = "Le public a mieux noté le film";
 "Audiences rated the film lower" = "Le public a moins bien noté le film";
 "Same audience rating" = "Même note du public";
+
+/* Film of the day in the story and tutorial */
+"film found" = "film trouvé";
+"films found" = "films trouvés";
+"best" = "record";
+"best streak" = "meilleure série";
+"1 badge" = "1 badge";
+"%lld badges" = "%lld badges";
+"Top %lld %% of Sloth Cinema players on average" = "Dans les %lld %% meilleurs joueurs de Sloth Cinema en moyenne";
+"Every day, guess a famous film. Each try shows how close you are: year, genres, country, director, cast, running time. Play past days, earn badges and see how you rank among Sloth Cinema players. Tap the film icon at the top left of Films." = "Chaque jour, devinez un film célèbre. Chaque essai montre si vous chauffez : année, genres, pays, réalisateur, acteurs, durée. Rejouez les jours passés, gagnez des badges et voyez votre rang parmi les joueurs de Sloth Cinema. Touchez l’icône film en haut à gauche de Films.";
+
+"Languages" = "Langues";
+"Box office" = "Box-office";
+"%lld to find" = "%lld à trouver";
+"+%lld to find" = "+%lld à trouver";
+"🎬 Directed by %@" = "🎬 Réalisé par %@";
+"⭐️ %@ is in it" = "⭐️ %@ joue dedans";
+"🎭 One of its genres: %@" = "🎭 Un de ses genres : %@";
+"🌍 Made in %@" = "🌍 Pays : %@";
+"🗣️ Spoken in %@" = "🗣️ On y parle %@";
+"📅 Released in the %@s" = "📅 Sorti dans les années %@";
+"Stuck? Get a clue" = "Bloqué ? Un indice";
+"Still stuck? Read the synopsis" = "Toujours bloqué ? Lire le synopsis";
+"Help" = "Aide";
+"Synopsis" = "Synopsis";
+"Source: Wikipedia" = "Source : Wikipédia";
+"🦥 Sloth Cinema · Film of %@: found in %lld tries" = "🦥 Sloth Cinema · Film du %@ : trouvé en %lld essais";
+"🦥 Sloth Cinema · Film of %@: not found this time" = "🦥 Sloth Cinema · Film du %@ : pas trouvé cette fois";
+"Film of the day 🎬" = "Film du jour 🎬";

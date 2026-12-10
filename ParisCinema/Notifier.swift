@@ -148,7 +148,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
             guard let date = D.date(item.day),
                   let at = D.cal.date(byAdding: .minute, value: minutes, to: date), at > Date() else { return nil }
             let content = UNMutableNotificationContent()
-            content.title = String(localized: "Film of the day #\(item.number) 🎬")
+            content.title = String(localized: "Film of the day 🎬")
             content.body = String(localized: "A well-known film is hiding. Guess a title and follow the clues: how many tries will you need?")
             content.sound = .default
             content.userInfo = ["type": "guess", "day": item.day]

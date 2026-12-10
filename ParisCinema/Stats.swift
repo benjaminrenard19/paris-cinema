@@ -239,7 +239,7 @@ extension Store {
 // MARK: - Story (Instagram story format, 9:16)
 
 enum StoryPage: Hashable {
-    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, community, recap
+    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, guess, community, recap
 }
 
 /// One 9:16 card of the story. Posters are passed as images so the card can be saved as a picture.
@@ -448,6 +448,8 @@ struct StoryCard: View {
                 .frame(height: 260, alignment: .bottom)
                 Spacer()
             }
+        case .guess:
+            GuessStoryPage(period: stats.period)
         case .recap:
             VStack(spacing: 14) {
                 Text(name.isEmpty ? stats.period.title : String(localized: "\(name)'s \(stats.period.name)"))
@@ -524,6 +526,9 @@ struct StoryView: View {
             for i in s.facts.indices.filter({ s.facts[$0] != s.early?.text && !s.facts[$0].contains("🍿") }).prefix(3) { out.append(.fact(i)) }
             if s.communityBest != nil { out.append(.community) }
             out.append(.recap)
+        }
+        if Guess.shared.summary(month: period.prefix.isEmpty ? nil : period.prefix).played > 0 {
+            out.insert(.guess, at: out.last == .recap ? out.count - 1 : out.count)
         }
         return out
     }
@@ -811,6 +816,9 @@ struct StoryBackground: View {
                 case .months:
                     LinearGradient(colors: [Color(hex: 0x1D4FA0), Color(hex: 0x0A1F45), Color(hex: 0x040A18)], startPoint: .top, endPoint: .bottom)
                     CalendarGrid(columns: 7, rows: 10).stroke(.white.opacity(0.06), lineWidth: 1)
+                case .guess:
+                    LinearGradient(colors: [Color(hex: 0x3A2A08), Color(hex: 0x16110A), .black], startPoint: .top, endPoint: .bottom)
+                    GuessTiles(size: s)
                 case .community:
                     LinearGradient(colors: [Color(hex: 0x2E8A4E), Color(hex: 0x0E3A1E), Color(hex: 0x041209)], startPoint: .top, endPoint: .bottom)
                     PosterBackdrop(poster: poster, tint: Color(hex: 0x0E3A1E)).opacity(poster == nil ? 0 : 0.6)
@@ -930,6 +938,97 @@ private struct SlothPattern: View {
                 .rotationEffect(.degrees(row % 2 == 0 ? -15 : 15))
                 .position(x: size.width * (CGFloat(c) + (row % 2 == 0 ? 0.25 : 0.75)) / CGFloat(cols),
                           y: size.height * (CGFloat(row) + 0.5) / CGFloat(rows))
+        }
+    }
+}
+
+
+// MARK: - Film of the day in the story
+
+/// Your film-of-the-day games for the period: played, found, tries, streak, rank and badges.
+struct GuessStoryPage: View {
+    let period: StatsPeriod
+
+    var body: some View {
+        let g = Guess.shared
+        let s = g.summary(month: period.prefix.isEmpty ? nil : period.prefix)
+        let badges = g.badges.filter(\.earned)
+        VStack(spacing: 18) {
+            Spacer()
+            Text("Film of the day").font(.system(size: 18, weight: .semibold)).textCase(.uppercase).tracking(3)
+                .foregroundStyle(Color(hex: 0xFFD27A))
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text("\(s.won)").font(.system(size: 72, weight: .black, design: .rounded))
+                Text("/ \(s.played)").font(.system(size: 30, weight: .bold, design: .rounded)).opacity(0.7)
+            }
+            Text(s.won == 1 ? String(localized: "film found") : String(localized: "films found"))
+                .font(.system(size: 20, weight: .medium)).opacity(0.9).padding(.top, -14)
+            HStack(spacing: 22) {
+                if let a = s.averageTries {
+                    stat(a.formatted(.number.precision(.fractionLength(1))), String(localized: "tries on average"))
+                }
+                if let b = s.best { stat("\(b)", String(localized: "best")) }
+                if g.bestStreak > 1 { stat("🔥\(g.bestStreak)", String(localized: "best streak")) }
+            }
+            if !s.distribution.isEmpty {
+                let most = max(1, s.distribution.values.max() ?? 1)
+                HStack(alignment: .bottom, spacing: 6) {
+                    ForEach(1...7, id: \.self) { t in
+                        let n = s.distribution[t] ?? 0
+                        VStack(spacing: 3) {
+                            if n > 0 { Text("\(n)").font(.system(size: 10, weight: .bold)) }
+                            RoundedRectangle(cornerRadius: 3)
+                                .fill(t <= 3 ? Color(hex: 0x6BCB77) : Color(hex: 0xFFD27A)).opacity(n > 0 ? 1 : 0.25)
+                                .frame(height: max(4, 70 * CGFloat(n) / CGFloat(most)))
+                            Text(t == 7 ? "7+" : "\(t)").font(.system(size: 11, weight: .semibold)).opacity(0.8)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(height: 100, alignment: .bottom)
+                .padding(.horizontal, 10)
+            }
+            if let top = s.averageTop {
+                Text(String(localized: "Top \(top) % of Sloth Cinema players on average"))
+                    .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+            }
+            if !badges.isEmpty {
+                Text(badges.map(\.emoji).joined(separator: " ")).font(.system(size: 26))
+                Text(badges.count == 1 ? String(localized: "1 badge") : String(localized: "\(badges.count) badges"))
+                    .font(.caption.weight(.semibold)).opacity(0.8)
+            }
+            Spacer()
+        }
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 0) {
+            Text(value).font(.system(size: 26, weight: .black, design: .rounded))
+            Text(label).font(.caption).opacity(0.85)
+        }
+    }
+}
+
+/// Faint green and yellow squares, like a shared result.
+private struct GuessTiles: View {
+    let size: CGSize
+    var body: some View {
+        Canvas { ctx, s in
+            let side: CGFloat = 22, gap: CGFloat = 8
+            var seed: UInt64 = 11
+            var y: CGFloat = 10
+            while y < s.height {
+                var x: CGFloat = 10
+                while x < s.width {
+                    seed = seed &* 6364136223846793005 &+ 1442695040888963407
+                    let pick = seed >> 61
+                    let color: Color = pick < 3 ? Color(hex: 0x6BCB77) : (pick < 5 ? Color(hex: 0xFFD27A) : .white)
+                    ctx.fill(Path(roundedRect: CGRect(x: x, y: y, width: side, height: side), cornerRadius: 5),
+                             with: .color(color.opacity(pick < 5 ? 0.055 : 0.025)))
+                    x += side + gap
+                }
+                y += side + gap
+            }
         }
     }
 }

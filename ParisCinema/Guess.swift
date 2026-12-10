@@ -22,6 +22,9 @@ struct GuessFilm: Decodable, Identifiable, Hashable {
     let b: Int?             // worldwide box office, US dollars
     let n: Int?             // admissions in France (films from the app's own listings)
     let w: [String]?        // big awards: "palme", "oscar", "cesar", "bear"
+    let l: [String]?        // original languages, as codes ("en", "fr")
+    let s: String?          // plot summary in English, title hidden (planned answers only)
+    let sf: String?         // the same in French
 
     /// A film from Sloth Cinema's own listings (its id is the app's film id), not from Wikidata.
     var fromListings: Bool { id.contains("_") }
@@ -30,6 +33,12 @@ struct GuessFilm: Decodable, Identifiable, Hashable {
     /// The title in the other language, when it differs.
     var otherTitle: String? { let o = D.isFrench ? e : t; return o.folded == title.folded ? nil : o }
     var search: String { (t + " " + e).folded }
+    /// The plot summary in the app's language, else the other one.
+    var synopsis: String? { D.isFrench ? (sf ?? s) : (s ?? sf) }
+
+    /// Its countries' English names, so a language gets the right flag (English → 🇺🇸 for an American film).
+    @MainActor var countryNames: [String] { k.compactMap { Guess.shared.catalog?.countries[$0]?.last } }
+    @MainActor func language(_ code: String) -> String { "\(Languages.flag(code, countries: countryNames)) \(Languages.name(code))" }
 }
 
 struct GuessCatalog: Decodable {
@@ -37,6 +46,8 @@ struct GuessCatalog: Decodable {
     let start: String
     let daily: [String]
     let films: [GuessFilm]
+    /// When the list was made ("2026-12-10T20:30"): an older download never replaces a newer list.
+    let built: String?
     /// Country id: [French name, English name].
     let countries: [String: [String]]
 }
@@ -80,6 +91,11 @@ struct GuessGame: Codable, Equatable {
     /// Your rank among Sloth Cinema players that day, as "top x %", once known.
     var top: Int?
     var players: Int?
+    /// Help asked before giving up: 1 a clue, 2 the synopsis too. The clue is kept as it was shown.
+    var help: Int?
+    var clue: String?
+    /// What the clue gave away, so "What you know" counts it: "g:drama", "d:Name", "c:Name", "k:Q30", "l:en", "y".
+    var clueKey: String?
 
     var tries: Int { guesses.count }
     var finished: Bool { won != nil }
@@ -96,6 +112,7 @@ struct GuessClue {
     let directors: Set<String>
     let cast: [String]
     let countries: Set<String>
+    let languages: Set<String>
     /// Worldwide box office and audience rating, when both films have one.
     let boxOffice: Number?
     let boxOfficeClose: Bool
@@ -118,6 +135,7 @@ struct GuessClue {
         directors = Set(g.d).intersection(a.d)
         cast = g.c.filter { a.c.contains($0) }
         countries = Set(g.k).intersection(a.k)
+        languages = Set(g.l ?? []).intersection(a.l ?? [])
         if let gb = g.b, let ab = a.b {
             // the same within 5 %, close within a factor of 1.5
             boxOffice = abs(Double(gb - ab)) <= 0.05 * Double(ab) ? .same : (ab > gb ? .up : .down)
@@ -147,7 +165,7 @@ struct GuessClue {
     }
 }
 
-/// What all your guesses so far tell you about the mystery film.
+/// What all your guesses so far tell you about the mystery film: everything a guess row shows, put together.
 struct GuessKnowledge {
     var yearMin = 1975, yearMax: Int
     var yearExact: Int?
@@ -155,25 +173,69 @@ struct GuessKnowledge {
     var minExact: Int?
     var genres: [String] = []
     var notGenres: [String] = []
-    var directors: [String] = []
-    var cast: [String] = []
-    var countries: [String] = []
+    var directors: [String] = [], notDirectors: [String] = []
+    var cast: [String] = [], notCast: [String] = []
+    var countries: [String] = [], notCountries: [String] = []
+    var languages: [String] = [], notLanguages: [String] = []
+    /// Box office and audience rating: above the first, below the second, or the exact value once a guess matched it.
+    var boxMin: Int?, boxMax: Int?, boxExact: Int?
+    var audMin: Double?, audMax: Double?, audExact: Double?
+    let answer: GuessFilm
 
-    init(guesses: [GuessFilm], answer a: GuessFilm, lastYear: Int) {
+    init(guesses: [GuessFilm], answer a: GuessFilm, lastYear: Int, clueKey: String? = nil) {
+        answer = a
         yearMax = lastYear
         var gIn = Set<String>(), gOut = Set<String>()
+        func sort(_ x: String, in answer: [String], _ yes: inout [String], _ no: inout [String]) {
+            if answer.contains(x) { if !yes.contains(x) { yes.append(x) } } else if !no.contains(x) { no.append(x) }
+        }
         for g in guesses {
+            let clue = GuessClue(g, answer: a)
             if g.y == a.y { yearExact = a.y } else if g.y < a.y { yearMin = max(yearMin, g.y + 1) } else { yearMax = min(yearMax, g.y - 1) }
             if let gm = g.m, let am = a.m {
                 if gm == am { minExact = am } else if gm < am { minMin = max(minMin ?? 0, gm + 1) } else { minMax = min(minMax ?? 999, gm - 1) }
             }
             for x in g.g { if a.g.contains(x) { gIn.insert(x) } else { gOut.insert(x) } }
-            for x in g.d where a.d.contains(x) && !directors.contains(x) { directors.append(x) }
-            for x in g.c where a.c.contains(x) && !cast.contains(x) { cast.append(x) }
-            for x in g.k where a.k.contains(x) && !countries.contains(x) { countries.append(x) }
+            // The same people, countries and languages a guess row shows
+            for x in g.d.prefix(2) { sort(x, in: a.d, &directors, &notDirectors) }
+            for x in g.c.prefix(3) { sort(x, in: a.c, &cast, &notCast) }
+            for x in clue.cast where !cast.contains(x) { cast.append(x) }
+            for x in g.k.prefix(2) { sort(x, in: a.k, &countries, &notCountries) }
+            for x in (g.l ?? []).prefix(2) { sort(x, in: a.l ?? [], &languages, &notLanguages) }
+            if let b = g.b, let ab = a.b {
+                switch clue.boxOffice {
+                case .same: boxExact = ab
+                case .up: boxMin = max(boxMin ?? 0, b)
+                case .down: boxMax = min(boxMax ?? .max, b)
+                case nil: break
+                }
+            }
+            if let r = g.a, let ar = a.a {
+                switch clue.audience {
+                case .same: audExact = ar
+                case .up: audMin = max(audMin ?? 0, r)
+                case .down: audMax = min(audMax ?? 5, r)
+                case nil: break
+                }
+            }
+        }
+        // The clue you asked for counts as found
+        if let key = clueKey {
+            let v = String(key.dropFirst(2))
+            switch key.prefix(2) {
+            case "g:": gIn.insert(v)
+            case "d:": if !directors.contains(v) { directors.append(v) }
+            case "c:": if !cast.contains(v) { cast.append(v) }
+            case "k:": if !countries.contains(v) { countries.append(v) }
+            case "l:": if !languages.contains(v) { languages.append(v) }
+            default:
+                // The decade
+                yearMin = max(yearMin, a.y / 10 * 10)
+                yearMax = min(yearMax, a.y / 10 * 10 + 9)
+            }
         }
         genres = a.g.filter { gIn.contains($0) }
-        notGenres = gOut.sorted()
+        notGenres = gOut.subtracting(gIn).sorted()
     }
 
     var isEmpty: Bool {
@@ -212,8 +274,9 @@ final class Guess {
             games = g
         }
         // The latest downloaded list, else the one shipped with the app
-        for url in [Self.cacheURL, Bundle.main.url(forResource: "guess-films", withExtension: "json")].compactMap({ $0 }) {
-            if let data = try? Data(contentsOf: url), use(data) { break }
+        // The newer of the downloaded list and the one shipped with the app
+        for url in [Bundle.main.url(forResource: "guess-films", withExtension: "json"), Self.cacheURL].compactMap({ $0 }) {
+            if let data = try? Data(contentsOf: url) { use(data) }
         }
     }
 
@@ -226,7 +289,8 @@ final class Guess {
 
     @discardableResult
     private func use(_ data: Data) -> Bool {
-        guard let c = try? JSONDecoder().decode(GuessCatalog.self, from: data), !c.daily.isEmpty else { return false }
+        guard let c = try? JSONDecoder().decode(GuessCatalog.self, from: data), !c.daily.isEmpty,
+              (c.built ?? "") >= (catalog?.built ?? "") else { return false }
         catalog = c
         byId = Dictionary(c.films.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         return true
@@ -305,6 +369,46 @@ final class Guess {
         save(day, g)
         if found { finished(day) }
         return found
+    }
+
+    // MARK: Help before giving up
+
+    /// A clue you haven't found yet, picked at random: a director, an actor, a genre, a country, a language or the decade.
+    func randomClue(_ day: String) -> (key: String, text: String)? {
+        guard let a = answer(day) else { return nil }
+        let k = knowledge(day, answer: a)
+        var options: [(String, String)] = []
+        options += a.d.filter { !k.directors.contains($0) }.map { ("d:" + $0, String(localized: "🎬 Directed by \($0)")) }
+        options += a.c.prefix(4).filter { !k.cast.contains($0) }.map { ("c:" + $0, String(localized: "⭐️ \($0) is in it")) }
+        options += a.g.filter { !k.genres.contains($0) }.map { ("g:" + $0, String(localized: "🎭 One of its genres: \(GuessGenre.label($0))")) }
+        options += a.k.filter { !k.countries.contains($0) }.map { ("k:" + $0, String(localized: "🌍 Made in \(country($0))")) }
+        options += (a.l ?? []).prefix(2).filter { !k.languages.contains($0) }.map { ("l:" + $0, String(localized: "🗣️ Spoken in \(a.language($0))")) }
+        if k.yearExact == nil { options.append(("y", String(localized: "📅 Released in the \(String(a.y / 10 * 10))s"))) }
+        return options.randomElement().map { (key: $0.0, text: $0.1) }
+    }
+
+    /// Everything your guesses (and the clue you asked for) tell you so far.
+    func knowledge(_ day: String, answer a: GuessFilm) -> GuessKnowledge {
+        let g = game(day)
+        return GuessKnowledge(guesses: g.guesses.compactMap { byId[$0] }, answer: a,
+                              lastYear: Int(day.prefix(4)) ?? 2026, clueKey: g.clueKey)
+    }
+
+    /// Whether there's still help before giving up.
+    func nextHelp(_ day: String) -> Int? {
+        let g = game(day)
+        let used = g.help ?? 0
+        if used < 1, randomClue(day) != nil { return 1 }
+        if used < 2, answer(day)?.synopsis != nil { return 2 }
+        return nil
+    }
+
+    func takeHelp(_ day: String) {
+        var g = game(day)
+        guard !g.finished, let step = nextHelp(day) else { return }
+        if step == 1, let c = randomClue(day) { g.clue = c.text; g.clueKey = c.key }
+        g.help = step
+        save(day, g)
     }
 
     func giveUp(_ day: String) {
@@ -462,9 +566,10 @@ final class Guess {
         let lines = g.guesses.compactMap { byId[$0] }.map { GuessClue($0, answer: a).emoji }
         var shown = lines.suffix(8).joined(separator: "\n")
         if lines.count > 8 { shown = "…\n" + shown }
-        let head = g.won == true
-            ? String(localized: "🦥 Sloth Cinema · Film #\(number(day)): found in \(g.tries) tries")
-            : String(localized: "🦥 Sloth Cinema · Film #\(number(day)): not found this time")
+        var head = g.won == true
+            ? String(localized: "🦥 Sloth Cinema · Film of \(D.fmt(day, "d MMMM")): found in \(g.tries) tries")
+            : String(localized: "🦥 Sloth Cinema · Film of \(D.fmt(day, "d MMMM")): not found this time")
+        if let h = g.help, h > 0 { head += " " + String(repeating: "💡", count: h) }
         return head + "\n" + shown
     }
 }

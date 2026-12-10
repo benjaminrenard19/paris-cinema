@@ -49,9 +49,11 @@ struct GuessView: View {
                             searchBox(g)
                         }
                         let tried = g.guesses.compactMap { guess.byId[$0] }
+                        if !g.finished, (g.help ?? 0) > 0 {
+                            GuessHelpCard(clue: g.clue, synopsis: (g.help ?? 0) >= 2 ? answer.synopsis : nil)
+                        }
                         if !g.finished, !tried.isEmpty {
-                            GuessKnowledgeCard(knowledge: GuessKnowledge(guesses: tried, answer: answer,
-                                                                         lastYear: Int(day.prefix(4)) ?? 2026))
+                            GuessKnowledgeCard(knowledge: guess.knowledge(day, answer: answer))
                         }
                         if !tried.isEmpty {
                             Text(g.finished ? "Your guesses" : "Your guesses, latest first")
@@ -61,12 +63,26 @@ struct GuessView: View {
                             }
                         }
                         if !g.finished && !g.guesses.isEmpty {
-                            Button(role: .destructive) { confirmGiveUp = true } label: {
-                                Label("Give up and see the film", systemImage: "flag")
-                                    .frame(maxWidth: .infinity)
+                            // Help first (a random clue, then the synopsis), giving up last
+                            switch guess.nextHelp(day) {
+                            case 1?:
+                                Button { withAnimation { guess.takeHelp(day) } } label: {
+                                    Label("Stuck? Get a clue", systemImage: "lightbulb").frame(maxWidth: .infinity)
+                                }
+                                .buttonStyle(.bordered).tint(.yellow).padding(.top, 8)
+                            case 2?:
+                                Button { withAnimation { guess.takeHelp(day) } } label: {
+                                    Label("Still stuck? Read the synopsis", systemImage: "text.quote").frame(maxWidth: .infinity)
+                                }
+                                .buttonStyle(.bordered).tint(.yellow).padding(.top, 8)
+                            default:
+                                Button(role: .destructive) { confirmGiveUp = true } label: {
+                                    Label("Give up and see the film", systemImage: "flag")
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .buttonStyle(.bordered)
+                                .padding(.top, 8)
                             }
-                            .buttonStyle(.bordered)
-                            .padding(.top, 8)
                         }
                     } else {
                         ContentUnavailableView("No film today", systemImage: "film",
@@ -77,7 +93,7 @@ struct GuessView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(String(localized: "Film #\(guess.number(day))"))
+            .navigationTitle(day == D.today ? String(localized: "Film of the day") : D.fmtCap(day, "d MMMM"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -159,6 +175,10 @@ struct GuessView: View {
                                     Text(f.title).font(.subheadline.weight(.semibold)).lineLimit(1)
                                     Text([String(f.y), f.otherTitle].compactMap { $0 }.joined(separator: " · "))
                                         .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    if !f.c.isEmpty {
+                                        Text("⭐️ " + f.c.prefix(2).joined(separator: ", "))
+                                            .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                    }
                                 }
                                 Spacer()
                             }
@@ -322,9 +342,15 @@ struct GuessRow: View {
                         ForEach(film.d.prefix(2), id: \.self) { d in
                             GuessChip(text: "🎬 " + d, tone: clue.directors.contains(d) ? .match : .none)
                         }
-                        ForEach(clue.cast, id: \.self) { a in GuessChip(text: "⭐️ " + a, tone: .match) }
+                        // Its best-known actors, plus any further down the cast that are also in the mystery film
+                        ForEach(film.c.prefix(3) + clue.cast.filter { !film.c.prefix(3).contains($0) }, id: \.self) { a in
+                            GuessChip(text: "⭐️ " + a, tone: clue.cast.contains(a) ? .match : .none)
+                        }
                         ForEach(film.k.prefix(2), id: \.self) { k in
                             GuessChip(text: Guess.shared.country(k), tone: clue.countries.contains(k) ? .match : .none)
+                        }
+                        ForEach((film.l ?? []).prefix(2), id: \.self) { l in
+                            GuessChip(text: film.language(l), tone: clue.languages.contains(l) ? .match : .none)
                         }
                         if let box = film.b, clue.boxOffice != nil {
                             GuessChip(text: "💰 " + GuessText.money(box), icon: GuessText.arrow(clue.boxOffice),
@@ -374,6 +400,30 @@ struct GuessRow: View {
     }
 }
 
+/// The help you asked for: a clue, then the synopsis.
+struct GuessHelpCard: View {
+    let clue: String?
+    let synopsis: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Help", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(.yellow)
+            if let clue { Text(clue).font(.subheadline.weight(.semibold)) }
+            if let synopsis {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Synopsis").font(.caption).foregroundStyle(.secondary)
+                    Text(synopsis).font(.subheadline).italic()
+                    Text("Source: Wikipedia").font(.caption2).foregroundStyle(.tertiary)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color.yellow.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.yellow.opacity(0.3)))
+    }
+}
+
 /// "What you know": every clue so far, put together.
 struct GuessKnowledgeCard: View {
     let knowledge: GuessKnowledge
@@ -387,27 +437,60 @@ struct GuessKnowledgeCard: View {
             if let lengthText {
                 line("Length", value: lengthText, sure: k.minExact != nil)
             }
-            if !k.genres.isEmpty || !k.notGenres.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Genres").font(.caption).foregroundStyle(.secondary)
-                    WrapLayout {
-                        ForEach(k.genres, id: \.self) { GuessChip(text: GuessGenre.label($0), tone: .match) }
-                        ForEach(k.notGenres, id: \.self) { g in
-                            GuessChip(text: GuessGenre.label(g)).strikethrough().opacity(0.7)
-                        }
-                    }
-                }
-            }
-            if !k.directors.isEmpty { line("Director", value: k.directors.joined(separator: ", "), sure: true) }
-            if !k.cast.isEmpty { line("With", value: k.cast.joined(separator: ", "), sure: true) }
-            if !k.countries.isEmpty {
-                line("Country", value: k.countries.map { Guess.shared.country($0) }.joined(separator: ", "), sure: true)
-            }
+            if let box = boxText { line("Box office", value: box, sure: k.boxExact != nil) }
+            if let aud = audienceText { line("Audience", value: aud, sure: k.audExact != nil) }
+            let a = k.answer
+            chips("Genres", k.genres.map(GuessGenre.label), of: a.g.count)
+            chips("Director", k.directors.map { "🎬 " + $0 }, of: a.d.count)
+            chips("Cast", k.cast.map { "⭐️ " + $0 }, of: a.c.count)
+            chips("Country", k.countries.map(Guess.shared.country), of: a.k.count)
+            chips("Languages", k.languages.map(answerLanguage), of: min((a.l ?? []).count, 4))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .background(Color.theme.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.theme.opacity(0.25)))
+    }
+
+    /// What you found, in green, then how many are still to find: "🇺🇸 English  +2 to find".
+    @ViewBuilder private func chips(_ label: LocalizedStringKey, _ found: [String], of total: Int) -> some View {
+        if total > 0 {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(label).font(.caption).foregroundStyle(.secondary)
+                WrapLayout {
+                    ForEach(found, id: \.self) { GuessChip(text: $0, tone: .match) }
+                    if total > found.count {
+                        GuessChip(text: found.isEmpty ? String(localized: "\(total) to find") : String(localized: "+\(total - found.count) to find"),
+                                  icon: "questionmark")
+                    }
+                }
+            }
+        }
+    }
+
+    /// A found language gets the mystery film's flag (English in an American film is 🇺🇸).
+    private func answerLanguage(_ code: String) -> String { knowledge.answer.language(code) }
+
+    private var boxText: String? {
+        let k = knowledge
+        if let b = k.boxExact { return "≈ " + GuessText.money(b) }
+        switch (k.boxMin, k.boxMax) {
+        case let (lo?, hi?): return "\(GuessText.money(lo)) – \(GuessText.money(hi))"
+        case let (lo?, nil): return String(localized: "more than \(GuessText.money(lo))")
+        case let (nil, hi?): return String(localized: "less than \(GuessText.money(hi))")
+        default: return nil
+        }
+    }
+
+    private var audienceText: String? {
+        let k = knowledge
+        if let a = k.audExact { return GuessText.stars(a) }
+        switch (k.audMin, k.audMax) {
+        case let (lo?, hi?): return "\(GuessText.stars(lo)) – \(GuessText.stars(hi))"
+        case let (lo?, nil): return String(localized: "more than \(GuessText.stars(lo))")
+        case let (nil, hi?): return String(localized: "less than \(GuessText.stars(hi))")
+        default: return nil
+        }
     }
 
     private var lengthText: String? {
@@ -449,7 +532,7 @@ struct GuessResultCard: View {
             Text(([String(answer.y)] + answer.d.prefix(1) + [answer.m.map(GuessText.minutes)].compactMap { $0 }).joined(separator: " · "))
                 .font(.subheadline).foregroundStyle(.secondary)
             if !answer.c.isEmpty {
-                Text(answer.c.prefix(3).joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
+                Text("⭐️ " + answer.c.prefix(6).joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
             GuessFacts(film: answer)
@@ -491,9 +574,12 @@ struct GuessFacts: View {
     var body: some View {
         let awards = (film.w ?? []).compactMap(GuessText.award)
         let sloth = film.fromListings && CommunityCache.visible ? Community.shared.ratings[film.id] : nil
-        if !awards.isEmpty || film.r != nil || film.a != nil || film.b != nil || film.n != nil || sloth != nil {
+        if !awards.isEmpty || film.r != nil || film.a != nil || film.b != nil || film.n != nil || sloth != nil || !(film.l ?? []).isEmpty {
             VStack(spacing: 6) {
                 ForEach(awards, id: \.self) { Text($0).font(.subheadline.weight(.semibold)) }
+                if let l = film.l, !l.isEmpty {
+                    Text(l.prefix(4).map(film.language).joined(separator: " · ")).font(.subheadline)
+                }
                 HStack(spacing: 8) {
                     if let r = film.r { fact(GuessText.stars(r), "Press") }
                     if let a = film.a { fact(GuessText.stars(a), "Audience") }
@@ -538,9 +624,8 @@ struct GuessArchiveView: View {
                 Button { open(d) } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(String(localized: "Film #\(guess.number(d))")).font(.subheadline.weight(.semibold))
-                            Text(d == D.today ? String(localized: "Today") : D.fmtCap(d, "EEEE d MMMM"))
-                                .font(.caption).foregroundStyle(.secondary)
+                            Text(D.fmtCap(d, "EEEE d MMMM")).font(.subheadline.weight(.semibold))
+                            if d == D.today { Text("Today").font(.caption).foregroundStyle(.secondary) }
                         }
                         Spacer()
                         status(g)
