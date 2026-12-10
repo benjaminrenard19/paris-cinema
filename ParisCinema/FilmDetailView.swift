@@ -155,7 +155,7 @@ struct FilmDetailView: View {
 
     private func header(_ f: Film) -> some View {
         HStack(alignment: .top, spacing: 16) {
-            PosterTile(title: f.title, cat: f.category, width: 110, url: f.poster ?? alt?.poster)
+            PosterTile(title: f.title, cat: f.category, width: 110, url: f.poster ?? alt?.poster, year: f.year, orig: f.orig)
                 .onTapGesture { viewer = f }
                 .accessibilityAddTraits(.isButton)
                 .accessibilityLabel("Show the poster full screen")

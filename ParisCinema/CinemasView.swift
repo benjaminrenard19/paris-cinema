@@ -324,7 +324,7 @@ struct CinemaSheet: View {
         return VStack(alignment: .leading, spacing: 8) {
             NavigationLink(value: f.id) {
                 HStack(spacing: 12) {
-                    PosterTile(title: f.title, cat: f.category, width: 58, url: f.poster)
+                    PosterTile(title: f.title, cat: f.category, width: 58, url: f.poster, year: f.year, orig: f.orig)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(f.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
                         Text([f.durationText, f.press.map { String(localized: "Critics \(String(format: "%.1f", $0))") },

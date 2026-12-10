@@ -879,3 +879,14 @@
 "You gave it %@★" = "Vous lui avez donné %@★";
 "You saw it too" = "Vous l’avez vu aussi";
 "Not seen yet: one for your list?" = "Pas encore vu : à ajouter à votre liste ?";
+
+/* First launch: films you've already seen */
+"Films you've seen" = "Films déjà vus";
+"This month" = "Ce mois-ci";
+"Tap the films you've already seen in the cinema to add them to your watched films. You can rate them later." = "Touchez les films que vous avez déjà vus au cinéma pour les ajouter à vos films vus. Vous pourrez les noter plus tard.";
+"No films out yet for this period." = "Aucun film sorti pour l’instant sur cette période.";
+"No film matches." = "Aucun film ne correspond.";
+"%lld of %lld seen" = "%lld sur %lld vus";
+"Search a film" = "Chercher un film";
+"Seen. Tap to undo." = "Vu. Touchez pour annuler.";
+"Tap to mark as seen." = "Touchez pour marquer comme vu.";

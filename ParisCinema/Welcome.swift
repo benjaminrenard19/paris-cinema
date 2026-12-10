@@ -10,7 +10,7 @@ struct WelcomeView: View {
     @AppStorage("weekSort") private var sortRaw = WeekSort.standard.rawValue
     @AppStorage("filmsShow") private var showRaw = FilmsShow.recent.rawValue
     @State private var step = 0
-    private let lastStep = 4
+    private let lastStep = 5
     @State private var name = ""
     @FocusState private var typing: Bool
 
@@ -29,6 +29,7 @@ struct WelcomeView: View {
                 }
                 case 2: FavouriteCinemasList(intro: String(localized: "Star the cinemas you go to. They come first everywhere, with their session times."))
                 case 3: List { VersionQuestions() }
+                case 4: SeenSoFarPicker()
                 default: sortStep
                 }
                 Button {
@@ -66,6 +67,7 @@ struct WelcomeView: View {
         case 1: return String(localized: "About you")
         case 2: return String(localized: "Your cinemas")
         case 3: return String(localized: "VO or VF?")
+        case 4: return String(localized: "Films you've seen")
         default: return String(localized: "Your Films page")
         }
     }
@@ -136,7 +138,129 @@ struct WelcomeView: View {
 
     private func finish() {
         if step == 0 { userName = name.trimmingCharacters(in: .whitespaces) }
+        // Films ticked here are catching up, not new: no celebration on the way in.
+        store.milestone = nil
         onDone()
+    }
+}
+
+// MARK: - First launch: tick the films you've already seen
+
+/// The films out this week, this month or this year: tap one to mark it as watched (🍿),
+/// tap again to undo. Ticked films count as seen on their release day, without a rating.
+struct SeenSoFarPicker: View {
+    @Environment(Store.self) private var store
+    @State private var period: Period = .month
+    @State private var query = ""
+    /// Ticks live here while you pick, so each tap shows at once; they're saved when you leave the step.
+    @State private var picked: Set<String> = []
+    @State private var before: Set<String> = []
+
+    enum Period: Int, CaseIterable, Identifiable {
+        case week, month, year
+        var id: Int { rawValue }
+        var label: String {
+            switch self {
+            case .week: return String(localized: "This week")
+            case .month: return String(localized: "This month")
+            case .year: return String(localized: "This year")
+            }
+        }
+    }
+
+    private var films: [Film] {
+        let today = D.today
+        let from: String
+        switch period {
+        case .week: from = D.weekOf(today)
+        case .month: from = String(today.prefix(7)) + "-01"
+        case .year: from = String(today.prefix(4)) + "-01-01"
+        }
+        let q = query.folded
+        return store.films
+            .filter { $0.category != .E && $0.isFirstRelease && $0.date >= from && $0.date <= today }
+            .filter { q.isEmpty || $0.title.folded.contains(q) || ($0.orig?.folded.contains(q) ?? false) }
+            .sorted { $0.date != $1.date ? $0.date > $1.date : $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    var body: some View {
+        let list = films
+        let ticked = list.filter { picked.contains($0.id) }.count
+        List {
+            Section {
+                Picker("Period", selection: $period) {
+                    ForEach(Period.allCases) { p in Text(p.label).tag(p) }
+                }
+                .pickerStyle(.segmented)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            } footer: {
+                Text("Tap the films you've already seen in the cinema to add them to your watched films. You can rate them later.")
+            }
+            Section {
+                if list.isEmpty {
+                    Text(query.isEmpty ? String(localized: "No films out yet for this period.") : String(localized: "No film matches."))
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(list) { f in row(f) }
+                }
+            } header: {
+                Text(ticked == 0 ? String(localized: "\(list.count) films") : String(localized: "\(ticked) of \(list.count) seen"))
+            }
+        }
+        .searchable(text: $query, prompt: "Search a film")
+        .animation(.default, value: period)
+        .onAppear {
+            before = Set(store.seen.keys)
+            picked = before
+        }
+        .onDisappear(perform: save)
+    }
+
+    /// Writes the ticks: new ones count as seen on their release day, unticked ones are removed.
+    private func save() {
+        for id in picked.subtracting(before) {
+            if let f = store.index[id] { store.setSeen(f, rating: 0, on: min(f.date, D.today)) }
+        }
+        for id in before.subtracting(picked) { store.removeSeen(id) }
+        before = picked
+        // Catching up, not new films: no celebration for these.
+        store.milestone = nil
+    }
+
+    private func row(_ f: Film) -> some View {
+        let isSeen = picked.contains(f.id)
+        return Button { toggle(f) } label: {
+            HStack(spacing: 12) {
+                PosterTile(title: f.title, cat: f.category, width: 44, url: f.poster, year: f.year, orig: f.orig)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(f.title).font(.body.weight(.semibold)).foregroundStyle(.primary).lineLimit(2)
+                    Text([D.fmtCap(f.date, "EEE d MMM"), f.dir].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                        .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Spacer(minLength: 8)
+                Group {
+                    if isSeen {
+                        Text("🍿").font(.system(size: 28))
+                    } else {
+                        Image(systemName: "popcorn").font(.system(size: 22)).foregroundStyle(.secondary)
+                    }
+                }
+                .frame(width: 36, height: 36)
+                .contentTransition(.opacity)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSeen ? .isSelected : [])
+        .accessibilityHint(isSeen ? String(localized: "Seen. Tap to undo.") : String(localized: "Tap to mark as seen."))
+    }
+
+    private func toggle(_ f: Film) {
+        UISelectionFeedbackGenerator().selectionChanged()
+        withAnimation(.snappy(duration: 0.2)) {
+            if picked.contains(f.id) { picked.remove(f.id) } else { picked.insert(f.id) }
+        }
     }
 }
 

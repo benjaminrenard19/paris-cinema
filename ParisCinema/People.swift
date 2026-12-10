@@ -64,7 +64,7 @@ struct PersonView: View {
                 ForEach(list) { f in
                     NavigationLink(value: f.id) {
                         HStack(spacing: 12) {
-                            PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster)
+                            PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(f.title).font(.headline).lineLimit(2)
                                 Text([f.year, f.genres.first.map { Film.genreLabel($0) }].compactMap { $0 }.joined(separator: " · "))

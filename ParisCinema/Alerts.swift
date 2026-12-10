@@ -247,7 +247,11 @@ struct FilmSlides: View {
     @State private var donePage = -1
     @State private var held = false          // finger held on the poster: paused until released
     @State private var pressing = false
+    @State private var moved = false         // the finger moved: a swipe or a scroll, not a tap
+    @State private var touchID: UUID?
+    @State private var heldWasPlaying = false
     static let seconds: TimeInterval = 2
+    static let holdDelay: TimeInterval = 0.3
 
     private var spent: TimeInterval { donePage == page ? doneBefore : 0 }
 
@@ -321,18 +325,40 @@ struct FilmSlides: View {
         withAnimation(.easeInOut(duration: 0.3)) { page -= 1 }
     }
 
-    /// Holding the poster stops the show on this film; letting go starts it again.
-    private func pressChanged(_ down: Bool) {
-        pressing = down
-        if down {
+    /// A finger on the screen: after a short wait without moving, the show stops on this film.
+    private func touchChanged(_ v: DragGesture.Value) {
+        if !pressing {
+            pressing = true
+            moved = false
+            let touch = UUID()
+            touchID = touch
             Task {
-                try? await Task.sleep(nanoseconds: 300_000_000)
-                if pressing && playing { held = true; pause() }
+                try? await Task.sleep(nanoseconds: UInt64(Self.holdDelay * 1_000_000_000))
+                guard pressing, touchID == touch, !moved else { return }
+                if playing { pause(); heldWasPlaying = true } else { heldWasPlaying = false }
+                held = true
             }
-        } else if held {
-            held = false
-            playing = true
         }
+        if hypot(v.translation.width, v.translation.height) > 10 { moved = true }
+    }
+
+    /// Letting go: after a hold the show starts again; a quick tap goes to the next film on the
+    /// right half of the screen, the one before on the left; a sideways swipe does the same, a scroll nothing.
+    private func touchEnded(_ v: DragGesture.Value, width: CGFloat) {
+        pressing = false
+        touchID = nil
+        if held {
+            held = false
+            if heldWasPlaying { playing = true }
+            return
+        }
+        let t = v.translation
+        if moved || hypot(t.width, t.height) > 10 {
+            // A clear sideways swipe still changes film, as on the rest of the slide.
+            if abs(t.width) > 50 && abs(t.width) > abs(t.height) { if t.width < 0 { next() } else { previous() } }
+            return
+        }
+        if v.startLocation.x >= width / 2 { next() } else { previous() }
     }
 
     private func slide(_ f: Film) -> some View {
@@ -341,7 +367,7 @@ struct FilmSlides: View {
         return ScrollView {
             VStack(spacing: 14) {
                 VStack(spacing: 14) {
-                PosterTile(title: f.title, cat: f.category, width: 230, url: f.poster)
+                PosterTile(title: f.title, cat: f.category, width: 230, url: f.poster, year: f.year, orig: f.orig)
                     .shadow(color: f.category.color.opacity(0.5), radius: 24, y: 8)
                     .overlay {
                         if !playing {
@@ -385,12 +411,16 @@ struct FilmSlides: View {
                 .frame(maxWidth: .infinity)
                 // Across the whole screen: right half for the next film, left half for the one before,
                 // and holding stays on this one.
+                // One touch handler for all three, so a hold is never mistaken for a tap.
                 .overlay {
-                    HStack(spacing: 0) {
-                        Color.clear.contentShape(Rectangle()).onTapGesture { previous() }
-                        Color.clear.contentShape(Rectangle()).onTapGesture { next() }
+                    GeometryReader { g in
+                        Color.clear.contentShape(Rectangle())
+                            .simultaneousGesture(
+                                DragGesture(minimumDistance: 0, coordinateSpace: .local)
+                                    .onChanged { v in touchChanged(v) }
+                                    .onEnded { v in touchEnded(v, width: g.size.width) }
+                            )
                     }
-                    .onLongPressGesture(minimumDuration: 0.3, maximumDistance: 30, perform: {}, onPressingChanged: pressChanged)
                     .accessibilityHidden(true)
                 }
                 HStack(spacing: 12) {

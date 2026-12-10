@@ -200,7 +200,7 @@ struct InboxView: View {
     private func row(_ item: InboxItem, emoji: String) -> some View {
         HStack(spacing: 12) {
             if let id = item.filmId, let f = store.index[id] {
-                PosterTile(title: f.title, cat: f.category, width: 36, url: f.poster)
+                PosterTile(title: f.title, cat: f.category, width: 36, url: f.poster, year: f.year, orig: f.orig)
             } else {
                 Text(emoji).font(.title2).frame(width: 36)
             }

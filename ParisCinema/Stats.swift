@@ -390,7 +390,7 @@ struct StoryCard: View {
                         if let u = b.film.poster, let img = posters[u] {
                             Image(uiImage: img).resizable().scaledToFill()
                         } else {
-                            PosterTile(title: b.film.title, cat: b.film.category, width: 150)
+                            PosterTile(title: b.film.title, cat: b.film.category, width: 150, url: b.film.poster, year: b.film.year, orig: b.film.orig)
                         }
                     }
                     .frame(width: 150, height: 218)
@@ -479,7 +479,7 @@ struct StoryCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: width * 0.08, style: .continuous))
                 .shadow(radius: 8)
         } else {
-            PosterTile(title: w.title, cat: w.category, width: width)
+            PosterTile(title: w.title, cat: w.category, width: width, url: w.poster, year: w.release.map { String($0.prefix(4)) }, orig: w.film?.orig ?? w.entry.orig)
         }
     }
 }

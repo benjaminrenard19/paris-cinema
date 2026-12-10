@@ -18,7 +18,7 @@ struct PosterViewer: View {
 
             TabView(selection: $page) {
                 if posters.isEmpty {
-                    PosterTile(title: film.title, cat: film.category, width: 280)
+                    PosterTile(title: film.title, cat: film.category, width: 280, url: film.poster, year: film.year, orig: film.orig)
                         .onTapGesture { next() }
                         .tag(0)
                 } else {
@@ -27,7 +27,7 @@ struct PosterViewer: View {
                             if let img = phase.image {
                                 img.resizable().scaledToFit()
                             } else if phase.error != nil {
-                                PosterTile(title: film.title, cat: film.category, width: 280)
+                                PosterTile(title: film.title, cat: film.category, width: 280, url: film.poster, year: film.year, orig: film.orig)
                             } else {
                                 ProgressView().tint(.white)
                             }

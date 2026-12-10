@@ -130,26 +130,52 @@ struct ContentView: View {
 
 /// A designed poster tile (real posters can't be bundled, so each film gets its own tile).
 /// The film's official poster when there is one, otherwise a designed tile.
+/// A film's poster. The real poster is always tried: the link we have, or else one found on
+/// iTunes by title. Posters are kept in memory and on disk, so they show at once when scrolling
+/// back. The coloured title card appears only when no poster exists anywhere.
 struct PosterTile: View {
     let title: String
     let cat: Cat
     var width: CGFloat = 54
     var url: String? = nil
+    var year: String? = nil
+    var orig: String? = nil
+
+    @State private var image: UIImage?
+    @State private var noPoster = false
 
     var body: some View {
         ZStack {
-            tile
-            if let s = url, let u = URL(string: s) {
-                AsyncImage(url: u, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
-                    if let img = phase.image {
-                        img.resizable().scaledToFill()
-                    }
-                }
+            if let image {
+                Image(uiImage: image).resizable().scaledToFill()
+                    .transition(.opacity)
+            } else if noPoster {
+                tile
+            } else {
+                // Loading: a quiet card, not the title card.
+                LinearGradient(colors: [cat.color.opacity(0.35), cat.color.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing)
             }
         }
         .frame(width: width, height: width * 1.45)
         .clipShape(RoundedRectangle(cornerRadius: width * 0.12, style: .continuous))
         .accessibilityHidden(true)
+        .task(id: "\(url ?? "")|\(title)") { await load() }
+    }
+
+    private func load() async {
+        if let hit = PosterCache.shared.memory(url) {
+            image = hit; noPoster = false; return
+        }
+        image = nil; noPoster = false
+        var got = await PosterCache.shared.image(url)
+        if got == nil, let found = await Artwork.shared.poster(title: title, orig: orig, year: year) {
+            got = await PosterCache.shared.image(found)
+        }
+        guard !Task.isCancelled else { return }
+        withAnimation(.easeOut(duration: 0.2)) {
+            image = got
+            noPoster = got == nil
+        }
     }
 
     private var tile: some View {
@@ -222,7 +248,7 @@ struct FilmRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            PosterTile(title: film.title, cat: film.category, url: film.poster)
+            PosterTile(title: film.title, cat: film.category, url: film.poster, year: film.year, orig: film.orig)
             VStack(alignment: .leading, spacing: 4) {
                 Text(film.title).font(.headline).lineLimit(2)
                 if let line = subtitle { Text(line).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }

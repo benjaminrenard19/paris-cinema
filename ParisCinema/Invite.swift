@@ -128,7 +128,7 @@ struct InviteCard: View {
                         if let poster {
                             Image(uiImage: poster).resizable().scaledToFill()
                         } else {
-                            PosterTile(title: film.title, cat: film.category, width: 120)
+                            PosterTile(title: film.title, cat: film.category, width: 120, url: film.poster, year: film.year, orig: film.orig)
                         }
                     }
                     .frame(width: 120, height: 174)

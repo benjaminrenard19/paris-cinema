@@ -275,7 +275,7 @@ struct PlanMyWeekView: View {
             }
             ForEach(picks) { p in
                 HStack(spacing: 12) {
-                    PosterTile(title: p.film.title, cat: p.film.category, width: 38, url: p.film.poster)
+                    PosterTile(title: p.film.title, cat: p.film.category, width: 38, url: p.film.poster, year: p.film.year, orig: p.film.orig)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(p.film.title).font(.headline).lineLimit(2)
                         HStack(spacing: 6) {
@@ -388,7 +388,7 @@ struct WeekInviteSheet: View {
                                     Image(systemName: chosen.contains(item.0.id) ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(chosen.contains(item.0.id) ? Color.theme : .secondary)
                                         .font(.title3)
-                                    PosterTile(title: item.0.title, cat: item.0.category, width: 34, url: item.0.poster)
+                                    PosterTile(title: item.0.title, cat: item.0.category, width: 34, url: item.0.poster, year: item.0.year, orig: item.0.orig)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.0.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
                                         Text("\(D.fmtCap(item.1.d, "EEE d")) · \(item.1.t) · \(item.1.cn)")
@@ -508,7 +508,7 @@ struct WeekInviteCard: View {
                             if let ui = posters[item.0.id] {
                                 Image(uiImage: ui).resizable().scaledToFill()
                             } else {
-                                PosterTile(title: item.0.title, cat: item.0.category, width: 44)
+                                PosterTile(title: item.0.title, cat: item.0.category, width: 44, url: item.0.poster, year: item.0.year, orig: item.0.orig)
                             }
                         }
                         .frame(width: 44, height: 64)

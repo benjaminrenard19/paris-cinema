@@ -55,7 +55,7 @@ struct WeekPlanView: View {
                                 store.checkIn = CheckIn(id: item.0.id, action: "")
                             } label: {
                                 HStack(spacing: 12) {
-                                    PosterTile(title: item.0.title, cat: item.0.category, width: 36, url: item.0.poster)
+                                    PosterTile(title: item.0.title, cat: item.0.category, width: 36, url: item.0.poster, year: item.0.year, orig: item.0.orig)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.0.title).font(.headline).foregroundStyle(.primary)
                                         Text("Planned \(D.fmt(item.1.d, "EEE d MMM")) · \(item.1.t) · \(item.1.cn)")
@@ -217,7 +217,7 @@ struct WeekPlanView: View {
     private func planRow(_ f: Film, _ p: Plan) -> some View {
         HStack(spacing: 12) {
             Text(p.t).font(.headline.monospacedDigit()).frame(width: 52, alignment: .leading)
-            PosterTile(title: f.title, cat: f.category, width: 34, url: f.poster)
+            PosterTile(title: f.title, cat: f.category, width: 34, url: f.poster, year: f.year, orig: f.orig)
             VStack(alignment: .leading, spacing: 2) {
                 Text(f.title).font(.headline).lineLimit(2)
                 HStack(spacing: 4) {
@@ -269,7 +269,7 @@ struct AddPlanView: View {
                     } label: {
                         if let f = film {
                             HStack(spacing: 12) {
-                                PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster)
+                                PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(f.title).font(.headline)
                                     Text([String(localized: "In cinemas from \(D.fmt(f.date, "d MMM"))"), f.durationText].compactMap { $0 }.joined(separator: " · "))
@@ -498,7 +498,7 @@ struct PlanPicker: View {
             } else {
                 noSession
             }
-            if let id = filmId, times.contains(where: { $0.time == time }) {
+            if let id = filmIdOptional, times.contains(where: { $0.time == time }) {
                 VStack(alignment: .leading, spacing: 4) {
                     ExitTimeLine(id: id, day: day, time: time, cinema: cinemaName)
                         .font(.subheadline)
@@ -731,7 +731,7 @@ struct FilmChooserView: View {
             dismiss()
         } label: {
             HStack(spacing: 12) {
-                PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster)
+                PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(f.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
                     Text("\(D.fmt(f.date, "d MMM")) · \(f.category.short)").font(.caption).foregroundStyle(.secondary)
@@ -768,7 +768,7 @@ struct CheckInView: View {
                 if let f = film {
                     Section {
                         HStack(spacing: 14) {
-                            PosterTile(title: f.title, cat: f.category, width: 56, url: f.poster)
+                            PosterTile(title: f.title, cat: f.category, width: 56, url: f.poster, year: f.year, orig: f.orig)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(f.title).font(.headline)
                                 if let p = store.plans[f.id] {

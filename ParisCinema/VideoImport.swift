@@ -294,7 +294,7 @@ struct VideoImportView: View {
         let f = r.filmId.flatMap { store.index[$0] }
         let already = r.filmId.flatMap { store.seen[$0] } != nil
         return HStack(spacing: 12) {
-            if let f { PosterTile(title: f.title, cat: f.category, width: 36, url: f.poster) }
+            if let f { PosterTile(title: f.title, cat: f.category, width: 36, url: f.poster, year: f.year, orig: f.orig) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(f?.title ?? r.read.title).font(.subheadline.weight(.semibold))
                 if let f, slug(f.title) != r.read.id {
