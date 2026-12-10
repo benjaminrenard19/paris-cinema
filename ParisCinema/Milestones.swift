@@ -223,7 +223,7 @@ struct StageWaitingAnimal: View {
             HStack(alignment: .bottom, spacing: 0) {
                 ZStack(alignment: .bottom) {
                     Ellipse().fill(.black.opacity(0.5)).frame(width: 30 - hop, height: 6).offset(y: 3)
-                    Text(emoji).font(.system(size: 34))
+                    HonouredAnimal(emoji: emoji, size: 34, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
                         .scaleEffect(x: lookBack ? -1 : 1, y: 1)
                         .scaleEffect(x: 1, y: breathe, anchor: .bottom)
                         .rotationEffect(.degrees(sin(t * 0.9) * 4), anchor: .bottom)

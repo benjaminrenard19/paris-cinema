@@ -399,7 +399,7 @@ struct DataView: View {
                         ProfileView()
                     } label: {
                         HStack(spacing: 12) {
-                            Text(animal).font(.largeTitle)
+                            HonouredAnimal(emoji: animal, size: 34, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(userName.isEmpty ? String(localized: "My profile") : userName).font(.headline)
                                 Text("Name, cinemas, habits and all-time stats").font(.caption).foregroundStyle(.secondary)

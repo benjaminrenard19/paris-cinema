@@ -170,7 +170,7 @@ struct HangingAnimal: View {
                 ctx.stroke(arms, with: .color(Color(hex: 0xE8B931)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
             }
             .frame(width: 40, height: 16)
-            Text(emoji).font(.system(size: 38))
+            HonouredAnimal(emoji: emoji, size: 38, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
         }
         .rotationEffect(.degrees(swing ? 4 : -4), anchor: .top)
         .onAppear {

@@ -101,6 +101,7 @@ struct GuessView: View {
                         .accessibilityLabel("Close")
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    LeaderboardButton()
                     Button { showArchive = true } label: { Image(systemName: "calendar") }
                         .accessibilityLabel("Past days")
                     Button { showStats = true } label: { Image(systemName: "chart.bar") }
@@ -536,6 +537,7 @@ struct GuessResultCard: View {
                     .multilineTextAlignment(.center)
             }
             GuessFacts(film: answer)
+            pointsLine
             rank
             HStack {
                 if let text = Guess.shared.shareText(day) {
@@ -554,6 +556,22 @@ struct GuessResultCard: View {
         .frame(maxWidth: .infinity)
         .padding(16)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    /// "+90 points · #2 this month ▲1"
+    @ViewBuilder private var pointsLine: some View {
+        let pts = GuessPoints.of(game, day: day)
+        let lb = Leaderboard.shared
+        let month = String(D.today.prefix(7))
+        HStack(spacing: 8) {
+            Text("+\(pts) points").font(.headline.monospacedDigit())
+                .foregroundStyle(pts > 0 ? Color.green : Color.secondary)
+            if lb.joined, let me = lb.myId, let mine = lb.standings(month).first(where: { $0.id == me }) {
+                Text("·").foregroundStyle(.secondary)
+                Text("#\(mine.rank) this month").font(.subheadline.weight(.semibold))
+                RankMove(move: lb.movement(me, prefix: month))
+            }
+        }
     }
 
     @ViewBuilder private var rank: some View {
@@ -689,6 +707,20 @@ struct GuessStatsView: View {
                     .padding(.vertical, 6)
                 } footer: {
                     Text("Your rank compares your tries with every Sloth Cinema player who found the same film. It needs \"Share my ratings, anonymously\" on in Settings.")
+                }
+                Section {
+                    NavigationLink { LeaderboardView() } label: {
+                        let lb = Leaderboard.shared
+                        let total = guess.games.filter { $0.value.finished && (!thisMonth || $0.key.hasPrefix(String(D.today.prefix(7)))) }
+                            .reduce(0) { $0 + GuessPoints.of($1.value, day: $1.key) }
+                        HStack {
+                            Label("Leaderboard", systemImage: "trophy")
+                            Spacer()
+                            Text("\(total) pts").monospacedDigit().foregroundStyle(.secondary)
+                            if lb.iLeadMonth { Text("👑") }
+                            if lb.iLeadYear { Text("🏆") }
+                        }
+                    }
                 }
                 if !s.distribution.isEmpty {
                     Section("Tries needed") { distribution(s) }

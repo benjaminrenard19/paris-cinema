@@ -664,7 +664,10 @@
   "press": 2.9,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-04_retour-a-silent-hill": {
   "ac": 280941,
@@ -672,14 +675,21 @@
   "press": 3.0,
   "spect": 1.6,
   "checked": "2026-11-26",
-  "duration": 106
+  "duration": 106,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-04_stray-kids-the-dominate-experience": {
   "ac": 1000037765,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/5e/a8/5ea897b321b489044b8b3dea9f0e75ea.jpg",
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 152
+  "duration": 152,
+  "lang": [
+   "en",
+   "ko"
+  ]
  },
  "2026-02-04_the-mastermind": {
   "ac": 1000012006,
@@ -687,35 +697,52 @@
   "press": 3.8,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-06_amadou-et-mariam-sons-du-mali": {
   "ac": 313740,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/a6/57/a6578d18e293f8a73d7998c6020ba58d.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  "2026-02-06_with-love": {
   "ac": 1000038152,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/3e/0d/3e0def26d666240faeb268db4c993576.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 141
+  "duration": 141,
+  "lang": [
+   "ta",
+   "te"
+  ]
  },
  "2026-02-08_un-bal-masque-opera-de-paris": {
   "ac": 1000027495,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d2/44/d2441bb5ac215ef8748bffdb2d74f68c.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 180
+  "duration": 180,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-09_woolf-works-the-royal-ballet": {
   "ac": 1000022519,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/b4/36/b4368859ac199a85d3e2f20f4bc3c5ab.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 193
+  "duration": 193,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-11_aucun-autre-choix": {
   "ac": 1000001960,
@@ -723,13 +750,17 @@
   "press": 3.8,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 139
+  "duration": 139,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-02-11_bebe-main-badmash-banuga": {
   "ac": 1000037570,
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 129
+  "duration": 129,
+  "noLang": true
  },
  "2026-02-11_goat-rever-plus-haut": {
   "ac": 326824,
@@ -737,7 +768,10 @@
   "press": 3.2,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-11_hurlevent": {
   "ac": 1000007235,
@@ -745,7 +779,10 @@
   "press": 2.4,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 136
+  "duration": 136,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-11_it-s-never-over-jeff-buckley": {
   "ac": 1000017070,
@@ -753,7 +790,10 @@
   "press": 3.2,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-11_l-infiltree": {
   "ac": 1000021765,
@@ -761,7 +801,10 @@
   "press": 1.9,
   "spect": 2.1,
   "checked": "2026-11-26",
-  "duration": 95
+  "duration": 95,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_les-dimanches": {
   "ac": 1000020167,
@@ -769,7 +812,10 @@
   "press": 3.9,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 117
+  "duration": 117,
+  "lang": [
+   "es"
+  ]
  },
  "2026-02-11_les-enfants-de-la-resistance": {
   "ac": 1000006174,
@@ -777,7 +823,10 @@
   "press": 2.9,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_les-immortelles": {
   "ac": 1000012017,
@@ -785,7 +834,10 @@
   "press": 3.2,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_les-voyages-de-tereza": {
   "ac": 1000018687,
@@ -793,7 +845,10 @@
   "press": 3.6,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-02-11_lol-2-0": {
   "ac": 1000024120,
@@ -801,7 +856,10 @@
   "press": 2.6,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_sainte-marie-aux-mines": {
   "ac": 1000005696,
@@ -809,7 +867,10 @@
   "press": 3.4,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_send-help": {
   "ac": 323164,
@@ -817,14 +878,20 @@
   "press": 3.4,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-11_serge-lama-le-film": {
   "ac": 1000037772,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/28/e0/28e0365079a6286f22e51aa22784d4b2.jpg",
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 70
+  "duration": 70,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_soulevements": {
   "ac": 1000027296,
@@ -832,7 +899,10 @@
   "press": 3.5,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-11_urchin": {
   "ac": 1000019912,
@@ -840,35 +910,50 @@
   "press": 3.5,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-13_my-lord": {
   "ac": 1000039426,
   "poster": "https://fr.web.img5.acsta.net/c_215_286/img/e1/e2/e1e26762a29dabe9fec6d1bf189bb4fa.jpg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 150
+  "duration": 150,
+  "lang": [
+   "ta"
+  ]
  },
  "2026-02-13_o-romeo": {
   "ac": 1000037903,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ee/e0/eee088be6c167745fa521728d33deef5.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 175
+  "duration": 175,
+  "lang": [
+   "hi"
+  ]
  },
  "2026-02-14_sur-les-chemins-du-temps": {
   "ac": 1000008769,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/04/36/0436a6800fd246b62a75f471fce032ca.jpg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-14_the-dangers-in-my-heart-the-movie": {
   "ac": 1000028005,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/b4/6f/b46f82480be683eea78f5f1d99738522.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-02-18_au-dela-de-katmandou": {
   "ac": 1000030690,
@@ -876,7 +961,10 @@
   "press": 3.4,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-18_cold-storage": {
   "ac": 282333,
@@ -884,7 +972,10 @@
   "press": 2.4,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-18_coutures": {
   "ac": 1000015619,
@@ -892,19 +983,25 @@
   "press": 3.2,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  "2026-02-18_esprit-s-rebelle-s": {
   "ac": 1000036350,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/cb/92/cb92cf130cfc390336b1400c7130de6f.jpg",
   "checked": "2026-11-26",
-  "duration": 34
+  "duration": 34,
+  "noLang": true
  },
  "2026-02-18_et-toi-tu-reves-en-couleur-cine-danse": {
   "ac": 1000053339,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/2c/98/2c9875e5bd66ae89f22686397809f1e5.jpg",
   "checked": "2026-11-26",
-  "duration": 40
+  "duration": 40,
+  "noLang": true
  },
  "2026-02-18_green-line": {
   "ac": 1000007454,
@@ -912,14 +1009,18 @@
   "press": 3.5,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 150
+  "duration": 150,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-02-18_jeune-pousse": {
   "ac": 1000036351,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/3a/13/3a13ae12ba18164504e3a05f889263f6.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 33
+  "duration": 33,
+  "noLang": true
  },
  "2026-02-18_kiss-of-the-spider-woman": {
   "ac": 287322,
@@ -927,7 +1028,10 @@
   "press": 2.3,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 128
+  "duration": 128,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-18_l-ourse-et-l-oiseau": {
   "ac": 1000031821,
@@ -935,7 +1039,10 @@
   "press": 3.3,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 41
+  "duration": 41,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-18_la-femme-cachee": {
   "ac": 294581,
@@ -943,14 +1050,20 @@
   "press": 2.0,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-18_la-memoire-quelle-histoire": {
   "ac": 1000039621,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/bb/2b/bb2b20bfaa5f3c31419122b593027247.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-18_le-mysterieux-regard-du-flamant-rose": {
   "ac": 298832,
@@ -958,7 +1071,10 @@
   "press": 3.6,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "es"
+  ]
  },
  "2026-02-18_le-reve-americain": {
   "ac": 1000012480,
@@ -966,14 +1082,18 @@
   "press": 3.6,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 127
+  "duration": 127,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-18_les-filles": {
   "ac": 1000024113,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/f1/f5/f1f589139f2f68a981381da606c71e91.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "noLang": true
  },
  "2026-02-18_maigret-et-le-mort-amoureux": {
   "ac": 325655,
@@ -981,7 +1101,10 @@
   "press": 3.4,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-18_marty-supreme": {
   "ac": 1000007317,
@@ -989,7 +1112,10 @@
   "press": 4.2,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 150
+  "duration": 150,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-18_saveurs-d-exil": {
   "ac": 1000038462,
@@ -997,7 +1123,11 @@
   "press": 3.4,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr",
+   "vi"
+  ]
  },
  "2026-02-18_super-charlie": {
   "ac": 326812,
@@ -1005,7 +1135,10 @@
   "press": 2.8,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "sv"
+  ]
  },
  "2026-02-18_un-monde-fragile-et-merveilleux": {
   "ac": 1000028071,
@@ -1013,7 +1146,10 @@
   "press": 3.7,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-02-19_iron-lung": {
   "ac": 321486,
@@ -1021,21 +1157,30 @@
   "press": 3.2,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 127
+  "duration": 127,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-20_do-deewane-seher-mein": {
   "ac": 1000035979,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ea/15/ea1524136301b00fe61d9af703825b71.jpeg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 150
+  "duration": 150,
+  "lang": [
+   "hi"
+  ]
  },
  "2026-02-22_chase-atlantic-lost-in-heaven": {
   "ac": 1000038238,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/e8/fe/e8fe9bb36f6c3f04bf76f78b28731d5d.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-25_5-centimetres-par-seconde": {
   "ac": 1000030340,
@@ -1043,13 +1188,20 @@
   "press": 2.9,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 121
+  "duration": 121,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-02-25_a-rising-fury": {
   "ac": 304873,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/3a/fb/3afb8b6fda528964becf5b0a67489dd7.png",
   "checked": "2026-11-26",
-  "duration": 82
+  "duration": 82,
+  "lang": [
+   "en",
+   "uk"
+  ]
  },
  "2026-02-25_athos-au-c-ur-de-la-patrouille-de-france": {
   "ac": 1000024602,
@@ -1057,7 +1209,10 @@
   "press": 3.3,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-25_chers-parents": {
   "ac": 1000012022,
@@ -1065,7 +1220,10 @@
   "press": 3.1,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-25_epic-elvis-presley-in-concert": {
   "ac": 1000018720,
@@ -1073,7 +1231,10 @@
   "press": 3.8,
   "spect": 4.3,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-25_is-this-thing-on": {
   "ac": 317213,
@@ -1081,7 +1242,10 @@
   "press": 3.6,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 121
+  "duration": 121,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-25_justa": {
   "ac": 321212,
@@ -1089,7 +1253,10 @@
   "press": 3.4,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-02-25_le-son-des-souvenirs": {
   "ac": 297924,
@@ -1097,14 +1264,21 @@
   "press": 3.3,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 129
+  "duration": 129,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-25_lyd": {
   "ac": 1000000906,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/24/ed/24ed2ed8422de1ac96c5db556a7d6ef6.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 78
+  "duration": 78,
+  "lang": [
+   "ar",
+   "he"
+  ]
  },
  "2026-02-25_orwell-2-2-5": {
   "ac": 314229,
@@ -1112,7 +1286,10 @@
   "press": 3.7,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 120
+  "duration": 120,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-25_quartier-libre": {
   "ac": 1000036513,
@@ -1120,7 +1297,10 @@
   "press": 2.3,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 72
+  "duration": 72,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-25_rue-malaga": {
   "ac": 1000020088,
@@ -1128,7 +1308,10 @@
   "press": 3.6,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 117
+  "duration": 117,
+  "lang": [
+   "es"
+  ]
  },
  "2026-02-25_scream-7": {
   "ac": 318865,
@@ -1136,14 +1319,20 @@
   "press": 2.4,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "en"
+  ]
  },
  "2026-02-25_tenir-debout": {
   "ac": 1000000782,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/e7/65/e7650bc27da078fb15c163a267d029a2.jpg",
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "lt"
+  ]
  },
  "2026-02-25_un-ete-a-la-ferme": {
   "ac": 1000008857,
@@ -1151,7 +1340,10 @@
   "press": 3.4,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-25_welcome-to-europe": {
   "ac": 1000026781,
@@ -1159,7 +1351,10 @@
   "press": 3.5,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 120
+  "duration": 120,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-02-25_woman-and-child": {
   "ac": 1000019745,
@@ -1167,21 +1362,30 @@
   "press": 3.3,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 131
+  "duration": 131,
+  "lang": [
+   "fa"
+  ]
  },
  "2026-02-26_twenty-one-pilots-more-than-we-ever-imagined": {
   "ac": 1000037767,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/47/c2/47c2e429c5c54e2b3ac8bbe05fd5e0c1.jpg",
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 124
+  "duration": 124,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-01_miss-kobayashi-s-dragon-maid-une-dragonne-en-manque-d-amour": {
   "ac": 1000024451,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/f0/59/f0599fbfe7b512a4082d19c6cc4ca35c.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-03-04_a-fidai-film": {
   "ac": 1000009203,
@@ -1189,7 +1393,12 @@
   "press": 3.2,
   "spect": 3.3,
   "checked": "2026-12-10",
-  "duration": 78
+  "duration": 78,
+  "lang": [
+   "ar",
+   "en",
+   "he"
+  ]
  },
  "2026-03-04_allah-n-est-pas-oblige": {
   "ac": 290253,
@@ -1197,7 +1406,10 @@
   "press": 3.6,
   "spect": 3.5,
   "checked": "2026-12-10",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_alter-ego": {
   "ac": 288260,
@@ -1205,7 +1417,10 @@
   "press": 3.7,
   "spect": 3.4,
   "checked": "2026-12-10",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_christy": {
   "ac": 264144,
@@ -1213,7 +1428,10 @@
   "press": 3.4,
   "spect": 3.8,
   "checked": "2026-12-10",
-  "duration": 135
+  "duration": 135,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-04_deux-femmes-et-quelques-hommes": {
   "ac": 1000007847,
@@ -1221,7 +1439,10 @@
   "press": 3.4,
   "spect": 3.1,
   "checked": "2026-12-10",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_fantastique": {
   "ac": 1000035100,
@@ -1229,7 +1450,10 @@
   "press": 3.0,
   "spect": 3.5,
   "checked": "2026-12-10",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_jumpers": {
   "ac": 1000009065,
@@ -1237,7 +1461,10 @@
   "press": 3.5,
   "spect": 3.8,
   "checked": "2026-12-10",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-04_la-croisiere": {
   "ac": 134663,
@@ -1245,7 +1472,10 @@
   "press": 4.2,
   "spect": 3.7,
   "checked": "2026-12-10",
-  "duration": 74
+  "duration": 74,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-04_la-maison-des-femmes": {
   "ac": 1000012019,
@@ -1253,7 +1483,10 @@
   "press": 3.6,
   "spect": 4.2,
   "checked": "2026-12-10",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_nino-dans-la-nuit": {
   "ac": 299460,
@@ -1261,7 +1494,10 @@
   "press": 2.6,
   "spect": 2.6,
   "checked": "2026-12-10",
-  "duration": 117
+  "duration": 117,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_pedale-rurale": {
   "ac": 1000023077,
@@ -1269,7 +1505,10 @@
   "press": 3.5,
   "spect": 3.6,
   "checked": "2026-12-10",
-  "duration": 84
+  "duration": 84,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_pillion": {
   "ac": 1000004467,
@@ -1277,7 +1516,10 @@
   "press": 3.8,
   "spect": 3.7,
   "checked": "2026-12-10",
-  "duration": 107
+  "duration": 107,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-04_rural": {
   "ac": 1000032102,
@@ -1285,7 +1527,10 @@
   "press": 3.5,
   "spect": 3.9,
   "checked": "2026-12-10",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-04_the-bride": {
   "ac": 180943,
@@ -1293,35 +1538,51 @@
   "press": 2.4,
   "spect": 2.4,
   "checked": "2026-12-10",
-  "duration": 127
+  "duration": 127,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-04_une-derniere-chance": {
   "ac": 1000031184,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/0c/6f/0c6f170cfd636fe9d0556b4a60d8decd.jpg",
   "spect": 3.2,
   "checked": "2026-12-10",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-06_aurora-what-happened-to-the-earth": {
   "ac": 1000037600,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/72/22/72220802fb1df35384d4ab2a6f8bf2e6.jpg",
   "spect": 3.8,
   "checked": "2026-12-10",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "en",
+   "es"
+  ]
  },
  "2026-03-07_enhypen-walk-the-line-summer-edition-in-cinemas": {
   "ac": 1000039137,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/43/6c/436c06ef3f98ded3fe255a82a724eb68.jpg",
   "spect": 3.2,
   "checked": "2026-12-10",
-  "duration": 128
+  "duration": 128,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-03-07_veronique": {
   "ac": 1000027253,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/34/df/34dfdd19cbbf2a8c703d228d73c1735b.jpeg",
   "spect": 3.9,
   "checked": "2026-12-10",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-11_ce-qu-il-reste-de-nous": {
   "ac": 1000016229,
@@ -1329,7 +1590,12 @@
   "press": 3.5,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 145
+  "duration": 145,
+  "lang": [
+   "ar",
+   "en",
+   "he"
+  ]
  },
  "2026-03-11_il-maestro": {
   "ac": 283955,
@@ -1337,7 +1603,10 @@
   "press": 2.9,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 125
+  "duration": 125,
+  "lang": [
+   "it"
+  ]
  },
  "2026-03-11_in-the-mood-for-love-4k": {
   "ac": 26389,
@@ -1345,7 +1614,11 @@
   "press": 4.6,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "yue",
+   "fr"
+  ]
  },
  "2026-03-11_le-crime-du-3e-etage": {
   "ac": 1000020100,
@@ -1353,7 +1626,10 @@
   "press": 3.0,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-11_le-testament-d-ann-lee": {
   "ac": 1000016982,
@@ -1361,7 +1637,10 @@
   "press": 3.3,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 137
+  "duration": 137,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-11_les-k-d-or": {
   "ac": 1000003121,
@@ -1369,7 +1648,10 @@
   "press": 3.1,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-11_little-trouble-girls": {
   "ac": 317577,
@@ -1377,7 +1659,10 @@
   "press": 3.5,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "sl"
+  ]
  },
  "2026-03-11_orphelin": {
   "ac": 326661,
@@ -1385,7 +1670,10 @@
   "press": 2.7,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 133
+  "duration": 133,
+  "lang": [
+   "hu"
+  ]
  },
  "2026-03-11_planetes": {
   "ac": 279261,
@@ -1393,7 +1681,10 @@
   "press": 3.6,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 75
+  "duration": 75,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-11_scarlet-et-l-eternite": {
   "ac": 1000017448,
@@ -1401,7 +1692,10 @@
   "press": 3.1,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 112
+  "duration": 112,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-03-11_victor-comme-tout-le-monde": {
   "ac": 1000021956,
@@ -1409,20 +1703,29 @@
   "press": 3.2,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-17_peuples-en-sursis": {
   "ac": 1000043499,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/33/8c/338c2fce75579da83dda6c05d1181da7.jpg",
   "spect": 4.6,
   "checked": "2026-11-26",
-  "duration": 63
+  "duration": 63,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_57-km": {
   "ac": 1000040718,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/89/6d/896dba3566b2a94932be3cf4da71af64.jpg",
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_allo-la-france": {
   "ac": 1000025088,
@@ -1430,14 +1733,20 @@
   "press": 3.3,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 77
+  "duration": 77,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_compostelle-le-chemin-des-etoiles": {
   "ac": 1000041045,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/e8/b1/e8b1d323ec187daf764d6ff48c35264b.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_david": {
   "ac": 322967,
@@ -1445,7 +1754,10 @@
   "press": 2.0,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-18_derniere-soiree": {
   "ac": 326362,
@@ -1453,7 +1765,10 @@
   "press": 2.0,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 70
+  "duration": 70,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_la-danse-des-renards": {
   "ac": 316780,
@@ -1461,7 +1776,10 @@
   "press": 3.6,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_la-gifle": {
   "ac": 1000017164,
@@ -1469,7 +1787,11 @@
   "press": 3.0,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr",
+   "de"
+  ]
  },
  "2026-03-18_la-guerre-des-prix": {
   "ac": 1000016305,
@@ -1477,7 +1799,10 @@
   "press": 3.5,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_la-princesse-l-ogre-et-la-fourmi": {
   "ac": 1000037359,
@@ -1485,7 +1810,10 @@
   "press": 4.0,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 42
+  "duration": 42,
+  "lang": [
+   "ru"
+  ]
  },
  "2026-03-18_las-corrientes": {
   "ac": 1000027950,
@@ -1493,14 +1821,20 @@
   "press": 3.1,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "es"
+  ]
  },
  "2026-03-18_le-pouvoir-de-l-insignifiant": {
   "ac": 1000039876,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/3f/d6/3fd668ff97201d2cd6c65f7a90b17b92.jpeg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_le-sifflet": {
   "ac": 321708,
@@ -1508,7 +1842,10 @@
   "press": 2.4,
   "spect": 1.9,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-18_les-chaillees-de-l-enfer": {
   "ac": 1000040273,
@@ -1516,7 +1853,10 @@
   "press": 3.0,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_les-rayons-et-les-ombres": {
   "ac": 1000007343,
@@ -1524,7 +1864,10 @@
   "press": 4.2,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 199
+  "duration": 199,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_police-flash-80": {
   "ac": 1000022941,
@@ -1532,7 +1875,10 @@
   "press": 3.3,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_precieuse-s": {
   "ac": 1000032248,
@@ -1540,7 +1886,10 @@
   "press": 3.3,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 77
+  "duration": 77,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-18_projet-derniere-chance": {
   "ac": 282076,
@@ -1548,7 +1897,10 @@
   "press": 3.8,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 157
+  "duration": 157,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-18_reminders-of-him": {
   "ac": 315376,
@@ -1556,7 +1908,10 @@
   "press": 1.9,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-18_scenes-de-nuit": {
   "ac": 1000017219,
@@ -1564,7 +1919,10 @@
   "press": 3.0,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-03-18_silentium": {
   "ac": 1000023097,
@@ -1572,33 +1930,46 @@
   "press": 2.5,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-03-19_aadu-3": {
   "ac": 1000037292,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/41/a3/41a33dfa47d3c07c9471603def0434a5.jpg",
   "checked": "2026-11-26",
-  "duration": 166
+  "duration": 166,
+  "noLang": true
  },
  "2026-03-19_dhurandhar-the-revenge": {
   "ac": 1000037831,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/73/63/73636a961a67061d691c11e0390fdfb2.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 235
+  "duration": 235,
+  "lang": [
+   "hi"
+  ]
  },
  "2026-03-19_youth": {
   "ac": 1000039898,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/85/33/85332146d47ffae49d4a36545010ad6d.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 140
+  "duration": 140,
+  "lang": [
+   "ta"
+  ]
  },
  "2026-03-21_tristan-et-isolde-metropolitan-opera": {
   "ac": 1000021611,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d2/d2/d2d2cb801ea899a7b8e9e278d1121627.jpg",
   "checked": "2026-11-26",
-  "duration": 327
+  "duration": 327,
+  "lang": [
+   "de"
+  ]
  },
  "2026-03-25_anemone-les-racines-du-mensonge": {
   "ac": 1000012643,
@@ -1606,7 +1977,10 @@
   "press": 3.0,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 125
+  "duration": 125,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-25_ceux-qui-comptent": {
   "ac": 1000018802,
@@ -1614,7 +1988,10 @@
   "press": 3.2,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-25_derriere-les-drapeaux-le-soleil": {
   "ac": 1000017734,
@@ -1622,14 +1999,20 @@
   "press": 3.6,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "es"
+  ]
  },
  "2026-03-25_droits-dans-leurs-bottes": {
   "ac": 1000039030,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/81/a2/81a2b14fba760c7308863008bccd2242.jpg",
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-25_edmond-et-lucy-la-foret-c-est-l-aventure": {
   "ac": 1000039095,
@@ -1637,14 +2020,20 @@
   "press": 3.3,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 45
+  "duration": 45,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-25_elegie-de-la-bagarre": {
   "ac": 15275,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/6f/a1/6fa1fa6fbd0d7d6fe78ee97698130df8.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-03-25_julian": {
   "ac": 1000017170,
@@ -1652,7 +2041,12 @@
   "press": 3.5,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "nl",
+   "en",
+   "fr"
+  ]
  },
  "2026-03-25_l-ile-de-la-demoiselle": {
   "ac": 297309,
@@ -1660,7 +2054,10 @@
   "press": 2.6,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-25_l-odyssee-de-celeste": {
   "ac": 1000017785,
@@ -1668,7 +2065,8 @@
   "press": 3.4,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 82
+  "duration": 82,
+  "noLang": true
  },
  "2026-03-25_l-ultime-heritier": {
   "ac": 314228,
@@ -1676,7 +2074,10 @@
   "press": 2.4,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 106
+  "duration": 106,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-25_la-couleuvre-noire": {
   "ac": 325278,
@@ -1684,7 +2085,10 @@
   "press": 3.4,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "es"
+  ]
  },
  "2026-03-25_les-filles-du-ciel": {
   "ac": 323410,
@@ -1692,7 +2096,10 @@
   "press": 3.4,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-25_love-on-trial": {
   "ac": 1000019853,
@@ -1700,7 +2107,10 @@
   "press": 3.1,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 123
+  "duration": 123,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-03-25_lupin-the-iiird-le-film-la-lignee-immortelle": {
   "ac": 1000025500,
@@ -1708,7 +2118,10 @@
   "press": 3.4,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-03-25_plus-forts-que-le-diable": {
   "ac": 326890,
@@ -1716,7 +2129,10 @@
   "press": 2.6,
   "spect": 2.2,
   "checked": "2026-11-26",
-  "duration": 84
+  "duration": 84,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-25_they-will-kill-you": {
   "ac": 1000004914,
@@ -1724,7 +2140,10 @@
   "press": 2.6,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 95
+  "duration": 95,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-25_un-jour-avec-mon-pere": {
   "ac": 1000019740,
@@ -1732,7 +2151,10 @@
   "press": 3.9,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "en"
+  ]
  },
  "2026-03-25_une-jeunesse-indienne-homebound": {
   "ac": 1000022828,
@@ -1740,7 +2162,10 @@
   "press": 3.3,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "hi"
+  ]
  },
  "2026-03-25_walter-lapin": {
   "ac": 1000022218,
@@ -1748,21 +2173,30 @@
   "press": 3.5,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-03-28_assassination-classroom-le-film-our-time": {
   "ac": 1000037690,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/09/d0/09d099edb434caf92f01b294dd4554a4.jpg",
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-03-28_bunny": {
   "ac": 1000038321,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/2e/9c/2e9c10d13162249881901c57f95c83a9.jpg",
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 127
+  "duration": 127,
+  "lang": [
+   "vi"
+  ]
  },
  "2026-04-01_compostelle": {
   "ac": 1000016304,
@@ -1770,13 +2204,19 @@
   "press": 2.9,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 113
+  "duration": 113,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-01_de-la-resistance-a-la-resilience": {
   "ac": 1000054555,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/f3/2c/f32c031c63449e43f80149588e7c939d.jpg",
   "checked": "2026-11-26",
-  "duration": 41
+  "duration": 41,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-01_derriere-les-palmiers": {
   "ac": 1000012951,
@@ -1784,7 +2224,10 @@
   "press": 3.3,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-01_dolly": {
   "ac": 1000005545,
@@ -1792,7 +2235,10 @@
   "press": 2.3,
   "spect": 1.6,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-01_helene-tresore-transnationale": {
   "ac": 1000034566,
@@ -1800,7 +2246,10 @@
   "press": 3.1,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-01_holding-liat": {
   "ac": 1000019193,
@@ -1808,14 +2257,20 @@
   "press": 4.0,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-01_le-secret-du-loup-d-ethiopie": {
   "ac": 1000030128,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/73/3f/733fbc285ffe2e9b9810903708c88353.jpg",
   "spect": 4.7,
   "checked": "2026-11-26",
-  "duration": 60
+  "duration": 60,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-01_mauvaise-pioche": {
   "ac": 1000020594,
@@ -1823,7 +2278,10 @@
   "press": 1.8,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-01_nuestra-tierra": {
   "ac": 1000027836,
@@ -1831,14 +2289,18 @@
   "press": 4.1,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 123
+  "duration": 123,
+  "lang": [
+   "es"
+  ]
  },
  "2026-04-01_peppa-au-cinema-la-famille-s-agrandit": {
   "ac": 1000042076,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/a5/44/a54459b5524b7c92d8b8af4b283b1a2b.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 49
+  "duration": 49,
+  "noLang": true
  },
  "2026-04-01_plus-fort-que-moi": {
   "ac": 1000009982,
@@ -1846,7 +2308,10 @@
   "press": 3.8,
   "spect": 4.4,
   "checked": "2026-11-26",
-  "duration": 121
+  "duration": 121,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-01_silent-friend": {
   "ac": 315015,
@@ -1854,7 +2319,10 @@
   "press": 4.0,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 147
+  "duration": 147,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-01_super-mario-galaxy-le-film": {
   "ac": 327878,
@@ -1862,7 +2330,10 @@
   "press": 2.9,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-01_the-drama": {
   "ac": 1000008742,
@@ -1870,7 +2341,10 @@
   "press": 3.3,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 106
+  "duration": 106,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-01_yellow-letters": {
   "ac": 314546,
@@ -1878,14 +2352,21 @@
   "press": 3.6,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 128
+  "duration": 128,
+  "lang": [
+   "de",
+   "tr"
+  ]
  },
  "2026-04-03_dans-le-sillage-de-marie-anne": {
   "ac": 1000044276,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/cc/f3/ccf38af96408c656e8ae676d77872f50.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 56
+  "duration": 56,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_an-evening-song-for-three-voices": {
   "ac": 328047,
@@ -1893,14 +2374,21 @@
   "press": 3.4,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-08_bisons": {
   "ac": 325350,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/f8/70/f870f61aa0e5683e2c58e8af2668a01c.jpg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "fr",
+   "de"
+  ]
  },
  "2026-04-08_cocorico-2": {
   "ac": 1000012412,
@@ -1908,21 +2396,33 @@
   "press": 2.5,
   "spect": 1.8,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_dans-la-chambre-du-sultan": {
   "ac": 285267,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/b4/a2/b4a20fa6797ac87d5ce07c5075e7e7a6.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "ar",
+   "en",
+   "fr",
+   "es"
+  ]
  },
  "2026-04-08_garanti-100-kreol": {
   "ac": 1000037380,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/82/64/826441852b80571602dacd742daa5bfe.png",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 62
+  "duration": 62,
+  "lang": [
+   "ht"
+  ]
  },
  "2026-04-08_l-affaire-abdallah": {
   "ac": 1000035658,
@@ -1930,7 +2430,10 @@
   "press": 3.4,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_l-enfant-du-desert": {
   "ac": 1000023671,
@@ -1938,7 +2441,10 @@
   "press": 2.4,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_l-uvre-invisible": {
   "ac": 1000034834,
@@ -1946,7 +2452,10 @@
   "press": 4.0,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_la-femme-de": {
   "ac": 1000017983,
@@ -1954,7 +2463,10 @@
   "press": 3.0,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_le-cri-des-gardes": {
   "ac": 327653,
@@ -1962,7 +2474,11 @@
   "press": 3.3,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 109
+  "duration": 109,
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  "2026-04-08_le-dernier-pour-la-route": {
   "ac": 1000022829,
@@ -1970,7 +2486,10 @@
   "press": 3.3,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "it"
+  ]
  },
  "2026-04-08_les-contes-du-pommier": {
   "ac": 1000019329,
@@ -1978,14 +2497,21 @@
   "press": 3.8,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 70
+  "duration": 70,
+  "lang": [
+   "sk",
+   "sl"
+  ]
  },
  "2026-04-08_little-feet": {
   "ac": 227597,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/fc/f7/fcf7e3652b93dd463625360e32acdee0.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 64
+  "duration": 64,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-08_pour-klara": {
   "ac": 299489,
@@ -1993,7 +2519,10 @@
   "press": 3.4,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "cs"
+  ]
  },
  "2026-04-08_romeria": {
   "ac": 304130,
@@ -2001,7 +2530,10 @@
   "press": 3.8,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "ca"
+  ]
  },
  "2026-04-08_sauvage": {
   "ac": 1000007389,
@@ -2009,14 +2541,20 @@
   "press": 3.2,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_sur-le-sentier": {
   "ac": 1000041102,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/60/4f/604fecb7b681984abacb10b7d3e83bd2.jpg",
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-08_the-world-is-full-of-secrets": {
   "ac": 269299,
@@ -2024,7 +2562,10 @@
   "press": 3.6,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-08_wedding-nightmare-deuxieme-partie": {
   "ac": 1000001305,
@@ -2032,14 +2573,20 @@
   "press": 3.1,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-12_tosca-opera-de-paris": {
   "ac": 230596,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/08/9d/089db5ea0fab952a5af40fc344afddcb.jpg",
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 125
+  "duration": 125,
+  "lang": [
+   "it"
+  ]
  },
  "2026-04-15_affection-affection": {
   "ac": 1000027142,
@@ -2047,7 +2594,10 @@
   "press": 3.4,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_bagarre": {
   "ac": 1000006828,
@@ -2055,14 +2605,21 @@
   "press": 3.1,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_ginza-cosmetics": {
   "ac": 37804,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/6b/d0/6bd0fcb00c71c6b3586b38e4aad53603.jpg",
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "en",
+   "ja"
+  ]
  },
  "2026-04-15_good-luck-have-fun-don-t-die": {
   "ac": 326953,
@@ -2070,7 +2627,10 @@
   "press": 2.9,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 135
+  "duration": 135,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-15_hayat": {
   "ac": 318386,
@@ -2078,7 +2638,10 @@
   "press": 3.9,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 160
+  "duration": 160,
+  "lang": [
+   "tr"
+  ]
  },
  "2026-04-15_juste-une-illusion": {
   "ac": 1000015954,
@@ -2086,7 +2649,10 @@
   "press": 3.8,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_l-eden": {
   "ac": 1000032623,
@@ -2094,7 +2660,10 @@
   "press": 2.6,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "noDuration": true
+  "noDuration": true,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_la-corde-au-cou": {
   "ac": 328280,
@@ -2102,7 +2671,10 @@
   "press": 3.8,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-15_la-fille-du-konbini": {
   "ac": 323540,
@@ -2110,14 +2682,20 @@
   "press": 3.0,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 76
+  "duration": 76,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-04-15_la-nievre-du-samedi-soir": {
   "ac": 1000023943,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/26/46/2646def3a5463e5b7d3e90db16df5b02.jpg",
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_la-petite-graine": {
   "ac": 1000012344,
@@ -2125,7 +2703,10 @@
   "press": 3.2,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_le-reveil-de-la-momie": {
   "ac": 1000005009,
@@ -2133,14 +2714,23 @@
   "press": 2.5,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 134
+  "duration": 134,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-15_looking-for-yotam": {
   "ac": 1000040909,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/9d/7c/9d7c8cf0138d824d43067f3869f06423.jpg",
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 82
+  "duration": 82,
+  "lang": [
+   "en",
+   "fr",
+   "he",
+   "th"
+  ]
  },
  "2026-04-15_morlaix": {
   "ac": 299969,
@@ -2148,14 +2738,20 @@
   "press": 3.3,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 124
+  "duration": 124,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_pulsation": {
   "ac": 1000012221,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/5a/75/5a75efc36686c51e7f9a9ba3d7e4cb4c.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-15_the-mad-dog-of-europe": {
   "ac": 315017,
@@ -2163,7 +2759,10 @@
   "press": 3.7,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-15_truly-naked": {
   "ac": 1000039017,
@@ -2171,7 +2770,10 @@
   "press": 3.5,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-15_une-fille-en-or": {
   "ac": 327335,
@@ -2179,28 +2781,40 @@
   "press": 2.8,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-18_bts-world-tour-arirang-in-japan-live-viewing": {
   "ac": 1000040501,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/8a/23/8a238237176f52f6202948641141d186.jpg",
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 180
+  "duration": 180,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-04-19_laura-laune-glory-alleluia-en-direct-au-cinema": {
   "ac": 1000037999,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/fa/80/fa804b2c68e60695a859e832a2dec10a.jpg",
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-21_la-flute-enchantee-the-royal-opera": {
   "ac": 1000022522,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/9c/66/9c66b20caa63432af172c588bebee726.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 210
+  "duration": 210,
+  "lang": [
+   "de"
+  ]
  },
  "2026-04-22_a-voix-basse": {
   "ac": 317095,
@@ -2208,7 +2822,10 @@
   "press": 3.6,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 113
+  "duration": 113,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_alice-au-pays-des-colons": {
   "ac": 1000040828,
@@ -2216,7 +2833,12 @@
   "press": 3.5,
   "spect": 4.4,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "ar",
+   "en",
+   "he"
+  ]
  },
  "2026-04-22_caravane": {
   "ac": 299747,
@@ -2224,7 +2846,10 @@
   "press": 3.3,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 103
+  "duration": 103,
+  "lang": [
+   "cs"
+  ]
  },
  "2026-04-22_didy": {
   "ac": 1000026310,
@@ -2232,7 +2857,10 @@
   "press": 3.7,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 84
+  "duration": 84,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_drunken-noodles": {
   "ac": 1000022998,
@@ -2240,14 +2868,18 @@
   "press": 3.6,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 81
+  "duration": 81,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-22_en-vitesse": {
   "ac": 114615,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/c3/15/c31567e041f32ea9e1499feab3c77aa1.jpg",
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "noLang": true
  },
  "2026-04-22_l-arnaqueuse": {
   "ac": 1000026412,
@@ -2255,7 +2887,10 @@
   "press": 2.5,
   "spect": 2.1,
   "checked": "2026-11-26",
-  "duration": 82
+  "duration": 82,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_la-greve": {
   "ac": 1000038374,
@@ -2263,7 +2898,10 @@
   "press": 3.8,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 55
+  "duration": 55,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_la-poupee": {
   "ac": 1000009082,
@@ -2271,7 +2909,10 @@
   "press": 3.0,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_la-terre-de-mon-grand-pere-partie-1-l-heritage": {
   "ac": 1000040394,
@@ -2279,7 +2920,10 @@
   "press": 1.8,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_les-fleurs-du-manguier": {
   "ac": 1000027824,
@@ -2287,7 +2931,8 @@
   "press": 4.0,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "noLang": true
  },
  "2026-04-22_marama": {
   "ac": 1000012645,
@@ -2295,7 +2940,10 @@
   "press": 3.1,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-22_michael": {
   "ac": 279306,
@@ -2303,7 +2951,10 @@
   "press": 2.4,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 128
+  "duration": 128,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-22_nous-l-orchestre": {
   "ac": 313953,
@@ -2311,7 +2962,10 @@
   "press": 4.0,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_pour-le-meilleur": {
   "ac": 1000020101,
@@ -2319,7 +2973,10 @@
   "press": 2.9,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 107
+  "duration": 107,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_premiere-ligne": {
   "ac": 1000008836,
@@ -2327,14 +2984,20 @@
   "press": 3.1,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-04-22_sans-retour-possible": {
   "ac": 809,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/61/4b/614bdffed942db879508dbaacc9d1a48.jpeg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "hy"
+  ]
  },
  "2026-04-22_soumsoum-la-nuit-des-astres": {
   "ac": 1000004191,
@@ -2342,7 +3005,10 @@
   "press": 3.3,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-22_un-lugar-mas-grande": {
   "ac": 1000031603,
@@ -2350,7 +3016,10 @@
   "press": 3.4,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "es"
+  ]
  },
  "2026-04-22_vil-miserable": {
   "ac": 1000015307,
@@ -2358,14 +3027,20 @@
   "press": 3.0,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-23_the-legend-of-hei-ii": {
   "ac": 1000026216,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/a8/05/a80506af2871487d7086caa05e64fa57.png",
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 120
+  "duration": 120,
+  "lang": [
+   "zh"
+  ]
  },
  "2026-04-29_dao": {
   "ac": 309159,
@@ -2373,7 +3048,10 @@
   "press": 4.3,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 185
+  "duration": 185,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-29_die-my-love": {
   "ac": 310017,
@@ -2381,7 +3059,10 @@
   "press": 2.8,
   "spect": 2.2,
   "checked": "2026-11-26",
-  "duration": 118
+  "duration": 118,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-29_elfie-et-les-super-elfkins": {
   "ac": 290015,
@@ -2389,7 +3070,10 @@
   "press": 2.8,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 76
+  "duration": 76,
+  "lang": [
+   "de"
+  ]
  },
  "2026-04-29_embarquement-immediat": {
   "ac": 1000034575,
@@ -2397,7 +3081,10 @@
   "press": 3.0,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-29_hokum": {
   "ac": 1000019619,
@@ -2405,7 +3092,10 @@
   "press": 3.7,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-29_l-enfant-belier": {
   "ac": 318240,
@@ -2413,7 +3103,11 @@
   "press": 2.8,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "ar",
+   "fr"
+  ]
  },
  "2026-04-29_la-maison-doree": {
   "ac": 1000017964,
@@ -2421,7 +3115,10 @@
   "press": 2.8,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-04-29_le-13e-round": {
   "ac": 1000033823,
@@ -2429,7 +3126,10 @@
   "press": 2.3,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-04-29_le-diable-s-habille-en-prada-2": {
   "ac": 1000006868,
@@ -2437,21 +3137,30 @@
   "press": 2.9,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-29_le-maure-de-karatas": {
   "ac": 1000039643,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/66/38/66384a3277f0fa70243a2ae987cb56d5.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "ru"
+  ]
  },
  "2026-04-29_moi-quand-je-me-reincarne-en-slime-les-larmes-de-la-mer-azur": {
   "ac": 1000033016,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/f7/35/f7357649493519ab83aa1a49955e93af.jpg",
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-04-29_polvo-seran": {
   "ac": 312545,
@@ -2459,13 +3168,19 @@
   "press": 2.8,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 106
+  "duration": 106,
+  "lang": [
+   "es"
+  ]
  },
  "2026-04-29_power-to-the-people-john-yoko-live-in-nyc": {
   "ac": 1000040450,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/2c/46/2c4611e2dcc920359ba787e4bcedcc6d.jpg",
   "checked": "2026-11-26",
-  "duration": 81
+  "duration": 81,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-29_quand-j-etais-petit-e": {
   "ac": 1000035095,
@@ -2473,7 +3188,10 @@
   "press": 2.7,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-29_sorda": {
   "ac": 1000004367,
@@ -2481,7 +3199,10 @@
   "press": 3.9,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "es"
+  ]
  },
  "2026-04-29_sukkwan-island": {
   "ac": 326349,
@@ -2489,7 +3210,10 @@
   "press": 3.1,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "en"
+  ]
  },
  "2026-04-29_un-balcon-a-limoges": {
   "ac": 1000027143,
@@ -2497,14 +3221,20 @@
   "press": 3.6,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 70
+  "duration": 70,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-29_une-si-longue-lettre": {
   "ac": 1000027229,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/8e/d6/8ed6c07f97c870ba4bed97c9488ab373.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-04-29_vivaldi-et-moi": {
   "ac": 1000018672,
@@ -2512,14 +3242,20 @@
   "press": 3.5,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 111
+  "duration": 111,
+  "lang": [
+   "it"
+  ]
  },
  "2026-05-02_eugene-oneguine-metropolitan-opera": {
   "ac": 1000021612,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/7b/c1/7bc1a6eaf4e720784d609d68e4698715.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 245
+  "duration": 245,
+  "lang": [
+   "ru"
+  ]
  },
  "2026-05-06_c-est-quoi-l-amour": {
   "ac": 1000007257,
@@ -2527,7 +3263,10 @@
   "press": 3.8,
   "spect": 3.7,
   "checked": "2026-12-10",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-06_cinque-secondi": {
   "ac": 1000013350,
@@ -2535,7 +3274,10 @@
   "press": 2.8,
   "spect": 4.0,
   "checked": "2026-12-10",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "it"
+  ]
  },
  "2026-05-06_collapse-face-a-gaza": {
   "ac": 1000039746,
@@ -2543,7 +3285,10 @@
   "press": 4.0,
   "spect": 3.9,
   "checked": "2026-12-10",
-  "duration": 78
+  "duration": 78,
+  "lang": [
+   "he"
+  ]
  },
  "2026-05-06_cosmos": {
   "ac": 1000018489,
@@ -2551,7 +3296,10 @@
   "press": 3.5,
   "spect": 4.0,
   "checked": "2026-12-10",
-  "duration": 150
+  "duration": 150,
+  "lang": [
+   "es"
+  ]
  },
  "2026-05-06_do-you-love-me": {
   "ac": 1000028081,
@@ -2559,14 +3307,20 @@
   "press": 3.3,
   "spect": 3.5,
   "checked": "2026-12-10",
-  "duration": 75
+  "duration": 75,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-05-06_flana": {
   "ac": 1000029047,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/66/f3/66f3e58d81c8062f1036610d0d97d48a.jpg",
   "spect": 3.1,
   "checked": "2026-12-10",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-05-06_l-entente-la-face-cachee-d-alexandrie": {
   "ac": 1000018578,
@@ -2574,7 +3328,10 @@
   "press": 2.5,
   "spect": 3.5,
   "checked": "2026-12-10",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-05-06_mi-amor": {
   "ac": 1000019636,
@@ -2582,7 +3339,10 @@
   "press": 2.8,
   "spect": 2.7,
   "checked": "2026-12-10",
-  "duration": 113
+  "duration": 113,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-06_mon-grand-frere-et-moi": {
   "ac": 1000031372,
@@ -2590,7 +3350,10 @@
   "press": 3.2,
   "spect": 4.0,
   "checked": "2026-12-10",
-  "duration": 127
+  "duration": 127,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-06_mortal-kombat-ii": {
   "ac": 292320,
@@ -2598,7 +3361,10 @@
   "press": 2.3,
   "spect": 2.7,
   "checked": "2026-12-10",
-  "duration": 116
+  "duration": 116,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-06_planete-sanseverino": {
   "ac": 1000043198,
@@ -2606,7 +3372,10 @@
   "press": 2.7,
   "spect": 3.0,
   "checked": "2026-12-10",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-06_pour-le-plaisir": {
   "ac": 1000027807,
@@ -2614,7 +3383,10 @@
   "press": 3.1,
   "spect": 3.6,
   "checked": "2026-12-10",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-06_ressacs-une-histoire-touaregue": {
   "ac": 1000017104,
@@ -2622,7 +3394,11 @@
   "press": 3.2,
   "spect": 4.0,
   "checked": "2026-12-10",
-  "duration": 120
+  "duration": 120,
+  "lang": [
+   "ar",
+   "fr"
+  ]
  },
  "2026-05-06_sauvons-les-meubles": {
   "ac": 302099,
@@ -2630,7 +3406,10 @@
   "press": 3.2,
   "spect": 3.7,
   "checked": "2026-12-10",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-06_the-criminals": {
   "ac": 326598,
@@ -2638,7 +3417,10 @@
   "press": 2.9,
   "spect": 3.3,
   "checked": "2026-12-10",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-06_the-new-west": {
   "ac": 1000017665,
@@ -2646,7 +3428,10 @@
   "press": 2.9,
   "spect": 3.3,
   "checked": "2026-12-10",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-06_the-world-of-love": {
   "ac": 1000027952,
@@ -2654,14 +3439,20 @@
   "press": 3.6,
   "spect": 3.8,
   "checked": "2026-12-10",
-  "duration": 119
+  "duration": 119,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-05-06_yvon": {
   "ac": 1000028484,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/1f/b2/1fb21ef4a84f21b4a6beac50404f5d15.jpg",
   "spect": 2.9,
   "checked": "2026-12-10",
-  "duration": 77
+  "duration": 77,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-07_billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d": {
   "ac": 1000036042,
@@ -2669,7 +3460,10 @@
   "press": 3.6,
   "spect": 4.3,
   "checked": "2026-12-10",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-12_la-venus-electrique": {
   "ac": 1000017998,
@@ -2677,7 +3471,10 @@
   "press": 4.0,
   "spect": 3.9,
   "checked": "2026-12-10",
-  "duration": 122
+  "duration": 122,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-13_chao": {
   "ac": 1000023474,
@@ -2685,7 +3482,10 @@
   "press": 3.5,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-13_elise-sous-emprise": {
   "ac": 282219,
@@ -2693,14 +3493,20 @@
   "press": 3.0,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-13_iron-maiden-burning-ambition": {
   "ac": 1000038424,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/ff/cc/ffcc393f7659ba975478a74c0a96f3d4.jpg",
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 106
+  "duration": 106,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-13_junk-world": {
   "ac": 1000021835,
@@ -2708,7 +3514,10 @@
   "press": 3.2,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-13_l-abandon": {
   "ac": 1000041395,
@@ -2716,7 +3525,10 @@
   "press": 3.5,
   "spect": 4.3,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-13_obsession": {
   "ac": 1000028234,
@@ -2724,21 +3536,31 @@
   "press": 3.9,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 109
+  "duration": 109,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-13_sailor-suit-and-the-machine-gun": {
   "ac": 216896,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/13/91/139129d50fae92fb040ec0d93f9eefbd.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 112
+  "duration": 112,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-13_vous-n-etes-pas-ivan-gallatin": {
   "ac": 1000044494,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/6e/53/6e536875421253f759ba2e042ed9e0f6.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "fr",
+   "es"
+  ]
  },
  "2026-05-14_histoires-paralleles": {
   "ac": 1000023480,
@@ -2746,14 +3568,20 @@
   "press": 3.2,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 141
+  "duration": 141,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-14_yu-gi-oh-the-dark-side-of-dimensions": {
   "ac": 249868,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/95/27/9527d47860b795bc8303f737c5ce1293.jpeg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 130
+  "duration": 130,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-16_l-etre-aime": {
   "ac": 325965,
@@ -2761,14 +3589,20 @@
   "press": 3.8,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 135
+  "duration": 135,
+  "lang": [
+   "es"
+  ]
  },
  "2026-05-18_trente": {
   "ac": 1000045212,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/91/b7/91b778ec73a9fbfc5c17cd8d4203802c.png",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 70
+  "duration": 70,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-20_all-you-need-is-kill": {
   "ac": 1000023498,
@@ -2776,7 +3610,10 @@
   "press": 3.0,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-20_autofiction": {
   "ac": 1000025821,
@@ -2784,14 +3621,20 @@
   "press": 3.6,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 112
+  "duration": 112,
+  "lang": [
+   "es"
+  ]
  },
  "2026-05-20_leaving-las-vegas": {
   "ac": 14215,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/9c/a5/9ca5096902e22298bdbbd2adc501dcd5.jpg",
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 111
+  "duration": 111,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-20_les-gouteuses-d-hitler": {
   "ac": 277502,
@@ -2799,28 +3642,41 @@
   "press": 2.8,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 123
+  "duration": 123,
+  "lang": [
+   "de",
+   "it"
+  ]
  },
  "2026-05-20_maximilien-kolbe": {
   "ac": 1000023632,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/cd/01/cd014069326a435e165b5a7d9c9e0da3.png",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 118
+  "duration": 118,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-20_morte-e-vida-madalena": {
   "ac": 1000034467,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/5d/c4/5dc423a624deef9f08cac6fa15870f87.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-05-20_passenger": {
   "ac": 1000013049,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/a6/0a/a60a11b68595a370995f33405c41e9e1.jpg",
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-20_star-wars-the-mandalorian-and-grogu": {
   "ac": 325481,
@@ -2828,7 +3684,10 @@
   "press": 3.0,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 132
+  "duration": 132,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-20_vanilla": {
   "ac": 1000017709,
@@ -2836,21 +3695,30 @@
   "press": 3.2,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "es"
+  ]
  },
  "2026-05-24_2026-txt-moa-con-in-japan-live-viewing": {
   "ac": 1000044991,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/f2/dd/f2dd6e76bca33327fd58dd043ec16119.jpg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 225
+  "duration": 225,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-05-26_charli-xcx-alone-together": {
   "ac": 299513,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/b2/45/b245201cf611cc0a65e89942a4591334.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 67
+  "duration": 67,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-27_cocotte": {
   "ac": 1000022455,
@@ -2858,7 +3726,10 @@
   "press": 3.5,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "el"
+  ]
  },
  "2026-05-27_colony": {
   "ac": 1000021055,
@@ -2866,7 +3737,10 @@
   "press": 3.4,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 122
+  "duration": 122,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-05-27_father": {
   "ac": 302136,
@@ -2874,7 +3748,10 @@
   "press": 3.4,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "sk"
+  ]
  },
  "2026-05-27_french-connection": {
   "ac": 4423,
@@ -2882,7 +3759,10 @@
   "press": 4.0,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-27_holy-destructors": {
   "ac": 1000033402,
@@ -2890,7 +3770,11 @@
   "press": 2.4,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "lt",
+   "es"
+  ]
  },
  "2026-05-27_l-homme-qui-voulut-etre-roi": {
   "ac": 808,
@@ -2898,7 +3782,10 @@
   "press": 5.0,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 129
+  "duration": 129,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-27_l-objet-du-delit": {
   "ac": 1000022832,
@@ -2906,14 +3793,20 @@
   "press": 3.3,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 133
+  "duration": 133,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-27_le-coyote": {
   "ac": 307258,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/98/47/984725c9c0f7ae09ce63f669af0ee87d.jpg",
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-27_le-dernier-souffle-d-un-yakuza": {
   "ac": 1000023475,
@@ -2921,7 +3814,10 @@
   "press": 3.5,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-05-27_le-pont": {
   "ac": 1000015963,
@@ -2929,7 +3825,10 @@
   "press": 2.4,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-05-27_le-virtuose": {
   "ac": 1000010215,
@@ -2937,7 +3836,10 @@
   "press": 3.5,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 109
+  "duration": 109,
+  "lang": [
+   "en"
+  ]
  },
  "2026-05-27_les-hommes-preferent-les-blondes": {
   "ac": 886,
@@ -2945,14 +3847,19 @@
   "press": 5.0,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  "2026-05-27_macho-dancer": {
   "ac": 320593,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/2a/58/2a58c0d6c20807f6ff26f25f7fd0d9f4.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 134
+  "duration": 134,
+  "noLang": true
  },
  "2026-05-27_mata": {
   "ac": 1000016295,
@@ -2960,13 +3867,19 @@
   "press": 3.2,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-27_pauline-reversible": {
   "ac": 1000042820,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/b5/b2/b5b2850c6539c024e2bb85575836482b.jpg",
   "checked": "2026-11-26",
-  "noDuration": true
+  "noDuration": true,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-27_tout-va-super": {
   "ac": 1000017042,
@@ -2974,28 +3887,40 @@
   "press": 3.3,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-28_paul-mirabel-par-amour-le-spectacle-au-cinema": {
   "ac": 1000036404,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/28/2d/282d5d30e4ae847e782e4ae2106f5264.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 85
+  "duration": 85,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-28_who": {
   "ac": 1000044798,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/b1/da/b1da9f46760ae2608a9152bf41b7efbf.jpg",
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 130
+  "duration": 130,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-05-30_le-dernier-reve-de-frida-et-diego-metropolitan-opera": {
   "ac": 1000021616,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/b3/a8/b3a84c369db6d0fa668787450b211d5b.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 168
+  "duration": 168,
+  "lang": [
+   "es"
+  ]
  },
  "2026-06-03_anna-et-les-enfants": {
   "ac": 1000031927,
@@ -3003,7 +3928,10 @@
   "press": 2.3,
   "spect": 2.0,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-03_bait": {
   "ac": 271156,
@@ -3011,7 +3939,10 @@
   "press": 3.6,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-03_bouchra": {
   "ac": 1000027940,
@@ -3019,14 +3950,22 @@
   "press": 3.9,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "ar",
+   "en",
+   "fr"
+  ]
  },
  "2026-06-03_bye-bye-bresil": {
   "ac": 92581,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d5/66/d566ee4ab0e17a18c065e858184b77f9.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-06-03_en-nous": {
   "ac": 1000031026,
@@ -3034,14 +3973,21 @@
   "press": 3.5,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 127
+  "duration": 127,
+  "lang": [
+   "en",
+   "fr"
+  ]
  },
  "2026-06-03_francesca-giovanni": {
   "ac": 1000019876,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/21/7b/217b63371930b533e00ca89115b51b34.jpg",
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 107
+  "duration": 107,
+  "lang": [
+   "it"
+  ]
  },
  "2026-06-03_l-affaire-zanetti": {
   "ac": 1000020104,
@@ -3049,7 +3995,11 @@
   "press": 2.8,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "fr",
+   "it"
+  ]
  },
  "2026-06-03_la-bataille-de-gaulle-partie-1-l-age-de-fer": {
   "ac": 294280,
@@ -3057,7 +4007,10 @@
   "press": 3.5,
   "spect": 4.4,
   "checked": "2026-11-26",
-  "duration": 160
+  "duration": 160,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-03_la-tsigane-sur-la-route-avec-tamerantong": {
   "ac": 1000044978,
@@ -3065,7 +4018,10 @@
   "press": 3.0,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 61
+  "duration": 61,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-03_le-garcon-qui-faisait-danser-les-collines": {
   "ac": 1000016927,
@@ -3073,7 +4029,11 @@
   "press": 3.3,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "mk",
+   "tr"
+  ]
  },
  "2026-06-03_loin-de-moi-la-colere": {
   "ac": 1000022184,
@@ -3081,7 +4041,10 @@
   "press": 4.0,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-03_nouveaux-copains-a-puffin-rock": {
   "ac": 314613,
@@ -3089,7 +4052,10 @@
   "press": 3.0,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 79
+  "duration": 79,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-03_saccharine": {
   "ac": 1000037444,
@@ -3097,7 +4063,10 @@
   "press": 3.4,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 112
+  "duration": 112,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-03_scary-movie": {
   "ac": 1000001030,
@@ -3105,7 +4074,10 @@
   "press": 2.4,
   "spect": 1.7,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-03_the-plague": {
   "ac": 1000022816,
@@ -3113,7 +4085,10 @@
   "press": 3.6,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 95
+  "duration": 95,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-03_toutes-mes-s-urs": {
   "ac": 1000035576,
@@ -3121,35 +4096,50 @@
   "press": 3.4,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 78
+  "duration": 78,
+  "lang": [
+   "fa"
+  ]
  },
  "2026-06-03_when-we-were-kings": {
   "ac": 12519,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/dc/92/dc9272e7f630a3c6c40f3bb1f0c8583e.jpg",
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-04_santa-le-concert-au-cinema": {
   "ac": 1000040757,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/0d/1e/0d1e907ae2a308e96d07abd96d37b51a.jpg",
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-06_the-amazing-digital-circus-acte-final": {
   "ac": 1000042614,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/bf/97/bf977a8c3e13bb202e871826776346c9.jpg",
   "spect": 4.4,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-09_mirage": {
   "ac": 1000045290,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a7/89/a789f56886157b0686561626f155125e.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 75
+  "duration": 75,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_a-second-life": {
   "ac": 1000016412,
@@ -3157,7 +4147,10 @@
   "press": 3.0,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 78
+  "duration": 78,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_au-bord-du-monde": {
   "ac": 306800,
@@ -3165,7 +4158,10 @@
   "press": 3.4,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 105
+  "duration": 105,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_d-un-monde-a-l-autre": {
   "ac": 1000028364,
@@ -3173,7 +4169,10 @@
   "press": 3.1,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 75
+  "duration": 75,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_disclosure-day": {
   "ac": 1000001453,
@@ -3181,7 +4180,10 @@
   "press": 3.9,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 145
+  "duration": 145,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-10_fils-de-personne": {
   "ac": 1000006447,
@@ -3189,14 +4191,20 @@
   "press": 3.2,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_ghost-in-the-shell": {
   "ac": 15254,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/c4/54/c45409cfc5212060d0fbbf5524af3906.jpg",
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-06-10_l-amant": {
   "ac": 1665,
@@ -3204,13 +4212,20 @@
   "press": 2.8,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "en",
+   "de"
+  ]
  },
  "2026-06-10_l-athlete": {
   "ac": 1000015935,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/d0/4a/d04afafc04257e314a948c7566731679.jpg",
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_le-dernier-vrai-samourai": {
   "ac": 1000009299,
@@ -3218,7 +4233,10 @@
   "press": 3.1,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 131
+  "duration": 131,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-06-10_le-vertige": {
   "ac": 1000044063,
@@ -3226,7 +4244,10 @@
   "press": 3.1,
   "spect": 2.6,
   "checked": "2026-11-26",
-  "duration": 67
+  "duration": 67,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_ma-famille-cherie": {
   "ac": 1000007034,
@@ -3234,7 +4255,10 @@
   "press": 3.3,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_sur-mes-levres": {
   "ac": 29044,
@@ -3242,7 +4266,10 @@
   "press": 4.2,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 120
+  "duration": 120,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-10_the-christophers": {
   "ac": 1000016836,
@@ -3250,7 +4277,10 @@
   "press": 3.6,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-10_the-furious": {
   "ac": 1000002042,
@@ -3258,7 +4288,12 @@
   "press": 3.8,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "zh",
+   "en",
+   "th"
+  ]
  },
  "2026-06-10_the-party": {
   "ac": 5052,
@@ -3266,7 +4301,10 @@
   "press": 5.0,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-10_une-annee-italienne": {
   "ac": 327942,
@@ -3274,27 +4312,42 @@
   "press": 3.4,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "en",
+   "it",
+   "sv"
+  ]
  },
  "2026-06-12_governor": {
   "ac": 1000045600,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/9e/63/9e632c1f231dc3a4563c3c934cc261c3.jpg",
   "checked": "2026-11-26",
-  "duration": 145
+  "duration": 145,
+  "lang": [
+   "hi"
+  ]
  },
  "2026-06-13_bts-world-tour-arirang-in-busan-live-viewing": {
   "ac": 1000045637,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/97/4e/974e9c21fa9645d1c622aa4b76ee38d0.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 195
+  "duration": 195,
+  "lang": [
+   "en",
+   "ko"
+  ]
  },
  "2026-06-15_johnny-hallyday-lorada-tour-bercy-1995": {
   "ac": 1000044257,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/aa/0f/aa0f17277018a724204c38d2fe19ebdb.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 135
+  "duration": 135,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_backrooms": {
   "ac": 313220,
@@ -3302,7 +4355,10 @@
   "press": 3.5,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 111
+  "duration": 111,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-17_boogie-nights": {
   "ac": 16382,
@@ -3310,7 +4366,10 @@
   "press": 3.5,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 153
+  "duration": 153,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-17_deviens-genial": {
   "ac": 1000023414,
@@ -3318,7 +4377,11 @@
   "press": 3.2,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "fr",
+   "de"
+  ]
  },
  "2026-06-17_jim-queen": {
   "ac": 310112,
@@ -3326,14 +4389,20 @@
   "press": 4.1,
   "spect": 4.3,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_l-aile-ou-la-cuisse": {
   "ac": 47573,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/3d/82/3d822555e58e5588c9ca7ea71da43c15.jpg",
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 104
+  "duration": 104,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_l-illusion-de-yakushima": {
   "ac": 1000022404,
@@ -3341,7 +4410,12 @@
   "press": 3.3,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 112
+  "duration": 112,
+  "lang": [
+   "en",
+   "fr",
+   "ja"
+  ]
  },
  "2026-06-17_la-baleine-et-le-musicien": {
   "ac": 1000012309,
@@ -3349,35 +4423,48 @@
   "press": 3.3,
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_le-cuirasse-potemkine": {
   "ac": 89979,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ce/35/ce35fa44788dd24a3c2507f9a2efeb60.jpg",
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 68
+  "duration": 68,
+  "noLang": true
  },
  "2026-06-17_les-beaux-jours": {
   "ac": 1000041971,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d8/7d/d87d5b0413c51241fe752d22867f1691.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 35
+  "duration": 35,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_nos-victoires-fragiles": {
   "ac": 1000044332,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/98/2b/982b87c5ca24b45b5a71c1a6a330f0c7.jpg",
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_paques-sanglantes": {
   "ac": 1369,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/21/78/2178c65064d867d056ada39ec675bdbd.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 103
+  "duration": 103,
+  "lang": [
+   "it"
+  ]
  },
  "2026-06-17_riz-amer": {
   "ac": 4742,
@@ -3385,7 +4472,10 @@
   "press": 5.0,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "it"
+  ]
  },
  "2026-06-17_shana": {
   "ac": 1000022114,
@@ -3393,7 +4483,10 @@
   "press": 3.8,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_the-giaccomo": {
   "ac": 1000037967,
@@ -3401,7 +4494,10 @@
   "press": 3.1,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-17_toy-story-5": {
   "ac": 313256,
@@ -3409,7 +4505,10 @@
   "press": 3.5,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-17_ulysse": {
   "ac": 1000019387,
@@ -3417,21 +4516,30 @@
   "press": 3.7,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-24_11-rue-denver": {
   "ac": 1000031132,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/9e/6f/9e6f613146221021125705a9b74f9252.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 75
+  "duration": 75,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-24_anesthesia": {
   "ac": 1000047054,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/e3/0f/e30ff0ffde1cb7d72acf7a189aee46a2.jpg",
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-24_blue-heron": {
   "ac": 1000027149,
@@ -3439,7 +4547,10 @@
   "press": 3.5,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-24_des-minions-et-des-monstres": {
   "ac": 315380,
@@ -3447,7 +4558,10 @@
   "press": 3.5,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-24_eruption": {
   "ac": 1000012946,
@@ -3455,7 +4569,10 @@
   "press": 3.1,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 71
+  "duration": 71,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-24_l-etrangere": {
   "ac": 1000012579,
@@ -3463,7 +4580,10 @@
   "press": 3.4,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-24_les-caprices-de-l-enfant-roi": {
   "ac": 1000022312,
@@ -3471,7 +4591,10 @@
   "press": 2.9,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 114
+  "duration": 114,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-24_les-parfait-s-arnaques-en-famille": {
   "ac": 1000020330,
@@ -3479,7 +4602,10 @@
   "press": 2.6,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-24_maspalomas": {
   "ac": 1000017160,
@@ -3487,21 +4613,31 @@
   "press": 3.9,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 115
+  "duration": 115,
+  "lang": [
+   "es"
+  ]
  },
  "2026-06-24_my-summer-with-irene": {
   "ac": 326899,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/c7/c6/c7c668ac9a1d32de17d830bdc9da4990.jpg",
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "fr",
+   "it"
+  ]
  },
  "2026-06-24_new-york-1997": {
   "ac": 253,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/10/15/17/05/4135981.jpg",
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "en"
+  ]
  },
  "2026-06-24_noise": {
   "ac": 325653,
@@ -3509,7 +4645,10 @@
   "press": 2.8,
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-06-24_seuls-les-rebelles": {
   "ac": 1000018041,
@@ -3517,7 +4656,10 @@
   "press": 3.3,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 98
+  "duration": 98,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-06-26_la-bataille-de-gaulle-partie-2-j-ecris-ton-nom": {
   "ac": 294281,
@@ -3525,14 +4667,20 @@
   "press": 3.9,
   "spect": 4.5,
   "checked": "2026-11-26",
-  "duration": 160
+  "duration": 160,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-06-27_bleach-thousand-year-blood-war-the-calamity": {
   "ac": 1000045383,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/27/51/2751dad51b3ba1557813101064b55b5d.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-06-28_eega-la-mouche-vengeresse": {
   "ac": 208659,
@@ -3540,7 +4688,10 @@
   "press": 3.8,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 134
+  "duration": 134,
+  "lang": [
+   "te"
+  ]
  },
  "2026-07-01_andre-is-an-idiot": {
   "ac": 1000017497,
@@ -3548,21 +4699,30 @@
   "press": 3.6,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-01_autour-de-lucio": {
   "ac": 1000046046,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/4b/cd/4bcd9963cb522fae189d557babfc0a31.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-01_disons-un-soir-a-diner": {
   "ac": 46128,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/9d/83/9d83ca66c339e86b5c6b763736bfc020.jpg",
   "spect": 2.1,
   "checked": "2026-11-26",
-  "duration": 125
+  "duration": 125,
+  "lang": [
+   "it"
+  ]
  },
  "2026-07-01_entroncamento": {
   "ac": 1000022999,
@@ -3570,7 +4730,10 @@
   "press": 3.3,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 131
+  "duration": 131,
+  "lang": [
+   "pt"
+  ]
  },
  "2026-07-01_ghost-elephants": {
   "ac": 1000027832,
@@ -3578,7 +4741,10 @@
   "press": 3.3,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 99
+  "duration": 99,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-01_in-waves": {
   "ac": 293636,
@@ -3586,14 +4752,20 @@
   "press": 3.8,
   "spect": 4.2,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-01_kwaidan": {
   "ac": 4904,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/08/d0/08d035883af030b3bf35f65a5a8414e5.jpg",
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 183
+  "duration": 183,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-07-01_laissez-nous-les-cles": {
   "ac": 1000035490,
@@ -3601,7 +4773,10 @@
   "press": 3.3,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 89
+  "duration": 89,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-01_le-tombeau-des-lucioles": {
   "ac": 10251,
@@ -3609,7 +4784,10 @@
   "press": 4.0,
   "spect": 4.4,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "ja"
+  ]
  },
  "2026-07-01_miss-mermaid": {
   "ac": 1000010002,
@@ -3617,14 +4795,20 @@
   "press": 3.0,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-01_mon-premier-cinema-avec-les-trois-bricochons": {
   "ac": 1000046992,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/f6/a1/f6a153fbbf6a1ae5666745e4149ff31d.jpg",
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 53
+  "duration": 53,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-01_notre-histoire-chroniques-du-caire": {
   "ac": 315283,
@@ -3632,7 +4816,11 @@
   "press": 3.6,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 120
+  "duration": 120,
+  "lang": [
+   "ar",
+   "de"
+  ]
  },
  "2026-07-01_on-l-appelait-robin-des-bois": {
   "ac": 1000002580,
@@ -3640,7 +4828,10 @@
   "press": 2.8,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 122
+  "duration": 122,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-01_permis-de-detruire": {
   "ac": 1000021764,
@@ -3648,7 +4839,10 @@
   "press": 2.4,
   "spect": 1.7,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-01_supergirl": {
   "ac": 266720,
@@ -3656,7 +4850,10 @@
   "press": 2.3,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-01_un-champ-de-fraises-pour-l-eternite": {
   "ac": 295636,
@@ -3664,21 +4861,30 @@
   "press": 2.9,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 103
+  "duration": 103,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-02_julien-dore-le-dernier-pestacle": {
   "ac": 1000043839,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/3d/49/3d49da1d47c8fa7f0def2a5d9f6fe5b8.jpg",
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-08_backrooms-tout-doit-disparaitre": {
   "ac": 1000048157,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/0a/5b/0a5b06a6a6b14a3f79cbd6069a7cafaa.jpeg",
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 126
+  "duration": 126,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-08_dry-leaf": {
   "ac": 325471,
@@ -3686,7 +4892,10 @@
   "press": 4.3,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 186
+  "duration": 186,
+  "lang": [
+   "ka"
+  ]
  },
  "2026-07-08_enfants-de-palestine-deux-histoires-de-cisjordanie": {
   "ac": 1000046836,
@@ -3694,7 +4903,11 @@
   "press": 3.6,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 58
+  "duration": 58,
+  "lang": [
+   "ar",
+   "en"
+  ]
  },
  "2026-07-08_entre-ciel-et-terre": {
   "ac": 1000043585,
@@ -3702,7 +4915,10 @@
   "press": 3.8,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 33
+  "duration": 33,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-08_evil-dead-burn": {
   "ac": 326465,
@@ -3710,7 +4926,10 @@
   "press": 3.6,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 111
+  "duration": 111,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-08_hanami": {
   "ac": 1000007567,
@@ -3718,7 +4937,13 @@
   "press": 3.6,
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "ht",
+   "en",
+   "fr",
+   "ja"
+  ]
  },
  "2026-07-08_kill-bill-the-whole-bloody-affair": {
   "ac": 1000028176,
@@ -3726,7 +4951,10 @@
   "press": 4.3,
   "spect": 4.6,
   "checked": "2026-11-26",
-  "duration": 275
+  "duration": 275,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-08_l-ecologie-des-sentiments": {
   "ac": 1000040166,
@@ -3734,7 +4962,10 @@
   "press": 3.1,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 84
+  "duration": 84,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-08_la-chaleur": {
   "ac": 1000025598,
@@ -3742,7 +4973,10 @@
   "press": 3.5,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 93
+  "duration": 93,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-08_le-passage": {
   "ac": 326124,
@@ -3750,14 +4984,22 @@
   "press": 2.9,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 103
+  "duration": 103,
+  "lang": [
+   "ar",
+   "en",
+   "el"
+  ]
  },
  "2026-07-08_le-premier-role": {
   "ac": 1000046436,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/34/bf/34bf6cc9a6a14a1c4d990d305def13ca.jpeg",
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 86
+  "duration": 86,
+  "lang": [
+   "ar"
+  ]
  },
  "2026-07-08_microstar": {
   "ac": 1000030390,
@@ -3765,7 +5007,10 @@
   "press": 3.0,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-08_seule-la-vie": {
   "ac": 287462,
@@ -3773,14 +5018,20 @@
   "press": 3.6,
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 121
+  "duration": 121,
+  "lang": [
+   "de"
+  ]
  },
  "2026-07-08_sudden-fear": {
   "ac": 44849,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/8a/a9/8aa95e423a3bab1ea5b172bc7373c236.jpg",
   "spect": 4.0,
   "checked": "2026-11-26",
-  "duration": 110
+  "duration": 110,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-08_the-fin": {
   "ac": 1000027153,
@@ -3788,7 +5039,10 @@
   "press": 2.8,
   "spect": 2.8,
   "checked": "2026-11-26",
-  "duration": 84
+  "duration": 84,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-07-08_vaiana-la-legende-du-bout-du-monde": {
   "ac": 314942,
@@ -3796,7 +5050,10 @@
   "press": 2.6,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 116
+  "duration": 116,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-15_comete": {
   "ac": 1000043086,
@@ -3804,7 +5061,10 @@
   "press": 2.8,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 97
+  "duration": 97,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-15_d-ou-vient-le-vent": {
   "ac": 1000017047,
@@ -3812,7 +5072,11 @@
   "press": 3.3,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 100
+  "duration": 100,
+  "lang": [
+   "ar",
+   "fr"
+  ]
  },
  "2026-07-15_l-aventure-revee": {
   "ac": 305835,
@@ -3820,7 +5084,10 @@
   "press": 3.8,
   "spect": 3.0,
   "checked": "2026-11-26",
-  "duration": 170
+  "duration": 170,
+  "lang": [
+   "bg"
+  ]
  },
  "2026-07-15_l-odyssee": {
   "ac": 1000013045,
@@ -3828,7 +5095,10 @@
   "press": 4.1,
   "spect": 4.3,
   "checked": "2026-11-26",
-  "duration": 172
+  "duration": 172,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-15_la-derniere-seance": {
   "ac": 281912,
@@ -3836,7 +5106,8 @@
   "press": 3.5,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 112
+  "duration": 112,
+  "noLang": true
  },
  "2026-07-15_le-berger-et-les-ours": {
   "ac": 1000015418,
@@ -3844,7 +5115,10 @@
   "press": 2.6,
   "spect": 3.8,
   "checked": "2026-11-26",
-  "duration": 101
+  "duration": 101,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-15_le-heros-de-berlin": {
   "ac": 327050,
@@ -3852,7 +5126,10 @@
   "press": 3.1,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 113
+  "duration": 113,
+  "lang": [
+   "de"
+  ]
  },
  "2026-07-15_the-last-viking": {
   "ac": 316460,
@@ -3860,7 +5137,10 @@
   "press": 3.7,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 116
+  "duration": 116,
+  "lang": [
+   "da"
+  ]
  },
  "2026-07-22_cap-farewell": {
   "ac": 327309,
@@ -3868,14 +5148,20 @@
   "press": 2.6,
   "spect": 2.4,
   "checked": "2026-11-26",
-  "duration": 108
+  "duration": 108,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-22_cast-a-dark-shadow": {
   "ac": 93101,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/d5/a4/d5a41601d7f1d7c7c7a9249a05f6e065.jpg",
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 82
+  "duration": 82,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-22_charlie-et-les-kangourous": {
   "ac": 1000003105,
@@ -3883,7 +5169,10 @@
   "press": 2.8,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 107
+  "duration": 107,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-22_de-la-comedie-francaise": {
   "ac": 1000037046,
@@ -3891,7 +5180,10 @@
   "press": 4.1,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 75
+  "duration": 75,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-22_gavagai-et-autres-malentendus": {
   "ac": 282094,
@@ -3899,7 +5191,13 @@
   "press": 3.4,
   "spect": 2.9,
   "checked": "2026-11-26",
-  "duration": 91
+  "duration": 91,
+  "lang": [
+   "en",
+   "fr",
+   "de",
+   "wo"
+  ]
  },
  "2026-07-22_gorgona": {
   "ac": 1000022261,
@@ -3907,7 +5205,10 @@
   "press": 2.7,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 96
+  "duration": 96,
+  "lang": [
+   "el"
+  ]
  },
  "2026-07-22_la-fille-dans-les-nuages": {
   "ac": 320561,
@@ -3915,7 +5216,10 @@
   "press": 3.2,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 88
+  "duration": 88,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-22_les-madeleines": {
   "ac": 1000012876,
@@ -3923,7 +5227,10 @@
   "press": 3.1,
   "spect": 3.6,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-22_les-vacances-de-golo-ritchie": {
   "ac": 1000044689,
@@ -3931,7 +5238,10 @@
   "press": 3.0,
   "spect": 2.3,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-22_nightborn": {
   "ac": 328440,
@@ -3939,14 +5249,20 @@
   "press": 3.1,
   "spect": 2.0,
   "checked": "2026-11-26",
-  "duration": 92
+  "duration": 92,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-22_soleils-atikamekw": {
   "ac": 327574,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ee/8a/ee8a25f7b433d1dadc1999b78c14b08c.jpg",
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 103
+  "duration": 103,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-22_sous-le-ciel-de-kyoto": {
   "ac": 1000014327,
@@ -3954,7 +5270,11 @@
   "press": 3.2,
   "spect": 3.5,
   "checked": "2026-11-26",
-  "duration": 128
+  "duration": 128,
+  "lang": [
+   "en",
+   "ja"
+  ]
  },
  "2026-07-22_sur-la-route-d-omaha": {
   "ac": 1000017192,
@@ -3962,14 +5282,20 @@
   "press": 3.5,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 83
+  "duration": 83,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-28_wham-10-days-in-china": {
   "ac": 1000046374,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ab/06/ab0684a38b28962777fae4cc605fbc8c.jpg",
   "spect": 3.3,
   "checked": "2026-11-26",
-  "duration": 94
+  "duration": 94,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-29_home-stories": {
   "ac": 289867,
@@ -3977,7 +5303,10 @@
   "press": 2.8,
   "spect": 2.5,
   "checked": "2026-11-26",
-  "duration": 116
+  "duration": 116,
+  "lang": [
+   "de"
+  ]
  },
  "2026-07-29_i-want-your-sex": {
   "ac": 1000003998,
@@ -3985,7 +5314,10 @@
   "press": 3.0,
   "spect": 2.7,
   "checked": "2026-11-26",
-  "duration": 90
+  "duration": 90,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-29_la-mouette-et-le-chat": {
   "ac": 21858,
@@ -3993,7 +5325,11 @@
   "press": 3.4,
   "spect": 3.9,
   "checked": "2026-11-26",
-  "duration": 80
+  "duration": 80,
+  "lang": [
+   "en",
+   "it"
+  ]
  },
  "2026-07-29_lawrence-d-arabie": {
   "ac": 4749,
@@ -4001,7 +5337,12 @@
   "press": 4.4,
   "spect": 4.3,
   "checked": "2026-11-26",
-  "duration": 226
+  "duration": 226,
+  "lang": [
+   "ar",
+   "en",
+   "tr"
+  ]
  },
  "2026-07-29_le-triangle-d-or": {
   "ac": 1000031160,
@@ -4009,7 +5350,10 @@
   "press": 3.5,
   "spect": 3.7,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-29_les-matins-merveilleux": {
   "ac": 1000019327,
@@ -4017,21 +5361,32 @@
   "press": 3.2,
   "spect": 3.1,
   "checked": "2026-11-26",
-  "duration": 87
+  "duration": 87,
+  "lang": [
+   "fr"
+  ]
  },
  "2026-07-29_lost-in-territories": {
   "ac": 1000043299,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/84/a0/84a04e1604987df86757df6c7e501453.jpg",
   "spect": 3.2,
   "checked": "2026-11-26",
-  "duration": 107
+  "duration": 107,
+  "lang": [
+   "ar",
+   "he"
+  ]
  },
  "2026-07-29_rrr": {
   "ac": 271212,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/c5/3a/c53a1a379f5efd5c58ae238e530e6927.jpg",
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 187
+  "duration": 187,
+  "lang": [
+   "en",
+   "hi"
+  ]
  },
  "2026-07-29_spider-man-brand-new-day": {
   "ac": 276608,
@@ -4039,7 +5394,10 @@
   "press": 3.2,
   "spect": 4.1,
   "checked": "2026-11-26",
-  "duration": 145
+  "duration": 145,
+  "lang": [
+   "en"
+  ]
  },
  "2026-07-29_the-ugly": {
   "ac": 1000019764,
@@ -4047,7 +5405,10 @@
   "press": 3.1,
   "spect": 3.4,
   "checked": "2026-11-26",
-  "duration": 102
+  "duration": 102,
+  "lang": [
+   "ko"
+  ]
  },
  "2026-07-29_tommy-guns": {
   "ac": 306166,

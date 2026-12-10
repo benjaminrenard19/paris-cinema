@@ -38,6 +38,7 @@ struct ParisCinemaApp: App {
                 await store.refreshFromFeed()
                 await store.loadHistory()
                 await Guess.shared.refresh()
+                await Leaderboard.shared.refresh()
                 Guess.shared.scheduleReminders()
                 store.keepPostersOffline()
             }

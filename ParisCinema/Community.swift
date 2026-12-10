@@ -195,6 +195,36 @@ final class Community {
         return all.values.compactMap { ($0 as? NSNumber)?.intValue }
     }
 
+    // MARK: Leaderboard
+
+    /// Your anonymous id, to find yourself in the leaderboard.
+    var myId: String? { uid }
+
+    /// players/<your anonymous id> = {n: name, a: animal, s: {day: points}, ts}
+    func putPlayer(_ doc: [String: Any]) async -> Bool {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid,
+              let u = url("players/" + uid, token: token) else { return false }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: doc)
+        return (try? await json(req)) != nil
+    }
+
+    func deletePlayer() async {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid,
+              let u = url("players/" + uid, token: token) else { return }
+        var req = URLRequest(url: u)
+        req.httpMethod = "DELETE"
+        _ = try? await json(req)
+    }
+
+    /// Every player in the leaderboard.
+    func players() async -> [String: Any]? {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let u = url("players", token: token) else { return nil }
+        return try? await json(URLRequest(url: u))
+    }
+
     private func json(_ req: URLRequest) async throws -> [String: Any] {
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }

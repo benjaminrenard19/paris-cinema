@@ -988,7 +988,9 @@ struct GuessStoryPage: View {
                 .frame(height: 100, alignment: .bottom)
                 .padding(.horizontal, 10)
             }
-            if let top = s.averageTop {
+            if Leaderboard.shared.recap(period.prefix) != nil {
+                LeaderStoryBlock(prefix: period.prefix)
+            } else if let top = s.averageTop {
                 Text(String(localized: "Top \(top) % of Sloth Cinema players on average"))
                     .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
             }

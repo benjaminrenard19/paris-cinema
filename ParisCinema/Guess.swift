@@ -428,6 +428,7 @@ final class Guess {
     }
 
     private func finished(_ day: String) {
+        Task { await Leaderboard.shared.upload() }
         checkBadges()
         scheduleReminders()
         Task { await refreshRank(day, post: true) }
@@ -570,6 +571,7 @@ final class Guess {
             ? String(localized: "🦥 Sloth Cinema · Film of \(D.fmt(day, "d MMMM")): found in \(g.tries) tries")
             : String(localized: "🦥 Sloth Cinema · Film of \(D.fmt(day, "d MMMM")): not found this time")
         if let h = g.help, h > 0 { head += " " + String(repeating: "💡", count: h) }
+        head += " · " + String(localized: "\(GuessPoints.of(g, day: day)) pts")
         return head + "\n" + shown
     }
 }
