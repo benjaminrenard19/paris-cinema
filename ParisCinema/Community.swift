@@ -8,7 +8,7 @@ import SwiftUI
 enum FirebaseConfig {
     static let projectId = "sloth-cinema"
     static let databaseURL = "https://sloth-cinema-default-rtdb.europe-west1.firebasedatabase.app"
-    static let apiKey = ""
+    static let apiKey = "AIzaSyDhwNYb_7czm9aA0qL_mdWTstSP864TR_w"
     static var isSet: Bool { !projectId.isEmpty && !apiKey.isEmpty }
 }
 
