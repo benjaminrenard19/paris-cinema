@@ -142,6 +142,25 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
+    /// The film of the day, one notification per day not played yet, replacing the previous ones.
+    func scheduleGuess(_ days: [(day: String, number: Int)], minutes: Int) {
+        let requests: [UNNotificationRequest] = days.compactMap { item in
+            guard let date = D.date(item.day),
+                  let at = D.cal.date(byAdding: .minute, value: minutes, to: date), at > Date() else { return nil }
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Film of the day #\(item.number) 🎬")
+            content.body = String(localized: "A well-known film is hiding. Guess a title and follow the clues: how many tries will you need?")
+            content.sound = .default
+            content.userInfo = ["type": "guess", "day": item.day]
+            let parts = D.cal.dateComponents([.timeZone, .year, .month, .day, .hour, .minute], from: at)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+            return UNNotificationRequest(identifier: "guess-" + item.day, content: content, trigger: trigger)
+        }
+        replace(prefix: "guess-") { center in
+            for r in requests { center.add(r) }
+        }
+    }
+
     /// A notification shown straight away (or as soon as iOS allows).
     func notifyNow(id: String, title: String, body: String, info: [String: String]) {
         let content = UNMutableNotificationContent()
@@ -166,7 +185,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         tap.film = info["film"] as? String ?? ""
         tap.action = response.actionIdentifier
         tap.type = info["type"] as? String ?? ""
-        tap.value = (info["week"] as? String) ?? (info["cinema"] as? String) ?? ""
+        tap.value = (info["week"] as? String) ?? (info["cinema"] as? String) ?? (info["day"] as? String) ?? ""
         DispatchQueue.main.async {
             if let h = self.onOpen { h(tap) } else { self.pending = tap }
             completionHandler()

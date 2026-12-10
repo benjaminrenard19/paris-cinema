@@ -171,6 +171,8 @@ extension Store {
             releasesWeek = EditTarget(id: tap.value.isEmpty ? releaseWeek(for: Date()) : tap.value)
         case "cinema":
             if !tap.value.isEmpty { openCinema = EditTarget(id: tap.value) }
+        case "guess":
+            openGuess = EditTarget(id: tap.value.isEmpty ? D.today : tap.value)
         default:
             if tap.action == "MARK_SEEN" { markSeenFromInbox(tap.film); return }
             if !tap.film.isEmpty { openCheckIn(tap.film, action: tap.action) }

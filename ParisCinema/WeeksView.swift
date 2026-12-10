@@ -249,11 +249,12 @@ struct WeeksView: View {
                     }
                     .accessibilityLabel("Sort")
                 }
+                ToolbarItem(placement: .topBarLeading) { GuessButton() }
                 ToolbarItem(placement: .principal) {
                     Button { showStats = true } label: {
                         HStack(spacing: 5) {
                             Image(systemName: "chart.bar.fill").font(.caption)
-                            Text(String(localized: "My \(D.monthShort(D.today)) Stats"))
+                            Text(String(localized: "Stats \(D.monthShort(D.today))"))
                                 .font(.subheadline.weight(.semibold))
                                 .lineLimit(1)
                         }

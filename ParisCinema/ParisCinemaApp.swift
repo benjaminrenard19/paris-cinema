@@ -33,9 +33,13 @@ struct ParisCinemaApp: App {
             guard phase == .active else { return }
             Theme.shared.apply()
             store.refreshFromLinkedFile()
+            Guess.shared.scheduleReminders()
             Task { @MainActor in
                 await store.refreshFromFeed()
                 await store.loadHistory()
+                await Guess.shared.refresh()
+                Guess.shared.scheduleReminders()
+                store.keepPostersOffline()
             }
         }
         .backgroundTask(.appRefresh(AlertPrefs.refreshTask)) {
@@ -114,6 +118,9 @@ struct ContentView: View {
         }
         .fullScreenCover(item: $model.releasesWeek) { t in
             ReleasesSlideshowView(week: t.id).environment(store).tint(theme.color)
+        }
+        .fullScreenCover(item: $model.openGuess) { t in
+            GuessView(day: t.id).environment(store).tint(theme.color)
         }
         .sheet(item: $model.openCinema) { t in
             CinemaSheet(name: t.id).environment(store).tint(theme.color)

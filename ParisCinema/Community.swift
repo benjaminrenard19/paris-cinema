@@ -175,6 +175,26 @@ final class Community {
         return key
     }
 
+    // MARK: Film of the day
+
+    /// guess/<day>/<your anonymous id> = tries (0 when you gave up). Only while you share anonymously.
+    func postGuess(day: String, tries: Int) async {
+        guard FirebaseConfig.isSet, CommunityCache.sharing, let token = try? await signIn(), let uid,
+              let u = url("guess/\(day)/\(uid)", token: token) else { return }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: tries, options: .fragmentsAllowed)
+        _ = try? await json(req)
+    }
+
+    /// Every player's result for a day: tries, or 0 for those who gave up.
+    func guessResults(day: String) async -> [Int]? {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let u = url("guess/" + day, token: token),
+              let all = try? await json(URLRequest(url: u)) else { return nil }
+        return all.values.compactMap { ($0 as? NSNumber)?.intValue }
+    }
+
     private func json(_ req: URLRequest) async throws -> [String: Any] {
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }

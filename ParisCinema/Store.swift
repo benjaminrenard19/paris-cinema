@@ -46,6 +46,8 @@ final class Store {
     /// The week's releases slideshow, and a cinema, opened from a notification.
     var releasesWeek: EditTarget?
     var openCinema: EditTarget?
+    /// The film of the day to open (from its notification or the Films page): a day, "2026-12-10".
+    var openGuess: EditTarget?
     /// Bumped when What's new items are hidden, so the list and the badge refresh.
     var inboxVersion = 0
     /// An invitation opened from a slothcinema://invite link, shown as a sheet.

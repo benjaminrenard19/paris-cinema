@@ -176,6 +176,11 @@ def main():
     for p in problems:
         print("warning:", p, file=sys.stderr)
 
+    # Film of the day: well-rated films that left cinemas ~2.5 months ago join the game
+    import guess_films
+    if guess_films.RAW.exists():
+        guess_films.build()
+
 
 if __name__ == "__main__":
     main()

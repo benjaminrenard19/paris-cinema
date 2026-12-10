@@ -80,20 +80,35 @@ extension Artwork {
     }
 }
 
-/// Poster images, kept in memory for scrolling and on disk (URLCache) between launches.
+/// Poster images: in memory for scrolling, and as files on the phone so they still show offline.
+/// `prefetch` downloads ahead the posters you're likely to need (sessions, your films, quizzes).
 @MainActor
 final class PosterCache {
     static let shared = PosterCache()
     private let mem = NSCache<NSString, UIImage>()
     private var running: [String: Task<UIImage?, Never>] = [:]
+    private var prefetching = false
     private let session: URLSession = {
         let c = URLSessionConfiguration.default
-        c.urlCache = URLCache(memoryCapacity: 20 << 20, diskCapacity: 300 << 20)
-        c.requestCachePolicy = .returnCacheDataElseLoad
+        c.urlCache = nil  // the files below are the cache
+        c.timeoutIntervalForRequest = 20
         return URLSession(configuration: c)
+    }()
+    nonisolated static let folder: URL = {
+        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Posters", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
     }()
 
     init() { mem.countLimit = 400 }
+
+    /// The file a poster is kept in: a stable name made from its address.
+    nonisolated static func file(_ url: String) -> URL {
+        var h: UInt64 = 1469598103934665603  // FNV-1a, 64 bits
+        for b in url.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+        let ext = (URL(string: url)?.pathExtension).flatMap { $0.isEmpty || $0.count > 4 ? nil : $0 } ?? "img"
+        return folder.appendingPathComponent(String(h, radix: 16) + "." + ext)
+    }
 
     func memory(_ url: String?) -> UIImage? {
         guard let url else { return nil }
@@ -101,26 +116,81 @@ final class PosterCache {
     }
 
     func image(_ url: String?) async -> UIImage? {
-        guard let url, let u = URL(string: url) else { return nil }
+        guard let url, URL(string: url) != nil else { return nil }
         if let hit = mem.object(forKey: url as NSString) { return hit }
         if let t = running[url] { return await t.value }
         let session = self.session
         let t = Task<UIImage?, Never> {
-            for attempt in 0..<2 {
-                if let (data, resp) = try? await session.data(from: u),
-                   (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
-                   let img = UIImage(data: data) {
+            await Task.detached(priority: .userInitiated) { () -> UIImage? in
+                // On the phone already (works offline)
+                let f = Self.file(url)
+                if let data = try? Data(contentsOf: f), let img = UIImage(data: data) {
                     return img.preparingForDisplay() ?? img
                 }
-                if attempt == 0 { try? await Task.sleep(nanoseconds: 600_000_000) }
-            }
-            return nil
+                guard let data = await Self.download(url, session: session), let img = UIImage(data: data) else { return nil }
+                try? data.write(to: f, options: .atomic)
+                return img.preparingForDisplay() ?? img
+            }.value
         }
         running[url] = t
         let img = await t.value
         running[url] = nil
         if let img { mem.setObject(img, forKey: url as NSString) }
         return img
+    }
+
+    nonisolated private static func download(_ url: String, session: URLSession) async -> Data? {
+        guard let u = URL(string: url) else { return nil }
+        #if DEBUG
+        // Testing offline: launch with SLOTH_NO_NETWORK=1 and posters can only come from the phone
+        if ProcessInfo.processInfo.environment["SLOTH_NO_NETWORK"] == "1" { return nil }
+        #endif
+        for attempt in 0..<2 {
+            if let (data, resp) = try? await session.data(from: u),
+               (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
+               !data.isEmpty {
+                return data
+            }
+            if attempt == 0 { try? await Task.sleep(nanoseconds: 600_000_000) }
+        }
+        return nil
+    }
+
+    /// Downloads the posters not on the phone yet, a few at a time, without decoding them.
+    /// Files not used for 90 days are removed.
+    func prefetch(_ urls: [String]) {
+        guard !prefetching else { return }
+        prefetching = true
+        let session = self.session
+        Task.detached(priority: .utility) {
+            let missing = Array(Set(urls)).filter { !FileManager.default.fileExists(atPath: Self.file($0).path) }
+            await withTaskGroup(of: Void.self) { group in
+                var it = missing.makeIterator()
+                func next() -> Bool {
+                    guard let url = it.next() else { return false }
+                    group.addTask {
+                        if let data = await Self.download(url, session: session), UIImage(data: data) != nil {
+                            try? data.write(to: Self.file(url), options: .atomic)
+                        }
+                    }
+                    return true
+                }
+                for _ in 0..<4 { if !next() { break } }
+                while await group.next() != nil { _ = next() }
+            }
+            Self.trim(keep: Set(urls.map { Self.file($0).lastPathComponent }))
+            await MainActor.run { PosterCache.shared.prefetching = false }
+        }
+    }
+
+    nonisolated private static func trim(keep: Set<String>) {
+        let fm = FileManager.default
+        let limit = Date().addingTimeInterval(-90 * 86400)
+        guard let files = try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey]) else { return }
+        for f in files where !keep.contains(f.lastPathComponent) {
+            let d = (try? f.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+            if d < limit { try? fm.removeItem(at: f) }
+        }
     }
 }
 
@@ -133,4 +203,27 @@ private struct ITunesItem: Decodable {
     let artworkUrl100: String?
     let releaseDate: String?
     let trackTimeMillis: Double?
+}
+
+extension Store {
+    /// The posters to keep on the phone for offline use: films with sessions to come, this month's
+    /// releases, every film you've seen (your quizzes and stats use them) and the film-of-the-day posters.
+    var offlinePosterURLs: [String] {
+        var urls: [String] = []
+        let today = D.today
+        let from = D.addDays(today, -35), to = D.addDays(today, 28)
+        for (id, s) in showtimes {
+            let upcoming = (s.cinemas ?? []).contains { ($0.times ?? [:]).keys.contains { $0 >= today } }
+            if upcoming, let p = index[id]?.poster { urls.append(p) }
+        }
+        for f in films where f.date >= from && f.date <= to { if let p = f.poster { urls.append(p) } }
+        for (id, e) in seen { if let p = index[id]?.poster ?? e.p { urls.append(p) } }
+        urls += Guess.shared.offlinePosterURLs
+        return urls
+    }
+
+    /// After a refresh: fetch ahead the posters not on the phone yet.
+    func keepPostersOffline() {
+        PosterCache.shared.prefetch(offlinePosterURLs)
+    }
 }

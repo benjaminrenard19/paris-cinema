@@ -253,7 +253,7 @@ struct StoryCard: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [accent, deep, .black], startPoint: .topLeading, endPoint: .bottom)
+            StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop)
             content
                 .padding(.horizontal, 26)
                 .padding(.vertical, 40)
@@ -265,6 +265,16 @@ struct StoryCard: View {
         }
         .foregroundStyle(.white)
         .aspectRatio(9.0 / 16.0, contentMode: .fit)
+    }
+
+    /// Poster shown blurred behind the favourite-film and community pages.
+    private var backdrop: UIImage? {
+        switch page {
+        case .topFilm: return stats.topRated?.poster.flatMap { posters[$0] }
+        case .community: return stats.communityBest?.film.poster.flatMap { posters[$0] }
+        case .recap: return stats.films.last?.poster.flatMap { posters[$0] }
+        default: return nil
+        }
     }
 
     @ViewBuilder
@@ -620,10 +630,8 @@ struct StoryView: View {
         }
         let urls = Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }).subtracting(posters.keys)
         for u in urls {
-            guard let url = URL(string: u) else { continue }
-            if let result = try? await URLSession.shared.data(from: url), let img = UIImage(data: result.0) {
-                posters[u] = img
-            }
+            // The poster cache keeps files on disk, so the story still has its posters offline
+            if let img = await PosterCache.shared.image(u) { posters[u] = img }
         }
         var out: [Image] = []
         for p in pages {
@@ -741,6 +749,187 @@ struct StatsList: View {
                     ForEach(stats.facts, id: \.self) { Text($0) }
                 }
             }
+        }
+    }
+}
+
+// MARK: - Story backgrounds
+
+/// A different look for each story page. Plain shapes and gradients only, so the card still renders as a shared picture.
+struct StoryBackground: View {
+    let page: StoryPage
+    let accent: Color
+    let deep: Color
+    let poster: UIImage?
+
+    var body: some View {
+        GeometryReader { g in
+            let s = g.size
+            ZStack {
+                switch page {
+                case .intro:
+                    LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
+                    RadialGradient(colors: [.white.opacity(0.35), .clear], center: .init(x: 0.5, y: 0.0), startRadius: 0, endRadius: s.height * 0.6)
+                    VStack { FilmStrip(horizontal: true); Spacer(); FilmStrip(horizontal: true) }
+                case .numbers:
+                    LinearGradient(colors: [Color(hex: 0x1C2E66), Color(hex: 0x0A1030), Color(hex: 0x03040C)], startPoint: .top, endPoint: .bottom)
+                    StoryStars(size: s)
+                    Text("#").font(.system(size: s.width * 1.1, weight: .black, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.05)).rotationEffect(.degrees(-12)).offset(x: s.width * 0.25, y: s.height * 0.12)
+                case .topFilm:
+                    PosterBackdrop(poster: poster, tint: Color(hex: 0x2A1600))
+                    RadialGradient(colors: [Color(hex: 0xFFD27A).opacity(0.45), .clear], center: .init(x: 0.5, y: 0.08), startRadius: 0, endRadius: s.width * 0.9)
+                case .earlyBird:
+                    LinearGradient(colors: [Color(hex: 0x2A0E3D), Color(hex: 0xB8336A), Color(hex: 0xFF8A3D)], startPoint: .top, endPoint: .bottom)
+                    ZStack {
+                        ForEach(0..<12, id: \.self) { i in
+                            Capsule().fill(.white.opacity(0.10)).frame(width: 6, height: s.height * 0.5)
+                                .offset(y: -s.height * 0.25).rotationEffect(.degrees(Double(i) * 15 - 82.5))
+                        }
+                        Circle().fill(LinearGradient(colors: [Color(hex: 0xFFE3A3), Color(hex: 0xFFB347)], startPoint: .top, endPoint: .bottom))
+                            .frame(width: s.width * 0.7)
+                    }
+                    .position(x: s.width * 0.5, y: s.height * 1.02)
+                case .buddy:
+                    LinearGradient(colors: [Color(hex: 0x5B1E9E), Color(hex: 0x1B0B33)], startPoint: .top, endPoint: .bottom)
+                    Circle().fill(Color(hex: 0xFF5FA2).opacity(0.45)).frame(width: s.width * 0.9).position(x: s.width * 0.3, y: s.height * 0.2)
+                    Circle().fill(Color(hex: 0x4FA3FF).opacity(0.40)).frame(width: s.width * 0.9).position(x: s.width * 0.72, y: s.height * 0.27)
+                    LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .center, endPoint: .bottom)
+                case .cinemas:
+                    LinearGradient(colors: [Color(hex: 0x4A0C12), Color(hex: 0x1A0306), .black], startPoint: .top, endPoint: .bottom)
+                    RadialGradient(colors: [Color(hex: 0xFFC95C).opacity(0.25), .clear], center: .center, startRadius: 0, endRadius: s.width * 0.7)
+                    Bulbs(size: s)
+                case .genres:
+                    LinearGradient(colors: [Color(hex: 0x14807A), Color(hex: 0x063A37), Color(hex: 0x021413)], startPoint: .topLeading, endPoint: .bottom)
+                    Stripes().stroke(.white.opacity(0.06), lineWidth: 14)
+                case .fact:
+                    LinearGradient(colors: [Color(hex: 0x4B2BB0), Color(hex: 0x1D0F4A), Color(hex: 0x0A0520)], startPoint: .top, endPoint: .bottom)
+                    Text("?").font(.system(size: s.width * 1.2, weight: .black, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.07)).rotationEffect(.degrees(14)).offset(x: s.width * 0.28, y: -s.height * 0.18)
+                    Text("“").font(.system(size: s.width * 0.9, weight: .black, design: .serif))
+                        .foregroundStyle(.white.opacity(0.06)).offset(x: -s.width * 0.25, y: s.height * 0.3)
+                case .months:
+                    LinearGradient(colors: [Color(hex: 0x1D4FA0), Color(hex: 0x0A1F45), Color(hex: 0x040A18)], startPoint: .top, endPoint: .bottom)
+                    CalendarGrid(columns: 7, rows: 10).stroke(.white.opacity(0.06), lineWidth: 1)
+                case .community:
+                    LinearGradient(colors: [Color(hex: 0x2E8A4E), Color(hex: 0x0E3A1E), Color(hex: 0x041209)], startPoint: .top, endPoint: .bottom)
+                    PosterBackdrop(poster: poster, tint: Color(hex: 0x0E3A1E)).opacity(poster == nil ? 0 : 0.6)
+                    SlothPattern(size: s)
+                case .recap:
+                    PosterBackdrop(poster: poster, tint: .black)
+                    LinearGradient(colors: [accent.opacity(0.55), .clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom)
+                    HStack { FilmStrip(horizontal: false); Spacer(); FilmStrip(horizontal: false) }
+                }
+            }
+            .frame(width: s.width, height: s.height)
+            .clipped()
+        }
+    }
+}
+
+/// A poster blown up and blurred, darkened enough for white text.
+private struct PosterBackdrop: View {
+    let poster: UIImage?
+    let tint: Color
+    var body: some View {
+        GeometryReader { g in
+            ZStack {
+                tint
+                if let poster {
+                    Image(uiImage: poster).resizable().scaledToFill()
+                        .frame(width: g.size.width, height: g.size.height).clipped()
+                        .blur(radius: 28).scaleEffect(1.2).opacity(0.85)
+                }
+                LinearGradient(colors: [.black.opacity(0.35), .black.opacity(0.55), .black.opacity(0.9)], startPoint: .top, endPoint: .bottom)
+            }
+        }
+    }
+}
+
+/// A strip of 35 mm film along one edge.
+private struct FilmStrip: View {
+    let horizontal: Bool
+    var body: some View {
+        let holes = ForEach(0..<14, id: \.self) { _ in
+            RoundedRectangle(cornerRadius: 2).fill(.white.opacity(0.75)).frame(width: horizontal ? 9 : 7, height: horizontal ? 7 : 9)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        ZStack {
+            Color.black.opacity(0.85)
+            if horizontal { HStack(spacing: 0) { holes } } else { VStack(spacing: 0) { holes } }
+        }
+        .frame(width: horizontal ? nil : 16, height: horizontal ? 16 : nil)
+    }
+}
+
+/// Small stars at fixed places, so the shared picture matches the screen.
+private struct StoryStars: View {
+    let size: CGSize
+    var body: some View {
+        Canvas { ctx, s in
+            var seed: UInt64 = 7
+            for _ in 0..<70 {
+                seed = seed &* 6364136223846793005 &+ 1442695040888963407
+                let x = CGFloat(seed >> 40 & 0xFFFF) / 65535 * s.width
+                seed = seed &* 6364136223846793005 &+ 1442695040888963407
+                let y = CGFloat(seed >> 40 & 0xFFFF) / 65535 * s.height
+                let r = CGFloat(seed >> 20 & 0x3) * 0.5 + 0.7
+                ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: r * 2, height: r * 2)), with: .color(.white.opacity(Double(r) / 3)))
+            }
+        }
+    }
+}
+
+/// Marquee light bulbs around the card.
+private struct Bulbs: View {
+    let size: CGSize
+    var body: some View {
+        Canvas { ctx, s in
+            let inset: CGFloat = 9, step: CGFloat = 24, r: CGFloat = 2.5
+            func bulb(_ x: CGFloat, _ y: CGFloat) {
+                ctx.fill(Path(ellipseIn: CGRect(x: x - r * 2, y: y - r * 2, width: r * 4, height: r * 4)), with: .color(Color(hex: 0xFFC95C).opacity(0.18)))
+                ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(Color(hex: 0xFFE7A8)))
+            }
+            var x = inset
+            while x <= s.width - inset { bulb(x, inset); bulb(x, s.height - inset); x += step }
+            var y = inset + step
+            while y < s.height - inset { bulb(inset, y); bulb(s.width - inset, y); y += step }
+        }
+    }
+}
+
+private struct Stripes: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        var x = -r.height
+        while x < r.width {
+            p.move(to: CGPoint(x: x, y: r.height)); p.addLine(to: CGPoint(x: x + r.height, y: 0)); x += 46
+        }
+        return p
+    }
+}
+
+private struct CalendarGrid: Shape {
+    let columns: Int, rows: Int
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        for i in 1..<columns { let x = r.width * CGFloat(i) / CGFloat(columns); p.move(to: .init(x: x, y: 0)); p.addLine(to: .init(x: x, y: r.height)) }
+        for j in 1..<rows { let y = r.height * CGFloat(j) / CGFloat(rows); p.move(to: .init(x: 0, y: y)); p.addLine(to: .init(x: r.width, y: y)) }
+        return p
+    }
+}
+
+/// Faint sloths scattered over the community page.
+private struct SlothPattern: View {
+    let size: CGSize
+    var body: some View {
+        let cols = 4, rows = 7
+        ForEach(0..<(cols * rows), id: \.self) { i in
+            let c = i % cols, row = i / cols
+            Text("🦥").font(.system(size: 26)).opacity(0.10)
+                .rotationEffect(.degrees(row % 2 == 0 ? -15 : 15))
+                .position(x: size.width * (CGFloat(c) + (row % 2 == 0 ? 0.25 : 0.75)) / CGFloat(cols),
+                          y: size.height * (CGFloat(row) + 0.5) / CGFloat(rows))
         }
     }
 }
