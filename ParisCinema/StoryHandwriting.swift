@@ -133,7 +133,7 @@ struct HandSignature: View {
 
     var body: some View {
         VStack(alignment: .trailing, spacing: -size * 0.25) {
-            Text(name.isEmpty ? "🦥" : "— " + name)
+            Text(name.isEmpty ? StoryAnimal.emoji : "— " + name)
                 .font(Hand.script.font(size))
                 .foregroundStyle(color)
                 .fixedSize()

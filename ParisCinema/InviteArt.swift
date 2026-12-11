@@ -89,10 +89,12 @@ struct InviteArt: View {
 
     private func ticket(_ w: CGFloat, _ h: CGFloat) -> some View {
         ZStack {
-            StoryScene(month: info.month, kind: .cinema(info.cinema), posters: info.poster.map { [$0, $0, $0] } ?? [])
+            // The film's poster once on the cinema front, as in the Cinema style: not the same poster three times
+            StoryScene(month: info.month, kind: .cinema(info.cinema), posters: info.poster.map { [$0] } ?? [], drawnPosters: false)
             StoryStageFrame(month: info.month, color: accent, deep: deep, full: false, sloth: true)
+            // Low enough that the animal hanging from the rod keeps its feet clear of the words
             HandNote(text: String(localized: "Would you join me?"), hand: .marker, size: 27, color: gold, angle: -4, underline: true)
-                .position(x: w / 2, y: h * 0.2)
+                .position(x: w / 2, y: h * 0.235)
             ticketCard(width: w * 0.86)
                 .rotationEffect(.degrees(-2))
                 .position(x: w / 2, y: h * 0.47)

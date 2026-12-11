@@ -44,6 +44,9 @@
   .stars { display: flex; justify-content: center; gap: 6px; }
   .star { background: transparent; color: rgba(255,255,255,.35); font-size: 40px; line-height: 1; padding: 4px; }
   .star.on { color: #ffd34d; }
+  /* After answering: half a star for x.5 ratings, and a ring on the star you picked */
+  .star.half { background: linear-gradient(90deg, #ffd34d 50%, rgba(255,255,255,.35) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .star.picked { box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); border-radius: 12px; }
   .ctx { font-size: 14px; color: rgba(255,255,255,.7); }
   .opt .rank { display: inline-block; min-width: 26px; height: 26px; border-radius: 13px; margin-right: 10px; text-align: center;
                line-height: 26px; font-size: 14px; background: rgba(255,255,255,.18); }
@@ -134,7 +137,7 @@
       order: n => `Classe ces films dans l’ordre de ${n}, du préféré au moins aimé`
     },
     slots: ['Avant 14 h', '14 h – 18 h', '18 h – 21 h', 'À partir de 21 h'], higher: 'Plus haut', lower: 'Plus bas',
-    starsRight: v => `Bien vu, ${v} ★ 🎯`, starsWrong: v => `Raté : c’était ${v} ★`,
+    starsRight: v => `Bien vu, ${v} ★ 🎯`, starsClose: v => `Presque : c’était ${v} ★, ça compte 👍`, starsWrong: v => `Raté : c’était ${v} ★`,
     orderRight: 'Dans le bon ordre 🎯', orderWrong: o => `Raté : ${o}`, tapOrder: 'Touche les films du préféré au moins aimé'
   } : {
     friend: 'Your friend', go: 'Let’s go', next: 'Next question', last: 'See my score',
@@ -175,7 +178,7 @@
       order: n => `Put these films in ${n}’s order, favourite first`
     },
     slots: ['Before 2 pm', '2 pm – 6 pm', '6 pm – 9 pm', 'From 9 pm'], higher: 'Higher', lower: 'Lower',
-    starsRight: v => `Spot on, ${v} ★ 🎯`, starsWrong: v => `Missed: it was ${v} ★`,
+    starsRight: v => `Spot on, ${v} ★ 🎯`, starsClose: v => `Close enough: it was ${v} ★ 👍`, starsWrong: v => `Missed: it was ${v} ★`,
     orderRight: 'Right order 🎯', orderWrong: o => `Missed: ${o}`, tapOrder: 'Tap the films from favourite to least favourite'
   };
 
@@ -360,11 +363,16 @@
       b.setAttribute('aria-label', k + ' ★');
       b.onclick = () => {
         const ok = Math.abs(k - value) <= 0.5;
+        // The stars now show the real rating; a ring marks the one you picked
         [...row.children].forEach((c, j) => {
+          const s = j + 1;
           c.disabled = true;
-          c.classList.toggle('on', j < k);
+          c.classList.toggle('on', s <= value);
+          c.classList.toggle('half', s > value && s - 0.5 <= value);
+          c.classList.toggle('picked', s === k);
         });
-        $('feedback').textContent = ok ? T.starsRight(stars(value)) : T.starsWrong(stars(value));
+        $('feedback').textContent = k === value ? T.starsRight(stars(value))
+          : ok ? T.starsClose(stars(value)) : T.starsWrong(stars(value));
         done(ok);
       };
       row.appendChild(b);

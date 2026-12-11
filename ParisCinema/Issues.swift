@@ -68,6 +68,8 @@ struct IssueSettings: View {
                 } label: {
                     Label("Report an issue", systemImage: "flag")
                 }
+            } header: {
+                Text("Help")
             } footer: {
                 Text("A wrong time, a missing session, a bug or an idea: tell us and we'll fix it.")
             }

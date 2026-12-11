@@ -785,6 +785,8 @@ struct StoryScene: View {
     let kind: SceneKind
     /// For the cinema scene: the posters on its front (`Store.facadePosters`).
     var posters: [Image] = []
+    /// Off: frames without a real poster stay empty (an invitation shows only its own film).
+    var drawnPosters = true
 
     var body: some View {
         let pal = MonthPalette.of(month)
@@ -834,10 +836,10 @@ struct StoryScene: View {
                         .frame(width: w * 0.8, height: h * 0.35)
                 }
                 .padding(.bottom, h * 0.08)
-                // Kept below the page's text: wide buildings narrower, every one at most a third of the height
+                // Kept below the page's text (which stops at 1/3 from the bottom): wide buildings narrower
                 LandmarkView(landmark: l, color: pal.silhouette, detail: pal.window.opacity(0.55))
-                    .frame(width: w * (l.size.width / l.size.height > 0.9 ? 0.62 : 0.74), height: h * 0.34, alignment: .bottom)
-                    .padding(.bottom, h * 0.05)
+                    .frame(width: w * (l.size.width / l.size.height > 0.9 ? 0.56 : 0.7), height: h * 0.27, alignment: .bottom)
+                    .padding(.bottom, h * 0.045)
                 rooftopsRow(pal.silhouette, pal.window.opacity(0.6), height: h * 0.075, w: w)
             }
             .frame(width: w, height: h, alignment: .bottom)
@@ -850,8 +852,8 @@ struct StoryScene: View {
                 .padding(.bottom, h * 0.05)
             Ellipse().fill(pal.horizon.opacity(0.55)).blur(radius: 30).frame(width: w * 0.9, height: h * 0.3)
                 .padding(.bottom, h * 0.1)
-            CinemaFacade(name: name, color: pal.silhouette, window: pal.window, posters: posters)
-                .frame(width: w * 0.8, height: h * 0.3, alignment: .bottom)
+            CinemaFacade(name: name, color: pal.silhouette, window: pal.window, posters: posters, drawnPosters: drawnPosters)
+                .frame(width: w * 0.76, height: h * 0.27, alignment: .bottom)
                 .padding(.bottom, h * 0.04)
             PaparazziFlashes(points: [(0.12, 0.93), (0.88, 0.95)])
             rooftopsRow(pal.silhouette, pal.window.opacity(0.6), height: h * 0.05, w: w)
@@ -1275,7 +1277,13 @@ struct StoryStageFrame: View {
                     Capsule()
                         .fill(LinearGradient(colors: [Color(hex: 0xF6D46B), Color(hex: 0xB8871A)], startPoint: .top, endPoint: .bottom))
                         .frame(width: w * 0.5, height: 3).position(x: w / 2, y: h * 0.1)
-                    HangingSloth().frame(width: 40, height: 48).position(x: w * 0.7, y: h * 0.1 + 23)
+                    // Your animal from the profile hangs from the rod, as on the Films page
+                    let animal = StoryAnimal.emoji
+                    if animal == Animal.sloth {
+                        HangingSloth().frame(width: 40, height: 48).position(x: w * 0.7, y: h * 0.1 + 23)
+                    } else {
+                        HangingAnimal(emoji: animal).frame(width: 40, height: 48).position(x: w * 0.7, y: h * 0.1 + 22)
+                    }
                 }
             }
         }

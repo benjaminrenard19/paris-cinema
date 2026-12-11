@@ -72,7 +72,7 @@ struct PersonView: View {
                                 HStack(spacing: 6) {
                                     if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", a))")) }
                                     if let w = store.boxOffice[f.id]?.last {
-                                        Text(String(localized: "\(w.total.formatted()) admissions"))
+                                        Text(String(localized: "\(w.total.grouped) admissions"))
                                     }
                                 }
                                 .font(.caption2).foregroundStyle(.secondary)

@@ -50,8 +50,8 @@ struct StageHeader: View {
                 // December: the advent calendar's doors on the back wall
                 if let d = adventDay {
                     AdventWall(today: d, opened: Advent.opened(adventOpened))
-                        .frame(width: w * 0.52, height: h * 0.36)
-                        .position(x: w / 2, y: h * 0.44)
+                        .frame(width: w * 0.5, height: h * 0.3)
+                        .position(x: w / 2, y: h * 0.39)
                 } else if showCount, let n = count, n > 0 {
                     // Your films this year, large and faint at the back of the stage.
                     VStack(spacing: -6) {

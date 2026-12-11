@@ -206,7 +206,7 @@ extension Store {
             out.append(String(localized: "Films from \(x.countries.count) countries. A world tour without leaving Paris 🌍"))
         }
         if let n = x.niche, n.total < 60_000 {
-            out.append(String(localized: "Only \(n.total.formatted()) people in France saw \(StoryText.quoted(n.film.title)). You were one of them 💎"))
+            out.append(String(localized: "Only \(n.total.grouped) people in France saw \(StoryText.quoted(n.film.title)). You were one of them 💎"))
         }
         if let late = x.lateShare, late >= 50 {
             let share = "\(late)%"
@@ -291,12 +291,12 @@ struct StatsMoreSections: View {
                     LabeledContent("Most niche film") {
                         VStack(alignment: .trailing) {
                             Text(n.film.title)
-                            Text(String(localized: "\(n.total.formatted()) viewers in France")).font(.caption).foregroundStyle(.secondary)
+                            Text(String(localized: "\(n.total.grouped) viewers in France")).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
                 if let t = x.typicalAdmissions {
-                    LabeledContent("Your typical film", value: String(localized: "\(t.formatted()) viewers"))
+                    LabeledContent("Your typical film", value: String(localized: "\(t.grouped) viewers"))
                 }
             }
             Section("When and where") {

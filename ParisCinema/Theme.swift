@@ -107,4 +107,17 @@ final class Theme {
 extension Color {
     /// The colour chosen in Settings › Colours.
     static var theme: Color { Theme.shared.color }
+
+    /// The colour for text and icons on a faint tint of itself: lighter in dark mode, where a deep red
+    /// on a darker red is hard to read.
+    static var themeReadable: Color {
+        let base = UIColor(Theme.shared.color)
+        return Color(UIColor { traits in
+            guard traits.userInterfaceStyle == .dark else { return base }
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            guard base.getRed(&r, green: &g, blue: &b, alpha: &a) else { return base }
+            let k: CGFloat = 0.5
+            return UIColor(red: r + (1 - r) * k, green: g + (1 - g) * k, blue: b + (1 - b) * k, alpha: a)
+        })
+    }
 }

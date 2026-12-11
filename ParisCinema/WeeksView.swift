@@ -260,7 +260,7 @@ struct WeeksView: View {
                         }
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(Color.theme.opacity(0.15), in: Capsule())
-                        .foregroundStyle(Color.theme)
+                        .foregroundStyle(Color.themeReadable)
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("Your month at the cinema, as a story to share")

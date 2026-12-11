@@ -85,7 +85,7 @@ struct AdventWall: View {
             let w = (g.size.width - gap * CGFloat(cols - 1)) / CGFloat(cols)
             let h = (g.size.height - gap * CGFloat(rows - 1)) / CGFloat(rows)
             ForEach(0..<24, id: \.self) { i in
-                let n = doors[i], open = opened.contains(n), isToday = n == today
+                let n = doors[i], open = opened.contains(n) || today >= 25, isToday = n == today
                 ZStack {
                     if open {
                         AdventDoorInside(corner: 3)
@@ -113,6 +113,10 @@ struct AdventWall: View {
 /// The whole calendar, opened from the stage: tap today's door (or one you missed) to read its fact.
 struct AdventView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(Store.self) private var store
+    /// The year whose story was watched from the 25th door: from then on the tower is lit.
+    @AppStorage("christmasReviewSeen") private var reviewSeen = 0
+    @State private var showYear = false
     @AppStorage("adventOpened") private var openedRaw = ""
     @AppStorage("userName") private var userName = ""
     @AppStorage("animal") private var animal = Animal.sloth
@@ -127,30 +131,40 @@ struct AdventView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AdventNight()
+                AdventNight(beacon: today >= 25 && reviewSeen == Advent.year)
                 StageEffects(mood: .winter).ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 14) {
-                        Text(today >= 25 ? String(localized: "Every door is open: merry Christmas!")
-                             : String(localized: "A door a day until Christmas, with a film story behind each one."))
-                            .font(.subheadline).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+                        // A door tapped too early says so here, in place of the line, clear of the skyline below
+                        Group {
+                            if let l = locked {
+                                Text("Door \(l) opens on \(l) December 🤫")
+                                    .font(.subheadline.weight(.semibold)).foregroundStyle(Color(hex: 0xF6D46B))
+                            } else {
+                                Text(today >= 25 ? String(localized: "Every door is open: merry Christmas!")
+                                     : String(localized: "A door a day until Christmas, with a film story behind each one."))
+                                    .font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                            }
+                        }
+                        .multilineTextAlignment(.center).frame(minHeight: 40).transition(.opacity)
                         let doors = Advent.layout
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 8) {
                             ForEach(doors.indices, id: \.self) { i in door(doors[i], color: Advent.doorColors[(i + i / 4) % 4]) }
                         }
                         christmasDoor
-                        if let l = locked {
-                            Text("Door \(l) opens on \(l) December 🤫")
-                                .font(.footnote.weight(.semibold)).foregroundStyle(Color(hex: 0xF6D46B))
-                                .transition(.opacity)
-                        }
                     }
                     .padding(16)
+                    // Room under the 25th door so it can sit above the Eiffel Tower and the snow
+                    .padding(.bottom, 150)
                 }
                 // Santa's sleigh crossing above the doors now and then
                 FlyingSleigh().frame(height: 110).frame(maxHeight: .infinity, alignment: .top).padding(.top, 20)
                     .allowsHitTesting(false)
                 if let n = shown { factCard(n) }
+            }
+            // The 25th: over the whole screen, the present opens on your year
+            .fullScreenCover(isPresented: $showYear, onDismiss: { reviewSeen = Advent.year }) {
+                ChristmasYearCover().environment(store).presentationBackground(.clear)
             }
             .task(id: shown) {
                 shareImage = nil
@@ -171,7 +185,8 @@ struct AdventView: View {
     }
 
     private func door(_ n: Int, color wood: Color) -> some View {
-        let open = opened.contains(n), canOpen = n <= today
+        // From the 25th every door stands open, as the calendar says
+        let open = opened.contains(n) || today >= 25, canOpen = n <= today
         return Button {
             guard canOpen else {
                 withAnimation { locked = n }
@@ -184,7 +199,7 @@ struct AdventView: View {
             ZStack {
                 // Behind the door: the fact's emoji
                 AdventDoorInside()
-                Text(Advent.ornament(n)).font(.system(size: 30))
+                Text(Advent.ornament(n)).font(.system(size: 27))
                 // The door itself, swung open to the left once opened
                 ZStack {
                     AdventDoorFace(color: wood, motif: AdventDoorFace.motifs[n % AdventDoorFace.motifs.count])
@@ -200,7 +215,7 @@ struct AdventView: View {
                 .rotation3DEffect(.degrees(open ? -84 : 0), axis: (x: 0, y: 1, z: 0), anchor: .leading, perspective: 0.3)
                 .opacity(open ? 0.85 : 1)
             }
-            .frame(height: 78)
+            .frame(height: 58)
             .shadow(color: n == today && !open ? Color(hex: 0xFFD27A).opacity(0.8) : .clear, radius: 8)
         }
         .buttonStyle(.plain)
@@ -212,7 +227,10 @@ struct AdventView: View {
         Button {
             guard today >= 25 else { withAnimation { locked = 25 }; return }
             locked = nil
-            withAnimation(.spring(duration: 0.45)) { shown = 25 }
+            // No slide-up: the show fades in over the calendar by itself
+            var quiet = Transaction()
+            quiet.disablesAnimations = true
+            withTransaction(quiet) { showYear = true }
         } label: {
             HStack(spacing: 14) {
                 ChristmasTree(snowy: true).frame(width: 34, height: 46)

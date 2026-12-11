@@ -84,7 +84,7 @@ struct EarlyBird {
     var afterPct: String { "\(100 - percent)%" }
 
     var text: String {
-        let people = weekEntries.formatted(), all = total.formatted()
+        let people = weekEntries.grouped, all = total.grouped
         return week == 0
             ? String(localized: "You saw \(StoryText.quoted(title)) in its first week, one of \(people) people in France. That's the first \(pct) of its \(all) viewers so far 🐦")
             : String(localized: "You saw \(StoryText.quoted(title)) before \(afterPct) of the \(all) people in France who've seen it so far 🐦")
@@ -254,6 +254,52 @@ enum StoryPage: Hashable {
     case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, guess, community, recap
 }
 
+extension Int {
+    /// Thousands set apart the same way everywhere (1 707 as well as 42 218).
+    var grouped: String {
+        let f = NumberFormatter()
+        f.numberStyle = .decimal
+        f.usesGroupingSeparator = true
+        f.groupingSize = 3
+        let plain = String(abs(self))
+        guard plain.count > 3 else { return String(self) }
+        // A thin space disappears in small text: a plain no-break space shows at every size
+        let raw = f.groupingSeparator ?? ","
+        let sep = raw.allSatisfy(\.isWhitespace) ? "\u{00A0}" : raw
+        var out = "", n = 0
+        for ch in plain.reversed() {
+            if n > 0 && n % 3 == 0 { out.append(contentsOf: sep.reversed()) }
+            out.append(ch); n += 1
+        }
+        return (self < 0 ? "-" : "") + String(out.reversed())
+    }
+}
+
+/// The animal you picked in your profile: it signs your story in place of the sloth.
+enum StoryAnimal {
+    static var emoji: String { UserDefaults.standard.string(forKey: "animal") ?? Animal.sloth }
+}
+
+/// Sloth Cinema's mark on a story: the app icon you have (it follows your colour), on its own.
+struct StoryLogo: View {
+    var size: CGFloat = 40
+
+    private var image: String {
+        let icon = UIApplication.shared.alternateIconName ?? "AppIcon"
+        return icon.replacingOccurrences(of: "AppIcon", with: "Logo")
+    }
+
+    var body: some View {
+        let corner = size * 0.225
+        Image(image).resizable().frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+            // A light edge, so the icon's red tile stands out from the red pelmet
+            .overlay(RoundedRectangle(cornerRadius: corner, style: .continuous).stroke(.white.opacity(0.75), lineWidth: 1))
+            .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
+            .accessibilityLabel("Sloth Cinema")
+    }
+}
+
 /// Numbers and titles written the way the app's language does it (3.5 in English, 3,5 in French).
 enum StoryText {
     static var locale: Locale { Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en") }
@@ -308,8 +354,18 @@ struct StoryCard: View {
     /// (reply bar): text stays between them, on a 360 × 640 card.
     static let safeTop: CGFloat = 92
     static let safeBottom: CGFloat = 148
+    /// With a scene, the text stops above the landmark, which stands in the bottom third.
+    static let sceneBottom: CGFloat = 212
 
     var body: some View {
+        // The card keeps its 9:16 size whatever the content asks for, so the badge never slides off the bottom
+        Color.clear
+            .aspectRatio(9.0 / 16.0, contentMode: .fit)
+            .overlay { card }
+            .clipped()
+    }
+
+    private var card: some View {
         ZStack {
             if let scene {
                 StoryScene(month: theTheme.month, kind: scene, posters: facade)
@@ -324,20 +380,16 @@ struct StoryCard: View {
             content
                 .padding(.horizontal, 26)
                 .padding(.top, Self.safeTop)
-                .padding(.bottom, Self.safeBottom)
-            VStack {
-                Spacer()
-                Text("🦥 Sloth Cinema").font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    .background(.black.opacity(0.28), in: Capsule())
-                    .padding(.bottom, 118)
+                .padding(.bottom, scene != nil ? Self.sceneBottom : Self.safeBottom)
+            // The app's logo up in the pelmet, clear of the page and its landmark
+            GeometryReader { g in
+                StoryLogo(size: g.size.width * 0.11).position(x: g.size.width / 2, y: g.size.height * 0.042)
             }
             if scene != nil {
                 StoryNotes(page: page, stats: stats, name: name, ink: .of(month: theTheme.month, page: index))
             }
         }
         .foregroundStyle(.white)
-        .aspectRatio(9.0 / 16.0, contentMode: .fit)
     }
 
     /// Poster shown blurred behind the favourite-film and community pages.
@@ -356,7 +408,7 @@ struct StoryCard: View {
         case .intro:
             VStack(spacing: 18) {
                 Spacer()
-                Text("🦥" + theTheme.emoji).font(.system(size: 80))
+                Text(StoryAnimal.emoji + theTheme.emoji).font(.system(size: 80))
                 Text(name.isEmpty ? stats.period.title : String(localized: "\(name)'s \(stats.period.name)"))
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
                     .multilineTextAlignment(.center)
@@ -369,36 +421,45 @@ struct StoryCard: View {
                 Spacer()
             }
         case .numbers:
-            VStack(spacing: 16) {
+            // Smaller figures when four of them share the space above a landmark
+            let rows = 2 + (stats.hours > 0 ? 1 : 0) + (stats.planned > 0 ? 1 : 0) - (stats.averageRating == nil ? 1 : 0)
+            let tight = scene != nil && rows >= 4
+            VStack(spacing: scene != nil ? 8 : 16) {
                 Spacer()
-                big("\(stats.count)", stats.count == 1 ? String(localized: "film watched") : String(localized: "films watched"))
-                if stats.hours > 0 { big("\(stats.hours)", stats.hours == 1 ? String(localized: "hour in the dark") : String(localized: "hours in the dark")) }
-                if let a = stats.averageRating { big(StoryText.one(a) + "★", String(localized: "your average rating")) }
-                if stats.planned > 0 { big("+\(stats.planned)", String(localized: "planned, still to see")) }
+                big("\(stats.count)", stats.count == 1 ? String(localized: "film watched") : String(localized: "films watched"), tight: tight)
+                if stats.hours > 0 { big("\(stats.hours)", stats.hours == 1 ? String(localized: "hour in the dark") : String(localized: "hours in the dark"), tight: tight) }
+                if let a = stats.averageRating { big(StoryText.one(a) + "★", String(localized: "your average rating"), tight: tight) }
+                if stats.planned > 0 { big("+\(stats.planned)", String(localized: "planned, still to see"), tight: tight) }
                 Spacer()
             }
         case .topFilm:
-            VStack(spacing: 12) {
+            VStack(spacing: scene != nil ? 9 : 12) {
                 Spacer(minLength: 0)
                 Text("Your favourite").font(.system(size: 26, weight: .heavy, design: .rounded))
                 if let top = stats.topRated {
-                    poster(top, width: 150)
+                    poster(top, width: scene != nil ? 112 : 150)
                     Text(top.title).font(.system(size: 24, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(2)
+                        .minimumScaleFactor(0.8)
                     RatingStars(value: top.entry.value, size: 28)
-                    Text(([String(localized: "Seen on \(D.fmt(top.entry.d, "d MMMM"))")] + [top.entry.cn?.nilIfEmpty].compactMap { $0 }).joined(separator: " · "))
-                        .font(.system(size: 15, weight: .medium)).opacity(0.85).multilineTextAlignment(.center)
+                    // The date and the cinema on lines of their own, so a long cinema name isn't cut
+                    VStack(spacing: 2) {
+                        Text(String(localized: "Seen on \(D.fmt(top.entry.d, "d MMMM"))"))
+                        if let cn = top.entry.cn?.nilIfEmpty { Text(cn).lineLimit(1).minimumScaleFactor(0.8) }
+                    }
+                    .font(.system(size: 15, weight: .medium)).opacity(0.85).multilineTextAlignment(.center)
                 } else {
                     Text("Rate the films you watch to find out 😉").multilineTextAlignment(.center)
                 }
                 Spacer(minLength: 0)
             }
         case .cinemas:
-            VStack(spacing: 18) {
+            VStack(spacing: scene != nil ? 12 : 18) {
                 Spacer()
-                Text("🍿").font(.system(size: 70))
+                Text("🍿").font(.system(size: scene != nil ? 52 : 70))
                 if let top = stats.cinemas.first {
                     Text("Your cinema").font(.system(size: 22, weight: .medium, design: .serif)).opacity(0.9)
                     Text(top.name).font(.system(size: 30, weight: .heavy, design: .rounded)).multilineTextAlignment(.center)
+                        .lineLimit(2).minimumScaleFactor(0.75).fixedSize(horizontal: false, vertical: true)
                     Text(top.count == 1 ? String(localized: "1 visit") : String(localized: "\(top.count) visits")).font(.title3)
                     if stats.cinemas.count > 1 {
                         Text(String(localized: "\(stats.cinemas.count) cinemas in all")).font(.headline).opacity(0.8)
@@ -410,7 +471,7 @@ struct StoryCard: View {
                 Spacer()
             }
         case .genres:
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: scene != nil ? 13 : 18) {
                 Spacer(minLength: 0)
                 Text("What you watched").font(.system(size: 26, weight: .heavy, design: .rounded))
                 let top = Array(stats.categories.prefix(5))
@@ -434,7 +495,8 @@ struct StoryCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         case .earlyBird:
-            VStack(alignment: .leading, spacing: 18) {
+            let big: CGFloat = scene != nil ? 42 : 52
+            VStack(alignment: .leading, spacing: scene != nil ? 10 : 18) {
                 Spacer()
                 Text("Early bird").font(.system(size: 16, weight: .bold)).textCase(.uppercase).tracking(3)
                     .foregroundStyle(Color(hex: 0xFFD27A))
@@ -443,17 +505,17 @@ struct StoryCard: View {
                         .font(.system(size: 30, weight: .heavy, design: .rounded))
                         .fixedSize(horizontal: false, vertical: true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(e.weekEntries.formatted()).font(.system(size: 52, weight: .black, design: .rounded))
+                        Text(e.weekEntries.grouped).font(.system(size: big, weight: .black, design: .rounded))
                             .foregroundStyle(Color(hex: 0xFFD27A)).minimumScaleFactor(0.5)
                         Text(e.week == 0 ? String(localized: "people in France saw it that week. You were one of them.")
                                          : String(localized: "people in France saw it the week you did."))
-                            .font(.system(size: 17, weight: .medium)).opacity(0.9)
+                            .font(.system(size: 17, weight: .medium)).opacity(0.9).fixedSize(horizontal: false, vertical: true)
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(String(localized: "first \(e.pct)")).font(.system(size: 52, weight: .black, design: .rounded))
+                        Text(String(localized: "first \(e.pct)")).font(.system(size: big, weight: .black, design: .rounded))
                             .foregroundStyle(Color(hex: 0xFFD27A)).minimumScaleFactor(0.5)
-                        Text(String(localized: "of the \(e.total.formatted()) people who've seen it in France so far"))
-                            .font(.system(size: 17, weight: .medium)).opacity(0.9)
+                        Text(String(localized: "of the \(e.total.grouped) people who've seen it in France so far"))
+                            .font(.system(size: 17, weight: .medium)).opacity(0.9).fixedSize(horizontal: false, vertical: true)
                     }
                     Text("Admissions: CBO Box-Office, via AlloCiné").font(.caption).opacity(0.7)
                 }
@@ -514,7 +576,8 @@ struct StoryCard: View {
                 Spacer()
             }
         case .months:
-            VStack(alignment: .leading, spacing: 16) {
+            let tall: CGFloat = scene != nil ? 150 : 200
+            VStack(alignment: .leading, spacing: scene != nil ? 12 : 16) {
                 Spacer(minLength: 0)
                 Text("Month by month").font(.system(size: 26, weight: .heavy, design: .rounded))
                 let most = max(1, stats.months.map { $0.count }.max() ?? 1)
@@ -525,13 +588,13 @@ struct StoryCard: View {
                             if m.count > 0 { Text("\(m.count)").font(.system(size: 10, weight: .bold)) }
                             RoundedRectangle(cornerRadius: 3)
                                 .fill(m.count == most ? Color(hex: 0xFFD27A) : .white.opacity(m.count > 0 ? 0.9 : 0.25))
-                                .frame(height: max(4, 200 * CGFloat(m.count) / CGFloat(most)))
+                                .frame(height: max(4, tall * CGFloat(m.count) / CGFloat(most)))
                             Text(D.fmt(String(format: "2026-%02d-01", m.month), "LLLLL")).font(.system(size: 11, weight: .semibold))
                         }
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .frame(height: 240, alignment: .bottom)
+                .frame(height: tall + 40, alignment: .bottom)
                 if let best = stats.months.first(where: { $0.count == most }), most >= 2 {
                     Text(String(localized: "Busiest month: \(D.fmt(String(format: "2026-%02d-01", best.month), "MMMM")), \(best.count) films"))
                         .font(.system(size: 18, weight: .semibold))
@@ -541,13 +604,13 @@ struct StoryCard: View {
         case .guess:
             GuessStoryPage(period: stats.period)
         case .recap:
-            VStack(spacing: 14) {
+            VStack(spacing: scene != nil ? 10 : 14) {
                 Spacer(minLength: 0)
                 Text(name.isEmpty ? stats.period.title : String(localized: "\(name)'s \(stats.period.name)"))
                     .font(.system(size: 26, weight: .heavy, design: .rounded)).multilineTextAlignment(.center)
                 // Rows of three, centred; one or two films get bigger posters
                 let shown = Array(stats.films.suffix(6).reversed())
-                let width: CGFloat = shown.count == 1 ? 150 : shown.count == 2 ? 120 : 80
+                let width: CGFloat = scene != nil ? (shown.count == 1 ? 112 : shown.count == 2 ? 100 : 66) : (shown.count == 1 ? 150 : shown.count == 2 ? 120 : 80)
                 VStack(spacing: 8) {
                     ForEach(Array(stride(from: 0, to: shown.count, by: 3)), id: \.self) { start in
                         HStack(spacing: 8) {
@@ -566,9 +629,9 @@ struct StoryCard: View {
         }
     }
 
-    private func big(_ value: String, _ label: String) -> some View {
+    private func big(_ value: String, _ label: String, tight: Bool = false) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.system(size: 58, weight: .black, design: .rounded)).minimumScaleFactor(0.5)
+            Text(value).font(.system(size: tight ? 44 : 58, weight: .black, design: .rounded)).minimumScaleFactor(0.5)
             Text(label).font(.system(size: 18, weight: .medium)).opacity(0.9)
         }
     }
@@ -839,7 +902,7 @@ struct StatsList: View {
                 if let t = stats.topRated { LabeledContent("Favourite", value: t.title) }
                 if let c = stats.cinemas.first { LabeledContent("Your cinema", value: c.name) }
                 if let b = stats.buddies.first { LabeledContent("Best cinema buddy", value: "\(b.name) · \(b.count)") }
-                if let g = stats.categories.first { LabeledContent("Favourite genre", value: g.cat.label) }
+                if let g = stats.genres.first { LabeledContent("Favourite genre", value: g.name) }
                 if let w = stats.weekdays.first, stats.count >= 3 {
                     LabeledContent("Your cinema day", value: D.fmtCap(D.addDays("2026-11-29", w.day - 1), "EEEE"))
                 }
@@ -1368,11 +1431,11 @@ struct StoryNotes: View {
                     pen("grab the popcorn 🍿", w * 0.7, h * 0.71, k, angle: -5)
                 case .numbers:
                     marker(numbersHeadline, w * 0.3, h * 0.165, k, angle: -8, underline: true)
-                    if stats.hours >= 10 { pen("that's a lot\nof popcorn 🍿", w * 0.74, h * 0.745, k, angle: 6) }
+                    if stats.hours >= 10 { pen("that's a lot\nof popcorn 🍿", w * 0.215, h * 0.395, k, angle: -6) }
                 case .topFilm:
                     if let top = stats.topRated {
                         marker(top.entry.value >= 5 ? "10/10!" : top.entry.value >= 4 ? "loved it ♥" : "my pick!", w * 0.17, h * 0.3, k, angle: -10)
-                        arrow(CGPoint(x: w * 0.15, y: h * 0.33), CGPoint(x: w * 0.27, y: h * 0.39), k, ink.headline, bend: 0.35)
+                        arrow(CGPoint(x: w * 0.15, y: h * 0.33), CGPoint(x: w * 0.31, y: h * 0.39), k, ink.headline, bend: 0.35)
                     }
                 case .cinemas:
                     if stats.cinemas.first != nil {
@@ -1384,9 +1447,12 @@ struct StoryNotes: View {
                     pen("thanks for coming 🫶", w * 0.66, h * 0.72, k, angle: -5)
                 case .recap:
                     if name.isEmpty {
-                        pen("see you at the cinema!", w * 0.66, h * 0.755, k, angle: -5)
+                        pen("see you at the cinema!", w * 0.6, h * 0.7, k, angle: -5)
                     } else {
-                        HandSignature(name: name, color: ink.headline, size: 22 * k).position(x: w * 0.83, y: h * 0.785)
+                        // Its right edge kept inside the curtains, however long the name
+                        HandSignature(name: name, color: ink.headline, size: 22 * k)
+                            .frame(width: w * 0.74, alignment: .trailing)
+                            .position(x: w * 0.5, y: h * 0.7)
                     }
                 default:
                     EmptyView()

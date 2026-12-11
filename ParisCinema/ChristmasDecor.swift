@@ -245,6 +245,8 @@ struct PresentsPile: View {
 
 /// A starry winter sky with a moon, the rooftops and the Eiffel Tower lit up, and snow on the ground.
 struct AdventNight: View {
+    /// Once you've watched your year on the 25th: the tower lit up, sparkling, its beacon turning.
+    var beacon = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -276,13 +278,14 @@ struct AdventNight: View {
                 let roof = Color(hex: 0x070B1C), windows = Color(hex: 0xFFD27A).opacity(0.75)
                 HStack(alignment: .bottom, spacing: -4) {
                     LandmarkView(landmark: .rooftops, color: roof, detail: windows).frame(width: w * 0.42, height: w * 0.17)
-                    LandmarkView(landmark: .eiffel, color: roof, detail: Color(hex: 0xFFC94D).opacity(0.9))
+                    LandmarkView(landmark: .eiffel, color: roof, detail: Color(hex: beacon ? 0xFFDE7A : 0xFFC94D).opacity(beacon ? 1 : 0.9))
                         .frame(width: w * 0.22, height: w * 0.37)
-                        .shadow(color: Color(hex: 0xFFC94D).opacity(0.45), radius: 10)
+                        .shadow(color: Color(hex: 0xFFC94D).opacity(beacon ? 0.9 : 0.45), radius: beacon ? 18 : 10)
                     LandmarkView(landmark: .rooftops, color: roof, detail: windows).frame(width: w * 0.42, height: w * 0.17)
                 }
                 .frame(width: w)
                 .position(x: w / 2, y: h - w * 0.07 - w * 0.37 / 2 + 2)
+                if beacon { EiffelBeacon() }
                 SnowDrift(edgePile: 0.3, bumps: 7)
                     .fill(LinearGradient(colors: [.white, Color(hex: 0xC9D6EA)], startPoint: .top, endPoint: .bottom))
                     .frame(height: w * 0.1)

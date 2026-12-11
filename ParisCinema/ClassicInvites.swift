@@ -72,7 +72,8 @@ struct ClassicWeekInviteCard: View {
     static func height(_ n: Int) -> CGFloat {
         switch n {
         case ...1: return 500
-        case 2...3: return 116 + CGFloat(n) * 114 + 30
+        // Padding, title and footer, then each row (a 70-wide poster) and the gaps: no empty band at the bottom
+        case 2...3: return 138 + CGFloat(n) * 116
         default: return 110 + CGFloat((n + 1) / 2) * 226 + 30
         }
     }
@@ -139,7 +140,7 @@ struct ClassicWeekInviteCard: View {
 
     private func row(_ item: Item) -> some View {
         HStack(spacing: 12) {
-            poster(item, width: 62)
+            poster(item, width: 70)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.film.title).font(.system(size: 17, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
                 Text(when(item)).font(.system(size: 15, weight: .black, design: .rounded))

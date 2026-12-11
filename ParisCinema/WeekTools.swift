@@ -493,7 +493,8 @@ struct WeekInviteSheet: View {
         Section {
             CompanionPicker(selected: $who, title: "Who are you inviting?")
         } footer: {
-            Text("Once the invitation is sent, they're ticked as coming on each film. You can skip this.")
+            Text(single != nil ? String(localized: "Once the invitation is sent, they're ticked as coming to this film. You can skip this.")
+                 : String(localized: "Once the invitation is sent, they're ticked as coming on each film. You can skip this."))
         }
     }
 
