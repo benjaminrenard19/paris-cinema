@@ -301,7 +301,9 @@ struct FriendsView: View {
                 Section {
                     if let link {
                         ShareLink(item: link, subject: Text("Sloth Cinema"),
-                                  message: Text("Add me as a friend on Sloth Cinema 🦥 and try my cinema quiz")) {
+                                  message: Text("Add me as a friend on Sloth Cinema 🦥 and try my cinema quiz"),
+                                  preview: SharePreview(Text("Be my cinema friend"),
+                                                        image: FriendLinkIcon.image(hub.myAnimal))) {
                             Label("Add a friend", systemImage: "person.badge.plus").font(.headline)
                         }
                     } else if noLink {
@@ -398,14 +400,16 @@ struct QuizPlayerView: View {
     let friend: Friend
     @Environment(\.dismiss) private var dismiss
     @State private var share: ShareItems?
+    /// The score the page reported, for a result picture even if its share message has none.
+    @State private var played: (Int, Int)?
 
     var body: some View {
         NavigationStack {
             Group {
                 if let url = FriendsHub.quizURL(friend.id) {
                     QuizWebView(url: url,
-                                onScore: { s, c in FriendsHub.shared.played(friend, score: s, of: c) },
-                                onShare: { text in share = ShareItems(items: [text]) })
+                                onScore: { s, c in played = (s, c); FriendsHub.shared.played(friend, score: s, of: c) },
+                                onShare: { d in share = shareItems(d) })
                         .ignoresSafeArea(edges: .bottom)
                 }
             }
@@ -419,12 +423,25 @@ struct QuizPlayerView: View {
         }
         .environment(\.colorScheme, .dark)
     }
+
+    /// The result picture (when the page sent the score) with the text and the quiz link.
+    private func shareItems(_ d: [String: Any]) -> ShareItems? {
+        guard let text = d["text"] as? String else { return nil }
+        guard let s = (d["s"] as? NSNumber)?.intValue ?? played?.0, let c = (d["c"] as? NSNumber)?.intValue ?? played?.1, c > 0 else {
+            return ShareItems(items: [text])
+        }
+        let marks = (d["r"] as? [Any])?.map { ($0 as? NSNumber)?.boolValue ?? false } ?? []
+        let result = QuizResult(friend: friend, score: s, count: c, verdict: d["v"] as? String, marks: marks, text: text)
+        guard let img = QuizShareCard.image(result) else { return ShareItems(items: [text]) }
+        let title = String(localized: "I got \(s)/\(c) on \(FriendsHub.shared.displayName(friend))'s cinema quiz")
+        return ShareItems(items: [PreviewedImage(img, title: title), text])
+    }
 }
 
 struct QuizWebView: UIViewRepresentable {
     let url: URL
     let onScore: (Int, Int) -> Void
-    let onShare: (String) -> Void
+    let onShare: ([String: Any]) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -455,7 +472,7 @@ struct QuizWebView: UIViewRepresentable {
             case "score":
                 if let s = (d["s"] as? NSNumber)?.intValue, let c = (d["c"] as? NSNumber)?.intValue { parent.onScore(s, c) }
             case "share":
-                if let t = d["text"] as? String { parent.onShare(t) }
+                parent.onShare(d)
             default: break
             }
         }

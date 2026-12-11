@@ -1338,3 +1338,11 @@
 "Add %@" = "Ajouter %@";
 "%@ %@ wants to be your cinema friend" = "%1$@ %2$@ veut devenir votre ami·e ciné";
 "You'll each be able to try the other's quiz about the year at the cinema." = "Vous pourrez chacun essayer le quiz de l’autre sur son année au cinéma.";
+
+/* Friends: share previews */
+"🎯 Cinema quiz" = "🎯 Quiz ciné";
+"%@'s %@ at the cinema" = "%1$@ au cinéma en %2$@";
+"%@'s quiz" = "Le quiz de %@";
+"Can you beat me?" = "Tu fais mieux ?";
+"I got %lld/%lld on %@'s cinema quiz" = "J’ai eu %1$lld/%2$lld au quiz ciné de %3$@";
+"Be my cinema friend" = "Deviens mon ami·e ciné";

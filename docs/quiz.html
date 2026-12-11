@@ -260,7 +260,7 @@
     if (!res.ok) throw new Error('send');
   }
 
-  let quiz, name, period, i = 0, score = 0, sent = false;
+  let quiz, name, period, i = 0, score = 0, sent = false, marks = [];
   (async () => {
   try {
     // A short link (?k=abc1234) points to a quiz saved in Sloth Cinema's database; otherwise the quiz is in the link
@@ -306,7 +306,7 @@
     $('go').onclick = () => { show('play'); ask(); };
     $('next').onclick = () => { i += 1; i < quiz.q.length ? ask() : finish(); };
     $('again').textContent = T.again;
-    $('again').onclick = () => { i = 0; score = 0; show('play'); ask(); };
+    $('again').onclick = () => { i = 0; score = 0; marks = []; show('play'); ask(); };
     show('start');
   }
   })();
@@ -322,7 +322,7 @@
     const box = $('options');
     box.innerHTML = '';
     const done = ok => {
-      if (ok) score += 1;
+      marks.push(!!ok); if (ok) score += 1;
       $('next').classList.remove('hidden');
       $('progress').style.width = (100 * (i + 1) / quiz.q.length) + '%';
     };
@@ -336,7 +336,7 @@
       b.textContent = label(kind, v);
       b.onclick = () => {
         const ok = v === right;
-        if (ok) score += 1;
+        marks.push(!!ok); if (ok) score += 1;
         [...box.children].forEach((c, k) => { c.disabled = true; });
         [...box.children].forEach(c => { if (c.dataset.v === right) c.classList.add('right'); });
         if (!ok) b.classList.add('wrong');
@@ -422,7 +422,7 @@
     $('send').onclick = async () => {
       const url = location.href;
       const text = owner ? T.shareText(name, score, c) : T.share(name, score, c);
-      if (app) { app.postMessage({ type: 'share', text: owner ? text + '\n' + url : text }); return; }
+      if (app) { app.postMessage({ type: 'share', text: owner ? text + '\n' + url : text, s: score, c, v: T.verdict(score / c), r: marks }); return; }
       if (navigator.share) {
         try { await navigator.share(owner ? { text, url } : { text }); } catch (e) {}
       } else {
