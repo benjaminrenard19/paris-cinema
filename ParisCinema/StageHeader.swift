@@ -6,6 +6,10 @@ struct StageHeader: View {
     let name: String
     /// Films seen this year, written large at the back of the stage (nil: not shown).
     var count: Int? = nil
+    /// The Films page: in December the back of the stage becomes an advent calendar you can open.
+    var advent = false
+    @AppStorage("adventOpened") private var adventOpened = ""
+    @State private var showAdvent = false
     @AppStorage("animal") private var animal = Animal.sloth
     @AppStorage("animalOnStage") private var animalOnStage = true
     @AppStorage("animalPose") private var pose = "rod"
@@ -14,7 +18,13 @@ struct StageHeader: View {
 
     private var mood: StageMood { StageMood.now(birthday: birthday) }
 
+    /// Today's day of December when the calendar is on stage.
+    private var adventDay: Int? { advent ? Advent.day : nil }
+
     private var greeting: String {
+        if let d = adventDay, d == 25, mood != .birthday {
+            return name.isEmpty ? String(localized: "Merry Christmas!") : String(localized: "Merry Christmas, \(name)!")
+        }
         if mood == .birthday {
             return name.isEmpty ? String(localized: "Happy birthday!") : String(localized: "Happy birthday, \(name)!")
         }
@@ -37,8 +47,13 @@ struct StageHeader: View {
                 LinearGradient(colors: StageTier.colors(count ?? 0), startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
                                center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
-                // Your films this year, large and faint at the back of the stage.
-                if showCount, let n = count, n > 0 {
+                // December: the advent calendar's doors on the back wall
+                if let d = adventDay {
+                    AdventWall(today: d, opened: Advent.opened(adventOpened))
+                        .frame(width: w * 0.52, height: h * 0.36)
+                        .position(x: w / 2, y: h * 0.44)
+                } else if showCount, let n = count, n > 0 {
+                    // Your films this year, large and faint at the back of the stage.
                     VStack(spacing: -6) {
                         Text(verbatim: String(n))
                             .font(.system(size: 92, weight: .black, design: .rounded))
@@ -60,6 +75,12 @@ struct StageHeader: View {
                     Curtain(left: true).fill(curtainFill(theme)).frame(width: w * 0.25)
                     Spacer(minLength: 0)
                     Curtain(left: false).fill(curtainFill(theme)).frame(width: w * 0.25)
+                }
+                // Winter: snow over the boards, piled up against the curtains.
+                if mood == .winter {
+                    SnowyBoards(edgePile: 0.22)
+                        .frame(width: w, height: h * 0.2)
+                        .position(x: w / 2, y: h * 0.9)
                 }
                 // Gold tie-backs.
                 Circle().fill(Color(hex: 0xE8B931)).frame(width: 9, height: 9).position(x: w * 0.11, y: h * 0.62)
@@ -92,16 +113,36 @@ struct StageHeader: View {
                         .frame(width: 54, height: 64)
                         .position(x: w / 2, y: h * 0.205 - 3 + 32)
                 }
+                // December: a Christmas tree on the boards by the left-hand curtain, presents at its foot
+                if adventDay != nil {
+                    PresentsPile()
+                        .position(x: w * 0.1, y: h * 0.9 - 11)
+                    ChristmasTree(snowy: mood == .winter)
+                        .frame(width: 50, height: 68)
+                        .position(x: w * 0.19, y: h * 0.9 - 34)
+                }
+                // December: your films this year, on a marquee by the right-hand curtain (the calendar takes the back wall)
+                if adventDay != nil, showCount, let n = count, n > 0 {
+                    FilmMarquee(count: n)
+                        .position(x: w * 0.87, y: h * 0.9 - 24)
+                }
                 // The season (or your birthday) on stage.
                 StageEffects(mood: mood, lights: StageMood.isDecember && mood != .birthday)
+                // December: Santa's sleigh crossing above the stage now and then
+                if adventDay != nil {
+                    FlyingSleigh(crossing: 9, pause: 14, scale: 0.5)
+                        .frame(width: w, height: h * 0.16)
+                        .position(x: w / 2, y: h * 0.08)
+                }
                 // On stage.
                 VStack(spacing: 2) {
                     Text(greeting)
                         .font(.system(.title2, design: .serif).weight(.bold))
                         .foregroundStyle(.white)
                         .lineLimit(1).minimumScaleFactor(0.6)
+                        .shadow(color: .black.opacity(adventDay != nil ? 0.9 : 0), radius: 4)
                         .padding(.horizontal, w * 0.25)
-                    Text(mood == .birthday ? "🎂 Sloth Cinema 🎈" : "Sloth Cinema")
+                    Text(subtitle)
                         .font(.caption2.weight(.semibold)).textCase(.uppercase).tracking(2.5)
                         .foregroundStyle(Color(hex: 0xE8B931))
                 }
@@ -110,8 +151,26 @@ struct StageHeader: View {
         }
         .frame(height: 186)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            if adventDay != nil {
+                Button { showAdvent = true } label: { Color.clear.contentShape(Rectangle()) }
+                    .buttonStyle(.plain)
+            }
+        }
+        .sheet(isPresented: $showAdvent) { AdventView() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(greeting)
+        .accessibilityAddTraits(adventDay != nil ? .isButton : [])
+        .accessibilityHint(adventDay != nil ? String(localized: "Opens the advent calendar") : "")
+    }
+
+    private var subtitle: String {
+        if mood == .birthday { return "🎂 Sloth Cinema 🎈" }
+        if let d = adventDay {
+            if d >= 25 { return "🎄 Sloth Cinema 🎄" }
+            if !Advent.opened(adventOpened).contains(d) { return String(localized: "🎁 Open today") }
+        }
+        return "Sloth Cinema"
     }
 
     /// Velvet folds: alternating light and dark stripes of the app colour.
