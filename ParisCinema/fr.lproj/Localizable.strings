@@ -497,7 +497,6 @@
 "Watching" = "Visionnage";
 "When on, films you've marked as watched leave the Films list, the search and the cinema pages, so you only see what's left to watch." = "Activé, les films marqués comme vus disparaissent de la liste Films, de la recherche et des pages des cinémas : il ne reste que ce que vous n'avez pas encore vu.";
 "Which version do you prefer?" = "Quelle version préférez-vous ?";
-"Would you join me to go to the movies at %@ at %@ on %@?" = "Tu viens avec moi au cinéma ? %1$@, %3$@ à %2$@.";
 "Would you join me?" = "Tu viens avec moi ?";
 "Would you like to add the cinemas you go to now?" = "Voulez-vous ajouter maintenant les cinémas où vous allez ?";
 "Yes" = "Oui";
@@ -586,7 +585,6 @@
 /* Invitations between phones, companions on plans */
 "Going with" = "Avec";
 "Who are you inviting?" = "Qui invitez-vous ?";
-"In Sloth Cinema: %@" = "Dans Sloth Cinema : %@";
 "You're invited" = "Vous êtes invité·e";
 "%@ invites you" = "%@ vous invite";
 "Not now" = "Plus tard";
@@ -804,6 +802,7 @@
 "Your films are confirmed, with %@ coming." = "Vos films sont confirmés, avec %@.";
 "All the details, and say yes in one tap: %@" = "Tous les détails, et dis oui en un geste : %@";
 "Step %lld of %lld" = "Étape %1$lld sur %2$lld";
+"Would you join me at the cinema?" = "Tu viens au cinéma avec moi ?";
 "Choose at least one film." = "Choisissez au moins un film.";
 "Plan films this week first, then invite someone to come along." = "Prévoyez d’abord des films cette semaine, puis invitez quelqu’un à venir.";
 "Would you join me at the cinema this week?" = "Tu viens au cinéma avec moi cette semaine ?";

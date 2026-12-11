@@ -1,114 +1,36 @@
 import SwiftUI
 import UIKit
 
-/// "Would you join me…?": a picture of the poster with the plan, and the sentence, to send in any app.
+/// "Would you join me…?" for one planned film: the same steps, picture and short link as the
+/// week invitation, starting at "Who's coming?".
 struct InviteSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("userName") private var userName = ""
     let filmId: String
-
-    @State private var poster: UIImage?
-    @State private var image: Image?
-
-    private var film: Film? { store.index[filmId] }
-    private var plan: Plan? { store.plans[filmId] }
-
-    private var address: String {
-        guard let p = plan else { return "" }
-        if let a = p.ca, !a.isEmpty { return a }
-        return store.cinema(named: p.cn)?.address ?? ""
-    }
-
-    /// "Would you join me to go to the movies at UGC Ciné Cité Les Halles at 20:30 on Friday 27 November? 7 place de la Rotonde, 75001"
-    private var sentence: String {
-        guard let p = plan else { return "" }
-        let base = String(localized: "Would you join me to go to the movies at \(p.cn) at \(p.t) on \(D.fmt(p.d, "EEEE d MMMM"))?")
-        return address.isEmpty ? base : base + " " + address
-    }
-
-    /// The sentence, then a link that opens the invitation in Sloth Cinema (for friends who have the app).
-    private var message: String {
-        guard let f = film, let p = plan,
-              let url = store.inviteLink(f, p, version: store.version(f.id, at: p.cn, day: p.d, time: p.t), from: userName)
-        else { return sentence }
-        return sentence + "\n\n" + String(localized: "In Sloth Cinema: \(url.absoluteString)")
-    }
+    /// Debug only: a session to show instead of your plan.
+    var demoPlan: Plan? = nil
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    if let f = film, let p = plan {
-                        card(f, p)
-                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                            .shadow(radius: 10)
-                            .padding(.horizontal, 40)
-                        Text(sentence)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 24)
-                        CompanionPicker(selected: Binding(get: { store.plans[f.id]?.w ?? [] }, set: { store.setPlanCompanions(f.id, $0) }),
-                                        title: "Who are you inviting?")
-                            .padding(.horizontal, 24)
-                        if let image {
-                            ShareLink(item: image, subject: Text(f.title), message: Text(message),
-                                      preview: SharePreview(Text(f.title), image: image)) {
-                                Label("Send the invitation", systemImage: "paperplane.fill")
-                                    .font(.headline)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 14)
-                                    .background(Color.theme, in: Capsule())
-                                    .foregroundStyle(.white)
-                            }
-                            .padding(.horizontal, 24)
-                        } else {
-                            ProgressView()
-                        }
-                        ShareLink(item: message) {
-                            Label("Send the text only", systemImage: "text.bubble")
-                        }
-                    } else {
-                        Text("Plan the film first: choose a cinema, a day and a time.")
-                            .foregroundStyle(.secondary)
-                            .padding()
-                    }
-                }
-                .padding(.vertical, 20)
+        if let f = store.index[filmId], let p = demoPlan ?? store.plans[filmId] {
+            WeekInviteSheet(week: p.d, demo: demoPlan == nil ? nil : [(f, p)], single: (f, p))
+        } else {
+            NavigationStack {
+                Text("Plan the film first: choose a cinema, a day and a time.")
+                    .foregroundStyle(.secondary)
+                    .padding()
+                    .navigationTitle("Invite someone")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             }
-            .navigationTitle("Invite someone")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .task { await prepare() }
         }
-    }
-
-    private func card(_ f: Film, _ p: Plan) -> InviteCard {
-        InviteCard(film: f, plan: p, address: address, poster: poster,
-                   version: store.version(f.id, at: p.cn, day: p.d, time: p.t),
-                   accent: Theme.shared.color, deep: Theme.shared.deep)
-    }
-
-    /// Loads the poster, then draws the card as a 1080 × 1350 picture.
-    @MainActor
-    private func prepare() async {
-        guard let f = film, let p = plan else { return }
-        if poster == nil, let s = f.poster, let url = URL(string: s) {
-            let result = try? await URLSession.shared.data(from: url)
-            if let data = result?.0 { poster = UIImage(data: data) }
-        }
-        let content = card(f, p)
-            .frame(width: 360, height: 450)
-            .environment(\.colorScheme, .dark)
-        let renderer = ImageRenderer(content: content)
-        renderer.scale = 3
-        if let ui = renderer.uiImage { image = Image(uiImage: ui) }
     }
 }
 
-/// The picture sent with an invitation: poster, film, day, time, cinema and address.
+/// The picture of an invitation to one film: a big poster, then the day, time and version,
+/// then the cinema and its address.
 struct InviteCard: View {
+    static let size = CGSize(width: 360, height: 520)
+
     let film: Film
     let plan: Plan
     let address: String
@@ -120,42 +42,39 @@ struct InviteCard: View {
     var body: some View {
         ZStack {
             LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
-            VStack(spacing: 12) {
+            VStack(spacing: 8) {
                 Text("Would you join me?")
-                    .font(.system(size: 22, weight: .heavy, design: .rounded))
-                HStack(alignment: .center, spacing: 14) {
-                    Group {
-                        if let poster {
-                            Image(uiImage: poster).resizable().scaledToFill()
-                        } else {
-                            PosterTile(title: film.title, cat: film.category, width: 120, url: film.poster, year: film.year, orig: film.orig)
-                        }
+                    .font(.system(size: 24, weight: .heavy, design: .rounded))
+                Group {
+                    if let poster {
+                        Image(uiImage: poster).resizable().scaledToFill()
+                    } else {
+                        PosterTile(title: film.title, cat: film.category, width: 160, url: film.poster, year: film.year, orig: film.orig)
                     }
-                    .frame(width: 120, height: 174)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(film.title)
-                            .font(.system(size: 20, weight: .bold, design: .serif))
-                            .lineLimit(3)
-                            .minimumScaleFactor(0.7)
-                        Text(D.fmtCap(plan.d, "EEEE d MMMM"))
-                            .font(.system(size: 15, weight: .semibold))
-                        HStack(spacing: 6) {
-                            Text(plan.t).font(.system(size: 26, weight: .black, design: .rounded))
-                            if let v = VersionPrefs.label(version) {
-                                Text(v).font(.system(size: 11, weight: .bold))
-                                    .padding(.horizontal, 6).padding(.vertical, 2)
-                                    .background(.white.opacity(0.2), in: Capsule())
-                            }
-                        }
-                        if let d = film.durationText { Text(d).font(.caption).opacity(0.8) }
+                }
+                .frame(width: 160, height: 232)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
+                .padding(.vertical, 4)
+                Text(film.title)
+                    .font(.system(size: 22, weight: .bold, design: .serif))
+                    .lineLimit(2).minimumScaleFactor(0.7)
+                Text(D.fmtCap(plan.d, "EEEE d MMMM"))
+                    .font(.system(size: 16, weight: .semibold))
+                HStack(spacing: 8) {
+                    Text(plan.t).font(.system(size: 28, weight: .black, design: .rounded))
+                    if let v = VersionPrefs.label(version) {
+                        Text(v).font(.system(size: 12, weight: .bold))
+                            .padding(.horizontal, 7).padding(.vertical, 3)
+                            .background(.white.opacity(0.2), in: Capsule())
                     }
-                    Spacer(minLength: 0)
+                    if let d = film.durationText { Text(d).font(.system(size: 13, weight: .medium)).opacity(0.8) }
                 }
                 VStack(spacing: 2) {
-                    Text(plan.cn).font(.system(size: 16, weight: .semibold)).multilineTextAlignment(.center)
-                    if !address.isEmpty { Text(address).font(.caption).opacity(0.85).multilineTextAlignment(.center) }
+                    Text(plan.cn).font(.system(size: 15, weight: .semibold))
+                    if !address.isEmpty { Text("📍 " + address).font(.system(size: 12)).opacity(0.85) }
                 }
+                .multilineTextAlignment(.center)
                 Spacer(minLength: 0)
                 Text("Sloth Cinema").font(.caption2.weight(.semibold)).opacity(0.7)
             }
@@ -182,25 +101,9 @@ struct ReceivedInvite: Identifiable {
 
 extension Store {
     static let inviteScheme = "slothcinema"
-    /// A small web page (docs/i.html on GitHub Pages): Messages makes https links tappable, and the
-    /// page hands the invitation straight to the app as slothcinema://invite?… with the same query.
+    /// The page of invitations sent before the short links (docs/i.html): it hands the invitation
+    /// to the app as slothcinema://invite?… with the same query.
     static let inviteWeb = "https://benjaminrenard19.github.io/paris-cinema/i.html"
-
-    /// https://…/i.html?f=…&t=…&d=…&h=…&c=…&a=…&v=…&n=…
-    func inviteLink(_ f: Film, _ p: Plan, version: String?, from: String) -> URL? {
-        guard var c = URLComponents(string: Store.inviteWeb) else { return nil }
-        var q = [URLQueryItem(name: "f", value: f.id), URLQueryItem(name: "t", value: f.title),
-                 URLQueryItem(name: "d", value: p.d), URLQueryItem(name: "h", value: p.t),
-                 URLQueryItem(name: "c", value: p.cn)]
-        if let a = p.ca, !a.isEmpty { q.append(URLQueryItem(name: "a", value: a)) }
-        if let v = version, !v.isEmpty { q.append(URLQueryItem(name: "v", value: v)) }
-        let n = from.trimmingCharacters(in: .whitespaces)
-        if !n.isEmpty { q.append(URLQueryItem(name: "n", value: n)) }
-        c.queryItems = q
-        // "+" would read as a space on the web page
-        c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
-        return c.url
-    }
 
     static let weekInviteWeb = "https://benjaminrenard19.github.io/paris-cinema/w"
 

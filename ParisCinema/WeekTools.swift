@@ -351,6 +351,8 @@ struct WeekInviteSheet: View {
     /// Debug only: sessions to show instead of your plans.
     var demo: [(Film, Plan)]? = nil
     var startStep = 0
+    /// One film instead of the week: no "Which films?" step, and the one-film picture.
+    var single: (Film, Plan)? = nil
 
     @State private var step = 0
     @State private var chosen: Set<String> = []
@@ -361,6 +363,7 @@ struct WeekInviteSheet: View {
     @State private var sent = false
 
     private var weekPlans: [(Film, Plan)] {
+        if let single { return [single] }
         if let demo { return demo }
         let end = D.addDays(week, 6)
         return store.plannedFilms
@@ -381,13 +384,17 @@ struct WeekInviteSheet: View {
         store.weekInviteLink(selected, from: userName)
     }
 
+    private var firstStep: Int { single == nil ? 0 : 1 }
+
     private var message: String {
-        var lines = [String(localized: "Would you join me at the cinema this week?")]
+        var lines = [single == nil ? String(localized: "Would you join me at the cinema this week?")
+                                   : String(localized: "Would you join me at the cinema?")]
         for (f, p) in selected {
             let v = VersionPrefs.label(version(f, p)).map { " (\($0))" } ?? ""
             lines.append("")
-            lines.append("• \(D.fmtCap(p.d, "EEEE d MMMM")), \(p.t): \(f.title)\(v)")
-            lines.append("  " + ([p.cn] + [address(p)].compactMap { $0 }).joined(separator: ", "))
+            let dot = single == nil ? "• " : "", pad = single == nil ? "  " : ""
+            lines.append(dot + "\(D.fmtCap(p.d, "EEEE d MMMM")), \(p.t): \(f.title)\(v)")
+            lines.append(pad + ([p.cn] + [address(p)].compactMap { $0 }).joined(separator: ", "))
         }
         if let link {
             lines.append("")
@@ -414,7 +421,7 @@ struct WeekInviteSheet: View {
                     .listSectionSpacing(.compact)
                     .contentMargins(.top, 4, for: .scrollContent)
                     .safeAreaInset(edge: .top, spacing: 0) {
-                        StepDots(step: step, count: 3).frame(maxWidth: .infinity).padding(.vertical, 8)
+                        StepDots(step: step - firstStep, count: 3 - firstStep).frame(maxWidth: .infinity).padding(.vertical, 8)
                     }
                     .safeAreaInset(edge: .bottom) { bottomBar }
                 }
@@ -422,7 +429,7 @@ struct WeekInviteSheet: View {
             .navigationTitle(stepTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if step > 0 && !sent {
+                if step > firstStep && !sent {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { withAnimation(.snappy) { step -= 1 } } label: { Label("Back", systemImage: "chevron.left") }
                     }
@@ -563,6 +570,7 @@ struct WeekInviteSheet: View {
         guard demo == nil else { return }
         for (f, p) in selected {
             if p.ok != true { store.confirmPlan(f.id) }
+            if single != nil { store.setPlanCompanions(f.id, who); continue }
             guard !who.isEmpty else { continue }
             var w = store.plans[f.id]?.w ?? []
             for n in who where !w.contains(n) { w.append(n) }
@@ -572,7 +580,9 @@ struct WeekInviteSheet: View {
 
     @MainActor
     private func prepare() async {
+        if step < firstStep { step = firstStep }
         if step == 0 && startStep > 0 { step = startStep }
+        if let single, who.isEmpty { who = store.plans[single.0.id]?.w ?? single.1.w ?? [] }
         if chosen.isEmpty {
             // Confirmed films are chosen to begin with (all of them when none is confirmed yet)
             let ok = weekPlans.filter { $0.1.ok == true }.map { $0.0.id }
@@ -586,6 +596,16 @@ struct WeekInviteSheet: View {
 
     @MainActor
     private func render() {
+        if let (f, p) = single {
+            let content = InviteCard(film: f, plan: p, address: address(p) ?? "", poster: posters[f.id], version: version(f, p),
+                                     accent: Theme.shared.color, deep: Theme.shared.deep)
+                .frame(width: InviteCard.size.width, height: InviteCard.size.height)
+                .environment(\.colorScheme, .dark)
+            let renderer = ImageRenderer(content: content)
+            renderer.scale = 3
+            image = renderer.uiImage
+            return
+        }
         let items = Array(selected.prefix(6)).map { (f, p) in WeekInviteCard.Item(film: f, plan: p, address: address(p)) }
         let content = WeekInviteCard(items: items, extra: max(0, selected.count - 6), posters: posters, range: D.weekRange(week),
                                      accent: Theme.shared.color, deep: Theme.shared.deep)
@@ -749,11 +769,14 @@ struct WeekInviteCard: View {
 struct InviteDemo: ViewModifier {
     let store: Store
     @State private var items: [(Film, Plan)]?
+    @State private var single = false
 
     func body(content: Content) -> some View {
         content
             .task {
-                guard ProcessInfo.processInfo.environment["SLOTH_INVITE_DEMO"] == "1" else { return }
+                let mode = ProcessInfo.processInfo.environment["SLOTH_INVITE_DEMO"]
+                guard mode == "1" || mode == "2" else { return }
+                single = mode == "2"
                 try? await Task.sleep(for: .seconds(2))
                 var out: [(Film, Plan)] = []
                 let n = Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_COUNT"] ?? "") ?? 3
@@ -767,8 +790,12 @@ struct InviteDemo: ViewModifier {
                 items = out
             }
             .sheet(isPresented: Binding(get: { items != nil }, set: { if !$0 { items = nil } })) {
+                if single, let first = items?.first {
+                    InviteSheet(filmId: first.0.id, demoPlan: first.1).environment(store).tint(Theme.shared.color)
+                } else {
                 WeekInviteSheet(week: D.today, demo: items,
                                 startStep: Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_STEP"] ?? "") ?? 0).environment(store).tint(Theme.shared.color)
+                }
             }
     }
 }
