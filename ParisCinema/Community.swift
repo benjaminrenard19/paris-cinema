@@ -1,4 +1,5 @@
 import SwiftUI
+import Security
 
 // MARK: - Ratings shared between Sloth Cinema users (Firebase: anonymous sign-in + Realtime Database, over REST)
 
@@ -42,14 +43,25 @@ final class Community {
     private var lastSent: [String: Double]?
 
     private let defaults = UserDefaults.standard
+    /// Your anonymous id, also kept in the Keychain: it survives deleting the app and, with iCloud Keychain,
+    /// moves to a new iPhone, so your weekly cloud backup can be found again.
     private var uid: String? {
-        get { defaults.string(forKey: "communityUid") }
-        set { defaults.set(newValue, forKey: "communityUid") }
+        get { defaults.string(forKey: "communityUid") ?? Keychain.get("communityUid") }
+        set { defaults.set(newValue, forKey: "communityUid"); Keychain.set(newValue, for: "communityUid") }
     }
     private var refreshToken: String? {
-        get { defaults.string(forKey: "communityRefresh") }
-        set { defaults.set(newValue, forKey: "communityRefresh") }
+        get { defaults.string(forKey: "communityRefresh") ?? Keychain.get("communityRefresh") }
+        set { defaults.set(newValue, forKey: "communityRefresh"); Keychain.set(newValue, for: "communityRefresh") }
     }
+
+    /// Copies the id on this phone (e.g. just restored from a backup) into the Keychain.
+    func rememberIdentity() {
+        if let u = defaults.string(forKey: "communityUid") { Keychain.set(u, for: "communityUid") }
+        if let r = defaults.string(forKey: "communityRefresh") { Keychain.set(r, for: "communityRefresh") }
+    }
+
+    /// True when an id from an earlier install exists: there may be a cloud backup to bring back.
+    var hasIdentity: Bool { uid != nil }
 
     /// Syncs a few seconds after the last change, so a burst of ratings makes one upload.
     func scheduleSync(_ mine: [String: Double], delay: Double = 3) {
@@ -225,6 +237,36 @@ final class Community {
         return try? await json(URLRequest(url: u))
     }
 
+    // MARK: Weekly cloud backup: backups/<your anonymous id> = {j: the backup file as text, ts: time in ms}
+
+    func uploadBackup(_ data: Data) async -> Bool {
+        guard FirebaseConfig.isSet, let text = String(data: data, encoding: .utf8),
+              let token = try? await signIn(), let uid, let u = url("backups/" + uid, token: token) else { return false }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["j": text, "ts": Int(Date().timeIntervalSince1970 * 1000)])
+        return (try? await json(req)) != nil
+    }
+
+    /// Your cloud backup and when it was made, if there is one. Never creates an id.
+    func downloadBackup() async -> (data: Data, date: Date)? {
+        guard FirebaseConfig.isSet, hasIdentity, let token = try? await signIn(), let uid,
+              let u = url("backups/" + uid, token: token),
+              let j = try? await json(URLRequest(url: u)),
+              let text = j["j"] as? String, let data = text.data(using: .utf8) else { return nil }
+        let ms = (j["ts"] as? NSNumber)?.doubleValue ?? 0
+        return (data, Date(timeIntervalSince1970: ms / 1000))
+    }
+
+    func removeBackup() async {
+        guard FirebaseConfig.isSet, hasIdentity, let token = try? await signIn(), let uid,
+              let u = url("backups/" + uid, token: token) else { return }
+        var req = URLRequest(url: u)
+        req.httpMethod = "DELETE"
+        _ = try? await json(req)
+    }
+
     private func json(_ req: URLRequest) async throws -> [String: Any] {
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }
@@ -323,6 +365,36 @@ struct CommunitySettings: View {
             } footer: {
                 Text("Your stars are shared without your name, and the average of everyone's shows on each film, as a sort order and in your year recap. Hide them, or stop sharing, at any time.")
             }
+        }
+    }
+}
+
+/// A few strings in the Keychain, synced by iCloud Keychain when it's on.
+enum Keychain {
+    private static func query(_ key: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword,
+         kSecAttrService as String: "SlothCinema",
+         kSecAttrAccount as String: key,
+         kSecAttrSynchronizable as String: kCFBooleanTrue as Any]
+    }
+
+    static func get(_ key: String) -> String? {
+        var q = query(key)
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
+        return String(data: d, encoding: .utf8)
+    }
+
+    static func set(_ value: String?, for key: String) {
+        let q = query(key)
+        guard let value, let d = value.data(using: .utf8) else { SecItemDelete(q as CFDictionary); return }
+        if get(key) == value { return }
+        let attrs: [String: Any] = [kSecValueData as String: d,
+                                    kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        if SecItemUpdate(q as CFDictionary, attrs as CFDictionary) == errSecItemNotFound {
+            SecItemAdd(q.merging(attrs) { a, _ in a } as CFDictionary, nil)
         }
     }
 }

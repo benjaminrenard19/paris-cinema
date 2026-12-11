@@ -1,4 +1,4 @@
-{
+done{
   "rules": {
     ".read": false,
     ".write": false,
@@ -33,6 +33,16 @@
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
         }
+      }
+    },
+
+    "backups": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "j": { ".validate": "newData.isString() && newData.val().length < 5000000" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
       }
     },
 

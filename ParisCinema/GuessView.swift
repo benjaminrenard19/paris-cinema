@@ -520,6 +520,7 @@ struct GuessResultCard: View {
     let game: GuessGame
     let answer: GuessFilm
     let more: () -> Void
+    @State private var sharing = false
 
     var body: some View {
         VStack(spacing: 10) {
@@ -540,12 +541,10 @@ struct GuessResultCard: View {
             pointsLine
             rank
             HStack {
-                if let text = Guess.shared.shareText(day) {
-                    ShareLink(item: text) {
-                        Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
+                Button { sharing = true } label: {
+                    Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
                 Button(action: more) {
                     Label("Other days", systemImage: "calendar").frame(maxWidth: .infinity)
                 }
@@ -556,6 +555,7 @@ struct GuessResultCard: View {
         .frame(maxWidth: .infinity)
         .padding(16)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+        .sheet(isPresented: $sharing) { GuessShareView(day: day, answer: answer) }
     }
 
     /// "+90 points · #2 this month ▲1"

@@ -269,14 +269,19 @@ final class Guess {
     static let reminderTimeKey = "guessReminderTime"   // minutes after midnight
 
     init() {
-        if let s = UserDefaults.standard.string(forKey: gamesKey), let d = s.data(using: .utf8),
-           let g = try? JSONDecoder().decode([String: GuessGame].self, from: d) {
-            games = g
-        }
+        reloadGames()
         // The latest downloaded list, else the one shipped with the app
         // The newer of the downloaded list and the one shipped with the app
         for url in [Bundle.main.url(forResource: "guess-films", withExtension: "json"), Self.cacheURL].compactMap({ $0 }) {
             if let data = try? Data(contentsOf: url) { use(data) }
+        }
+    }
+
+    /// Your games as saved (after a backup is restored, too).
+    func reloadGames() {
+        if let s = UserDefaults.standard.string(forKey: gamesKey), let d = s.data(using: .utf8),
+           let g = try? JSONDecoder().decode([String: GuessGame].self, from: d) {
+            games = g
         }
     }
 
@@ -558,20 +563,5 @@ final class Guess {
             }
         }
         Notifier.shared.scheduleGuess(items, minutes: Guess.reminderMinutes)
-    }
-
-    /// The text to share once a game is over.
-    func shareText(_ day: String) -> String? {
-        let g = game(day)
-        guard g.finished, let a = answer(day) else { return nil }
-        let lines = g.guesses.compactMap { byId[$0] }.map { GuessClue($0, answer: a).emoji }
-        var shown = lines.suffix(8).joined(separator: "\n")
-        if lines.count > 8 { shown = "…\n" + shown }
-        var head = g.won == true
-            ? String(localized: "🦥 Sloth Cinema · Film of \(D.fmt(day, "d MMMM")): found in \(g.tries) tries")
-            : String(localized: "🦥 Sloth Cinema · Film of \(D.fmt(day, "d MMMM")): not found this time")
-        if let h = g.help, h > 0 { head += " " + String(repeating: "💡", count: h) }
-        head += " · " + String(localized: "\(GuessPoints.of(g, day: day)) pts")
-        return head + "\n" + shown
     }
 }

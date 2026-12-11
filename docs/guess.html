@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film du jour · Sloth Cinema</title>
+<meta property="og:title" content="Film du jour · Sloth Cinema">
+<meta property="og:description" content="Un film culte à trouver chaque jour. Tu fais mieux ?">
+<meta property="og:image" content="https://benjaminrenard19.github.io/paris-cinema/icon.png">
+<meta name="theme-color" content="#a3142f">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#a3142f, #3d0712 55%, #000) fixed; color: #fff;
+         font-family: -apple-system, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+  main { width: min(380px, 90vw); text-align: center; display: flex; flex-direction: column; gap: 14px; padding: 32px 0; }
+  img { width: 88px; height: 88px; border-radius: 20px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  h1 { font-size: 24px; margin: 6px 0 0; }
+  .card { background: rgba(0,0,0,.35); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .score { font-size: 26px; font-weight: 900; }
+  .muted { color: rgba(255,255,255,.75); font-size: 14px; }
+  .key { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: 10px; color: rgba(255,255,255,.65);
+         width: 190px; margin: 4px auto 0; }
+  .grid { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .row { display: grid; grid-template-columns: repeat(5, 34px); gap: 4px; }
+  .sq { height: 34px; border-radius: 6px; background: rgba(255,255,255,.18); }
+  .sq.g1 { background: #e2b93b; }
+  .sq.g2 { background: #2fa35a; }
+  .quote { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 19px; line-height: 1.35; }
+  a.open { display: block; background: #fff; color: #a3142f; font-weight: 700; font-size: 17px; text-decoration: none;
+           border-radius: 28px; padding: 15px; margin-top: 6px; }
+  .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; }
+  .small a { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1 id="title">🦥 Film du jour</h1>
+  <div class="muted" id="day"></div>
+  <div class="card">
+    <div class="score" id="score"></div>
+    <div class="muted" id="extra"></div>
+    <div class="key" id="key"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <p class="quote" id="quote"></p>
+  <p class="small" id="lead"></p>
+  <a class="open" id="get" href="https://testflight.apple.com/join/W7fcYN5N">Installer Sloth Cinema</a>
+  <p class="small" id="how"></p>
+  <p class="small"><a href="./" id="web">Les films à l'affiche à Paris</a></p>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const lang = (q.get('l') || navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en';
+const T = {
+  fr: { title: '🦥 Film du jour', found: n => n === 1 ? 'Trouvé du premier coup !' : `Trouvé en ${n} essais`, lost: 'Pas trouvé cette fois',
+        pts: p => `${p} pts`, hints: h => h === 1 ? '1 indice' : `${h} indices`,
+        key: ['Année', 'Durée', 'Genre', 'Réal.', 'Casting'],
+        quotesWon: [n => `Tu fais mieux que ${n} essais ?`, n => `À toi. Il m’a fallu ${n} essais.`, n => `${n} essais. Tu crois faire mieux ?`,
+                    n => `Je parie que tu ne le trouves pas en moins de ${n}.`, n => `Trouvé en ${n}. À toi de jouer.`,
+                    n => `${n} essais. Plus rapide que toi, je parie.`, n => `Trouvé en ${n}. Montre-moi ce que tu vaux.`],
+        quotesLost: ['Il m’a eu. Et toi ?', 'J’ai abandonné. Tu le trouves ?', 'Celui-là m’a échappé. À toi.', 'Séché. Prouve que tu fais mieux.'],
+        lead: 'Chaque jour, un film culte (depuis 1975) à trouver. Chaque essai montre ce qu’il a en commun avec le film mystère.',
+        get: 'Installer Sloth Cinema (iPhone)', how: 'Le lien ouvre TestFlight, l’app d’Apple pour essayer les apps avant leur sortie. Installez TestFlight, puis Sloth Cinema.',
+        web: 'Les films à l’affiche à Paris', none: 'Jouez au Film du jour dans l’app Sloth Cinema.' },
+  en: { title: '🦥 Film of the day', found: n => n === 1 ? 'Found on the first try!' : `Found in ${n} tries`, lost: 'Not found this time',
+        pts: p => `${p} pts`, hints: h => h === 1 ? '1 hint' : `${h} hints`,
+        key: ['Year', 'Length', 'Genre', 'Director', 'Cast'],
+        quotesWon: [n => `Can you beat ${n} tries?`, n => `Your turn. I needed ${n} tries.`, n => `${n} tries. Think you can do better?`,
+                    n => `Bet you can't find it in fewer than ${n}.`, n => `Found it in ${n}. Your move.`,
+                    n => `${n} tries. Faster than you, I bet.`, n => `I found it in ${n}. Show me what you've got.`],
+        quotesLost: ['It beat me. Will it beat you?', 'I gave up. Can you find it?', 'This one got away. Your turn.', "Stumped. Prove you're better."],
+        lead: 'Every day, a well-known film (1975 on) to find. Each guess shows what it shares with the mystery film.',
+        get: 'Get Sloth Cinema (iPhone)', how: 'The link opens TestFlight, Apple’s app for trying apps before release. Install TestFlight, then Sloth Cinema.',
+        web: 'Films showing in Paris', none: 'Play Film of the day in the Sloth Cinema app.' }
+}[lang];
+document.documentElement.lang = lang;
+const $ = id => document.getElementById(id);
+$('title').textContent = T.title;
+document.title = T.title.replace('🦥 ', '') + ' · Sloth Cinema';
+$('lead').textContent = T.lead;
+$('get').textContent = T.get;
+$('how').textContent = T.how;
+$('web').textContent = T.web;
+
+const day = /^\d{4}-\d{2}-\d{2}$/.test(q.get('d') || '') ? q.get('d') : null;
+const n = parseInt(q.get('n') || '', 10);
+const rows = (q.get('r') || '').split('-').filter(r => /^[012]{5}$/.test(r));
+if (day) {
+  const date = new Date(day + 'T12:00:00');
+  const s = date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('day').textContent = s.charAt(0).toUpperCase() + s.slice(1);
+}
+if (day && !isNaN(n)) {
+  $('score').textContent = n > 0 ? T.found(n) : T.lost;
+  const extra = [];
+  const h = parseInt(q.get('h') || '0', 10), p = parseInt(q.get('p') || '', 10);
+  if (h > 0) extra.push('💡 ' + T.hints(h));
+  if (!isNaN(p)) extra.push(T.pts(p));
+  $('extra').textContent = extra.join(' · ');
+  if (rows.length) {
+    T.key.forEach(k => { const d = document.createElement('div'); d.textContent = k; $('key').appendChild(d); });
+    rows.forEach(r => {
+      const row = document.createElement('div'); row.className = 'row';
+      for (const c of r) { const sq = document.createElement('div'); sq.className = 'sq g' + c; row.appendChild(sq); }
+      $('grid').appendChild(row);
+    });
+  }
+  const seed = parseInt(day.replace(/-/g, ''), 10);
+  $('quote').textContent = n > 0 ? T.quotesWon[seed % T.quotesWon.length](n) : T.quotesLost[seed % T.quotesLost.length];
+} else {
+  $('score').textContent = T.none;
+}
+</script>
+</body>
+</html>

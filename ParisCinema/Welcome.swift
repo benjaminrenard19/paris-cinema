@@ -13,6 +13,8 @@ struct WelcomeView: View {
     private let lastStep = 5
     @State private var name = ""
     @FocusState private var typing: Bool
+    @State private var restoring = false
+    @State private var restoreFailed: String?
 
     var body: some View {
         NavigationStack {
@@ -90,10 +92,54 @@ struct WelcomeView: View {
                     .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                 Text("Your name stays on this iPhone. It appears on the stage of the Films page and on your stats.")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                if let o = store.cloudOffer {
+                    VStack(spacing: 10) {
+                        Label("Cloud backup found", systemImage: "icloud.and.arrow.down").font(.headline)
+                        Text("\(o.date.formatted(date: .abbreviated, time: .omitted)) · \(o.films) films")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        HStack {
+                            Button("Not now") { store.cloudOffer = nil }
+                                .buttonStyle(.bordered)
+                            Button("Restore") {
+                                guard store.restoreCloudOffer() else { restoreFailed = store.message; return }
+                                name = UserDefaults.standard.string(forKey: "userName") ?? ""
+                                store.milestone = nil
+                                onDone()
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                    .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                }
+                Button { typing = false; restoring = true } label: {
+                    VStack(spacing: 2) {
+                        Text("Already used Sloth Cinema?").foregroundStyle(.secondary)
+                        Label("Restore from a backup", systemImage: "arrow.counterclockwise").fontWeight(.semibold)
+                    }
+                    .font(.subheadline)
+                }
+                .padding(.top, 8)
+                if let m = restoreFailed {
+                    Text(m).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
             }
             .padding(.horizontal, 24)
         }
         .onAppear { typing = true }
+        .task { await store.checkCloudOffer() }
+        .sheet(isPresented: $restoring) {
+            DocumentPicker(types: [.json, .plainText, .data], asCopy: true) { url in
+                restoring = false
+                guard store.restoreBackup(from: url) else { restoreFailed = store.message; return }
+                // Your profile is back: straight into the app, no questions
+                name = UserDefaults.standard.string(forKey: "userName") ?? ""
+                store.milestone = nil
+                onDone()
+            }
+            .ignoresSafeArea()
+        }
     }
 
     private var sortStep: some View {
@@ -147,7 +193,8 @@ struct WelcomeView: View {
 // MARK: - First launch: tick the films you've already seen
 
 /// The films out this week, this month or this year: tap one to mark it as watched (🍿),
-/// tap again to undo. Ticked films count as seen on their release day, without a rating.
+/// tap again to undo. Ticked films count as seen on their release day, without a rating;
+/// a ticked film shows its date, one tap to change it.
 struct SeenSoFarPicker: View {
     @Environment(Store.self) private var store
     @State private var period: Period = .month
@@ -155,6 +202,8 @@ struct SeenSoFarPicker: View {
     /// Ticks live here while you pick, so each tap shows at once; they're saved when you leave the step.
     @State private var picked: Set<String> = []
     @State private var before: Set<String> = []
+    /// The day you saw each ticked film, when it isn't its release day.
+    @State private var days: [String: String] = [:]
 
     enum Period: Int, CaseIterable, Identifiable {
         case week, month, year
@@ -195,7 +244,7 @@ struct SeenSoFarPicker: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             } footer: {
-                Text("Tap the films you've already seen in the cinema to add them to your watched films. You can rate them later.")
+                Text("Tap the films you've already seen in the cinema to add them to your watched films. They count on their release day: tap the date to change it. You can rate them later.")
             }
             Section {
                 if list.isEmpty {
@@ -213,6 +262,7 @@ struct SeenSoFarPicker: View {
         .onAppear {
             before = Set(store.seen.keys)
             picked = before
+            for (id, e) in store.seen { days[id] = e.d }
         }
         .onDisappear(perform: save)
     }
@@ -220,7 +270,10 @@ struct SeenSoFarPicker: View {
     /// Writes the ticks: new ones count as seen on their release day, unticked ones are removed.
     private func save() {
         for id in picked.subtracting(before) {
-            if let f = store.index[id] { store.setSeen(f, rating: 0, on: min(f.date, D.today)) }
+            if let f = store.index[id] { store.setSeen(f, rating: 0, on: day(f)) }
+        }
+        for id in picked.intersection(before) {
+            if let d = days[id], d != store.seen[id]?.d { store.setSeenDate(id, d) }
         }
         for id in before.subtracting(picked) { store.removeSeen(id) }
         before = picked
@@ -228,9 +281,42 @@ struct SeenSoFarPicker: View {
         store.milestone = nil
     }
 
+    /// The day a ticked film counts as seen: the one you chose, else its release day.
+    private func day(_ f: Film) -> String { days[f.id] ?? min(f.date, D.today) }
+
+    private func dayBinding(_ f: Film) -> Binding<Date> {
+        Binding(get: { D.date(day(f)) ?? Date() }, set: { days[f.id] = D.str($0) })
+    }
+
     private func row(_ f: Film) -> some View {
         let isSeen = picked.contains(f.id)
-        return Button { toggle(f) } label: {
+        return VStack(alignment: .leading, spacing: 6) {
+            tickButton(f, isSeen: isSeen)
+            if isSeen { seenOn(f) }
+        }
+    }
+
+    /// Under a ticked film: when you saw it. Release day at first; tap the date to change it.
+    private func seenOn(_ f: Film) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "calendar").foregroundStyle(.secondary)
+            Text("Seen on").foregroundStyle(.secondary)
+            DatePicker("Seen on", selection: dayBinding(f), in: ...Date(), displayedComponents: .date)
+                .labelsHidden()
+                .datePickerStyle(.compact)
+            if days[f.id] != nil, days[f.id] != min(f.date, D.today) {
+                Button("Release day") { days[f.id] = nil }
+                    .font(.caption)
+                    .buttonStyle(.borderless)
+            }
+        }
+        .font(.caption)
+        .padding(.leading, 56)
+        .transition(.opacity.combined(with: .move(edge: .top)))
+    }
+
+    private func tickButton(_ f: Film, isSeen: Bool) -> some View {
+        Button { toggle(f) } label: {
             HStack(spacing: 12) {
                 PosterTile(title: f.title, cat: f.category, width: 44, url: f.poster, year: f.year, orig: f.orig)
                 VStack(alignment: .leading, spacing: 3) {
@@ -259,7 +345,7 @@ struct SeenSoFarPicker: View {
     private func toggle(_ f: Film) {
         UISelectionFeedbackGenerator().selectionChanged()
         withAnimation(.snappy(duration: 0.2)) {
-            if picked.contains(f.id) { picked.remove(f.id) } else { picked.insert(f.id) }
+            if picked.contains(f.id) { picked.remove(f.id); days[f.id] = nil } else { picked.insert(f.id) }
         }
     }
 }

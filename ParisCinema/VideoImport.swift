@@ -208,6 +208,7 @@ struct VideoImportView: View {
         var rating: Int
         var include: Bool
         var asIs = false    // add with the title as read, without a film from the list
+        var day: String?    // a day you picked for this film, instead of the rule for all
     }
 
     @State private var item: PhotosPickerItem?
@@ -252,7 +253,7 @@ struct VideoImportView: View {
                     } header: {
                         Text("For all these films")
                     } footer: {
-                        Text("The cinema stays empty. You can add it later on each film's page.")
+                        Text("Tap a film's date to change it for that film only. The cinema stays empty. You can add it later on each film's page.")
                     }
                     if !unmatched.isEmpty {
                         Section(String(localized: "To check · \(unmatched.count)")) {
@@ -302,6 +303,7 @@ struct VideoImportView: View {
                 }
                 if already { Text("Already in Watched: the rating is updated").font(.caption).foregroundStyle(.secondary) }
                 starsMenu(r)
+                if r.include, !already { dateLine(r) }
             }
             Spacer()
             Button { toggle(r.id) } label: {
@@ -321,6 +323,7 @@ struct VideoImportView: View {
                 Text(r.asIs ? String(localized: "Added with this title") : String(localized: "Not found in Sloth Cinema"))
                     .font(.caption).foregroundStyle(.secondary)
                 starsMenu(r)
+                if r.include, r.asIs { dateLine(r) }
             }
             Spacer()
             Menu {
@@ -343,6 +346,38 @@ struct VideoImportView: View {
             Text(r.rating == 0 ? String(localized: "No rating") : String(repeating: "★", count: r.rating) + String(repeating: "☆", count: 5 - r.rating))
                 .font(.caption).foregroundStyle(Color(hex: 0xE0A800))
         }
+    }
+
+    /// The film's date: the rule for all, or the day picked for it. One tap opens the calendar.
+    private func dateLine(_ r: Row) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "calendar").foregroundStyle(.secondary)
+            DatePicker("Seen on", selection: Binding(get: { D.date(day(for: r)) ?? Date() },
+                                                     set: { d in if let i = rows.firstIndex(where: { $0.id == r.id }) { rows[i].day = D.str(d) } }),
+                       in: ...Date(), displayedComponents: .date)
+                .labelsHidden()
+                .datePickerStyle(.compact)
+            if r.day != nil {
+                Button("Reset") { if let i = rows.firstIndex(where: { $0.id == r.id }) { rows[i].day = nil } }
+                    .font(.caption)
+                    .buttonStyle(.borderless)
+            }
+        }
+        .font(.caption)
+    }
+
+    /// The day a film is added on: the one picked for it, else the rule for all.
+    private func day(for r: Row) -> String {
+        if let d = r.day { return d }
+        let today = D.today
+        if let id = r.filmId, let f = store.index[id] {
+            switch dateRule {
+            case 1: return "\(f.date.prefix(4))-01-01"
+            case 2: return today
+            default: return min(f.date, today)
+            }
+        }
+        return dateRule == 2 || r.read.year.isEmpty ? today : min("\(r.read.year)-01-01", today)
     }
 
     private func toggle(_ id: String) { if let i = rows.firstIndex(where: { $0.id == id }) { rows[i].include.toggle() } }
@@ -379,27 +414,19 @@ struct VideoImportView: View {
     }
 
     private func importAll() {
-        let today = D.today
         for r in rows where r.include {
             if let id = r.filmId, let f = store.index[id] {
                 if let old = store.seen[id] {
                     store.setSeen(f, rating: r.rating, on: old.d)
                 } else {
-                    let day: String
-                    switch dateRule {
-                    case 1: day = "\(f.date.prefix(4))-01-01"
-                    case 2: day = today
-                    default: day = min(f.date, today)
-                    }
-                    store.setSeen(f, rating: r.rating, on: day)
+                    store.setSeen(f, rating: r.rating, on: day(for: r))
                     // Imported films get no cinema, unless you chose one in Settings › Film history.
                     if store.seen[id]?.cn == nil, let c = UserDefaults.standard.string(forKey: "importCinema"), !c.isEmpty {
                         store.setSeenCinema(id, c)
                     }
                 }
             } else if r.asIs {
-                let day = dateRule == 2 || r.read.year.isEmpty ? today : min("\(r.read.year)-01-01", today)
-                store.addCustomSeen(title: r.read.title, day: day, rating: r.rating, category: .O)
+                store.addCustomSeen(title: r.read.title, day: day(for: r), rating: r.rating, category: .O)
             }
         }
         dismiss()

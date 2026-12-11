@@ -61,13 +61,22 @@ final class Store {
     private var feedBusy = false
 
     private let bookmarkKey = "linkedBookmark"
+    /// The automatic backup (Backup.swift): the pending write, and what was last written.
+    @ObservationIgnored var backupTask: Task<Void, Never>?
+    @ObservationIgnored var lastBackupContent: Data?
+    /// A cloud backup bigger than what's on this phone, offered at first launch and in My profile › Backup.
+    var cloudOffer: CloudBackupInfo?
 
     init() {
         loadUser()
         loadData()
+        #if DEBUG
+        seedDemoStory()
+        #endif
         refreshFromLinkedFile()
         syncNotifications()
         scheduleReleaseAlerts()
+        watchSettingsForBackup()
     }
 
     // MARK: Files
@@ -136,7 +145,10 @@ final class Store {
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         do {
             let data = try Data(contentsOf: url)
-            let f = try decode(data)
+            guard let f = try? decode(data) else {
+                // Not a page export: maybe a backup or the "Share my lists" file
+                return restoreBackup(from: url)
+            }
             guard !f.films.isEmpty else { message = String(localized: "That file has no films in it."); return false }
             try data.write(to: dataURL, options: .atomic)
             apply(f)
@@ -253,11 +265,14 @@ final class Store {
     }
 
     func saveUser() {
+        #if DEBUG
+        if demoStory { return }  // sample films are never saved
+        #endif
         let u = UserData(favs: favs.sorted(), seen: seen, plans: plans, myCinemas: myCinemas, extraCinemas: extraCinemas)
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
         if let data = try? enc.encode(u) { try? data.write(to: userURL, options: .atomic) }
-        autoBackup()
+        backupSoon()
         syncCommunity()
         syncNotifications()
         syncCalendar()

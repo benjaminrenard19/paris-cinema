@@ -18,6 +18,9 @@ struct ParisCinemaApp: App {
         WindowGroup {
             ContentView()
                 .environment(store)
+                #if DEBUG
+                .task { try? await Task.sleep(for: .seconds(3)); await StoryDump.run(store) }
+                #endif
                 .onAppear {
                     Notifier.shared.attach { tap in
                         Task { @MainActor in store.handle(tap) }
@@ -26,7 +29,7 @@ struct ParisCinemaApp: App {
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .background {
-                store.autoBackup(force: true)
+                store.autoBackup()
                 store.scheduleBackgroundRefresh()
                 ParisCinemaApp.trimMemory()
             }
@@ -34,7 +37,9 @@ struct ParisCinemaApp: App {
             Theme.shared.apply()
             store.refreshFromLinkedFile()
             Guess.shared.scheduleReminders()
+            Community.shared.rememberIdentity()
             Task { @MainActor in
+                await store.cloudBackupIfDue()
                 await store.refreshFromFeed()
                 await store.loadHistory()
                 await Guess.shared.refresh()

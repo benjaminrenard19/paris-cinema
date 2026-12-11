@@ -86,8 +86,8 @@ struct EarlyBird {
     var text: String {
         let people = weekEntries.formatted(), all = total.formatted()
         return week == 0
-            ? String(localized: "You saw \(title) in its first week, one of \(people) people in France. That's the first \(pct) of its \(all) viewers so far 🐦")
-            : String(localized: "You saw \(title) before \(afterPct) of the \(all) people in France who've seen it so far 🐦")
+            ? String(localized: "You saw \(StoryText.quoted(title)) in its first week, one of \(people) people in France. That's the first \(pct) of its \(all) viewers so far 🐦")
+            : String(localized: "You saw \(StoryText.quoted(title)) before \(afterPct) of the \(all) people in France who've seen it so far 🐦")
     }
 }
 
@@ -182,7 +182,7 @@ extension Store {
     private func funFacts(_ s: StatsSummary) -> [String] {
         var out: [String] = []
         if let first = s.films.first(where: { $0.daysAfterRelease == 0 && $0.film != nil }) {
-            out.append(String(localized: "First day out for \(first.title): you saw it on opening day! 🎟️ Most people wait weeks, nicely done 😉"))
+            out.append(String(localized: "First day out for \(StoryText.quoted(first.title)): you saw it on opening day! 🎟️ Most people wait weeks, nicely done 😉"))
         }
         let early = s.films.filter { ($0.daysAfterRelease ?? 99) >= 0 && ($0.daysAfterRelease ?? 99) <= 6 }
         if early.count >= 2 {
@@ -193,14 +193,14 @@ extension Store {
             return (w, w.entry.value, p)
         }
         if let rebel = gaps.max(by: { abs($0.1 - $0.2) < abs($1.1 - $1.2) }), abs(rebel.1 - rebel.2) >= 1.5 {
-            let critics = String(format: "%.1f", rebel.2)
-            out.append(String(localized: "You gave \(rebel.0.title) \(Int(rebel.1))★ when critics gave it \(critics). You know what you like 😎"))
+            let critics = StoryText.one(rebel.2)
+            out.append(String(localized: "You gave \(StoryText.quoted(rebel.0.title)) \(Int(rebel.1))★ when critics gave it \(critics). You know what you like 😎"))
         } else if let twin = gaps.min(by: { abs($0.1 - $0.2) < abs($1.1 - $1.2) }), abs(twin.1 - twin.2) <= 0.3 {
-            out.append(String(localized: "You and the critics agreed on \(twin.0.title) 🤝"))
+            out.append(String(localized: "You and the critics agreed on \(StoryText.quoted(twin.0.title)) 🤝"))
         }
         if let longest = s.films.filter({ $0.duration != nil }).max(by: { ($0.duration ?? 0) < ($1.duration ?? 0) }),
            let d = longest.duration, d >= 140 {
-            out.append(String(localized: "Longest sit: \(longest.title), \(d / 60)h\(String(format: "%02d", d % 60)). Popcorn refill needed 🍿"))
+            out.append(String(localized: "Longest sit: \(StoryText.quoted(longest.title)), \(d / 60)h\(String(format: "%02d", d % 60)). Popcorn refill needed 🍿"))
         }
         let byDay = Dictionary(grouping: s.films, by: { $0.entry.d })
         if let double = byDay.filter({ $0.value.count >= 2 }).max(by: { $0.value.count < $1.value.count }) {
@@ -242,6 +242,37 @@ enum StoryPage: Hashable {
     case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, guess, community, recap
 }
 
+/// Numbers and titles written the way the app's language does it (3.5 in English, 3,5 in French).
+enum StoryText {
+    static var locale: Locale { Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en") }
+    static var french: Bool { (Bundle.main.preferredLocalizations.first ?? "en").hasPrefix("fr") }
+    static func one(_ x: Double) -> String { x.formatted(.number.precision(.fractionLength(1)).locale(locale)) }
+    /// A film title set apart from the sentence around it, so a title with its own colon still reads well.
+    static func quoted(_ t: String) -> String { french ? "«\u{00A0}\(t)\u{00A0}»" : "“\(t)”" }
+    /// Ties the last word to the one before it, so an emoji never ends up alone on a line.
+    static func keepLastWord(_ t: String) -> String {
+        guard let r = t.range(of: " ", options: .backwards) else { return t }
+        return t.replacingCharacters(in: r, with: "\u{00A0}")
+    }
+}
+
+/// Each month's look for the story: the season, and the holiday or event of that month in Paris.
+/// A month's story wears its own month; a year or all time wears this month's.
+struct StoryTheme: Hashable {
+    let month: Int  // 1–12
+
+    static func of(_ period: StatsPeriod) -> StoryTheme {
+        if case let .month(_, m) = period { return StoryTheme(month: m) }
+        return StoryTheme(month: D.cal.component(.month, from: Date()))
+    }
+
+    static let all = (1...12).map { StoryTheme(month: $0) }
+
+    var emoji: String {
+        ["🥂", "❤️", "🌱", "🌸", "🌴", "🎶", "🇫🇷", "☀️", "🌾", "🎃", "🌨️", "🎄"][(month - 1) % 12]
+    }
+}
+
 /// One 9:16 card of the story. Posters are passed as images so the card can be saved as a picture.
 struct StoryCard: View {
     let page: StoryPage
@@ -250,17 +281,29 @@ struct StoryCard: View {
     let posters: [String: UIImage]
     let accent: Color
     let deep: Color
+    /// Left out: the period's own month.
+    var theme: StoryTheme? = nil
+
+    private var theTheme: StoryTheme { theme ?? .of(stats.period) }
+
+    /// Instagram covers about the top 14 % of a story (profile, progress bar) and the bottom 18 %
+    /// (reply bar): text stays between them, on a 360 × 640 card.
+    static let safeTop: CGFloat = 92
+    static let safeBottom: CGFloat = 148
 
     var body: some View {
         ZStack {
-            StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop)
+            StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop, theme: theTheme)
             content
                 .padding(.horizontal, 26)
-                .padding(.vertical, 40)
+                .padding(.top, Self.safeTop)
+                .padding(.bottom, Self.safeBottom)
             VStack {
                 Spacer()
-                Text("🦥 Sloth Cinema").font(.system(size: 13, weight: .semibold, design: .rounded)).opacity(0.75)
-                    .padding(.bottom, 16)
+                Text("🦥 Sloth Cinema").font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .padding(.horizontal, 10).padding(.vertical, 4)
+                    .background(.black.opacity(0.28), in: Capsule())
+                    .padding(.bottom, 118)
             }
         }
         .foregroundStyle(.white)
@@ -283,35 +326,41 @@ struct StoryCard: View {
         case .intro:
             VStack(spacing: 18) {
                 Spacer()
-                Text("🦥🎭").font(.system(size: 80))
+                Text("🦥" + theTheme.emoji).font(.system(size: 80))
                 Text(name.isEmpty ? stats.period.title : String(localized: "\(name)'s \(stats.period.name)"))
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
                     .multilineTextAlignment(.center)
                 Text(stats.period.prefix.isEmpty ? String(localized: "at the cinema, since the start") : String(localized: "at the cinema"))
                     .font(.system(size: 22, weight: .medium, design: .serif)).opacity(0.9)
-                Spacer()
-                Text(stats.period.title).font(.headline).opacity(0.8)
+                // A month's title names the month only: the year goes underneath (a year's title already says it)
+                if case .month = stats.period, !name.isEmpty {
+                    Text(stats.period.title).font(.headline).opacity(0.8).padding(.top, 20)
+                }
                 Spacer()
             }
         case .numbers:
-            VStack(spacing: 22) {
+            VStack(spacing: 16) {
                 Spacer()
                 big("\(stats.count)", stats.count == 1 ? String(localized: "film watched") : String(localized: "films watched"))
                 if stats.hours > 0 { big("\(stats.hours)", String(localized: "hours in the dark")) }
-                if let a = stats.averageRating { big(String(format: "%.1f★", a), String(localized: "your average rating")) }
+                if let a = stats.averageRating { big(StoryText.one(a) + "★", String(localized: "your average rating")) }
                 if stats.planned > 0 { big("+\(stats.planned)", String(localized: "planned, still to see")) }
                 Spacer()
             }
         case .topFilm:
-            VStack(spacing: 16) {
+            VStack(spacing: 12) {
+                Spacer(minLength: 0)
                 Text("Your favourite").font(.system(size: 26, weight: .heavy, design: .rounded))
                 if let top = stats.topRated {
-                    poster(top, width: 190)
-                    Text(top.title).font(.system(size: 24, weight: .bold, design: .serif)).multilineTextAlignment(.center)
-                    RatingStars(value: top.entry.value, size: 30)
+                    poster(top, width: 150)
+                    Text(top.title).font(.system(size: 24, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(2)
+                    RatingStars(value: top.entry.value, size: 28)
+                    Text(([String(localized: "Seen on \(D.fmt(top.entry.d, "d MMMM"))")] + [top.entry.cn?.nilIfEmpty].compactMap { $0 }).joined(separator: " · "))
+                        .font(.system(size: 15, weight: .medium)).opacity(0.85).multilineTextAlignment(.center)
                 } else {
                     Text("Rate the films you watch to find out 😉").multilineTextAlignment(.center)
                 }
+                Spacer(minLength: 0)
             }
         case .cinemas:
             VStack(spacing: 18) {
@@ -331,22 +380,27 @@ struct StoryCard: View {
                 Spacer()
             }
         case .genres:
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 18) {
+                Spacer(minLength: 0)
                 Text("What you watched").font(.system(size: 26, weight: .heavy, design: .rounded))
                 let top = Array(stats.categories.prefix(5))
                 let most = max(1, top.first?.count ?? 1)
                 ForEach(top.indices, id: \.self) { i in
                     let item = top[i]
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("\(item.cat.label) · \(item.count)").font(.headline)
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(item.cat.label).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
+                            Spacer()
+                            Text("\(item.count)").font(.system(size: 20, weight: .black, design: .rounded))
+                        }
                         GeometryReader { g in
-                            Capsule().fill(.white.opacity(0.9))
+                            Capsule().fill(i == 0 ? Color(hex: 0xFFD27A) : .white.opacity(0.9 - 0.12 * Double(i)))
                                 .frame(width: max(18, g.size.width * CGFloat(item.count) / CGFloat(most)))
                         }
-                        .frame(height: 12)
+                        .frame(height: 14)
                     }
                 }
-                Spacer()
+                Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         case .earlyBird:
@@ -392,7 +446,7 @@ struct StoryCard: View {
                 Spacer()
             }
         case .community:
-            VStack(spacing: 14) {
+            VStack(spacing: 10) {
                 Spacer()
                 Text("The app's favourite").font(.system(size: 18, weight: .semibold)).textCase(.uppercase).tracking(3).opacity(0.85)
                 if let b = stats.communityBest {
@@ -403,11 +457,11 @@ struct StoryCard: View {
                             PosterTile(title: b.film.title, cat: b.film.category, width: 150, url: b.film.poster, year: b.film.year, orig: b.film.orig)
                         }
                     }
-                    .frame(width: 150, height: 218)
+                    .frame(width: 130, height: 189)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .shadow(radius: 10)
-                    Text(b.film.title).font(.system(size: 26, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(3)
-                    Text(String(format: "%.1f★", b.rating.average)).font(.system(size: 40, weight: .black, design: .rounded))
+                    Text(b.film.title).font(.system(size: 26, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(2)
+                    Text(StoryText.one(b.rating.average) + "★").font(.system(size: 40, weight: .black, design: .rounded))
                     Text(b.rating.count == 1 ? String(localized: "from 1 Sloth Cinema user") : String(localized: "from \(b.rating.count) Sloth Cinema users"))
                         .font(.system(size: 17, weight: .medium)).opacity(0.9)
                     if let mine = stats.films.first(where: { $0.id == b.film.id }) {
@@ -423,14 +477,15 @@ struct StoryCard: View {
             VStack(spacing: 20) {
                 Spacer()
                 Text("Fun fact").font(.system(size: 18, weight: .semibold)).textCase(.uppercase).tracking(3).opacity(0.85)
-                Text(stats.facts.indices.contains(i) ? stats.facts[i] : "")
+                Text(StoryText.keepLastWord(stats.facts.indices.contains(i) ? stats.facts[i] : ""))
                     .font(.system(size: 28, weight: .bold, design: .rounded))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.6)
                 Spacer()
             }
         case .months:
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 16) {
+                Spacer(minLength: 0)
                 Text("Month by month").font(.system(size: 26, weight: .heavy, design: .rounded))
                 let most = max(1, stats.months.map { $0.count }.max() ?? 1)
                 HStack(alignment: .bottom, spacing: 5) {
@@ -438,40 +493,52 @@ struct StoryCard: View {
                         let m = stats.months[i]
                         VStack(spacing: 4) {
                             if m.count > 0 { Text("\(m.count)").font(.system(size: 10, weight: .bold)) }
-                            RoundedRectangle(cornerRadius: 3).fill(.white.opacity(m.count > 0 ? 0.9 : 0.25))
-                                .frame(height: max(4, 220 * CGFloat(m.count) / CGFloat(most)))
+                            RoundedRectangle(cornerRadius: 3)
+                                .fill(m.count == most ? Color(hex: 0xFFD27A) : .white.opacity(m.count > 0 ? 0.9 : 0.25))
+                                .frame(height: max(4, 200 * CGFloat(m.count) / CGFloat(most)))
                             Text(D.fmt(String(format: "2026-%02d-01", m.month), "LLLLL")).font(.system(size: 11, weight: .semibold))
                         }
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .frame(height: 260, alignment: .bottom)
-                Spacer()
+                .frame(height: 240, alignment: .bottom)
+                if let best = stats.months.first(where: { $0.count == most }), most >= 2 {
+                    Text(String(localized: "Busiest month: \(D.fmt(String(format: "2026-%02d-01", best.month), "MMMM")), \(best.count) films"))
+                        .font(.system(size: 18, weight: .semibold))
+                }
+                Spacer(minLength: 0)
             }
         case .guess:
             GuessStoryPage(period: stats.period)
         case .recap:
             VStack(spacing: 14) {
+                Spacer(minLength: 0)
                 Text(name.isEmpty ? stats.period.title : String(localized: "\(name)'s \(stats.period.name)"))
                     .font(.system(size: 26, weight: .heavy, design: .rounded)).multilineTextAlignment(.center)
+                // Rows of three, centred; one or two films get bigger posters
                 let shown = Array(stats.films.suffix(6).reversed())
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                    ForEach(shown) { w in poster(w, width: 88) }
+                let width: CGFloat = shown.count == 1 ? 150 : shown.count == 2 ? 120 : 80
+                VStack(spacing: 8) {
+                    ForEach(Array(stride(from: 0, to: shown.count, by: 3)), id: \.self) { start in
+                        HStack(spacing: 8) {
+                            ForEach(shown[start..<min(start + 3, shown.count)]) { w in poster(w, width: width) }
+                        }
+                    }
                 }
                 HStack(spacing: 18) {
-                    small("\(stats.count)", String(localized: "films"))
-                    small("\(stats.hours)", String(localized: "hours"))
-                    if let a = stats.averageRating { small(String(format: "%.1f★", a), String(localized: "average")) }
+                    small("\(stats.count)", stats.count == 1 ? String(localized: "film") : String(localized: "films"))
+                    small("\(stats.hours)", stats.hours == 1 ? String(localized: "hour") : String(localized: "hours"))
+                    if let a = stats.averageRating { small(StoryText.one(a) + "★", String(localized: "average")) }
                 }
                 if let c = stats.cinemas.first { Text("📍 \(c.name)").font(.subheadline.weight(.semibold)) }
-                Spacer()
+                Spacer(minLength: 0)
             }
         }
     }
 
     private func big(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.system(size: 64, weight: .black, design: .rounded)).minimumScaleFactor(0.5)
+            Text(value).font(.system(size: 58, weight: .black, design: .rounded)).minimumScaleFactor(0.5)
             Text(label).font(.system(size: 18, weight: .medium)).opacity(0.9)
         }
     }
@@ -513,8 +580,11 @@ struct StoryView: View {
 
     private var stats: StatsSummary { store.stats(period) }
 
-    private var pages: [StoryPage] {
-        let s = stats
+    private var pages: [StoryPage] { Self.pages(stats) }
+
+    /// The pages a period's story shows, in order.
+    static func pages(_ s: StatsSummary) -> [StoryPage] {
+        let period = s.period
         var out: [StoryPage] = [.intro, .numbers]
         if s.count > 0 {
             out.append(.topFilm)
@@ -766,10 +836,22 @@ struct StoryBackground: View {
     let accent: Color
     let deep: Color
     let poster: UIImage?
+    let theme: StoryTheme
 
     var body: some View {
         GeometryReader { g in
             let s = g.size
+            ZStack {
+                pageBackground(s)
+                MonthLayer(month: theme.month)
+            }
+            .frame(width: s.width, height: s.height)
+            .clipped()
+        }
+    }
+
+    @ViewBuilder
+    private func pageBackground(_ s: CGSize) -> some View {
             ZStack {
                 switch page {
                 case .intro:
@@ -829,9 +911,169 @@ struct StoryBackground: View {
                     HStack { FilmStrip(horizontal: false); Spacer(); FilmStrip(horizontal: false) }
                 }
             }
-            .frame(width: s.width, height: s.height)
-            .clipped()
+    }
+}
+
+/// The month's decoration over a page, faint enough to keep the text readable.
+/// Drawn at fixed places, so the shared picture matches the screen.
+private struct MonthLayer: View {
+    let month: Int
+
+    var body: some View {
+        Canvas { ctx, s in
+            var seed = UInt64(month * 7919 + 23)
+            func rnd() -> CGFloat {
+                seed = seed &* 6364136223846793005 &+ 1442695040888963407
+                return CGFloat(seed >> 40 & 0xFFFF) / 65535
+            }
+            func glow(_ c: Color, _ o: Double, at p: CGPoint, _ radius: CGFloat) {
+                ctx.fill(Path(CGRect(origin: .zero, size: s)), with: .radialGradient(
+                    Gradient(colors: [c.opacity(o), .clear]), center: p, startRadius: 0, endRadius: radius))
+            }
+            func dots(_ n: Int, _ c: Color, _ size: ClosedRange<CGFloat>, _ o: ClosedRange<Double>) {
+                for _ in 0..<n {
+                    let r = size.lowerBound + rnd() * (size.upperBound - size.lowerBound)
+                    let rect = CGRect(x: rnd() * s.width - r, y: rnd() * s.height - r, width: r * 2, height: r * 2)
+                    ctx.fill(Path(ellipseIn: rect), with: .color(c.opacity(o.lowerBound + Double(rnd()) * (o.upperBound - o.lowerBound))))
+                }
+            }
+            /// SF Symbols scattered and turned; y from 0 (top) to 1, `low` pushes them down the page.
+            func symbols(_ name: String, _ n: Int, _ colors: [Color], _ size: ClosedRange<CGFloat>, _ o: ClosedRange<Double>,
+                         turn: Double = 360, low: CGFloat = 1) {
+                for i in 0..<n {
+                    var img = ctx.resolve(Image(systemName: name))
+                    img.shading = .color(colors[i % colors.count].opacity(o.lowerBound + Double(rnd()) * (o.upperBound - o.lowerBound)))
+                    let w = size.lowerBound + rnd() * (size.upperBound - size.lowerBound)
+                    let x = rnd() * s.width, y = (low == 1 ? rnd() : 1 - pow(rnd(), low)) * s.height * 0.94
+                    ctx.drawLayer { l in
+                        l.translateBy(x: x, y: y)
+                        l.rotate(by: .degrees((Double(rnd()) - 0.5) * turn))
+                        l.draw(img, in: CGRect(x: -w / 2, y: -w / 2, width: w, height: w))
+                    }
+                }
+            }
+            func emoji(_ e: String, _ n: Int, _ size: ClosedRange<CGFloat>, _ o: Double, low: CGFloat = 1) {
+                for _ in 0..<n {
+                    let w = size.lowerBound + rnd() * (size.upperBound - size.lowerBound)
+                    let x = rnd() * s.width, y = (low == 1 ? rnd() : 1 - pow(rnd(), low)) * s.height * 0.9
+                    ctx.drawLayer { l in
+                        l.opacity = o
+                        l.translateBy(x: x, y: y)
+                        l.rotate(by: .degrees((Double(rnd()) - 0.5) * 50))
+                        l.draw(Text(e).font(.system(size: w)), at: .zero)
+                    }
+                }
+            }
+            func confetti(_ n: Int, _ colors: [Color]) {
+                for i in 0..<n {
+                    let w = rnd() * 5 + 4, x = rnd() * s.width, y = rnd() * s.height
+                    ctx.drawLayer { l in
+                        l.translateBy(x: x, y: y)
+                        l.rotate(by: .degrees(Double(rnd()) * 180))
+                        l.fill(Path(roundedRect: CGRect(x: -w / 2, y: -w / 4, width: w, height: w / 2), cornerRadius: 1),
+                               with: .color(colors[i % colors.count].opacity(0.45 + Double(rnd()) * 0.3)))
+                    }
+                }
+            }
+            func petals(_ n: Int, _ colors: [Color]) {
+                for i in 0..<n {
+                    let side = rnd() < 0.5 ? rnd() * 0.35 : 1 - rnd() * 0.35
+                    let x = side * s.width, y = pow(rnd(), 1.6) * s.height, w = rnd() * 6 + 7
+                    ctx.drawLayer { l in
+                        l.translateBy(x: x, y: y)
+                        l.rotate(by: .degrees(Double(rnd()) * 180))
+                        l.fill(Path(ellipseIn: CGRect(x: -w / 2, y: -w / 3.2, width: w, height: w / 1.6)),
+                               with: .color(colors[i % colors.count].opacity(0.35 + Double(rnd()) * 0.35)))
+                    }
+                }
+            }
+            func burst(at p: CGPoint, _ radius: CGFloat, _ c: Color) {
+                for k in 0..<16 {
+                    let a = Double(k) / 16 * 2 * .pi
+                    var path = Path()
+                    path.move(to: CGPoint(x: p.x + cos(a) * radius * 0.35, y: p.y + sin(a) * radius * 0.35))
+                    path.addLine(to: CGPoint(x: p.x + cos(a) * radius, y: p.y + sin(a) * radius))
+                    ctx.stroke(path, with: .color(c.opacity(0.45)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                    ctx.fill(Path(ellipseIn: CGRect(x: p.x + cos(a) * radius * 1.12 - 1.5, y: p.y + sin(a) * radius * 1.12 - 1.5, width: 3, height: 3)),
+                             with: .color(c.opacity(0.6)))
+                }
+            }
+            func lights(_ y: CGFloat) {
+                // A string of bulbs hanging across the page
+                var wire = Path()
+                wire.move(to: CGPoint(x: -10, y: y))
+                wire.addQuadCurve(to: CGPoint(x: s.width + 10, y: y), control: CGPoint(x: s.width / 2, y: y + 70))
+                ctx.stroke(wire, with: .color(.black.opacity(0.35)), lineWidth: 1.5)
+                let colors = [Color(hex: 0xFF4D4D), Color(hex: 0xFFD24D), Color(hex: 0x4DD97A), Color(hex: 0x4DA6FF)]
+                for k in 0..<11 {
+                    let t = (CGFloat(k) + 0.5) / 11
+                    let x = -10 + t * (s.width + 20), yy = y + 2 * t * (1 - t) * 70
+                    let c = colors[k % 4]
+                    ctx.fill(Path(ellipseIn: CGRect(x: x - 9, y: yy - 3, width: 18, height: 18)), with: .color(c.opacity(0.22)))
+                    ctx.fill(Path(ellipseIn: CGRect(x: x - 3.5, y: yy + 2, width: 7, height: 9)), with: .color(c.opacity(0.9)))
+                }
+            }
+            let gold = Color(hex: 0xFFD27A), white = Color.white
+            switch month {
+            case 1:   // New Year: gold confetti and sparkles
+                glow(gold, 0.22, at: CGPoint(x: s.width / 2, y: 0), s.width)
+                confetti(46, [gold, white, Color(hex: 0xE6C06A), Color(hex: 0xC9D6FF)])
+                symbols("sparkle", 10, [gold, white], 10...22, 0.3...0.6, turn: 0)
+            case 2:   // Valentine's and the last snow
+                dots(45, white, 0.8...2.2, 0.25...0.6)
+                symbols("heart.fill", 14, [Color(hex: 0xFF5C8A), Color(hex: 0xFF9DB8)], 10...24, 0.22...0.45, turn: 50)
+            case 3:   // First shoots: fresh green light and new leaves
+                glow(Color(hex: 0x9BE07A), 0.2, at: CGPoint(x: 0, y: s.height), s.width * 1.2)
+                symbols("leaf.fill", 16, [Color(hex: 0xA8F07E), Color(hex: 0xDDFFA8)], 10...20, 0.45...0.7, low: 1.6)
+                dots(16, Color(hex: 0xBFE8FF), 1...2, 0.25...0.4)
+            case 4:   // Cherry blossom
+                glow(Color(hex: 0xFFB7D5), 0.18, at: .zero, s.width)
+                petals(36, [Color(hex: 0xFFB7D5), Color(hex: 0xFFD6E8), white])
+            case 5:   // Cannes: gold palm leaves and spotlights
+                glow(gold, 0.18, at: CGPoint(x: s.width * 0.15, y: 0), s.width * 0.9)
+                glow(gold, 0.14, at: CGPoint(x: s.width * 0.85, y: 0), s.width * 0.9)
+                symbols("leaf.fill", 14, [gold, Color(hex: 0xE6B450)], 12...26, 0.3...0.5, turn: 120)
+                symbols("sparkle", 8, [gold], 8...16, 0.35...0.6, turn: 0)
+            case 6:   // Fête de la musique
+                glow(Color(hex: 0xFFC14D), 0.2, at: CGPoint(x: s.width, y: 0), s.width)
+                symbols("music.note", 9, [white, gold], 14...26, 0.2...0.4, turn: 40)
+                symbols("music.quarternote.3", 5, [white, Color(hex: 0xFF9DB8)], 18...28, 0.2...0.35, turn: 30)
+            case 7:   // 14 juillet fireworks, bleu blanc rouge
+                burst(at: CGPoint(x: s.width * 0.2, y: s.height * 0.12), 42, Color(hex: 0x6FA8FF))
+                burst(at: CGPoint(x: s.width * 0.82, y: s.height * 0.08), 34, white)
+                burst(at: CGPoint(x: s.width * 0.75, y: s.height * 0.86), 40, Color(hex: 0xFF5A5A))
+                burst(at: CGPoint(x: s.width * 0.14, y: s.height * 0.8), 26, gold)
+                dots(24, white, 0.6...1.4, 0.3...0.6)
+            case 8:   // Full summer sun
+                glow(Color(hex: 0xFFC14D), 0.4, at: CGPoint(x: s.width * 0.95, y: 0), s.width * 1.1)
+                dots(14, Color(hex: 0xFFE08A), 10...36, 0.05...0.12)
+            case 9:   // Late summer turning: warm light, first yellow leaves
+                glow(Color(hex: 0xFFB347), 0.22, at: CGPoint(x: s.width, y: 0), s.width)
+                symbols("leaf.fill", 10, [Color(hex: 0xE9C44C), Color(hex: 0xC9B04A)], 10...20, 0.3...0.5, low: 1.5)
+            case 10:  // Halloween: bats, pumpkins, an orange moon
+                // A big orange moon with bats flying across it
+                let moon = CGPoint(x: s.width * 0.78, y: s.height * 0.2)
+                glow(Color(hex: 0xFF7A1A), 0.35, at: moon, s.width * 0.75)
+                ctx.fill(Path(ellipseIn: CGRect(x: moon.x - 52, y: moon.y - 52, width: 104, height: 104)), with: .color(Color(hex: 0xFFB04D).opacity(0.55)))
+                for (dx, dy, w) in [(-30.0, -18.0, 22.0), (8, 10, 16), (-64, 34, 18), (30, -44, 14), (-110, -6, 20)] as [(CGFloat, CGFloat, CGFloat)] {
+                    ctx.draw(Text("🦇").font(.system(size: w)), at: CGPoint(x: moon.x + dx, y: moon.y + dy))
+                }
+                emoji("🎃", 4, 22...30, 0.6, low: 4)
+                symbols("leaf.fill", 8, [Color(hex: 0xE8772E), Color(hex: 0x9A5B2E)], 10...18, 0.3...0.5, low: 3)
+            case 11:  // Start of winter: fallen leaves below, first flakes above
+                ctx.fill(Path(CGRect(origin: .zero, size: s)), with: .linearGradient(
+                    Gradient(colors: [Color(hex: 0xBFE3FF).opacity(0.12), .clear]), startPoint: .zero, endPoint: CGPoint(x: 0, y: s.height * 0.4)))
+                dots(40, white, 0.8...2, 0.25...0.55)
+                symbols("snowflake", 5, [white], 12...20, 0.18...0.3)
+                symbols("leaf.fill", 12, [Color(hex: 0xC8402A), Color(hex: 0x9A5B2E), Color(hex: 0xE8772E)], 10...20, 0.3...0.5, low: 4)
+            default:  // 12, Christmas: lights, snow, stars
+                dots(70, white, 0.8...2.4, 0.3...0.7)
+                symbols("snowflake", 7, [white], 12...26, 0.18...0.3)
+                symbols("star.fill", 6, [gold], 8...14, 0.35...0.6, turn: 30)
+                lights(s.height * 0.06)
+            }
         }
+        .allowsHitTesting(false)
     }
 }
 
@@ -953,24 +1195,26 @@ struct GuessStoryPage: View {
         let g = Guess.shared
         let s = g.summary(month: period.prefix.isEmpty ? nil : period.prefix)
         let badges = g.badges.filter(\.earned)
-        VStack(spacing: 18) {
-            Spacer()
+        let leader = Leaderboard.shared.recap(period.prefix) != nil
+        VStack(spacing: 12) {
+            Spacer(minLength: 0)
             Text("Film of the day").font(.system(size: 18, weight: .semibold)).textCase(.uppercase).tracking(3)
                 .foregroundStyle(Color(hex: 0xFFD27A))
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("\(s.won)").font(.system(size: 72, weight: .black, design: .rounded))
+                Text("\(s.won)").font(.system(size: 64, weight: .black, design: .rounded))
                 Text("/ \(s.played)").font(.system(size: 30, weight: .bold, design: .rounded)).opacity(0.7)
             }
             Text(s.won == 1 ? String(localized: "film found") : String(localized: "films found"))
-                .font(.system(size: 20, weight: .medium)).opacity(0.9).padding(.top, -14)
+                .font(.system(size: 20, weight: .medium)).opacity(0.9).padding(.top, -10)
             HStack(spacing: 22) {
                 if let a = s.averageTries {
-                    stat(a.formatted(.number.precision(.fractionLength(1))), String(localized: "tries on average"))
+                    stat(StoryText.one(a), String(localized: "tries on average"))
                 }
                 if let b = s.best { stat("\(b)", String(localized: "best")) }
                 if g.bestStreak > 1 { stat("🔥\(g.bestStreak)", String(localized: "best streak")) }
             }
-            if !s.distribution.isEmpty {
+            // With the leaderboard block there's no room for the chart as well
+            if !s.distribution.isEmpty && !leader {
                 let most = max(1, s.distribution.values.max() ?? 1)
                 HStack(alignment: .bottom, spacing: 6) {
                     ForEach(1...7, id: \.self) { t in
@@ -978,28 +1222,30 @@ struct GuessStoryPage: View {
                         VStack(spacing: 3) {
                             if n > 0 { Text("\(n)").font(.system(size: 10, weight: .bold)) }
                             RoundedRectangle(cornerRadius: 3)
-                                .fill(t <= 3 ? Color(hex: 0x6BCB77) : Color(hex: 0xFFD27A)).opacity(n > 0 ? 1 : 0.25)
-                                .frame(height: max(4, 70 * CGFloat(n) / CGFloat(most)))
+                                .fill(n == 0 ? Color.white.opacity(0.2) : t <= 3 ? Color(hex: 0x6BCB77) : Color(hex: 0xFFD27A))
+                                .frame(height: max(4, 60 * CGFloat(n) / CGFloat(most)))
                             Text(t == 7 ? "7+" : "\(t)").font(.system(size: 11, weight: .semibold)).opacity(0.8)
                         }
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .frame(height: 100, alignment: .bottom)
+                .frame(height: 84, alignment: .bottom)
                 .padding(.horizontal, 10)
             }
-            if Leaderboard.shared.recap(period.prefix) != nil {
+            if leader {
                 LeaderStoryBlock(prefix: period.prefix)
-            } else if let top = s.averageTop {
+            } else if let top = s.averageTop, top <= 50 {
                 Text(String(localized: "Top \(top) % of Sloth Cinema players on average"))
                     .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
             }
             if !badges.isEmpty {
-                Text(badges.map(\.emoji).joined(separator: " ")).font(.system(size: 26))
-                Text(badges.count == 1 ? String(localized: "1 badge") : String(localized: "\(badges.count) badges"))
-                    .font(.caption.weight(.semibold)).opacity(0.8)
+                HStack(spacing: 8) {
+                    Text(badges.prefix(6).map(\.emoji).joined(separator: " ")).font(.system(size: 24))
+                    Text(badges.count == 1 ? String(localized: "1 badge") : String(localized: "\(badges.count) badges"))
+                        .font(.caption.weight(.semibold)).opacity(0.8)
+                }
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
     }
 
@@ -1034,3 +1280,72 @@ private struct GuessTiles: View {
         }
     }
 }
+
+
+// MARK: - Debug: sample films and story pictures
+
+#if DEBUG
+extension Store {
+    /// SLOTH_DEMO_STORY=1: about 26 of this year's films marked as watched (never saved), to check the story.
+    var demoStory: Bool { ProcessInfo.processInfo.environment["SLOTH_DEMO_STORY"] == "1" }
+
+    func seedDemoStory() {
+        guard demoStory else { return }
+        let today = D.today
+        let pool = films.filter { !$0.isRepertory && $0.poster != nil && $0.date.hasPrefix("2026") && $0.date <= today }
+        guard !pool.isEmpty else { return }
+        let names = cinemas.prefix(6).map(\.name)
+        let buddies: [[String]] = [["Camille"], ["Camille", "Léo"], [], ["Inès"], [], ["Camille"]]
+        let step = max(1, pool.count / 26)
+        var out: [String: SeenEntry] = [:]
+        for (n, f) in stride(from: 0, to: pool.count, by: step).map({ pool[$0] }).prefix(26).enumerated() {
+            let offset = [0, 3, 0, 9, 14, 1, 6, 21][n % 8]
+            let d = min(D.addDays(f.date, offset), today)
+            out[f.id] = SeenEntry(d: d, r: [4, 5, 3, 2, 4, 5, 1, 3, 4][n % 9], t: nil, fd: f.date, c: f.category.rawValue,
+                                  dir: nil, o: nil, orig: nil, cn: names.isEmpty ? nil : names[[0, 0, 1, 2, 0, 3, 1, 4, 5][n % 9] % names.count],
+                                  h: n % 4 == 1, w: buddies[n % buddies.count].isEmpty ? nil : buddies[n % buddies.count])
+        }
+        seen = out
+    }
+}
+
+/// SLOTH_DUMP_STORY=1: draws every story page of this year and last month to Documents/story/*.png.
+@MainActor
+enum StoryDump {
+    static func run(_ store: Store) async {
+        guard ProcessInfo.processInfo.environment["SLOTH_DUMP_STORY"] == "1" else { return }
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("story", isDirectory: true)
+        try? FileManager.default.removeItem(at: dir)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let c = D.cal.dateComponents([.year, .month], from: Date())
+        let y = c.year ?? 2026, m = c.month ?? 1
+        let name = ProcessInfo.processInfo.environment["SLOTH_DEMO_NAME"] ?? (UserDefaults.standard.string(forKey: "userName") ?? "")
+        let env = ProcessInfo.processInfo.environment
+        // SLOTH_DUMP_PAGES=intro,numbers: only these pages; SLOTH_DUMP_SEASONS=1: each of them in all twelve months' looks
+        let only = Set((env["SLOTH_DUMP_PAGES"] ?? "").split(separator: ",").map(String.init))
+        let themes: [StoryTheme?] = env["SLOTH_DUMP_SEASONS"] == "1" ? StoryTheme.all : [nil]
+        for period in themes.count > 1 ? [StatsPeriod.year(y)] : [StatsPeriod.year(y), .month(y, max(1, m - 1))] {
+            let s = store.stats(period)
+            var posters: [String: UIImage] = [:]
+            for u in Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }) {
+                if let img = await PosterCache.shared.image(u) { posters[u] = img }
+            }
+            for (i, p) in StoryView.pages(s).enumerated() {
+              let label = "\(p)".replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")
+              if !only.isEmpty && !only.contains(label) { continue }
+              for theme in themes {
+                var card = StoryCard(page: p, stats: s, name: name, posters: posters, accent: Theme.shared.color, deep: Theme.shared.deep)
+                card.theme = theme
+                let r = ImageRenderer(content: card.frame(width: 360, height: 640).environment(\.colorScheme, .dark))
+                r.scale = 3
+                if let data = r.uiImage?.pngData() {
+                    let file = String(format: "%@-%02d-%@", period.id, i, label) + (theme.map { String(format: "-m%02d", $0.month) } ?? "") + ".png"
+                    try? data.write(to: dir.appendingPathComponent(file))
+                }
+              }
+            }
+        }
+        try? Data().write(to: dir.appendingPathComponent("done"))
+    }
+}
+#endif

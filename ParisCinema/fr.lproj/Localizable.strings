@@ -548,7 +548,7 @@
 "Star the cinemas you go to: they appear here." = "Mettez en favori les cinémas où vous allez : ils apparaissent ici.";
 "Stars from the video" = "Étoiles de la vidéo";
 "That video couldn't be opened." = "Impossible d'ouvrir cette vidéo.";
-"The cinema stays empty. You can add it later on each film's page." = "Le cinéma reste vide. Vous pourrez l'ajouter plus tard sur la page de chaque film.";
+"Tap a film's date to change it for that film only. The cinema stays empty. You can add it later on each film's page." = "Touchez la date d'un film pour la changer pour ce film seulement. Le cinéma reste vide. Vous pourrez l'ajouter plus tard sur la page de chaque film.";
 "To check · %lld" = "À vérifier · %lld";
 "You saw %@ before %@ of the %@ people in France who've seen it so far 🐦" = "Vous avez vu %1$@ avant %2$@ des %3$@ spectateurs qui l'ont vu en France jusqu'ici 🐦";
 "You saw %@ early" = "Vous avez vu %@ tôt";
@@ -823,6 +823,7 @@
 "Restore from a backup…" = "Restaurer une sauvegarde…";
 "Your OTW, watched films and ratings, plans, cinemas, the people you go with, your profile and settings, in one file. Keep it in iCloud Drive: on a new iPhone, after reinstalling, or with the TestFlight or App Store version, restore it here. Nothing on the phone is deleted when you restore." = "Vos films OTW, films vus et notes, projets, cinémas, les personnes avec qui vous y allez, votre profil et vos réglages, dans un seul fichier. Gardez-le dans iCloud Drive : sur un nouvel iPhone, après une réinstallation, ou avec la version TestFlight ou App Store, restaurez-le ici. Rien n’est supprimé sur le téléphone lors d’une restauration.";
 "This isn't a Sloth Cinema backup." = "Ce n’est pas une sauvegarde Sloth Cinema.";
+"This file couldn't be opened. In Files, download it first, then try again." = "Ce fichier n’a pas pu être ouvert. Dans Fichiers, téléchargez-le d’abord, puis réessayez.";
 "Backup restored: %lld watched films, %lld in OTW, %lld plans." = "Sauvegarde restaurée : %1$lld films vus, %2$lld dans OTW, %3$lld projets.";
 
 /* Milestones, stage */
@@ -883,7 +884,7 @@
 /* First launch: films you've already seen */
 "Films you've seen" = "Films déjà vus";
 "This month" = "Ce mois-ci";
-"Tap the films you've already seen in the cinema to add them to your watched films. You can rate them later." = "Touchez les films que vous avez déjà vus au cinéma pour les ajouter à vos films vus. Vous pourrez les noter plus tard.";
+"Tap the films you've already seen in the cinema to add them to your watched films. They count on their release day: tap the date to change it. You can rate them later." = "Touchez les films que vous avez déjà vus au cinéma pour les ajouter à vos films vus. Ils comptent le jour de leur sortie : touchez la date pour la changer. Vous pourrez les noter plus tard.";
 "No films out yet for this period." = "Aucun film sorti pour l’instant sur cette période.";
 "No film matches." = "Aucun film ne correspond.";
 "%lld of %lld seen" = "%lld sur %lld vus";
@@ -1084,3 +1085,50 @@
 "Best position: #%lld on %@" = "Meilleure place : n°%lld le %@";
 "1 day at the top" = "1 jour en tête";
 "%lld days at the top" = "%lld jours en tête";
+"Seen on %@" = "Vu le %@";
+"Busiest month: %@, %lld films" = "Mois le plus chargé : %1$@, %2$lld films";
+"hour" = "heure";
+"film" = "film";
+
+/* Film of the day: sharing */
+"A clue" = "Un indice";
+"Nothing" = "Rien";
+"Can you beat %lld tries?" = "Tu fais mieux que %lld essais ?";
+"Your turn. I needed %lld tries." = "À toi. Il m’a fallu %lld essais.";
+"%lld tries. Think you can do better?" = "%lld essais. Tu crois faire mieux ?";
+"Bet you can't find it in fewer than %lld." = "Je parie que tu ne le trouves pas en moins de %lld.";
+"Found it in %lld. Your move." = "Trouvé en %lld. À toi de jouer.";
+"%lld tries. Faster than you, I bet." = "%lld essais. Plus rapide que toi, je parie.";
+"I found it in %lld. Show me what you've got." = "Trouvé en %lld. Montre-moi ce que tu vaux.";
+"It beat me. Will it beat you?" = "Il m’a eu. Et toi ?";
+"I gave up. Can you find it?" = "J’ai abandonné. Tu le trouves ?";
+"This one got away. Your turn." = "Celui-là m’a échappé. À toi.";
+"Stumped. Prove you're better." = "Séché. Prouve que tu fais mieux.";
+"🔥 %lld days in a row" = "🔥 %lld jours d’affilée";
+"Year · Length · Genre · Director · Cast" = "Année · Durée · Genre · Réal. · Casting";
+"Clue: %@" = "Indice : %@";
+"Poster %lld" = "Affiche %lld";
+"For friends who haven't played" = "Pour les amis qui n’ont pas joué";
+"The poster shows which film it was." = "L’affiche montre de quel film il s’agit.";
+"The poster is blurred, with a clue: %@." = "L’affiche est floutée, avec un indice : %@.";
+"The poster is blurred and nothing gives the film away." = "L’affiche est floutée et rien ne trahit le film.";
+"Share the picture" = "Partager l’image";
+"The link opens your result on the web, with a link to install Sloth Cinema." = "Le lien ouvre votre résultat sur le web, avec un lien pour installer Sloth Cinema.";
+"Share your result" = "Partager votre résultat";
+"Not found this time" = "Pas trouvé cette fois";
+"🦥 Film of the day" = "🦥 Film du jour";
+"Seen on" = "Vu le";
+"Release day" = "Jour de sortie";
+"Reset" = "Rétablir";
+
+"Already used Sloth Cinema?" = "Vous avez déjà utilisé Sloth Cinema ?";
+"Restore from a backup" = "Restaurer une sauvegarde";
+"Weekly cloud backup" = "Sauvegarde hebdomadaire dans le cloud";
+"Last cloud backup" = "Dernière sauvegarde cloud";
+"Restore the cloud backup of %@ (%lld films)" = "Restaurer la sauvegarde cloud du %@ (%lld films)";
+"Keep this iPhone's data instead" = "Garder plutôt les données de cet iPhone";
+"Restore from the cloud" = "Restaurer depuis le cloud";
+"No cloud backup found for this iPhone." = "Aucune sauvegarde cloud trouvée pour cet iPhone.";
+"Cloud backup found" = "Sauvegarde cloud trouvée";
+"Restore" = "Restaurer";
+"Your OTW, watched films and ratings, plans, cinemas, the people you go with, your games, your profile and every setting, in one file. The weekly cloud backup keeps a copy on Sloth Cinema's server, under your anonymous id. A folder backup is updated a few seconds after every change. Nothing on the phone is deleted when you restore." = "Vos films à voir, films vus et notes, séances prévues, cinémas, les personnes avec qui vous y allez, vos parties, votre profil et tous vos réglages, dans un seul fichier. La sauvegarde hebdomadaire dans le cloud en garde une copie sur le serveur de Sloth Cinema, sous votre identifiant anonyme. Une sauvegarde dans un dossier est mise à jour quelques secondes après chaque changement. Rien n’est supprimé du téléphone lors d’une restauration.";
