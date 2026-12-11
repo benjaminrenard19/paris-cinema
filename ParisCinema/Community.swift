@@ -277,6 +277,60 @@ final class Community {
         return (try? await json(req)) != nil
     }
 
+    // MARK: Friends: friends/<your id> = your quiz card, mail/<your id>/<key> = scores and friend adds for you
+
+    /// Publishes your quiz card: {n: name, a: animal, q: the quiz (as in a #z… link), p: period, c: questions, ts}.
+    func putFriendCard(_ doc: [String: Any]) async -> Bool {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid,
+              let u = url("friends/" + uid, token: token) else { return false }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: doc)
+        return (try? await json(req)) != nil
+    }
+
+    /// A friend's quiz card: empty when they haven't published one, nil when the server can't be reached.
+    func friendCard(_ id: String) async -> [String: Any]? {
+        guard FirebaseConfig.isSet, Self.validId(id), let token = try? await signIn(),
+              let u = url("friends/" + id, token: token), let j = try? await json(URLRequest(url: u)) else { return nil }
+        return j
+    }
+
+    /// Leaves a note in a friend's mailbox: {k: "s" (score) or "f" (added you), n, a, s, c, u: your id, ts}.
+    func sendMail(to id: String, _ doc: [String: Any]) async -> Bool {
+        guard Self.validId(id), id != uid else { return false }
+        return await post("mail/" + id, doc.merging(["ts": Int(Date().timeIntervalSince1970 * 1000)]) { a, _ in a })
+    }
+
+    /// What's in your mailbox, by key. Never creates an id.
+    func mail() async -> [String: [String: Any]]? {
+        guard FirebaseConfig.isSet, hasIdentity, let token = try? await signIn(), let uid,
+              let u = url("mail/" + uid, token: token), let j = try? await json(URLRequest(url: u)) else { return nil }
+        return j.compactMapValues { $0 as? [String: Any] }
+    }
+
+    func deleteMail(_ key: String) async {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid,
+              let u = url("mail/\(uid)/\(key)", token: token) else { return }
+        var req = URLRequest(url: u)
+        req.httpMethod = "DELETE"
+        _ = try? await json(req)
+    }
+
+    /// Makes sure you have an anonymous id (signing in once if needed), for your friend link.
+    func ensureId() async -> String? {
+        if let uid { return uid }
+        guard FirebaseConfig.isSet else { return nil }
+        _ = try? await signIn()
+        return uid
+    }
+
+    /// Firebase ids are letters and digits; anything else in a link is refused.
+    static func validId(_ s: String) -> Bool {
+        (10...64).contains(s.count) && s.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
+    }
+
     private func json(_ req: URLRequest) async throws -> [String: Any] {
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }

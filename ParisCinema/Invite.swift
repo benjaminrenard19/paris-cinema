@@ -96,6 +96,7 @@ extension Store {
     /// Any link that opens the app: an invitation, or a friend's Film of the day challenge
     /// (slothcinema://guess?d=… or the guess.html page), which opens the game on that day.
     func openLink(_ url: URL) {
+        if openFriendLink(url) { return }
         let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "guess"
         if fromApp || url.absoluteString.hasPrefix(Guess.shareWeb) {
             let d = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "d" }?.value ?? ""

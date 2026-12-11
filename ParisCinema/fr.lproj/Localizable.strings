@@ -1308,3 +1308,33 @@
 "Tickets" = "Tickets";
 "Posters" = "Affiches";
 "The cinema picture shows your first %lld films; the link has them all." = "L’image cinéma montre vos %lld premiers films ; le lien les contient tous.";
+
+/* Friends */
+"Friends" = "Amis";
+"Someone" = "Quelqu’un";
+"A friend" = "Un·e ami·e";
+"they know your cinema year by heart 🏆" = "connaît votre année ciné par cœur 🏆";
+"they follow your screenings closely 👀" = "suit vos séances de près 👀";
+"not bad, they should come along more often 🎟️" = "pas mal, mais devrait vous accompagner plus souvent 🎟️";
+"ouch. A cinema date is in order 😅" = "aïe. Une toile ensemble s’impose 😅";
+"👥 %@ added you as a friend" = "👥 %@ vous a ajouté·e en ami·e";
+"Try their cinema quiz and see how well you know them." = "Essayez son quiz ciné pour voir si vous le ou la connaissez bien.";
+"🎯 %@ took your quiz" = "🎯 %@ a fait votre quiz";
+"Couldn't reach your friends' quizzes. Pull to try again." = "Impossible de joindre les quiz de vos amis. Tirez pour réessayer.";
+"Add me as a friend on Sloth Cinema 🦥 and try my cinema quiz" = "Ajoute-moi en ami·e sur Sloth Cinema 🦥 et essaie mon quiz ciné";
+"Add a friend" = "Ajouter un·e ami·e";
+"Couldn't make your friend link. Check your connection and try again." = "Impossible de créer votre lien d’ami. Vérifiez votre connexion et réessayez.";
+"Getting your friend link…" = "Création de votre lien d’ami…";
+"Send your friend link. When they open it with Sloth Cinema, you're added to each other and can try each other's quiz about the year at the cinema. Your quiz is shared only through this link." = "Envoyez votre lien d’ami. Quand votre ami·e l’ouvre avec Sloth Cinema, vous êtes ajoutés l’un à l’autre et pouvez essayer le quiz de l’autre sur son année au cinéma. Votre quiz n’est partagé que par ce lien.";
+"My friends" = "Mes amis";
+"No friends yet. Send your link to get started." = "Pas encore d’amis. Envoyez votre lien pour commencer.";
+"Who knows me best" = "Qui me connaît le mieux";
+"Each person's best score on your quiz. You get a notification every time someone finishes it." = "Le meilleur score de chacun à votre quiz. Vous recevez une notification chaque fois que quelqu’un le termine.";
+"%@ quiz · %lld questions" = "Quiz %1$@ · %2$lld questions";
+"No quiz yet: it needs 3 films this year" = "Pas encore de quiz : il faut 3 films cette année";
+"Their quiz isn't online yet" = "Son quiz n’est pas encore en ligne";
+"You: %lld/%lld" = "Vous : %1$lld/%2$lld";
+"%lld/%lld" = "%1$lld/%2$lld";
+"Add %@" = "Ajouter %@";
+"%@ %@ wants to be your cinema friend" = "%1$@ %2$@ veut devenir votre ami·e ciné";
+"You'll each be able to try the other's quiz about the year at the cinema." = "Vous pourrez chacun essayer le quiz de l’autre sur son année au cinéma.";

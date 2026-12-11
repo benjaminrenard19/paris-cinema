@@ -52,6 +52,9 @@ final class Store {
     var inboxVersion = 0
     /// An invitation opened from a slothcinema://invite link, shown as a sheet.
     var receivedInvite: ReceivedInvite?
+    /// Friends (Friends.swift): the screen, opened from the Films page or a notification, and a friend link to accept.
+    var showFriends = false
+    var friendRequest: FriendRequest?
     /// A milestone just reached (the 10th, 50th, 100th… film), shown full screen.
     var milestone: Milestone?
     var linkedFileName: String? = UserDefaults.standard.string(forKey: "linkedName")

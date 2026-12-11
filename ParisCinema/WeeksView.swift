@@ -266,6 +266,7 @@ struct WeeksView: View {
                     .accessibilityHint("Your month at the cinema, as a story to share")
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    FriendsButton()
                     InboxButton(count: store.inboxBadge) { showInbox = true }
                     Button { showData = true } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel("Settings")

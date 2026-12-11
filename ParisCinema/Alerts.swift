@@ -154,6 +154,9 @@ extension Store {
     /// Runs when iOS wakes the app in the background: new times, then the alerts that depend on them.
     func backgroundRefresh() async {
         await refreshFromFeed(force: true)
+        // A friend may have finished your quiz or added you
+        FriendsHub.shared.store = self
+        await FriendsHub.shared.checkMail()
         scheduleBackgroundRefresh()
     }
 
@@ -173,6 +176,8 @@ extension Store {
             if !tap.value.isEmpty { openCinema = EditTarget(id: tap.value) }
         case "guess":
             openGuess = EditTarget(id: tap.value.isEmpty ? D.today : tap.value)
+        case "friends":
+            showFriends = true
         default:
             if tap.action == "MARK_SEEN" { markSeenFromInbox(tap.film); return }
             if !tap.film.isEmpty { openCheckIn(tap.film, action: tap.action) }

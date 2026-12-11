@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ami ciné · Sloth Cinema</title>
+<meta property="og:title" content="Deviens mon ami·e ciné · Sloth Cinema">
+<meta property="og:description" content="Ajoute-moi sur Sloth Cinema et essaie mon quiz sur mon année au cinéma.">
+<meta property="og:image" content="https://benjaminrenard19.github.io/paris-cinema/icon.png">
+<meta name="theme-color" content="#a3142f">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#a3142f, #3d0712 55%, #000) fixed; color: #fff;
+         font-family: -apple-system, system-ui, sans-serif; display: flex; justify-content: center; }
+  main { width: min(400px, 92vw); text-align: center; display: flex; flex-direction: column; gap: 14px; padding: 36px 0 48px; }
+  img.icon { width: 72px; height: 72px; border-radius: 17px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .animal { font-size: 64px; line-height: 1; margin-top: 8px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+  .lead { color: rgba(255,255,255,.8); font-size: 16px; line-height: 1.45; margin: 0; }
+  a.main { display: block; background: #fff; color: #a3142f; font-weight: 700; font-size: 17px; text-decoration: none;
+           border-radius: 28px; padding: 15px; }
+  a.ghost { display: block; background: rgba(255,255,255,.15); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
+            border-radius: 28px; padding: 14px; }
+  .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; margin: 0; }
+  .small a { color: #fff; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <div class="animal" id="animal">🦥</div>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <a class="main" id="open"></a>
+  <a class="ghost hidden" id="quiz"></a>
+  <p class="small" id="get"></p>
+  <p class="small">Sloth Cinema 🦥</p>
+</main>
+<script>
+  // f.html#u=<anonymous id>&n=<name>&a=<animal>: the friend link the app shares (Friends).
+  // With the app: "Add as a friend" opens it, and you're added to each other. Without it: the quiz, and the app's link.
+  const fr = (navigator.language || 'fr').toLowerCase().startsWith('fr');
+  const h = new URLSearchParams(location.hash.slice(1));
+  const id = h.get('u') || '';
+  const valid = /^[A-Za-z0-9]{10,64}$/.test(id);
+  const name = (h.get('n') || '').trim().slice(0, 24);
+  const animal = (h.get('a') || '').slice(0, 8) || '🦥';
+  const T = fr ? {
+    title: n => n ? `${n} veut devenir ton ami·e ciné` : 'Deviens mon ami·e ciné',
+    lead: 'Ajoutez-vous sur Sloth Cinema pour essayer le quiz de l’autre sur son année au cinéma, et savoir qui connaît le mieux l’autre.',
+    open: 'Ajouter dans Sloth Cinema', quiz: n => n ? `Essayer le quiz de ${n}` : 'Essayer son quiz',
+    get: 'Pas encore l’app ? <a href="https://testflight.apple.com/join/W7fcYN5N">Installe Sloth Cinema sur iPhone</a>, puis rouvre ce lien.',
+    broken: 'Ce lien est incomplet. Demande à ton ami·e de le renvoyer.'
+  } : {
+    title: n => n ? `${n} wants to be your cinema friend` : 'Be my cinema friend',
+    lead: 'Add each other on Sloth Cinema to try each other’s quiz about the year at the cinema, and see who knows who best.',
+    open: 'Add in Sloth Cinema', quiz: n => n ? `Try ${n}’s quiz` : 'Try their quiz',
+    get: 'No app yet? <a href="https://testflight.apple.com/join/W7fcYN5N">Get Sloth Cinema for iPhone</a>, then open this link again.',
+    broken: 'This link is incomplete. Ask your friend to send it again.'
+  };
+  const $ = x => document.getElementById(x);
+  $('animal').textContent = animal;
+  if (!valid) {
+    $('title').textContent = T.title('');
+    $('lead').textContent = T.broken;
+    $('open').classList.add('hidden');
+  } else {
+    $('title').textContent = T.title(name);
+    $('lead').textContent = T.lead;
+    $('open').textContent = T.open;
+    $('open').href = `slothcinema://friend?u=${id}&n=${encodeURIComponent(name)}&a=${encodeURIComponent(animal)}`;
+    $('get').innerHTML = T.get;
+    // Their quiz, when they've published one
+    fetch(`https://sloth-cinema-default-rtdb.europe-west1.firebasedatabase.app/friends/${id}.json`)
+      .then(r => r.ok ? r.json() : null)
+      .then(card => {
+        if (!card) return;
+        const n = (card.n || name || '').trim();
+        if (card.a) $('animal').textContent = card.a;
+        if (n && !name) $('title').textContent = T.title(n);
+        if (typeof card.q === 'string') {
+          $('quiz').textContent = T.quiz(n);
+          $('quiz').href = `quiz.html?u=${id}`;
+          $('quiz').classList.remove('hidden');
+        }
+      })
+      .catch(() => {});
+  }
+</script>
+</body>
+</html>

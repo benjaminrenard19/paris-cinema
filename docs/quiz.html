@@ -37,6 +37,10 @@
   .feedback { font-size: 15px; font-weight: 600; min-height: 20px; }
   .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; text-align: center; }
   .hidden { display: none; }
+  .field { width: 100%; padding: 14px 16px; border-radius: 14px; border: 0; background: rgba(255,255,255,.14); color: #fff;
+           font: inherit; font-size: 16px; font-weight: 600; }
+  .field::placeholder { color: rgba(255,255,255,.55); }
+  .told { text-align: center; font-size: 15px; font-weight: 600; color: #b9f6ca; min-height: 20px; margin-top: 14px; }
   .stars { display: flex; justify-content: center; gap: 6px; }
   .star { background: transparent; color: rgba(255,255,255,.35); font-size: 40px; line-height: 1; padding: 4px; }
   .star.on { color: #ffd34d; }
@@ -53,6 +57,10 @@
   <section id="start">
     <h1 id="title"></h1>
     <p class="lead" id="lead" style="margin: 12px 0 20px"></p>
+    <div id="who" class="hidden" style="margin-bottom: 16px">
+      <input class="field" id="me" maxlength="24" autocomplete="given-name">
+      <p class="small" id="meHint" style="margin-top: 6px"></p>
+    </div>
     <button class="main" id="go"></button>
   </section>
 
@@ -71,7 +79,8 @@
     <p class="step" id="endLabel"></p>
     <div class="score" id="score" style="margin: 10px 0"></div>
     <p class="lead" id="verdict"></p>
-    <button class="main" id="send" style="margin-top: 20px"></button>
+    <p class="told" id="told"></p>
+    <button class="main" id="send" style="margin-top: 16px"></button>
     <button class="ghost" id="again" style="width: 100%; margin-top: 6px"></button>
   </section>
 
@@ -93,6 +102,8 @@
     step: (i, c) => `Question ${i} sur ${c}`,
     right: ['Bien vu ! 🎯', 'Exactement 👏', 'Bravo 🍿'], wrong: r => `Raté : c’était ${r}`,
     endLabel: 'Ton score', send: n => `Envoyer mon score à ${n}`, again: 'Rejouer',
+    shareResult: 'Partager mon résultat', shareText: (n, s, c) => `J’ai eu ${s}/${c} au quiz ciné de ${n} 🍿 Tu fais mieux ?`,
+    told: n => `✓ ${n} a reçu ton score 🔔`, me: 'Ton prénom', meHint: n => `Pour que ${n} sache qui a joué`,
     verdict: s => s >= .85 ? 'Meilleur·e ami·e ciné, sans discussion 🏆' : s >= .6 ? 'Tu suis ses séances de près 👀' : s >= .35 ? 'Pas mal, mais il va falloir l’accompagner plus souvent 🎟️' : 'Une toile ensemble s’impose 😅',
     share: (n, s, c) => `J’ai eu ${s}/${c} à ton quiz ciné Sloth Cinema, ${n} 🍿`,
     brokenTitle: 'Ce quiz est illisible', brokenText: 'Le lien a peut-être été coupé. Demande à ton ami·e de le renvoyer.',
@@ -132,6 +143,8 @@
     step: (i, c) => `Question ${i} of ${c}`,
     right: ['Spot on! 🎯', 'Exactly 👏', 'Well done 🍿'], wrong: r => `Missed: it was ${r}`,
     endLabel: 'Your score', send: n => `Send my score to ${n}`, again: 'Play again',
+    shareResult: 'Share my result', shareText: (n, s, c) => `I got ${s}/${c} on ${n}’s cinema quiz 🍿 Can you beat me?`,
+    told: n => `✓ ${n} has been told your score 🔔`, me: 'Your first name', meHint: n => `So ${n} knows who played`,
     verdict: s => s >= .85 ? 'Cinema best friend, no question 🏆' : s >= .6 ? 'You follow their screenings closely 👀' : s >= .35 ? 'Not bad, but you should go along more often 🎟️' : 'Time for a film together 😅',
     share: (n, s, c) => `I got ${s}/${c} on your Sloth Cinema quiz, ${n} 🍿`,
     brokenTitle: 'This quiz can’t be read', brokenText: 'The link may have been cut. Ask your friend to send it again.',
@@ -209,13 +222,60 @@
 
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  let quiz, name, period, i = 0, score = 0;
+  // Scores go to the quiz's owner: mail/<owner id> in Sloth Cinema's database, with an anonymous sign-in
+  // (the same web key as the app; the database rules let anyone signed in leave a note, only the owner read them).
+  const DB = 'https://sloth-cinema-default-rtdb.europe-west1.firebasedatabase.app';
+  const KEY = 'AIzaSyDhwNYb_7czm9aA0qL_mdWTstSP864TR_w';
+  const params = new URLSearchParams(location.search);
+  const validId = v => /^[A-Za-z0-9]{10,64}$/.test(v || '');
+  // In the app, the page hands the score and the share sheet to it
+  const app = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sloth;
+  let owner = null;
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  async function signIn() {
+    const r = store.get('slothRefresh');
+    if (r) {
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${KEY}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(r) });
+      if (res.ok) { const j = await res.json(); store.set('slothRefresh', j.refresh_token); return { t: j.id_token, u: j.user_id }; }
+    }
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${KEY}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }) });
+    if (!res.ok) throw new Error('sign-in');
+    const j = await res.json();
+    store.set('slothRefresh', j.refreshToken);
+    return { t: j.idToken, u: j.localId };
+  }
+
+  async function sendScore(s, c) {
+    const me = ($('me').value || '').trim().slice(0, 24);
+    const { t, u } = await signIn();
+    const res = await fetch(`${DB}/mail/${owner}.json?auth=${encodeURIComponent(t)}`, {
+      method: 'POST', body: JSON.stringify({ k: 's', n: me, a: '🍿', s, c, u, ts: Date.now() }) });
+    if (!res.ok) throw new Error('send');
+  }
+
+  let quiz, name, period, i = 0, score = 0, sent = false;
   (async () => {
   try {
     // A short link (?k=abc1234) points to a quiz saved in Sloth Cinema's database; otherwise the quiz is in the link
-    const key = new URLSearchParams(location.search).get('k');
+    const key = params.get('k');
     let code = location.hash.slice(1);
-    if (key && /^[a-z0-9]{4,12}$/.test(key)) {
+    const friend = params.get('u');
+    if (validId(friend)) {
+      // A friend's quiz card (Friends in the app): friends/<id> = {n, q, …}
+      const r = await fetch(`${DB}/friends/${friend}.json`);
+      const card = r.ok ? await r.json() : null;
+      code = card && card.q;
+      if (typeof code !== 'string') throw new Error('missing');
+      owner = friend;
+    } else if (key && /^[a-z0-9]{4,12}$/.test(key)) {
+      if (validId(params.get('o'))) owner = params.get('o');
       const r = await fetch(`https://sloth-cinema-default-rtdb.europe-west1.firebasedatabase.app/quizzes/${key}.json`);
       code = r.ok ? await r.json() : null;
       if (typeof code !== 'string') throw new Error('missing');
@@ -237,6 +297,12 @@
     $('title').textContent = T.title(name);
     $('lead').textContent = T.lead(name, period, quiz.q.length);
     $('go').textContent = T.go;
+    if (owner && !app) {
+      $('who').classList.remove('hidden');
+      $('me').placeholder = T.me;
+      $('me').value = store.get('slothName') || '';
+      $('meHint').textContent = T.meHint(name);
+    }
     $('go').onclick = () => { show('play'); ask(); };
     $('next').onclick = () => { i += 1; i < quiz.q.length ? ask() : finish(); };
     $('again').textContent = T.again;
@@ -339,13 +405,28 @@
     $('endLabel').textContent = T.endLabel;
     $('score').textContent = `${score}/${c}`;
     $('verdict').textContent = T.verdict(score / c);
-    $('send').textContent = T.send(name);
-    $('send').onclick = async () => {
-      const text = T.share(name, score, c);
-      if (navigator.share) {
-        try { await navigator.share({ text }); } catch (e) {}
+    // Sent once: playing again doesn't send a second score
+    if (owner && !sent) {
+      sent = true;
+      const me = ($('me').value || '').trim();
+      if (me) store.set('slothName', me);
+      if (app) {
+        app.postMessage({ type: 'score', s: score, c });
+        $('told').textContent = T.told(name);
       } else {
-        location.href = 'sms:?&body=' + encodeURIComponent(text);
+        sendScore(score, c).then(() => { $('told').textContent = T.told(name); }).catch(() => {});
+      }
+    }
+    // Share the result with the quiz's link, so others can try it too
+    $('send').textContent = owner ? T.shareResult : T.send(name);
+    $('send').onclick = async () => {
+      const url = location.href;
+      const text = owner ? T.shareText(name, score, c) : T.share(name, score, c);
+      if (app) { app.postMessage({ type: 'share', text: owner ? text + '\n' + url : text }); return; }
+      if (navigator.share) {
+        try { await navigator.share(owner ? { text, url } : { text }); } catch (e) {}
+      } else {
+        location.href = 'sms:?&body=' + encodeURIComponent(owner ? text + ' ' + url : text);
       }
     };
     show('end');

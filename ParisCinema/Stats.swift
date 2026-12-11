@@ -744,7 +744,7 @@ struct StoryView: View {
         // With the shared database: a short link (quiz.html?k=abc1234) instead of the whole quiz in the link
         if FirebaseConfig.isSet, let code = quizURL?.fragment,
            let key = await Community.shared.shortQuiz(code) {
-            quizURL = URL(string: Store.quizWeb + "?k=" + key)
+            quizURL = URL(string: Store.quizWeb + "?k=" + key + (Community.shared.myId.map { "&o=" + $0 } ?? ""))
         }
         let urls = Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }).subtracting(posters.keys)
         for u in urls {

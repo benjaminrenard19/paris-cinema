@@ -1,4 +1,4 @@
-done{
+{
   "rules": {
     ".read": false,
     ".write": false,
@@ -22,6 +22,38 @@ done{
         ".read": true,
         ".write": "auth != null && !data.exists()",
         ".validate": "newData.isString() && newData.val().length < 20000"
+      }
+    },
+
+    "friends": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid",
+        "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "a": { ".validate": "newData.isString() && newData.val().length <= 16" },
+        "q": { ".validate": "newData.isString() && newData.val().length < 20000" },
+        "p": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "mail": {
+      "$owner": {
+        ".read": "auth != null && auth.uid === $owner",
+        "$key": {
+          ".write": "auth != null && (auth.uid === $owner || !data.exists())",
+          ".validate": "newData.hasChildren(['k', 'u', 'ts']) && newData.child('u').val() === auth.uid",
+          "k": { ".validate": "newData.isString() && (newData.val() === 's' || newData.val() === 'f')" },
+          "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "a": { ".validate": "newData.isString() && newData.val().length <= 16" },
+          "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
+          "c": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50" },
+          "u": { ".validate": "newData.isString()" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
       }
     },
 

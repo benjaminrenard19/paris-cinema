@@ -51,6 +51,8 @@ struct ParisCinemaApp: App {
                 // Joined: send your points, name and animal (they may have changed), then read everyone
                 if Leaderboard.shared.joined { await Leaderboard.shared.upload() } else { await Leaderboard.shared.refresh() }
                 Guess.shared.scheduleReminders()
+                FriendsHub.shared.store = store
+                await FriendsHub.shared.sync()
                 store.keepPostersOffline()
             }
         }
@@ -80,6 +82,12 @@ struct ContentView: View {
     enum Cover: String, Identifiable {
         case welcome, tutorial, versions
         var id: String { rawValue }
+    }
+
+    private var friendTitle: String {
+        guard let r = store.friendRequest else { return "" }
+        let n = r.name.isEmpty ? String(localized: "A friend") : r.name
+        return String(localized: "\(r.animal) \(n) wants to be your cinema friend")
     }
 
     private var cover: Cover? {
@@ -141,6 +149,20 @@ struct ContentView: View {
         }
         .sheet(item: $model.receivedInvite) { i in
             InvitationReceivedView(invite: i).environment(store).tint(theme.color)
+        }
+        .sheet(isPresented: $model.showFriends) {
+            FriendsView().environment(store).tint(theme.color)
+        }
+        .alert(friendTitle, isPresented: Binding(get: { store.friendRequest != nil }, set: { if !$0 { store.friendRequest = nil } }),
+               presenting: store.friendRequest) { r in
+            Button(String(localized: "Add \(r.name.isEmpty ? String(localized: "A friend") : r.name)")) {
+                FriendsHub.shared.store = store
+                FriendsHub.shared.add(r.id, name: r.name, animal: r.animal, tell: true)
+                store.showFriends = true
+            }
+            Button("Not now", role: .cancel) {}
+        } message: { _ in
+            Text("You'll each be able to try the other's quiz about the year at the cinema.")
         }
         .onOpenURL { store.openLink($0) }
         .onChange(of: cover == nil, initial: true) { _, ready in
