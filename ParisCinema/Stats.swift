@@ -102,7 +102,7 @@ struct StatsSummary {
     var weekdays: [(day: Int, count: Int)] = []
     var months: [(month: Int, count: Int)] = []
     var planned = 0
-    /// A month counts only films released that month: how many others you saw then (older films).
+    /// Only films seen while they were out in cinemas count: how many others you saw then (older films).
     var olderLeftOut = 0
     var facts: [String] = []
     var early: EarlyBird?
@@ -121,16 +121,7 @@ struct StatsSummary {
 extension Store {
     func stats(_ period: StatsPeriod) -> StatsSummary {
         var s = StatsSummary(period: period)
-        s.films = seen.filter { period.contains($0.value.d) }
-            .map { WatchedFilm(id: $0.key, entry: $0.value, film: index[$0.key]) }
-            .sorted { $0.entry.d < $1.entry.d }
-        // A month's review: only films that were out in cinemas the day you watched them (from a
-        // preview up to a month before release, to a month after it); older films are left out
-        if case .month = period {
-            let all = s.films.count
-            s.films = s.films.filter { $0.daysAfterRelease.map { $0 >= -30 && $0 <= 31 } ?? false }
-            s.olderLeftOut = all - s.films.count
-        }
+        (s.films, s.olderLeftOut) = watched(period)
         s.planned = plans.filter { period.contains($0.value.d) && seen[$0.key] == nil }.count
         s.minutes = s.films.compactMap { $0.duration }.reduce(0, +)
         let rated = s.films.filter { $0.entry.value > 0 }
@@ -140,8 +131,17 @@ extension Store {
                 a.entry.value != b.entry.value ? a.entry.value < b.entry.value : (a.film?.average ?? 0) < (b.film?.average ?? 0)
             }
         }
+        // Ties go to the one met first in the period, so the same pick shows on every page and picture
         func ranked<K: Hashable>(_ keys: [K]) -> [(K, Int)] {
-            Dictionary(keys.map { ($0, 1) }, uniquingKeysWith: +).sorted { $0.value > $1.value }.map { ($0.key, $0.value) }
+            var counts: [K: Int] = [:], order: [K] = []
+            for k in keys {
+                if counts[k] == nil { order.append(k) }
+                counts[k, default: 0] += 1
+            }
+            return order.enumerated().sorted { a, b in
+                let ca = counts[a.element]!, cb = counts[b.element]!
+                return ca != cb ? ca > cb : a.offset < b.offset
+            }.map { ($0.element, counts[$0.element]!) }
         }
         s.cinemas = ranked(s.films.compactMap { $0.entry.cn?.nilIfEmpty }).map { (name: $0.0, count: $0.1) }
         s.categories = ranked(s.films.map { $0.category }).map { (cat: $0.0, count: $0.1) }
@@ -159,6 +159,18 @@ extension Store {
         s.facts = funFacts(s)
         if let e = s.early { s.facts.insert(e.text, at: 0) }
         return s
+    }
+
+    /// The films of a period that count, in the order you saw them: only those out in cinemas the
+    /// day you watched them (from a preview up to a month before release, to a month after it).
+    /// Older films are left out, the same way for a month, a year and all time, so the months add up
+    /// to the year. Also how many were left out.
+    func watched(_ period: StatsPeriod) -> (films: [WatchedFilm], olderLeftOut: Int) {
+        let all = seen.filter { period.contains($0.value.d) }
+            .map { WatchedFilm(id: $0.key, entry: $0.value, film: index[$0.key]) }
+            .sorted { ($0.entry.d, $0.id) < ($1.entry.d, $1.id) }
+        let films = all.filter { $0.daysAfterRelease.map { $0 >= -30 && $0 <= 31 } ?? false }
+        return (films, all.count - films.count)
     }
 
     /// The film you saw earliest in its run, measured against France's weekly admissions.
@@ -203,15 +215,14 @@ extension Store {
             out.append(String(localized: "Longest sit: \(StoryText.quoted(longest.title)), \(d / 60)h\(String(format: "%02d", d % 60)). Popcorn refill needed 🍿"))
         }
         let byDay = Dictionary(grouping: s.films, by: { $0.entry.d })
-        if let double = byDay.filter({ $0.value.count >= 2 }).max(by: { $0.value.count < $1.value.count }) {
+        if let double = byDay.filter({ $0.value.count >= 2 }).max(by: { ($0.value.count, $1.key) < ($1.value.count, $0.key) }) {
             out.append(String(localized: "Double feature on \(D.fmt(double.key, "EEEE d MMMM")): \(double.value.count) films in one day 🎬"))
         }
         if let wd = s.weekdays.first, s.count >= 3 {
             out.append(String(localized: "\(D.fmtCap(D.addDays("2026-11-29", wd.day - 1), "EEEE")) is your cinema day 📅"))
         }
-        let directors = Dictionary(s.films.compactMap { $0.director }.map { ($0, 1) }, uniquingKeysWith: +)
-        if let fan = directors.max(by: { $0.value < $1.value }), fan.value >= 2 {
-            out.append(String(localized: "Big fan of \(fan.key): \(fan.value) of their films 🎥"))
+        if let fan = s.directors.first, fan.count >= 2 {
+            out.append(String(localized: "Big fan of \(fan.name): \(fan.count) of their films 🎥"))
         }
         if let b = s.buddies.first, b.count >= 2 {
             out.append(String(localized: "Best cinema buddy: \(b.name), \(b.count) films together 🍿"))
@@ -342,7 +353,7 @@ struct StoryCard: View {
             VStack(spacing: 16) {
                 Spacer()
                 big("\(stats.count)", stats.count == 1 ? String(localized: "film watched") : String(localized: "films watched"))
-                if stats.hours > 0 { big("\(stats.hours)", String(localized: "hours in the dark")) }
+                if stats.hours > 0 { big("\(stats.hours)", stats.hours == 1 ? String(localized: "hour in the dark") : String(localized: "hours in the dark")) }
                 if let a = stats.averageRating { big(StoryText.one(a) + "★", String(localized: "your average rating")) }
                 if stats.planned > 0 { big("+\(stats.planned)", String(localized: "planned, still to see")) }
                 Spacer()
@@ -580,8 +591,6 @@ struct StoryView: View {
 
     private var stats: StatsSummary { store.stats(period) }
 
-    private var pages: [StoryPage] { Self.pages(stats) }
-
     /// The pages a period's story shows, in order.
     static func pages(_ s: StatsSummary) -> [StoryPage] {
         let period = s.period
@@ -604,7 +613,9 @@ struct StoryView: View {
     }
 
     var body: some View {
+        // Worked out once per draw: every page and picture reads the same figures
         let s = stats
+        let pages = Self.pages(s)
         NavigationStack {
             VStack(spacing: 12) {
                 TabView(selection: $page) {
@@ -709,7 +720,7 @@ struct StoryView: View {
             if let img = await PosterCache.shared.image(u) { posters[u] = img }
         }
         var out: [Image] = []
-        for p in pages {
+        for p in Self.pages(s) {
             let renderer = ImageRenderer(content: card(p, s).frame(width: 360, height: 640).environment(\.colorScheme, .dark))
             renderer.scale = 3
             if let ui = renderer.uiImage { out.append(Image(uiImage: ui)) }
@@ -742,7 +753,7 @@ struct PeriodListView: View {
     }
 
     private func row(_ p: StatsPeriod) -> some View {
-        let n = store.stats(p).count
+        let n = store.watched(p).films.count
         return Button {
             selected = p
             dismiss()
@@ -801,7 +812,7 @@ struct StatsList: View {
             } header: {
                 Text(stats.period.title)
             } footer: {
-                if case .month = stats.period {
+                if stats.count + stats.olderLeftOut > 0 {
                     Text(stats.olderLeftOut == 0 ? String(localized: "Films you saw while they were out in cinemas (up to a month after release).")
                          : stats.olderLeftOut == 1 ? String(localized: "Films you saw while they were out in cinemas (up to a month after release): 1 older film isn't counted.")
                          : String(localized: "Films you saw while they were out in cinemas (up to a month after release): \(stats.olderLeftOut) older films aren't counted."))
