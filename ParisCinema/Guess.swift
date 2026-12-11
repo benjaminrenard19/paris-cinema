@@ -277,6 +277,24 @@ final class Guess {
         }
     }
 
+    #if DEBUG
+    /// SLOTH_SHARE_DEMO=1: yesterday's game shown as found in 5 tries, in memory only, to check the share screen.
+    func shareDemo() -> String? {
+        guard ProcessInfo.processInfo.environment["SLOTH_SHARE_DEMO"] == "1" else { return nil }
+        let day = D.addDays(D.today, -1)
+        guard let a = answer(day) else { return nil }
+        let others = (catalog?.films ?? []).filter { $0.id != a.id }
+        let pick = [others.first { $0.d.first != a.d.first && $0.y < a.y - 10 },
+                    others.first { !Set($0.g).isDisjoint(with: a.g) && $0.y != a.y },
+                    others.first { $0.d.first == a.d.first && $0.id != a.id },
+                    others.first { !Set($0.c).isDisjoint(with: a.c) && abs($0.y - a.y) <= 3 }].compactMap { $0 }
+        var ids: [String] = []
+        for f in pick where !ids.contains(f.id) { ids.append(f.id) }
+        games[day] = GuessGame(guesses: ids + [a.id], won: true, ended: day, help: 1)
+        return day
+    }
+    #endif
+
     /// Your games as saved (after a backup is restored, too).
     func reloadGames() {
         if let s = UserDefaults.standard.string(forKey: gamesKey), let d = s.data(using: .utf8),

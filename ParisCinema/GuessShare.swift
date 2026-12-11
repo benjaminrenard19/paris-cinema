@@ -93,6 +93,19 @@ extension Guess {
         return game(day).guesses.compactMap { byId[$0] }.map { GuessClue($0, answer: a).emoji }
     }
 
+    /// How close a row was, from how many of its 5 squares match (green or yellow).
+    static func mood(_ row: String) -> String {
+        let all = row.allSatisfy { $0 == "🟩" }
+        switch row.filter({ $0 == "🟩" || $0 == "🟨" }).count {
+        case _ where all: return String(localized: "🎯 Nailed it!")
+        case 0: return String(localized: "🧊 Nothing close!")
+        case 1: return String(localized: "☝️ Only one right…")
+        case 2: return String(localized: "🤔 A few things, promising")
+        case 3: return String(localized: "💪 More than half, don't give up!")
+        default: return String(localized: "😱 Almost there")
+        }
+    }
+
     /// The text to share once a game is over: the header, every row, the challenge and the link.
     func shareText(_ day: String, clue: String? = nil) -> String? {
         let g = game(day)
@@ -106,7 +119,7 @@ extension Guess {
         var lines = [head]
         if let s = shareStreak(day) { lines.append(String(localized: "🔥 \(s) days in a row")) }
         lines.append(String(localized: "Year · Length · Genre · Director · Cast"))
-        lines += rows
+        lines += rows.map { $0 + "  " + Self.mood($0) }
         if let clue { lines.append(String(localized: "Clue: \(clue)")) }
         lines.append("")
         lines.append(challenge(day))
@@ -147,6 +160,8 @@ struct GuessShareView: View {
                     .listRowBackground(Color.clear)
                 }
 
+                shareSection
+
                 if posters.count > 1 {
                     Section {
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -186,17 +201,6 @@ struct GuessShareView: View {
                     }
                 }
 
-                Section {
-                    if let image {
-                        ShareLink(item: image, subject: Text("Film of the day"), message: Text(text),
-                                  preview: SharePreview(Text("Film of the day"), image: image)) {
-                            Label("Share the picture", systemImage: "square.and.arrow.up").font(.headline)
-                        }
-                    }
-                    ShareLink(item: text) { Label("Send the text only", systemImage: "text.bubble") }
-                } footer: {
-                    Text("The link opens your result on the web, with a link to install Sloth Cinema.")
-                }
             }
             .navigationTitle("Share your result")
             .navigationBarTitleDisplayMode(.inline)
@@ -204,6 +208,20 @@ struct GuessShareView: View {
             .task { await load() }
             .onChange(of: chosen) { render() }
             .onChange(of: spoilerRaw) { render() }
+        }
+    }
+
+    private var shareSection: some View {
+        Section {
+            if let image {
+                ShareLink(item: image, subject: Text("Film of the day"), message: Text(text),
+                  preview: SharePreview(Text("Film of the day"), image: image)) {
+                    Label("Share the picture", systemImage: "square.and.arrow.up").font(.headline)
+                }
+            }
+            ShareLink(item: text) { Label("Send the text only", systemImage: "text.bubble") }
+        } footer: {
+            Text("The link opens your result on the web, with a link to install Sloth Cinema.")
         }
     }
 
@@ -261,13 +279,35 @@ struct GuessShareCard: View {
     var body: some View {
         ZStack {
             LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
+            if let poster {
+                Image(uiImage: poster).resizable().scaledToFill()
+                    .frame(width: 360, height: 640).clipped()
+                    .blur(radius: spoiler == .poster ? 0 : 26)
+                LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.25), .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
+            }
             VStack(spacing: 14) {
                 VStack(spacing: 2) {
                     Text("🦥 Film of the day")
                         .font(.system(size: 22, weight: .heavy, design: .rounded))
                     Text(D.fmtCap(day, "EEEE d MMMM")).font(.system(size: 13, weight: .semibold)).opacity(0.85)
                 }
-                posterView
+                if poster != nil {
+                    Spacer(minLength: 0)
+                    if spoiler != .poster {
+                        VStack(spacing: 6) {
+                            Text("?").font(.system(size: 72, weight: .black, design: .rounded))
+                            if spoiler == .clue {
+                                Text(clue).font(.system(size: 14, weight: .bold))
+                                    .padding(.horizontal, 10).padding(.vertical, 4)
+                                    .background(.black.opacity(0.45), in: Capsule())
+                            }
+                        }
+                        .shadow(radius: 6)
+                    }
+                    Spacer(minLength: 0)
+                } else {
+                    posterView
+                }
                 VStack(spacing: 4) {
                     Text(game.won == true
                          ? (game.tries == 1 ? String(localized: "Found on the first try!") : String(localized: "Found in \(game.tries) tries!"))
@@ -277,10 +317,15 @@ struct GuessShareCard: View {
                         Text("🔥 \(streak) days in a row").font(.system(size: 13, weight: .bold))
                     }
                 }
-                Text(rows.suffix(12).joined(separator: "\n"))
-                    .font(.system(size: rows.count > 8 ? 11 : 14))
-                    .multilineTextAlignment(.center)
-                    .lineSpacing(1)
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(Array(rows.suffix(rows.count > 8 ? 10 : 8).enumerated()), id: \.offset) { _, r in
+                        HStack(spacing: 8) {
+                            Text(r)
+                            Text(Guess.mood(r)).font(.system(size: rows.count > 6 ? 11 : 13, weight: .semibold)).opacity(0.9)
+                        }
+                    }
+                }
+                .font(.system(size: rows.count > 6 ? 12 : 15))
                 Spacer(minLength: 0)
                 Text(challenge)
                     .font(.system(size: 17, weight: .bold, design: .serif))

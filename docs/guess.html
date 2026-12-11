@@ -18,13 +18,15 @@
   .card { background: rgba(0,0,0,.35); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
   .score { font-size: 26px; font-weight: 900; }
   .muted { color: rgba(255,255,255,.75); font-size: 14px; }
-  .key { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: 10px; color: rgba(255,255,255,.65);
-         width: 190px; margin: 4px auto 0; }
+  .key { font-size: 10px; color: rgba(255,255,255,.65); text-align: center; }
   .grid { display: flex; flex-direction: column; gap: 4px; align-items: center; }
   .row { display: grid; grid-template-columns: repeat(5, 34px); gap: 4px; }
   .sq { height: 34px; border-radius: 6px; background: rgba(255,255,255,.18); }
   .sq.g1 { background: #e2b93b; }
   .sq.g2 { background: #2fa35a; }
+  .rowline { display: flex; align-items: center; gap: 8px; }
+  .mood { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85); width: 150px; text-align: left; line-height: 1.2; }
+  .play { font-size: 22px; font-weight: 900; margin: 4px 0 -4px; }
   .quote { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 19px; line-height: 1.35; }
   a.open { display: block; background: #fff; color: #a3142f; font-weight: 700; font-size: 17px; text-decoration: none;
            border-radius: 28px; padding: 15px; margin-top: 6px; }
@@ -40,11 +42,11 @@
   <div class="card">
     <div class="score" id="score"></div>
     <div class="muted" id="extra"></div>
-    <div class="key" id="key"></div>
     <div class="grid" id="grid"></div>
   </div>
   <p class="quote" id="quote"></p>
   <p class="small" id="lead"></p>
+  <p class="play" id="play"></p>
   <a class="open" id="get" href="https://testflight.apple.com/join/W7fcYN5N">Installer Sloth Cinema</a>
   <p class="small" id="how"></p>
   <p class="small"><a href="./" id="web">Les films à l'affiche à Paris</a></p>
@@ -62,7 +64,8 @@ const T = {
         quotesLost: ['Il m’a eu. Et toi ?', 'J’ai abandonné. Tu le trouves ?', 'Celui-là m’a échappé. À toi.', 'Séché. Prouve que tu fais mieux.'],
         lead: 'Chaque jour, un film culte (depuis 1975) à trouver. Chaque essai montre ce qu’il a en commun avec le film mystère.',
         get: 'Installer Sloth Cinema (iPhone)', how: 'Le lien ouvre TestFlight, l’app d’Apple pour essayer les apps avant leur sortie. Installez TestFlight, puis Sloth Cinema.',
-        web: 'Les films à l’affiche à Paris', none: 'Jouez au Film du jour dans l’app Sloth Cinema.' },
+        web: 'Les films à l’affiche à Paris', play: '🎬 À toi : trouve le film du jour !',
+        moods: ['🧊 Rien à voir !', '☝️ Un seul bon…', '🤔 Quelques points, prometteur', '💪 Plus de la moitié, lâche rien !', '😱 Presque !', '😱 Presque !', '🎯 Dans le mille !'], none: 'Jouez au Film du jour dans l’app Sloth Cinema.' },
   en: { title: '🦥 Film of the day', found: n => n === 1 ? 'Found on the first try!' : `Found in ${n} tries`, lost: 'Not found this time',
         pts: p => `${p} pts`, hints: h => h === 1 ? '1 hint' : `${h} hints`,
         key: ['Year', 'Length', 'Genre', 'Director', 'Cast'],
@@ -72,7 +75,8 @@ const T = {
         quotesLost: ['It beat me. Will it beat you?', 'I gave up. Can you find it?', 'This one got away. Your turn.', "Stumped. Prove you're better."],
         lead: 'Every day, a well-known film (1975 on) to find. Each guess shows what it shares with the mystery film.',
         get: 'Get Sloth Cinema (iPhone)', how: 'The link opens TestFlight, Apple’s app for trying apps before release. Install TestFlight, then Sloth Cinema.',
-        web: 'Films showing in Paris', none: 'Play Film of the day in the Sloth Cinema app.' }
+        web: 'Films showing in Paris', play: '🎬 Your turn: find today’s film!',
+        moods: ['🧊 Nothing close!', '☝️ Only one right…', '🤔 A few things, promising', "💪 More than half, don't give up!", '😱 Almost there', '😱 Almost there', '🎯 Nailed it!'], none: 'Play Film of the day in the Sloth Cinema app.' }
 }[lang];
 document.documentElement.lang = lang;
 const $ = id => document.getElementById(id);
@@ -82,6 +86,9 @@ $('lead').textContent = T.lead;
 $('get').textContent = T.get;
 $('how').textContent = T.how;
 $('web').textContent = T.web;
+$('play').textContent = T.play;
+// How many of the 5 squares match (green or yellow); all green is "nailed it"
+const mood = r => r === '22222' ? T.moods[6] : T.moods[[...r].filter(c => c !== '0').length];
 
 const day = /^\d{4}-\d{2}-\d{2}$/.test(q.get('d') || '') ? q.get('d') : null;
 const n = parseInt(q.get('n') || '', 10);
@@ -99,11 +106,19 @@ if (day && !isNaN(n)) {
   if (!isNaN(p)) extra.push(T.pts(p));
   $('extra').textContent = extra.join(' · ');
   if (rows.length) {
-    T.key.forEach(k => { const d = document.createElement('div'); d.textContent = k; $('key').appendChild(d); });
+    const keyLine = document.createElement('div'); keyLine.className = 'rowline';
+    const keyRow = document.createElement('div'); keyRow.className = 'row';
+    T.key.forEach(k => { const d = document.createElement('div'); d.className = 'key'; d.textContent = k; keyRow.appendChild(d); });
+    const spacer = document.createElement('div'); spacer.className = 'mood';
+    keyLine.appendChild(keyRow); keyLine.appendChild(spacer);
+    $('grid').appendChild(keyLine);
     rows.forEach(r => {
       const row = document.createElement('div'); row.className = 'row';
       for (const c of r) { const sq = document.createElement('div'); sq.className = 'sq g' + c; row.appendChild(sq); }
-      $('grid').appendChild(row);
+      const line = document.createElement('div'); line.className = 'rowline';
+      const m = document.createElement('div'); m.className = 'mood'; m.textContent = mood(r);
+      line.appendChild(row); line.appendChild(m);
+      $('grid').appendChild(line);
     });
   }
   const seed = parseInt(day.replace(/-/g, ''), 10);

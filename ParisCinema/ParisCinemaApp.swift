@@ -20,6 +20,10 @@ struct ParisCinemaApp: App {
                 .environment(store)
                 #if DEBUG
                 .task { try? await Task.sleep(for: .seconds(3)); await StoryDump.run(store) }
+                .task {
+                    try? await Task.sleep(for: .seconds(2))
+                    if let day = Guess.shared.shareDemo() { store.openGuess = EditTarget(id: day) }
+                }
                 #endif
                 .onAppear {
                     Notifier.shared.attach { tap in
