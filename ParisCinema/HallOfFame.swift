@@ -191,15 +191,6 @@ struct HallOfFameView: View {
                     if !rated.isEmpty {
                         LabeledContent("Average rating", value: String(format: "%.1f ★", rated.reduce(0, +) / Double(rated.count)))
                     }
-                    if hasTies {
-                        Button { reordering = true } label: {
-                            Label("Order films with the same rating", systemImage: "arrow.up.arrow.down")
-                        }
-                    }
-                } footer: {
-                    if hasTies {
-                        Text("Or hold a film: Move up / Move down swaps it with its neighbour when they share a rating.")
-                    }
                 }
                 if list.isEmpty {
                     ContentUnavailableView("Nothing watched yet", systemImage: "trophy",
