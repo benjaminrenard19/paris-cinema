@@ -93,6 +93,25 @@ extension Store {
         return URL(string: s)
     }
 
+    /// Any link that opens the app: an invitation, or a friend's Film of the day challenge
+    /// (slothcinema://guess?d=… or the guess.html page), which opens the game on that day.
+    func openLink(_ url: URL) {
+        let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "guess"
+        if fromApp || url.absoluteString.hasPrefix(Guess.shareWeb) {
+            let d = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "d" }?.value ?? ""
+            let valid = d.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil
+            let day = valid && d <= D.today && d >= Guess.shared.start ? d : D.today
+            openGuess = nil
+            Task { @MainActor in
+                // Let a cover already on screen close before the game opens
+                try? await Task.sleep(for: .milliseconds(300))
+                openGuess = EditTarget(id: day)
+            }
+            return
+        }
+        openInvitation(url)
+    }
+
     func openInvitation(_ url: URL) {
         let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "invite"
         let fromWeb = url.absoluteString.hasPrefix(Store.inviteWeb)

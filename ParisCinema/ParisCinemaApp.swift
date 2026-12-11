@@ -142,7 +142,7 @@ struct ContentView: View {
         .sheet(item: $model.receivedInvite) { i in
             InvitationReceivedView(invite: i).environment(store).tint(theme.color)
         }
-        .onOpenURL { store.openInvitation($0) }
+        .onOpenURL { store.openLink($0) }
         .onChange(of: cover == nil, initial: true) { _, ready in
             guard ready, !guessIntroShown, Guess.shared.catalog != nil else { return }
             guessIntroShown = true

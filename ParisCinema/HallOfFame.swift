@@ -351,13 +351,14 @@ struct HallOfFameView: View {
 
 extension Store {
     /// Your watched films for a year (nil: all time), best first. Films with the same rating follow
-    /// your own order for that period, then the most recently watched first.
+    /// your own order, then the most recently watched first. There is one order for all time: a year
+    /// shows its films in the same order as the all-time ranking.
     func hallRanking(year: Int?) -> [(String, SeenEntry)] {
-        let key = year.map { String($0) } ?? "all"
         var pos: [String: Int] = [:]
-        for (i, id) in (hallOrder[key] ?? []).enumerated() where pos[id] == nil { pos[id] = i }
+        for (i, id) in (hallOrder["all"] ?? []).enumerated() where pos[id] == nil { pos[id] = i }
+        let prefix = year.map { String($0) }
         return seen
-            .filter { year == nil || $0.value.d.hasPrefix(key) }
+            .filter { prefix == nil || $0.value.d.hasPrefix(prefix!) }
             .sorted { a, b in
                 if a.value.value != b.value.value { return a.value.value > b.value.value }
                 let pa = pos[a.key] ?? Int.max, pb = pos[b.key] ?? Int.max
@@ -367,14 +368,25 @@ extension Store {
             .map { ($0.key, $0.value) }
     }
 
-    /// Moves films within one rating, for that period only.
+    /// Where a film stands among all-time films with the same rating (for sorting ties elsewhere).
+    func hallPosition() -> [String: Int] {
+        var pos: [String: Int] = [:]
+        for (i, item) in hallRanking(year: nil).enumerated() { pos[item.0] = i }
+        return pos
+    }
+
+    /// Moves films within one rating. A year's films take each other's places in the all-time
+    /// order, so the year and all time always show the same order.
     func moveInHall(year: Int?, rating: Double, from: IndexSet, to: Int) {
-        let key = year.map { String($0) } ?? "all"
-        var group = hallRanking(year: year).filter { $0.1.value == rating }.map(\.0)
-        group.move(fromOffsets: from, toOffset: to)
-        var order = (hallOrder[key] ?? []).filter { !group.contains($0) }
+        var moved = hallRanking(year: year).filter { $0.1.value == rating }.map(\.0)
+        moved.move(fromOffsets: from, toOffset: to)
+        var group = hallRanking(year: nil).filter { $0.1.value == rating }.map(\.0)
+        let members = Set(moved)
+        var next = moved.makeIterator()
+        for i in group.indices where members.contains(group[i]) { group[i] = next.next()! }
+        var order = (hallOrder["all"] ?? []).filter { !group.contains($0) }
         order.append(contentsOf: group)
-        hallOrder[key] = order
+        hallOrder = ["all": order]
     }
 
     /// Swaps a film with its neighbour above (or below) when both have the same rating.
@@ -395,8 +407,9 @@ extension Store {
         return group.indices.contains(up ? i - 1 : i + 1)
     }
 
-    func resetHallOrder(year: Int?) {
-        hallOrder[year.map { String($0) } ?? "all"] = nil
+    /// Back to the usual order, everywhere (there is one order for all time and every year).
+    func resetHallOrder() {
+        hallOrder = [:]
     }
 }
 
@@ -436,10 +449,12 @@ struct HallTiesView: View {
                         }
                     }
                 }
-                if store.hallOrder[year.map { String($0) } ?? "all"] != nil {
-                    Section {
-                        Button("Back to the usual order (latest watched first)", role: .destructive) { store.resetHallOrder(year: year) }
+                Section {
+                    if store.hallOrder["all"] != nil {
+                        Button("Back to the usual order (latest watched first)", role: .destructive) { store.resetHallOrder() }
                     }
+                } footer: {
+                    Text("The order is the same for all time and for every year.")
                 }
             }
             .environment(\.editMode, .constant(.active))

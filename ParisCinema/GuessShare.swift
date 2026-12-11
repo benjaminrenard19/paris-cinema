@@ -221,7 +221,7 @@ struct GuessShareView: View {
             }
             ShareLink(item: text) { Label("Send the text only", systemImage: "text.bubble") }
         } footer: {
-            Text("The link opens your result on the web, with a link to install Sloth Cinema.")
+            Text("The link shows your result. Friends with Sloth Cinema play the same film in the app; the others can install it.")
         }
     }
 

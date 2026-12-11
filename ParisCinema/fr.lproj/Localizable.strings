@@ -658,6 +658,7 @@
 "Back to the usual order (latest watched first)" = "Revenir à l'ordre habituel (derniers vus en premier)";
 "Same ratings · %@" = "À égalité · %@";
 "Same ratings · All time" = "À égalité · Depuis toujours";
+"The order is the same for all time and for every year." = "L'ordre est le même depuis toujours et pour chaque année.";
 "Film history" = "Historique des films";
 "Films since 2015" = "Films depuis 2015";
 "Older films" = "Films plus anciens";
@@ -1120,7 +1121,7 @@
 "The poster is blurred, with a clue: %@." = "L’affiche est floutée, avec un indice : %@.";
 "The poster is blurred and nothing gives the film away." = "L’affiche est floutée et rien ne trahit le film.";
 "Share the picture" = "Partager l’image";
-"The link opens your result on the web, with a link to install Sloth Cinema." = "Le lien ouvre votre résultat sur le web, avec un lien pour installer Sloth Cinema.";
+"The link shows your result. Friends with Sloth Cinema play the same film in the app; the others can install it." = "Le lien montre votre résultat. Les amis qui ont Sloth Cinema jouent le même film dans l'app ; les autres peuvent l'installer.";
 "Share your result" = "Partager votre résultat";
 "Not found this time" = "Pas trouvé cette fois";
 "🦥 Film of the day" = "🦥 Film du jour";

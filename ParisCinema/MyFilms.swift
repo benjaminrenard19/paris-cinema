@@ -269,7 +269,15 @@ struct YearFilmsSections: View {
         switch s {
         case .lastSeen: return list.sorted { $0.day > $1.day }
         case .firstSeen: return list.sorted { $0.day < $1.day }
-        case .rating: return list.sorted { ($0.seen?.value ?? 0, $0.day) > ($1.seen?.value ?? 0, $1.day) }
+        case .rating:
+            // Same rating: the order of your all-time ranking
+            let pos = store.hallPosition()
+            return list.sorted { a, b in
+                let va = a.seen?.value ?? 0, vb = b.seen?.value ?? 0
+                if va != vb { return va > vb }
+                let pa = pos[a.id] ?? Int.max, pb = pos[b.id] ?? Int.max
+                return pa != pb ? pa < pb : a.day > b.day
+            }
         case .title: return list.sorted { store.filmTitle($0.id).localizedCompare(store.filmTitle($1.id)) == .orderedAscending }
         case .release:
             func rel(_ i: FilmDay) -> String { store.index[i.id]?.date ?? i.seen?.fd ?? "" }

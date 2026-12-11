@@ -28,6 +28,9 @@
   .mood { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85); width: 150px; text-align: left; line-height: 1.2; }
   .play { font-size: 22px; font-weight: 900; margin: 4px 0 -4px; }
   .quote { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 19px; line-height: 1.35; }
+  a.app { display: block; background: #fff; color: #a3142f; font-weight: 800; font-size: 18px; text-decoration: none;
+          border-radius: 28px; padding: 16px; }
+  a.open.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
   a.open { display: block; background: #fff; color: #a3142f; font-weight: 700; font-size: 17px; text-decoration: none;
            border-radius: 28px; padding: 15px; margin-top: 6px; }
   .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; }
@@ -47,7 +50,8 @@
   <p class="quote" id="quote"></p>
   <p class="small" id="lead"></p>
   <p class="play" id="play"></p>
-  <a class="open" id="get" href="https://testflight.apple.com/join/W7fcYN5N">Installer Sloth Cinema</a>
+  <a class="app" id="app" href="slothcinema://guess">Jouer dans l'app</a>
+  <a class="open ghost" id="get" href="https://testflight.apple.com/join/W7fcYN5N">Installer Sloth Cinema</a>
   <p class="small" id="how"></p>
   <p class="small"><a href="./" id="web">Les films à l'affiche à Paris</a></p>
 </main>
@@ -63,7 +67,7 @@ const T = {
                     n => `${n} essais. Plus rapide que toi, je parie.`, n => `Trouvé en ${n}. Montre-moi ce que tu vaux.`],
         quotesLost: ['Il m’a eu. Et toi ?', 'J’ai abandonné. Tu le trouves ?', 'Celui-là m’a échappé. À toi.', 'Séché. Prouve que tu fais mieux.'],
         lead: 'Chaque jour, un film culte (depuis 1975) à trouver. Chaque essai montre ce qu’il a en commun avec le film mystère.',
-        get: 'Installer Sloth Cinema (iPhone)', how: 'Le lien ouvre TestFlight, l’app d’Apple pour essayer les apps avant leur sortie. Installez TestFlight, puis Sloth Cinema.',
+        app: '🦥 Jouer dans l’app', get: 'Pas encore l’app ? Installer Sloth Cinema', how: 'Le lien ouvre TestFlight, l’app d’Apple pour essayer les apps avant leur sortie. Installez TestFlight, puis Sloth Cinema.',
         web: 'Les films à l’affiche à Paris', play: '🎬 À toi : trouve le film du jour !',
         moods: ['🧊 Rien à voir !', '☝️ Un seul bon…', '🤔 Quelques points, prometteur', '💪 Plus de la moitié, lâche rien !', '😱 Presque !', '😱 Presque !', '🎯 Dans le mille !'], none: 'Jouez au Film du jour dans l’app Sloth Cinema.' },
   en: { title: '🦥 Film of the day', found: n => n === 1 ? 'Found on the first try!' : `Found in ${n} tries`, lost: 'Not found this time',
@@ -74,7 +78,7 @@ const T = {
                     n => `${n} tries. Faster than you, I bet.`, n => `I found it in ${n}. Show me what you've got.`],
         quotesLost: ['It beat me. Will it beat you?', 'I gave up. Can you find it?', 'This one got away. Your turn.', "Stumped. Prove you're better."],
         lead: 'Every day, a well-known film (1975 on) to find. Each guess shows what it shares with the mystery film.',
-        get: 'Get Sloth Cinema (iPhone)', how: 'The link opens TestFlight, Apple’s app for trying apps before release. Install TestFlight, then Sloth Cinema.',
+        app: '🦥 Play in the app', get: 'No app yet? Get Sloth Cinema', how: 'The link opens TestFlight, Apple’s app for trying apps before release. Install TestFlight, then Sloth Cinema.',
         web: 'Films showing in Paris', play: '🎬 Your turn: find today’s film!',
         moods: ['🧊 Nothing close!', '☝️ Only one right…', '🤔 A few things, promising', "💪 More than half, don't give up!", '😱 Almost there', '😱 Almost there', '🎯 Nailed it!'], none: 'Play Film of the day in the Sloth Cinema app.' }
 }[lang];
@@ -84,6 +88,7 @@ $('title').textContent = T.title;
 document.title = T.title.replace('🦥 ', '') + ' · Sloth Cinema';
 $('lead').textContent = T.lead;
 $('get').textContent = T.get;
+$('app').textContent = T.app;
 $('how').textContent = T.how;
 $('web').textContent = T.web;
 $('play').textContent = T.play;
@@ -126,6 +131,11 @@ if (day && !isNaN(n)) {
 } else {
   $('score').textContent = T.none;
 }
+// Play the same film in the app. Once you've opened the app from here, it opens on its own next time.
+const appLink = 'slothcinema://guess' + (day ? '?d=' + day : '');
+$('app').href = appLink;
+$('app').addEventListener('click', () => { try { localStorage.setItem('slothApp', '1'); } catch (e) {} });
+try { if (localStorage.getItem('slothApp') === '1') location.href = appLink; } catch (e) {}
 </script>
 </body>
 </html>
