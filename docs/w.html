@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciné cette semaine ? · Sloth Cinema</title>
+<meta property="og:title" content="Ciné cette semaine ?">
+<meta property="og:description" content="Les séances prévues, l'adresse, et dis oui en un geste.">
+<meta property="og:image" content="https://benjaminrenard19.github.io/paris-cinema/icon.png">
+<meta name="theme-color" content="#a3142f">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#a3142f, #3d0712 55%, #000) fixed; color: #fff;
+         font-family: -apple-system, system-ui, sans-serif; display: flex; justify-content: center; }
+  main { width: min(400px, 92vw); text-align: center; display: flex; flex-direction: column; gap: 14px; padding: 32px 0; }
+  img.icon { width: 72px; height: 72px; border-radius: 17px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  h1 { font-size: 26px; margin: 4px 0 0; }
+  .muted { color: rgba(255,255,255,.75); font-size: 14px; }
+  .film { background: rgba(0,0,0,.35); border-radius: 18px; padding: 12px; display: flex; gap: 12px; text-align: left; }
+  .film img { width: 76px; height: 110px; object-fit: cover; border-radius: 9px; flex: none; background: rgba(255,255,255,.1); }
+  .info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .title { font-family: Georgia, serif; font-weight: 700; font-size: 18px; }
+  .when { font-weight: 900; font-size: 16px; }
+  .where { font-size: 13px; font-weight: 600; }
+  .addr { font-size: 12px; color: rgba(255,255,255,.8); }
+  .addr a { color: #fff; }
+  .row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .btn { background: #fff; color: #a3142f; font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 18px; padding: 7px 14px; }
+  .btn.ghost { background: rgba(255,255,255,.15); color: #fff; }
+  a.open { display: block; background: #fff; color: #a3142f; font-weight: 700; font-size: 17px; text-decoration: none;
+           border-radius: 28px; padding: 15px; margin-top: 6px; }
+  .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; }
+  .small a { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1 id="title">Ciné cette semaine ?</h1>
+  <div class="muted" id="who"></div>
+  <div id="films" style="display:flex;flex-direction:column;gap:10px"><p class="muted" id="loading">…</p></div>
+  <p class="small" id="lead"></p>
+  <a class="open" id="get" href="https://testflight.apple.com/join/W7fcYN5N">Installer Sloth Cinema</a>
+  <p class="small" id="how"></p>
+  <p class="small"><a href="./" id="web">Les films à l'affiche à Paris</a></p>
+</main>
+<script>
+const DATA = 'https://raw.githubusercontent.com/benjaminrenard19/paris-cinema/main/data/paris-cinema.json';
+const q = new URLSearchParams(location.search);
+const FR = (q.get('l') || navigator.language || 'fr').startsWith('fr');
+const T = FR ? {
+  title: 'Ciné cette semaine ?', who: n => `${n} t’invite au cinéma`, in: 'J’en suis', map: 'Plan',
+  lead: 'Tu as Sloth Cinema ? « J’en suis » ajoute la séance à ta semaine.',
+  get: 'Installer Sloth Cinema', how: 'L’app iPhone est en test : TestFlight (gratuit, d’Apple) l’installe en deux minutes.',
+  web: 'Les films à l’affiche à Paris', none: 'Ces séances ne sont plus au programme.', error: 'Impossible de charger les séances.'
+} : {
+  title: 'Cinema this week?', who: n => `${n} is inviting you to the cinema`, in: 'I’m in', map: 'Map',
+  lead: 'Got Sloth Cinema? “I’m in” adds the session to your week.',
+  get: 'Get Sloth Cinema', how: 'The iPhone app is in testing: TestFlight (free, from Apple) installs it in two minutes.',
+  web: 'Films showing in Paris', none: 'These sessions are no longer showing.', error: 'Couldn’t load the sessions.'
+};
+document.documentElement.lang = FR ? 'fr' : 'en';
+const $ = id => document.getElementById(id);
+$('title').textContent = T.title; $('lead').textContent = T.lead; $('get').textContent = T.get;
+$('how').textContent = T.how; $('web').textContent = T.web;
+const name = q.get('n');
+if (name) $('who').textContent = T.who(name);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// The same short codes as the app (ShortCode in Invite.swift)
+const D36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+const b36 = (v, w) => { let o = ''; for (let i = 0; i < w; i++) { o = D36[v % 36] + o; v = Math.floor(v / 36); } return o; };
+const hash = (text, w) => {
+  let h = 2166136261;
+  for (const b of new TextEncoder().encode(text)) { h ^= b; h = Math.imul(h, 16777619) >>> 0; }
+  return b36(h % (36 ** w), w);
+};
+const key = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const pad = n => String(n).padStart(2, '0');
+function when(code) {
+  const v = parseInt(code, 36), doy = Math.floor(v / 1440), min = v % 1440;
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  let y = now.getUTCFullYear(), d = new Date(Date.UTC(y, 0, doy));
+  if (d < today - 60 * 864e5) d = new Date(Date.UTC(y + 1, 0, doy));
+  return { day: d.toISOString().slice(0, 10), time: pad(Math.floor(min / 60)) + ':' + pad(min % 60) };
+}
+
+async function load() {
+  const s = (q.get('s') || '').toLowerCase();
+  let feed;
+  try { feed = await (await fetch(DATA, { cache: 'no-cache' })).json(); }
+  catch (e) { $('films').innerHTML = `<p class="muted">${T.error}</p>`; return; }
+  const films = {}; for (const f of feed.films || []) films[hash(f.id, 4)] = f;
+  const out = [];
+  for (let i = 0; i + 11 <= s.length; i += 11) {
+    const f = films[s.slice(i, i + 4)]; if (!f) continue;
+    const w = when(s.slice(i + 4, i + 8)), ch = s.slice(i + 8, i + 11);
+    const shows = (feed.showtimes?.[f.id]?.cinemas) || [];
+    const sc = shows.find(c => hash(key(c.name || ''), 3) === ch);
+    const cc = (feed.cinemas || []).find(c => hash(key(c.name || ''), 3) === ch);
+    const cinema = sc?.name || cc?.name || '';
+    const addr = sc?.address || cc?.address || '';
+    const ver = sc?.ver?.[w.day]?.[w.time] || '';
+    out.push({ f, ...w, cinema, addr, ver });
+  }
+  if (!out.length) { $('films').innerHTML = `<p class="muted">${T.none}</p>`; return; }
+  $('films').innerHTML = out.map(o => {
+    const p = new URLSearchParams({ f: o.f.id, t: o.f.title, d: o.day, h: o.time, c: o.cinema });
+    if (o.addr) p.set('a', o.addr); if (o.ver) p.set('v', o.ver); if (name) p.set('n', name);
+    const app = 'slothcinema://invite?' + p.toString().replace(/\+/g, '%20');
+    const day = new Date(o.day + 'T12:00:00Z').toLocaleDateString(FR ? 'fr-FR' : 'en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+    const maps = 'https://maps.apple.com/?q=' + encodeURIComponent(o.cinema + (o.addr ? ', ' + o.addr : ', Paris'));
+    return `<div class="film">
+      ${o.f.poster ? `<img src="${esc(o.f.poster)}" alt="">` : ''}
+      <div class="info">
+        <div class="title">${esc(o.f.title)}</div>
+        <div class="when">${esc(day.charAt(0).toUpperCase() + day.slice(1))} · ${o.time}${o.ver ? ' · ' + esc(o.ver) : ''}</div>
+        <div class="where">${esc(o.cinema)}</div>
+        ${o.addr ? `<div class="addr">📍 ${esc(o.addr)}</div>` : ''}
+        <div class="row"><a class="btn" href="${esc(app)}">✓ ${T.in}</a><a class="btn ghost" href="${esc(maps)}">${T.map}</a></div>
+      </div></div>`;
+  }).join('');
+}
+load();
+</script>
+</body>
+</html>

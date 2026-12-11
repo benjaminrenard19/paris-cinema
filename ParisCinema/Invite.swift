@@ -202,6 +202,22 @@ extension Store {
         return c.url
     }
 
+    static let weekInviteWeb = "https://benjaminrenard19.github.io/paris-cinema/w"
+
+    /// One short link for a whole week's invitation. Each session is 11 characters: the film
+    /// (4), the day and time (4) and the cinema (3), as short codes that w.html matches against
+    /// the site's weekly data to show titles, addresses and an "I'm in" button per film.
+    func weekInviteLink(_ items: [(Film, Plan)], from: String) -> URL? {
+        guard !items.isEmpty else { return nil }
+        let code = items.map { f, p in
+            ShortCode.hash(f.id, 4) + ShortCode.when(p.d, p.t) + ShortCode.hash(ShortCode.cinemaKey(p.cn), 3)
+        }.joined()
+        var s = Store.weekInviteWeb + "?s=" + code
+        let n = from.trimmingCharacters(in: .whitespaces)
+        if !n.isEmpty, let e = n.addingPercentEncoding(withAllowedCharacters: .alphanumerics) { s += "&n=" + e }
+        return URL(string: s)
+    }
+
     func openInvitation(_ url: URL) {
         let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "invite"
         let fromWeb = url.absoluteString.hasPrefix(Store.inviteWeb)
@@ -323,5 +339,43 @@ struct InvitationReceivedView: View {
                 if let data = result?.0 { poster = UIImage(data: data) }
             }
         }
+    }
+}
+
+/// Short codes for links (the same in docs/w.html).
+enum ShortCode {
+    private static let digits = Array("0123456789abcdefghijklmnopqrstuvwxyz")
+
+    static func base36(_ v: Int, _ width: Int) -> String {
+        var v = v, out = ""
+        for _ in 0..<width { out = String(digits[v % 36]) + out; v /= 36 }
+        return out
+    }
+
+    /// FNV-1a of the text, kept to `width` base-36 characters.
+    static func hash(_ text: String, _ width: Int) -> String {
+        var h: UInt32 = 2166136261
+        for b in text.utf8 { h ^= UInt32(b); h = h &* 16777619 }
+        var m = 1
+        for _ in 0..<width { m *= 36 }
+        return base36(Int(h % UInt32(m)), width)
+    }
+
+    /// A cinema's name without accents, spaces or case, so small spelling changes still match.
+    static func cinemaKey(_ name: String) -> String {
+        name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            .lowercased().filter { $0.isLetter || $0.isNumber }
+    }
+
+    /// Day of the year and minute of the day in 4 characters.
+    static func when(_ day: String, _ time: String) -> String {
+        let p = day.split(separator: "-").compactMap { Int($0) }
+        let t = time.split(separator: ":").compactMap { Int($0) }
+        guard p.count == 3, t.count == 2 else { return "0000" }
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        let date = c.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) ?? Date()
+        let doy = c.ordinality(of: .day, in: .year, for: date) ?? 1
+        return base36(doy * 1440 + t[0] * 60 + t[1], 4)
     }
 }

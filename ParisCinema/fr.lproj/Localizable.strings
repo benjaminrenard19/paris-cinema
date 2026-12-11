@@ -795,8 +795,15 @@
 "Add these %lld films to my week" = "Ajouter ces %lld films à ma semaine";
 "Invite for the week" = "Inviter pour la semaine";
 "Which films?" = "Quels films ?";
-"Sending confirms the films you chose." = "L’envoi confirme les films choisis.";
-"They're ticked as coming on each film you chose." = "Ils sont cochés comme venant à chaque film choisi.";
+"Provisional films are confirmed once the invitation is sent." = "Les films provisoires sont confirmés une fois l’invitation envoyée.";
+"Who's coming?" = "Qui vient ?";
+"Once the invitation is sent, they're ticked as coming on each film. You can skip this." = "Une fois l’invitation envoyée, ils sont cochés comme venant à chaque film. Vous pouvez passer cette étape.";
+"Message" = "Message";
+"Invitation sent" = "Invitation envoyée";
+"Your films are confirmed." = "Vos films sont confirmés.";
+"Your films are confirmed, with %@ coming." = "Vos films sont confirmés, avec %@.";
+"All the details, and say yes in one tap: %@" = "Tous les détails, et dis oui en un geste : %@";
+"Step %lld of %lld" = "Étape %1$lld sur %2$lld";
 "Choose at least one film." = "Choisissez au moins un film.";
 "Plan films this week first, then invite someone to come along." = "Prévoyez d’abord des films cette semaine, puis invitez quelqu’un à venir.";
 "Would you join me at the cinema this week?" = "Tu viens au cinéma avec moi cette semaine ?";

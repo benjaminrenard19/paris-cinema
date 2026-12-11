@@ -24,6 +24,7 @@ struct ParisCinemaApp: App {
                     try? await Task.sleep(for: .seconds(2))
                     if let day = Guess.shared.shareDemo() { store.openGuess = EditTarget(id: day) }
                 }
+                .inviteDemo(store)
                 #endif
                 .onAppear {
                     Notifier.shared.attach { tap in

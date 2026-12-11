@@ -340,20 +340,28 @@ struct PlanMyWeekView: View {
 
 // MARK: - Invite someone for the week
 
-/// "Would you join me at the cinema this week?": the week's films in one picture and one message,
-/// with a link per film that friends with the app can open to add it to their own week.
+/// "Would you join me at the cinema this week?", in three steps: which films, who's coming,
+/// then the picture and message to send. One link opens a page with every film, its address,
+/// an "I'm in" button per film for friends with the app and TestFlight for the others.
 struct WeekInviteSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @AppStorage("userName") private var userName = ""
     let week: String
+    /// Debug only: sessions to show instead of your plans.
+    var demo: [(Film, Plan)]? = nil
+    var startStep = 0
 
+    @State private var step = 0
     @State private var chosen: Set<String> = []
     @State private var who: [String] = []
     @State private var posters: [String: UIImage] = [:]
-    @State private var image: Image?
+    @State private var image: UIImage?
+    @State private var sharing: ShareItems?
+    @State private var sent = false
 
     private var weekPlans: [(Film, Plan)] {
+        if let demo { return demo }
         let end = D.addDays(week, 6)
         return store.plannedFilms
             .filter { $0.1.d >= week && $0.1.d <= end && $0.1.d >= D.today && store.seen[$0.0.id] == nil }
@@ -362,94 +370,197 @@ struct WeekInviteSheet: View {
 
     private var selected: [(Film, Plan)] { weekPlans.filter { chosen.contains($0.0.id) } }
 
+    private func address(_ p: Plan) -> String? {
+        let a = p.ca ?? store.cinema(named: p.cn)?.address ?? ""
+        return a.isEmpty ? nil : a
+    }
+
+    private func version(_ f: Film, _ p: Plan) -> String? { store.version(f.id, at: p.cn, day: p.d, time: p.t) }
+
+    private var link: URL? {
+        store.weekInviteLink(selected, from: userName)
+    }
+
     private var message: String {
         var lines = [String(localized: "Would you join me at the cinema this week?")]
         for (f, p) in selected {
-            let v = VersionPrefs.label(store.version(f.id, at: p.cn, day: p.d, time: p.t)).map { " (\($0))" } ?? ""
+            let v = VersionPrefs.label(version(f, p)).map { " (\($0))" } ?? ""
             lines.append("")
-            lines.append("• \(D.fmtCap(p.d, "EEEE d MMMM")), \(p.t): \(f.title)\(v), \(p.cn)")
-            if let url = store.inviteLink(f, p, version: store.version(f.id, at: p.cn, day: p.d, time: p.t), from: userName) {
-                lines.append("  " + String(localized: "In Sloth Cinema: \(url.absoluteString)"))
-            }
+            lines.append("• \(D.fmtCap(p.d, "EEEE d MMMM")), \(p.t): \(f.title)\(v)")
+            lines.append("  " + ([p.cn] + [address(p)].compactMap { $0 }).joined(separator: ", "))
+        }
+        if let link {
+            lines.append("")
+            lines.append(String(localized: "All the details, and say yes in one tap: \(link.absoluteString)"))
         }
         return lines.joined(separator: "\n")
     }
 
     var body: some View {
         NavigationStack {
-            List {
+            Group {
                 if weekPlans.isEmpty {
-                    Text("Plan films this week first, then invite someone to come along.").foregroundStyle(.secondary)
+                    List { Text("Plan films this week first, then invite someone to come along.").foregroundStyle(.secondary) }
+                } else if sent {
+                    sentView
                 } else {
-                    Section {
-                        ForEach(weekPlans, id: \.0.id) { item in
-                            Button { toggle(item.0.id) } label: {
-                                HStack(spacing: 12) {
-                                    Image(systemName: chosen.contains(item.0.id) ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(chosen.contains(item.0.id) ? Color.theme : .secondary)
-                                        .font(.title3)
-                                    PosterTile(title: item.0.title, cat: item.0.category, width: 34, url: item.0.poster, year: item.0.year, orig: item.0.orig)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.0.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
-                                        Text("\(D.fmtCap(item.1.d, "EEE d")) · \(item.1.t) · \(item.1.cn)")
-                                            .font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                                        if item.1.ok != true {
-                                            Text("Provisional").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
-                                        }
-                                    }
-                                }
-                            }
+                    List {
+                        switch step {
+                        case 0: filmsStep
+                        case 1: whoStep
+                        default: sendStep
                         }
-                    } header: {
-                        Text("Which films?")
-                    } footer: {
-                        Text("Sending confirms the films you chose.")
                     }
-
-                    Section {
-                        CompanionPicker(selected: $who, title: "Who are you inviting?")
-                    } footer: {
-                        Text("They're ticked as coming on each film you chose.")
+                    .listSectionSpacing(.compact)
+                    .contentMargins(.top, 4, for: .scrollContent)
+                    .safeAreaInset(edge: .top, spacing: 0) {
+                        StepDots(step: step, count: 3).frame(maxWidth: .infinity).padding(.vertical, 8)
                     }
+                    .safeAreaInset(edge: .bottom) { bottomBar }
+                }
+            }
+            .navigationTitle(stepTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if step > 0 && !sent {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { withAnimation(.snappy) { step -= 1 } } label: { Label("Back", systemImage: "chevron.left") }
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+            .task { await prepare() }
+            .onChange(of: chosen) { _, _ in render() }
+            .sheet(item: $sharing) { s in
+                ActivitySheet(items: s.items) { completed in
+                    sharing = nil
+                    if completed { apply(); withAnimation(.snappy) { sent = true } }
+                }
+                .presentationDetents([.medium, .large])
+                .ignoresSafeArea()
+            }
+        }
+    }
 
-                    Section {
-                        if let image {
-                            image.resizable().scaledToFit()
-                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .frame(maxWidth: 260)
-                                .frame(maxWidth: .infinity)
-                                .listRowBackground(Color.clear)
-                        }
-                        if selected.isEmpty {
-                            Text("Choose at least one film.").foregroundStyle(.secondary)
-                        } else if let image {
-                            ShareLink(item: image, subject: Text("Cinema this week"), message: Text(message),
-                                      preview: SharePreview(Text("Cinema this week"), image: image)) {
-                                Label("Send the invitation", systemImage: "paperplane.fill").font(.headline)
+    private var stepTitle: LocalizedStringKey {
+        if sent { return "Invitation sent" }
+        switch step {
+        case 0: return "Which films?"
+        case 1: return "Who's coming?"
+        default: return "Send the invitation"
+        }
+    }
+
+    // Step 1
+    @ViewBuilder private var filmsStep: some View {
+        Section {
+            ForEach(weekPlans, id: \.0.id) { item in
+                Button { toggle(item.0.id) } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: chosen.contains(item.0.id) ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(chosen.contains(item.0.id) ? Color.theme : .secondary)
+                            .font(.title3)
+                        PosterTile(title: item.0.title, cat: item.0.category, width: 34, url: item.0.poster, year: item.0.year, orig: item.0.orig)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.0.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
+                            Text("\(D.fmtCap(item.1.d, "EEE d")) · \(item.1.t) · \(item.1.cn)")
+                                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            if item.1.ok != true {
+                                Text("Provisional").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
                             }
-                            .simultaneousGesture(TapGesture().onEnded { apply() })
-                            ShareLink(item: message) { Label("Send the text only", systemImage: "text.bubble") }
-                                .simultaneousGesture(TapGesture().onEnded { apply() })
-                        } else {
-                            ProgressView()
                         }
                     }
                 }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(chosen.contains(item.0.id) ? .isSelected : [])
             }
-            .navigationTitle("Invite for the week")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .task { await prepare() }
-            .onChange(of: chosen) { _, _ in render() }
+        } footer: {
+            Text("Provisional films are confirmed once the invitation is sent.")
         }
+    }
+
+    // Step 2
+    @ViewBuilder private var whoStep: some View {
+        Section {
+            CompanionPicker(selected: $who, title: "Who are you inviting?")
+        } footer: {
+            Text("Once the invitation is sent, they're ticked as coming on each film. You can skip this.")
+        }
+    }
+
+    // Step 3
+    @ViewBuilder private var sendStep: some View {
+        Section {
+            Group {
+                if let image {
+                    Image(uiImage: image).resizable().scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                } else {
+                    ProgressView().frame(height: 200)
+                }
+            }
+            .frame(maxWidth: 260)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+        }
+        Section {
+            Text(message).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
+        } header: {
+            Text("Message")
+        }
+    }
+
+    @ViewBuilder private var bottomBar: some View {
+        VStack(spacing: 8) {
+            if step < 2 {
+                Button {
+                    withAnimation(.snappy) { step += 1 }
+                } label: {
+                    Text(step == 1 && who.isEmpty ? "Skip" : "Next").font(.headline).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(selected.isEmpty)
+                if selected.isEmpty { Text("Choose at least one film.").font(.footnote).foregroundStyle(.secondary) }
+            } else {
+                Button {
+                    if let image { sharing = ShareItems(items: [image, message]) }
+                } label: {
+                    Label("Send the invitation", systemImage: "paperplane.fill").font(.headline).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(image == nil)
+                Button { sharing = ShareItems(items: [message]) } label: {
+                    Label("Send the text only", systemImage: "text.bubble").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+        .padding(.horizontal, 20).padding(.vertical, 10)
+        .background(.bar)
+    }
+
+    private var sentView: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "checkmark.circle.fill").font(.system(size: 56)).foregroundStyle(.green)
+            Text("Invitation sent").font(.title2.weight(.bold))
+            Text(who.isEmpty ? String(localized: "Your films are confirmed.")
+                 : String(localized: "Your films are confirmed, with \(ListFormatter.localizedString(byJoining: who)) coming."))
+                .multilineTextAlignment(.center).foregroundStyle(.secondary)
+            Button("Done") { dismiss() }.buttonStyle(.borderedProminent).padding(.top, 6)
+        }
+        .padding(30)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func toggle(_ id: String) {
         if chosen.contains(id) { chosen.remove(id) } else { chosen.insert(id) }
     }
 
-    /// Confirms the chosen films and ticks the people invited on each.
+    /// Once sent: confirms the chosen films and ticks the people invited on each.
     private func apply() {
+        guard demo == nil else { return }
         for (f, p) in selected {
             if p.ok != true { store.confirmPlan(f.id) }
             guard !who.isEmpty else { continue }
@@ -461,70 +572,112 @@ struct WeekInviteSheet: View {
 
     @MainActor
     private func prepare() async {
+        if step == 0 && startStep > 0 { step = startStep }
         if chosen.isEmpty {
             // Confirmed films are chosen to begin with (all of them when none is confirmed yet)
             let ok = weekPlans.filter { $0.1.ok == true }.map { $0.0.id }
             chosen = Set(ok.isEmpty ? weekPlans.map { $0.0.id } : ok)
         }
         for (f, _) in weekPlans.prefix(6) where posters[f.id] == nil {
-            guard let s = f.poster, let url = URL(string: s) else { continue }
-            if let data = try? await URLSession.shared.data(from: url).0, let ui = UIImage(data: data) { posters[f.id] = ui }
+            if let img = await PosterCache.shared.image(f.poster) { posters[f.id] = img }
         }
         render()
     }
 
     @MainActor
     private func render() {
-        let content = WeekInviteCard(items: selected, posters: posters, range: D.weekRange(week),
+        let items = Array(selected.prefix(6)).map { (f, p) in WeekInviteCard.Item(film: f, plan: p, address: address(p)) }
+        let content = WeekInviteCard(items: items, extra: max(0, selected.count - 6), posters: posters, range: D.weekRange(week),
                                      accent: Theme.shared.color, deep: Theme.shared.deep)
-            .frame(width: 360, height: 450)
+            .frame(width: 360, height: WeekInviteCard.height(items.count))
             .environment(\.colorScheme, .dark)
         let renderer = ImageRenderer(content: content)
         renderer.scale = 3
-        if let ui = renderer.uiImage { image = Image(uiImage: ui) }
+        image = renderer.uiImage
     }
 }
 
-/// The picture sent with a week invitation: up to four films with their day, time and cinema.
+/// Three dots for the invitation's steps.
+struct StepDots: View {
+    let step: Int
+    let count: Int
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(0..<count, id: \.self) { i in
+                Capsule().fill(i <= step ? Color.theme : Color.secondary.opacity(0.3))
+                    .frame(width: i == step ? 22 : 8, height: 8)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(String(localized: "Step \(step + 1) of \(count)"))
+    }
+}
+
+/// What to hand to the share sheet.
+struct ShareItems: Identifiable {
+    let id = UUID()
+    let items: [Any]
+}
+
+/// The system share sheet, telling whether something was actually sent.
+struct ActivitySheet: UIViewControllerRepresentable {
+    let items: [Any]
+    let done: (Bool) -> Void
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        vc.completionWithItemsHandler = { _, completed, _, _ in done(completed) }
+        return vc
+    }
+
+    func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+}
+
+/// The picture sent with a week invitation: its size follows the number of films
+/// (one big poster, a list of 2 or 3, or two columns for 4 to 6).
 struct WeekInviteCard: View {
-    let items: [(Film, Plan)]
+    struct Item {
+        let film: Film
+        let plan: Plan
+        let address: String?
+    }
+
+    let items: [Item]
+    var extra = 0
     let posters: [String: UIImage]
     let range: String
     let accent: Color
     let deep: Color
 
+    static func height(_ n: Int) -> CGFloat {
+        switch n {
+        case ...1: return 500
+        case 2...3: return 116 + CGFloat(n) * 114 + 30
+        default: return 110 + CGFloat((n + 1) / 2) * 226 + 30
+        }
+    }
+
     var body: some View {
         ZStack {
             LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Cinema this week?")
-                        .font(.system(size: 24, weight: .heavy, design: .rounded))
+                        .font(.system(size: 26, weight: .heavy, design: .rounded))
                     Text(range).font(.system(size: 13, weight: .semibold)).opacity(0.85)
                 }
-                ForEach(Array(items.prefix(4).enumerated()), id: \.offset) { _, item in
-                    HStack(spacing: 12) {
-                        Group {
-                            if let ui = posters[item.0.id] {
-                                Image(uiImage: ui).resizable().scaledToFill()
-                            } else {
-                                PosterTile(title: item.0.title, cat: item.0.category, width: 44, url: item.0.poster, year: item.0.year, orig: item.0.orig)
-                            }
-                        }
-                        .frame(width: 44, height: 64)
-                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.0.title).font(.system(size: 16, weight: .bold, design: .serif)).lineLimit(1)
-                                .minimumScaleFactor(0.7)
-                            Text("\(D.fmtCap(item.1.d, "EEE d")) · \(item.1.t)")
-                                .font(.system(size: 14, weight: .black, design: .rounded))
-                            Text(item.1.cn).font(.system(size: 11)).opacity(0.85).lineLimit(1)
-                        }
-                        Spacer(minLength: 0)
+                if items.count == 1, let item = items.first {
+                    single(item)
+                } else if items.count <= 3 {
+                    ForEach(Array(items.enumerated()), id: \.offset) { _, item in row(item) }
+                } else {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 14, alignment: .top), GridItem(.flexible(), spacing: 14, alignment: .top)],
+                              alignment: .leading, spacing: 14) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { _, item in cell(item) }
                     }
                 }
-                if items.count > 4 {
-                    Text("+ \(items.count - 4) more").font(.caption.weight(.semibold)).opacity(0.85)
+                if extra > 0 {
+                    Text("+ \(extra) more").font(.caption.weight(.semibold)).opacity(0.85)
                 }
                 Spacer(minLength: 0)
                 Text("Sloth Cinema").font(.caption2.weight(.semibold)).opacity(0.7)
@@ -534,4 +687,93 @@ struct WeekInviteCard: View {
         }
         .foregroundStyle(.white)
     }
+
+    private func poster(_ item: Item, width: CGFloat) -> some View {
+        Group {
+            if let ui = posters[item.film.id] {
+                Image(uiImage: ui).resizable().scaledToFill()
+            } else {
+                PosterTile(title: item.film.title, cat: item.film.category, width: width, url: item.film.poster, year: item.film.year, orig: item.film.orig)
+            }
+        }
+        .frame(width: width, height: width * 1.45)
+        .clipShape(RoundedRectangle(cornerRadius: width * 0.1, style: .continuous))
+    }
+
+    private func when(_ item: Item) -> String { "\(D.fmtCap(item.plan.d, "EEE d")) · \(item.plan.t)" }
+
+    private func single(_ item: Item) -> some View {
+        VStack(spacing: 10) {
+            poster(item, width: 170).shadow(color: .black.opacity(0.4), radius: 10, y: 4)
+            Text(item.film.title).font(.system(size: 22, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(2)
+            Text(when(item)).font(.system(size: 20, weight: .black, design: .rounded))
+            VStack(spacing: 2) {
+                Text(item.plan.cn).font(.system(size: 14, weight: .semibold))
+                if let a = item.address { Text("📍 " + a).font(.system(size: 12)).opacity(0.85) }
+            }
+            .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 6)
+    }
+
+    private func row(_ item: Item) -> some View {
+        HStack(spacing: 12) {
+            poster(item, width: 62)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.film.title).font(.system(size: 17, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(when(item)).font(.system(size: 15, weight: .black, design: .rounded))
+                Text(item.plan.cn).font(.system(size: 12, weight: .semibold)).opacity(0.9).lineLimit(1)
+                if let a = item.address { Text("📍 " + a).font(.system(size: 11)).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func cell(_ item: Item) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            poster(item, width: 92)
+            Text(item.film.title).font(.system(size: 14, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(when(item)).font(.system(size: 13, weight: .black, design: .rounded))
+            Text(item.plan.cn).font(.system(size: 11, weight: .semibold)).opacity(0.9).lineLimit(1)
+            if let a = item.address { Text("📍 " + a).font(.system(size: 10)).opacity(0.8).lineLimit(2) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 }
+
+#if DEBUG
+/// SLOTH_INVITE_DEMO=1: opens "Invite for the week" with a few real sessions of the coming days,
+/// in memory only (nothing is planned), to check the invitation.
+struct InviteDemo: ViewModifier {
+    let store: Store
+    @State private var items: [(Film, Plan)]?
+
+    func body(content: Content) -> some View {
+        content
+            .task {
+                guard ProcessInfo.processInfo.environment["SLOTH_INVITE_DEMO"] == "1" else { return }
+                try? await Task.sleep(for: .seconds(2))
+                var out: [(Film, Plan)] = []
+                let n = Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_COUNT"] ?? "") ?? 3
+                for f in store.films where out.count < n {
+                    guard f.poster != nil, let list = store.showtimes[f.id]?.cinemas else { continue }
+                    let day = D.addDays(D.today, out.count + 1)
+                    guard let c = list.first(where: { ($0.times?[day] ?? []).contains { $0 >= "19:00" } }),
+                          let t = c.times?[day]?.first(where: { $0 >= "19:00" }), let name = c.name else { continue }
+                    out.append((f, Plan(d: day, t: t, cn: name, ca: c.address, title: f.title, ok: out.count != 1)))
+                }
+                items = out
+            }
+            .sheet(isPresented: Binding(get: { items != nil }, set: { if !$0 { items = nil } })) {
+                WeekInviteSheet(week: D.today, demo: items,
+                                startStep: Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_STEP"] ?? "") ?? 0).environment(store).tint(Theme.shared.color)
+            }
+    }
+}
+
+extension View {
+    func inviteDemo(_ store: Store) -> some View { modifier(InviteDemo(store: store)) }
+}
+#endif
