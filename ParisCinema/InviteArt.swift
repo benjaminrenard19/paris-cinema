@@ -518,7 +518,8 @@ struct WeekCinemaArt: View {
                     HandNote(text: String(localized: "Cinema this week?"), hand: .marker, size: 27, color: gold, angle: -3, underline: true)
                     HandNote(text: range, hand: .pen, size: 18, color: .white, angle: -2)
                 }
-                .padding(.top, h * 0.1)
+                // Low enough to clear the string of lights under the pelmet
+                .padding(.top, h * 0.155)
                 HStack(alignment: .bottom, spacing: w * 0.02) {
                     ForEach(Array(shown.enumerated()), id: \.offset) { _, r in column(r, width: col, pal: pal) }
                 }

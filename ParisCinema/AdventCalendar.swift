@@ -118,6 +118,8 @@ struct AdventView: View {
     @AppStorage("animal") private var animal = Animal.sloth
     @State private var shown: Int?
     @State private var locked: Int?
+    /// The open door's share picture, drawn once its card is on screen (drawing it takes a moment).
+    @State private var shareImage: Image?
 
     private var today: Int { Advent.day ?? 0 }
     private var opened: Set<Int> { Advent.opened(openedRaw) }
@@ -147,7 +149,16 @@ struct AdventView: View {
                 }
                 // Santa's sleigh crossing above the doors now and then
                 FlyingSleigh().frame(height: 110).frame(maxHeight: .infinity, alignment: .top).padding(.top, 20)
+                    .allowsHitTesting(false)
                 if let n = shown { factCard(n) }
+            }
+            .task(id: shown) {
+                shareImage = nil
+                guard let n = shown, n != 25 else { return }
+                // Let the card spring open first: drawing the picture holds up the screen for a moment.
+                try? await Task.sleep(for: .milliseconds(500))
+                guard !Task.isCancelled else { return }
+                shareImage = AdventShare.image(n)
             }
             .navigationTitle("Advent calendar")
             .navigationBarTitleDisplayMode(.inline)
@@ -255,12 +266,18 @@ struct AdventView: View {
                         .font(.subheadline).multilineTextAlignment(.center).opacity(0.9)
                 }
                 HStack(spacing: 10) {
-                    if !christmas, let img = AdventShare.image(n) {
-                        ShareLink(item: img, subject: Text("Film fact of the day"), message: Text(AdventShare.text(n)),
-                                  preview: SharePreview(Text("Film fact of the day"), image: img)) {
-                            Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
+                    if !christmas {
+                        if let img = shareImage {
+                            ShareLink(item: img, subject: Text("Film fact of the day"), message: Text(AdventShare.text(n)),
+                                      preview: SharePreview(Text("Film fact of the day"), image: img)) {
+                                Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered).tint(.white)
+                        } else {
+                            // Same button, greyed out while the picture is drawn
+                            Button {} label: { Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                                .buttonStyle(.bordered).tint(.white).disabled(true)
                         }
-                        .buttonStyle(.bordered).tint(.white)
                     }
                     Button { withAnimation { shown = nil } } label: {
                         Text(christmas ? String(localized: "Thank you!") : String(localized: "Close")).frame(maxWidth: .infinity)
