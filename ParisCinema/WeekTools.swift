@@ -359,6 +359,8 @@ struct WeekInviteSheet: View {
     @State private var who: [String] = []
     @State private var posters: [String: UIImage] = [:]
     @State private var image: UIImage?
+    @AppStorage("inviteStyle") private var inviteStyle = InviteArtStyle.classic.rawValue
+    @AppStorage("weekInviteStyle") private var weekStyle = "classic"
     @State private var sharing: ShareItems?
     @State private var sent = false
 
@@ -498,6 +500,28 @@ struct WeekInviteSheet: View {
     // Step 3
     @ViewBuilder private var sendStep: some View {
         Section {
+            if single != nil {
+                Picker("Picture", selection: $inviteStyle) {
+                    ForEach(InviteArtStyle.allCases) { Text($0.label).tag($0.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: inviteStyle) { render() }
+            } else {
+                Picker("Picture", selection: $weekStyle) {
+                    Text("Posters").tag("classic")
+                    Text("Tickets").tag("tickets")
+                    Text("Cinema").tag("cinema")
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: weekStyle) { render() }
+                if weekStyle == "cinema" && selected.count > WeekCinemaArt.maxFilms {
+                    Text("The cinema picture shows your first \(WeekCinemaArt.maxFilms) films; the link has them all.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .listRowBackground(Color.clear)
+        Section {
             Group {
                 if let image {
                     Image(uiImage: image).resizable().scaledToFit()
@@ -598,7 +622,8 @@ struct WeekInviteSheet: View {
     private func render() {
         if let (f, p) = single {
             let content = InviteCard(film: f, plan: p, address: address(p) ?? "", poster: posters[f.id], version: version(f, p),
-                                     accent: Theme.shared.color, deep: Theme.shared.deep)
+                                     accent: Theme.shared.color, deep: Theme.shared.deep, from: userName,
+                                     style: InviteArtStyle(rawValue: inviteStyle) ?? .ticket)
                 .frame(width: InviteCard.size.width, height: InviteCard.size.height)
                 .environment(\.colorScheme, .dark)
             let renderer = ImageRenderer(content: content)
@@ -608,8 +633,8 @@ struct WeekInviteSheet: View {
         }
         let items = Array(selected.prefix(6)).map { (f, p) in WeekInviteCard.Item(film: f, plan: p, address: address(p)) }
         let content = WeekInviteCard(items: items, extra: max(0, selected.count - 6), posters: posters, range: D.weekRange(week),
-                                     accent: Theme.shared.color, deep: Theme.shared.deep)
-            .frame(width: 360, height: WeekInviteCard.height(items.count))
+                                     accent: Theme.shared.color, deep: Theme.shared.deep, from: userName, style: weekStyle)
+            .frame(width: 360, height: WeekInviteCard.height(items.count, extra: max(0, selected.count - 6), style: weekStyle))
             .environment(\.colorScheme, .dark)
         let renderer = ImageRenderer(content: content)
         renderer.scale = 3
@@ -668,98 +693,42 @@ struct WeekInviteCard: View {
     let range: String
     let accent: Color
     let deep: Color
+    /// Who's inviting: their signature on the picture.
+    var from: String = ""
+    /// "classic" (the posters), "tickets" or "cinema" (three films at most, each in front of its cinema).
+    var style = "classic"
 
-    static func height(_ n: Int) -> CGFloat {
-        switch n {
-        case ...1: return 500
-        case 2...3: return 116 + CGFloat(n) * 114 + 30
-        default: return 110 + CGFloat((n + 1) / 2) * 226 + 30
+    static func height(_ n: Int, extra: Int = 0, style: String = "classic") -> CGFloat {
+        switch style {
+        case "tickets": return WeekInviteArt.height(n, extra: extra)
+        case "cinema": return WeekCinemaArt.size.height
+        default: return ClassicWeekInviteCard.height(n)
         }
     }
 
+    private var rows: [WeekInviteRow] {
+        items.map { i in
+            WeekInviteRow(title: i.film.title, poster: posters[i.film.id].map { Image(uiImage: $0) },
+                          when: "\(D.fmtCap(i.plan.d, "EEE d")) · \(i.plan.t)", cinema: i.plan.cn, address: i.address ?? "")
+        }
+    }
+    private var month: Int { items.first.flatMap { Int($0.plan.d.dropFirst(5).prefix(2)) } ?? D.cal.component(.month, from: Date()) }
+
+    @ViewBuilder
     var body: some View {
-        ZStack {
-            LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
-            VStack(alignment: .leading, spacing: 14) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Cinema this week?")
-                        .font(.system(size: 26, weight: .heavy, design: .rounded))
-                    Text(range).font(.system(size: 13, weight: .semibold)).opacity(0.85)
-                }
-                if items.count == 1, let item = items.first {
-                    single(item)
-                } else if items.count <= 3 {
-                    ForEach(Array(items.enumerated()), id: \.offset) { _, item in row(item) }
-                } else {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 14, alignment: .top), GridItem(.flexible(), spacing: 14, alignment: .top)],
-                              alignment: .leading, spacing: 14) {
-                        ForEach(Array(items.enumerated()), id: \.offset) { _, item in cell(item) }
-                    }
-                }
-                if extra > 0 {
-                    Text("+ \(extra) more").font(.caption.weight(.semibold)).opacity(0.85)
-                }
-                Spacer(minLength: 0)
-                Text("Sloth Cinema").font(.caption2.weight(.semibold)).opacity(0.7)
-                    .frame(maxWidth: .infinity)
-            }
-            .padding(22)
+        if style == "cinema" {
+            WeekCinemaArt(rows: rows, extra: extra, range: range, month: month, from: from, accent: accent, deep: deep)
+        } else if style != "tickets" {
+            ClassicWeekInviteCard(items: items, extra: extra, posters: posters, range: range, accent: accent, deep: deep)
+        } else {
+        WeekInviteArt(rows: items.map { i in
+                          WeekInviteRow(title: i.film.title, poster: posters[i.film.id].map { Image(uiImage: $0) },
+                                        when: "\(D.fmtCap(i.plan.d, "EEE d")) · \(i.plan.t)", cinema: i.plan.cn, address: i.address ?? "")
+                      },
+                      extra: extra, range: range,
+                      month: items.first.flatMap { Int($0.plan.d.dropFirst(5).prefix(2)) } ?? D.cal.component(.month, from: Date()),
+                      from: from, accent: accent, deep: deep)
         }
-        .foregroundStyle(.white)
-    }
-
-    private func poster(_ item: Item, width: CGFloat) -> some View {
-        Group {
-            if let ui = posters[item.film.id] {
-                Image(uiImage: ui).resizable().scaledToFill()
-            } else {
-                PosterTile(title: item.film.title, cat: item.film.category, width: width, url: item.film.poster, year: item.film.year, orig: item.film.orig)
-            }
-        }
-        .frame(width: width, height: width * 1.45)
-        .clipShape(RoundedRectangle(cornerRadius: width * 0.1, style: .continuous))
-    }
-
-    private func when(_ item: Item) -> String { "\(D.fmtCap(item.plan.d, "EEE d")) · \(item.plan.t)" }
-
-    private func single(_ item: Item) -> some View {
-        VStack(spacing: 10) {
-            poster(item, width: 170).shadow(color: .black.opacity(0.4), radius: 10, y: 4)
-            Text(item.film.title).font(.system(size: 22, weight: .bold, design: .serif)).multilineTextAlignment(.center).lineLimit(2)
-            Text(when(item)).font(.system(size: 20, weight: .black, design: .rounded))
-            VStack(spacing: 2) {
-                Text(item.plan.cn).font(.system(size: 14, weight: .semibold))
-                if let a = item.address { Text("📍 " + a).font(.system(size: 12)).opacity(0.85) }
-            }
-            .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 6)
-    }
-
-    private func row(_ item: Item) -> some View {
-        HStack(spacing: 12) {
-            poster(item, width: 62)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(item.film.title).font(.system(size: 17, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
-                Text(when(item)).font(.system(size: 15, weight: .black, design: .rounded))
-                Text(item.plan.cn).font(.system(size: 12, weight: .semibold)).opacity(0.9).lineLimit(1)
-                if let a = item.address { Text("📍 " + a).font(.system(size: 11)).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8) }
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-    }
-
-    private func cell(_ item: Item) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            poster(item, width: 92)
-            Text(item.film.title).font(.system(size: 14, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
-            Text(when(item)).font(.system(size: 13, weight: .black, design: .rounded))
-            Text(item.plan.cn).font(.system(size: 11, weight: .semibold)).opacity(0.9).lineLimit(1)
-            if let a = item.address { Text("📍 " + a).font(.system(size: 10)).opacity(0.8).lineLimit(2) }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

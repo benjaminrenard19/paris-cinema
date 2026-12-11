@@ -19,7 +19,7 @@ struct ParisCinemaApp: App {
             ContentView()
                 .environment(store)
                 #if DEBUG
-                .task { try? await Task.sleep(for: .seconds(3)); await StoryDump.run(store) }
+                .task { try? await Task.sleep(for: .seconds(3)); await StoryDump.run(store); await LandmarkDump.run() }
                 .task {
                     try? await Task.sleep(for: .seconds(2))
                     if let day = Guess.shared.shareDemo() { store.openGuess = EditTarget(id: day) }

@@ -38,49 +38,21 @@ struct InviteCard: View {
     let version: String?
     let accent: Color
     let deep: Color
+    /// Who's inviting: their signature on the picture.
+    var from: String = ""
+    var style: InviteArtStyle = .classic
 
+    @ViewBuilder
     var body: some View {
-        ZStack {
-            LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
-            VStack(spacing: 8) {
-                Text("Would you join me?")
-                    .font(.system(size: 24, weight: .heavy, design: .rounded))
-                Group {
-                    if let poster {
-                        Image(uiImage: poster).resizable().scaledToFill()
-                    } else {
-                        PosterTile(title: film.title, cat: film.category, width: 160, url: film.poster, year: film.year, orig: film.orig)
-                    }
-                }
-                .frame(width: 160, height: 232)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
-                .padding(.vertical, 4)
-                Text(film.title)
-                    .font(.system(size: 22, weight: .bold, design: .serif))
-                    .lineLimit(2).minimumScaleFactor(0.7)
-                Text(D.fmtCap(plan.d, "EEEE d MMMM"))
-                    .font(.system(size: 16, weight: .semibold))
-                HStack(spacing: 8) {
-                    Text(plan.t).font(.system(size: 28, weight: .black, design: .rounded))
-                    if let v = VersionPrefs.label(version) {
-                        Text(v).font(.system(size: 12, weight: .bold))
-                            .padding(.horizontal, 7).padding(.vertical, 3)
-                            .background(.white.opacity(0.2), in: Capsule())
-                    }
-                    if let d = film.durationText { Text(d).font(.system(size: 13, weight: .medium)).opacity(0.8) }
-                }
-                VStack(spacing: 2) {
-                    Text(plan.cn).font(.system(size: 15, weight: .semibold))
-                    if !address.isEmpty { Text("📍 " + address).font(.system(size: 12)).opacity(0.85) }
-                }
-                .multilineTextAlignment(.center)
-                Spacer(minLength: 0)
-                Text("Sloth Cinema").font(.caption2.weight(.semibold)).opacity(0.7)
-            }
-            .padding(20)
+        if style == .classic {
+            ClassicInviteCard(film: film, plan: plan, address: address, poster: poster, version: version, accent: accent, deep: deep)
+        } else {
+        InviteArt(info: InviteArtInfo(title: film.title, poster: poster.map { Image(uiImage: $0) },
+                                      day: D.fmtCap(plan.d, "EEEE d MMMM"), time: plan.t, cinema: plan.cn, address: address,
+                                      version: VersionPrefs.label(version), duration: film.durationText,
+                                      month: Int(plan.d.dropFirst(5).prefix(2)) ?? D.cal.component(.month, from: Date()), from: from),
+                  style: style, accent: accent, deep: deep)
         }
-        .foregroundStyle(.white)
     }
 }
 
@@ -185,7 +157,9 @@ struct InvitationReceivedView: View {
                     if let f = film {
                         InviteCard(film: f, plan: Plan(d: invite.day, t: invite.time, cn: invite.cinema, ca: invite.address),
                                    address: address, poster: poster, version: invite.version,
-                                   accent: Theme.shared.color, deep: Theme.shared.deep)
+                                   accent: Theme.shared.color, deep: Theme.shared.deep, from: invite.from)
+                            .frame(width: InviteCard.size.width, height: InviteCard.size.height)
+                            .scaleEffect(0.78).frame(width: InviteCard.size.width * 0.78, height: InviteCard.size.height * 0.78)
                             .environment(\.colorScheme, .dark)
                             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                             .shadow(radius: 10)

@@ -39,13 +39,31 @@ enum Languages {
     private static let regionByName: [String: String] = {
         var out = ["USA": "US", "UK": "GB", "United States": "US", "United Kingdom": "GB", "Czech Republic": "CZ",
                    "South Korea": "KR", "North Korea": "KP", "Russia": "RU", "Hong Kong": "HK", "Taiwan": "TW",
-                   "Palestine": "PS", "Ivory Coast": "CI", "Soviet Union": "RU", "West Germany": "DE", "Kosovo": "XK"]
+                   "Palestine": "PS", "Ivory Coast": "CI", "Soviet Union": "RU", "West Germany": "DE", "Kosovo": "XK",
+                   "China": "CN", "Turkey": "TR", "USSR": "RU", "Grande-bretagne": "GB"]
         let en = Locale(identifier: "en_US")
         for r in Locale.Region.isoRegions {
             if let name = en.localizedString(forRegionCode: r.identifier), out[name] == nil { out[name] = r.identifier }
         }
         return out
     }()
+
+    /// Region codes of a film's countries ("France, Italy" → ["FR", "IT"]), unknown names left out.
+    static func regions(ofCountries s: String?) -> [String] {
+        var out: [String] = []
+        for raw in (s ?? "").components(separatedBy: CharacterSet(charactersIn: ",/")) {
+            let t = raw.trimmingCharacters(in: .whitespaces)
+            let r = regionByName[t]
+            if let r, !out.contains(r) { out.append(r) }
+        }
+        return out
+    }
+
+    /// "🇮🇹 Italy" in the app's language.
+    static func country(_ region: String) -> String {
+        let loc = Locale(identifier: D.isFrench ? "fr_FR" : "en_GB")
+        return "\(flag(region: region)) \(loc.localizedString(forRegionCode: region) ?? region)"
+    }
 
     static func flag(region: String) -> String {
         String(String.UnicodeScalarView(region.uppercased().unicodeScalars.compactMap { UnicodeScalar(127397 + $0.value) }))

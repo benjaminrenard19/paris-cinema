@@ -233,7 +233,8 @@ extension Store {
         if s.hours >= 10 {
             out.append(String(localized: "\(s.hours) hours in front of the big screen 🍿"))
         }
-        return out
+        // The newer facts come first, so the story's few fact pages show them
+        return moreFacts(s) + out
     }
 
     /// Periods for the list: this year's months back to January, this year, then each past year
@@ -280,7 +281,7 @@ struct StoryTheme: Hashable {
     static let all = (1...12).map { StoryTheme(month: $0) }
 
     var emoji: String {
-        ["🥂", "❤️", "🌱", "🌸", "🌴", "🎶", "🇫🇷", "☀️", "🌾", "🎃", "🌨️", "🎄"][(month - 1) % 12]
+        ["🥂", "❤️", "🏆", "🌸", "🌴", "🎶", "🇫🇷", "☀️", "🌾", "🎃", "🌨️", "🎄"][(month - 1) % 12]
     }
 }
 
@@ -294,6 +295,12 @@ struct StoryCard: View {
     let deep: Color
     /// Left out: the period's own month.
     var theme: StoryTheme? = nil
+    /// The scene behind the page (a landmark, Cannes, the Oscars, your cinema). Left out: the page's own background.
+    var scene: SceneKind? = nil
+    /// The posters on your cinema's front, for the cinema scene.
+    var facade: [Image] = []
+    /// The page's place in the story, so the handwriting's ink changes from page to page.
+    var index = 0
 
     private var theTheme: StoryTheme { theme ?? .of(stats.period) }
 
@@ -304,7 +311,16 @@ struct StoryCard: View {
 
     var body: some View {
         ZStack {
-            StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop, theme: theTheme)
+            if let scene {
+                StoryScene(month: theTheme.month, kind: scene, posters: facade)
+                // A soft shade behind the text, so the page reads well on any scenery
+                LinearGradient(stops: [.init(color: .black.opacity(0), location: 0.08), .init(color: .black.opacity(0.32), location: 0.3),
+                                       .init(color: .black.opacity(0.32), location: 0.55), .init(color: .black.opacity(0), location: 0.75)],
+                               startPoint: .top, endPoint: .bottom)
+                StoryStageFrame(month: theTheme.month, color: accent, deep: deep)
+            } else {
+                StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop, theme: theTheme)
+            }
             content
                 .padding(.horizontal, 26)
                 .padding(.top, Self.safeTop)
@@ -315,6 +331,9 @@ struct StoryCard: View {
                     .padding(.horizontal, 10).padding(.vertical, 4)
                     .background(.black.opacity(0.28), in: Capsule())
                     .padding(.bottom, 118)
+            }
+            if scene != nil {
+                StoryNotes(page: page, stats: stats, name: name, ink: .of(month: theTheme.month, page: index))
             }
         }
         .foregroundStyle(.white)
@@ -583,6 +602,8 @@ struct StoryView: View {
     @State private var page = 0
     @State private var posters: [String: UIImage] = [:]
     @State private var images: [Image] = []
+    @State private var facade: [Image] = []
+    @State private var scenery = false
     @State private var choosing = false
     @State private var quizURL: URL?
     @State private var quizCount = 0
@@ -620,7 +641,7 @@ struct StoryView: View {
             VStack(spacing: 12) {
                 TabView(selection: $page) {
                     ForEach(pages.indices, id: \.self) { i in
-                        card(pages[i], s)
+                        card(i, pages, s)
                             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                             .padding(.horizontal, 22)
                             .tag(i)
@@ -660,6 +681,10 @@ struct StoryView: View {
                     }
                     .accessibilityLabel("Choose another month or year")
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { scenery = true } label: { Image(systemName: "building.columns") }
+                        .accessibilityLabel("Scenery")
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     if images.indices.contains(page) {
                         ShareLink(item: images[page], preview: SharePreview(Text(period.title), image: images[page])) {
@@ -690,13 +715,20 @@ struct StoryView: View {
             .sheet(isPresented: $choosing) {
                 PeriodListView(selected: $period).environment(store)
             }
+            .sheet(isPresented: $scenery, onDismiss: { Task { await prepare() } }) {
+                ScenerySettingsView()
+            }
             .task(id: period.id) { await prepare() }
         }
         .environment(\.colorScheme, .dark)
     }
 
-    private func card(_ p: StoryPage, _ s: StatsSummary) -> StoryCard {
-        StoryCard(page: p, stats: s, name: userName, posters: posters, accent: Theme.shared.color, deep: Theme.shared.deep)
+    private func card(_ i: Int, _ pages: [StoryPage], _ s: StatsSummary) -> StoryCard {
+        var c = StoryCard(page: pages[i], stats: s, name: userName, posters: posters, accent: Theme.shared.color, deep: Theme.shared.deep)
+        c.scene = StoryScenery.scenes(pages, s)[i]
+        c.facade = facade
+        c.index = i
+        return c
     }
 
     /// Loads the posters, then draws each card as a 1080 × 1920 picture for sharing.
@@ -719,9 +751,11 @@ struct StoryView: View {
             // The poster cache keeps files on disk, so the story still has its posters offline
             if let img = await PosterCache.shared.image(u) { posters[u] = img }
         }
+        if let c = s.cinemas.first?.name { facade = await store.facadePosters(at: c) }
         var out: [Image] = []
-        for p in Self.pages(s) {
-            let renderer = ImageRenderer(content: card(p, s).frame(width: 360, height: 640).environment(\.colorScheme, .dark))
+        let pages = Self.pages(s)
+        for i in pages.indices {
+            let renderer = ImageRenderer(content: card(i, pages, s).frame(width: 360, height: 640).environment(\.colorScheme, .dark))
             renderer.scale = 3
             if let ui = renderer.uiImage { out.append(Image(uiImage: ui)) }
         }
@@ -830,6 +864,7 @@ struct StatsList: View {
                     Text("Films seen in this period. Tap a name for their best-known films.")
                 }
             }
+            StatsMoreSections(stats: stats)
             if !stats.facts.isEmpty {
                 Section("Fun facts") {
                     ForEach(stats.facts, id: \.self) { Text($0) }
@@ -922,169 +957,6 @@ struct StoryBackground: View {
                     HStack { FilmStrip(horizontal: false); Spacer(); FilmStrip(horizontal: false) }
                 }
             }
-    }
-}
-
-/// The month's decoration over a page, faint enough to keep the text readable.
-/// Drawn at fixed places, so the shared picture matches the screen.
-private struct MonthLayer: View {
-    let month: Int
-
-    var body: some View {
-        Canvas { ctx, s in
-            var seed = UInt64(month * 7919 + 23)
-            func rnd() -> CGFloat {
-                seed = seed &* 6364136223846793005 &+ 1442695040888963407
-                return CGFloat(seed >> 40 & 0xFFFF) / 65535
-            }
-            func glow(_ c: Color, _ o: Double, at p: CGPoint, _ radius: CGFloat) {
-                ctx.fill(Path(CGRect(origin: .zero, size: s)), with: .radialGradient(
-                    Gradient(colors: [c.opacity(o), .clear]), center: p, startRadius: 0, endRadius: radius))
-            }
-            func dots(_ n: Int, _ c: Color, _ size: ClosedRange<CGFloat>, _ o: ClosedRange<Double>) {
-                for _ in 0..<n {
-                    let r = size.lowerBound + rnd() * (size.upperBound - size.lowerBound)
-                    let rect = CGRect(x: rnd() * s.width - r, y: rnd() * s.height - r, width: r * 2, height: r * 2)
-                    ctx.fill(Path(ellipseIn: rect), with: .color(c.opacity(o.lowerBound + Double(rnd()) * (o.upperBound - o.lowerBound))))
-                }
-            }
-            /// SF Symbols scattered and turned; y from 0 (top) to 1, `low` pushes them down the page.
-            func symbols(_ name: String, _ n: Int, _ colors: [Color], _ size: ClosedRange<CGFloat>, _ o: ClosedRange<Double>,
-                         turn: Double = 360, low: CGFloat = 1) {
-                for i in 0..<n {
-                    var img = ctx.resolve(Image(systemName: name))
-                    img.shading = .color(colors[i % colors.count].opacity(o.lowerBound + Double(rnd()) * (o.upperBound - o.lowerBound)))
-                    let w = size.lowerBound + rnd() * (size.upperBound - size.lowerBound)
-                    let x = rnd() * s.width, y = (low == 1 ? rnd() : 1 - pow(rnd(), low)) * s.height * 0.94
-                    ctx.drawLayer { l in
-                        l.translateBy(x: x, y: y)
-                        l.rotate(by: .degrees((Double(rnd()) - 0.5) * turn))
-                        l.draw(img, in: CGRect(x: -w / 2, y: -w / 2, width: w, height: w))
-                    }
-                }
-            }
-            func emoji(_ e: String, _ n: Int, _ size: ClosedRange<CGFloat>, _ o: Double, low: CGFloat = 1) {
-                for _ in 0..<n {
-                    let w = size.lowerBound + rnd() * (size.upperBound - size.lowerBound)
-                    let x = rnd() * s.width, y = (low == 1 ? rnd() : 1 - pow(rnd(), low)) * s.height * 0.9
-                    ctx.drawLayer { l in
-                        l.opacity = o
-                        l.translateBy(x: x, y: y)
-                        l.rotate(by: .degrees((Double(rnd()) - 0.5) * 50))
-                        l.draw(Text(e).font(.system(size: w)), at: .zero)
-                    }
-                }
-            }
-            func confetti(_ n: Int, _ colors: [Color]) {
-                for i in 0..<n {
-                    let w = rnd() * 5 + 4, x = rnd() * s.width, y = rnd() * s.height
-                    ctx.drawLayer { l in
-                        l.translateBy(x: x, y: y)
-                        l.rotate(by: .degrees(Double(rnd()) * 180))
-                        l.fill(Path(roundedRect: CGRect(x: -w / 2, y: -w / 4, width: w, height: w / 2), cornerRadius: 1),
-                               with: .color(colors[i % colors.count].opacity(0.45 + Double(rnd()) * 0.3)))
-                    }
-                }
-            }
-            func petals(_ n: Int, _ colors: [Color]) {
-                for i in 0..<n {
-                    let side = rnd() < 0.5 ? rnd() * 0.35 : 1 - rnd() * 0.35
-                    let x = side * s.width, y = pow(rnd(), 1.6) * s.height, w = rnd() * 6 + 7
-                    ctx.drawLayer { l in
-                        l.translateBy(x: x, y: y)
-                        l.rotate(by: .degrees(Double(rnd()) * 180))
-                        l.fill(Path(ellipseIn: CGRect(x: -w / 2, y: -w / 3.2, width: w, height: w / 1.6)),
-                               with: .color(colors[i % colors.count].opacity(0.35 + Double(rnd()) * 0.35)))
-                    }
-                }
-            }
-            func burst(at p: CGPoint, _ radius: CGFloat, _ c: Color) {
-                for k in 0..<16 {
-                    let a = Double(k) / 16 * 2 * .pi
-                    var path = Path()
-                    path.move(to: CGPoint(x: p.x + cos(a) * radius * 0.35, y: p.y + sin(a) * radius * 0.35))
-                    path.addLine(to: CGPoint(x: p.x + cos(a) * radius, y: p.y + sin(a) * radius))
-                    ctx.stroke(path, with: .color(c.opacity(0.45)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                    ctx.fill(Path(ellipseIn: CGRect(x: p.x + cos(a) * radius * 1.12 - 1.5, y: p.y + sin(a) * radius * 1.12 - 1.5, width: 3, height: 3)),
-                             with: .color(c.opacity(0.6)))
-                }
-            }
-            func lights(_ y: CGFloat) {
-                // A string of bulbs hanging across the page
-                var wire = Path()
-                wire.move(to: CGPoint(x: -10, y: y))
-                wire.addQuadCurve(to: CGPoint(x: s.width + 10, y: y), control: CGPoint(x: s.width / 2, y: y + 70))
-                ctx.stroke(wire, with: .color(.black.opacity(0.35)), lineWidth: 1.5)
-                let colors = [Color(hex: 0xFF4D4D), Color(hex: 0xFFD24D), Color(hex: 0x4DD97A), Color(hex: 0x4DA6FF)]
-                for k in 0..<11 {
-                    let t = (CGFloat(k) + 0.5) / 11
-                    let x = -10 + t * (s.width + 20), yy = y + 2 * t * (1 - t) * 70
-                    let c = colors[k % 4]
-                    ctx.fill(Path(ellipseIn: CGRect(x: x - 9, y: yy - 3, width: 18, height: 18)), with: .color(c.opacity(0.22)))
-                    ctx.fill(Path(ellipseIn: CGRect(x: x - 3.5, y: yy + 2, width: 7, height: 9)), with: .color(c.opacity(0.9)))
-                }
-            }
-            let gold = Color(hex: 0xFFD27A), white = Color.white
-            switch month {
-            case 1:   // New Year: gold confetti and sparkles
-                glow(gold, 0.22, at: CGPoint(x: s.width / 2, y: 0), s.width)
-                confetti(46, [gold, white, Color(hex: 0xE6C06A), Color(hex: 0xC9D6FF)])
-                symbols("sparkle", 10, [gold, white], 10...22, 0.3...0.6, turn: 0)
-            case 2:   // Valentine's and the last snow
-                dots(45, white, 0.8...2.2, 0.25...0.6)
-                symbols("heart.fill", 14, [Color(hex: 0xFF5C8A), Color(hex: 0xFF9DB8)], 10...24, 0.22...0.45, turn: 50)
-            case 3:   // First shoots: fresh green light and new leaves
-                glow(Color(hex: 0x9BE07A), 0.2, at: CGPoint(x: 0, y: s.height), s.width * 1.2)
-                symbols("leaf.fill", 16, [Color(hex: 0xA8F07E), Color(hex: 0xDDFFA8)], 10...20, 0.45...0.7, low: 1.6)
-                dots(16, Color(hex: 0xBFE8FF), 1...2, 0.25...0.4)
-            case 4:   // Cherry blossom
-                glow(Color(hex: 0xFFB7D5), 0.18, at: .zero, s.width)
-                petals(36, [Color(hex: 0xFFB7D5), Color(hex: 0xFFD6E8), white])
-            case 5:   // Cannes: gold palm leaves and spotlights
-                glow(gold, 0.18, at: CGPoint(x: s.width * 0.15, y: 0), s.width * 0.9)
-                glow(gold, 0.14, at: CGPoint(x: s.width * 0.85, y: 0), s.width * 0.9)
-                symbols("leaf.fill", 14, [gold, Color(hex: 0xE6B450)], 12...26, 0.3...0.5, turn: 120)
-                symbols("sparkle", 8, [gold], 8...16, 0.35...0.6, turn: 0)
-            case 6:   // Fête de la musique
-                glow(Color(hex: 0xFFC14D), 0.2, at: CGPoint(x: s.width, y: 0), s.width)
-                symbols("music.note", 9, [white, gold], 14...26, 0.2...0.4, turn: 40)
-                symbols("music.quarternote.3", 5, [white, Color(hex: 0xFF9DB8)], 18...28, 0.2...0.35, turn: 30)
-            case 7:   // 14 juillet fireworks, bleu blanc rouge
-                burst(at: CGPoint(x: s.width * 0.2, y: s.height * 0.12), 42, Color(hex: 0x6FA8FF))
-                burst(at: CGPoint(x: s.width * 0.82, y: s.height * 0.08), 34, white)
-                burst(at: CGPoint(x: s.width * 0.75, y: s.height * 0.86), 40, Color(hex: 0xFF5A5A))
-                burst(at: CGPoint(x: s.width * 0.14, y: s.height * 0.8), 26, gold)
-                dots(24, white, 0.6...1.4, 0.3...0.6)
-            case 8:   // Full summer sun
-                glow(Color(hex: 0xFFC14D), 0.4, at: CGPoint(x: s.width * 0.95, y: 0), s.width * 1.1)
-                dots(14, Color(hex: 0xFFE08A), 10...36, 0.05...0.12)
-            case 9:   // Late summer turning: warm light, first yellow leaves
-                glow(Color(hex: 0xFFB347), 0.22, at: CGPoint(x: s.width, y: 0), s.width)
-                symbols("leaf.fill", 10, [Color(hex: 0xE9C44C), Color(hex: 0xC9B04A)], 10...20, 0.3...0.5, low: 1.5)
-            case 10:  // Halloween: bats, pumpkins, an orange moon
-                // A big orange moon with bats flying across it
-                let moon = CGPoint(x: s.width * 0.78, y: s.height * 0.2)
-                glow(Color(hex: 0xFF7A1A), 0.35, at: moon, s.width * 0.75)
-                ctx.fill(Path(ellipseIn: CGRect(x: moon.x - 52, y: moon.y - 52, width: 104, height: 104)), with: .color(Color(hex: 0xFFB04D).opacity(0.55)))
-                for (dx, dy, w) in [(-30.0, -18.0, 22.0), (8, 10, 16), (-64, 34, 18), (30, -44, 14), (-110, -6, 20)] as [(CGFloat, CGFloat, CGFloat)] {
-                    ctx.draw(Text("🦇").font(.system(size: w)), at: CGPoint(x: moon.x + dx, y: moon.y + dy))
-                }
-                emoji("🎃", 4, 22...30, 0.6, low: 4)
-                symbols("leaf.fill", 8, [Color(hex: 0xE8772E), Color(hex: 0x9A5B2E)], 10...18, 0.3...0.5, low: 3)
-            case 11:  // Start of winter: fallen leaves below, first flakes above
-                ctx.fill(Path(CGRect(origin: .zero, size: s)), with: .linearGradient(
-                    Gradient(colors: [Color(hex: 0xBFE3FF).opacity(0.12), .clear]), startPoint: .zero, endPoint: CGPoint(x: 0, y: s.height * 0.4)))
-                dots(40, white, 0.8...2, 0.25...0.55)
-                symbols("snowflake", 5, [white], 12...20, 0.18...0.3)
-                symbols("leaf.fill", 12, [Color(hex: 0xC8402A), Color(hex: 0x9A5B2E), Color(hex: 0xE8772E)], 10...20, 0.3...0.5, low: 4)
-            default:  // 12, Christmas: lights, snow, stars
-                dots(70, white, 0.8...2.4, 0.3...0.7)
-                symbols("snowflake", 7, [white], 12...26, 0.18...0.3)
-                symbols("star.fill", 6, [gold], 8...14, 0.35...0.6, turn: 30)
-                lights(s.height * 0.06)
-            }
-        }
-        .allowsHitTesting(false)
     }
 }
 
@@ -1248,6 +1120,7 @@ struct GuessStoryPage: View {
             } else if let top = s.averageTop, top <= 50 {
                 Text(String(localized: "Top \(top) % of Sloth Cinema players on average"))
                     .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if !badges.isEmpty {
                 HStack(spacing: 8) {
@@ -1341,12 +1214,17 @@ enum StoryDump {
             for u in Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }) {
                 if let img = await PosterCache.shared.image(u) { posters[u] = img }
             }
-            for (i, p) in StoryView.pages(s).enumerated() {
+            let facade = await store.facadePosters(at: s.cinemas.first?.name ?? "")
+            let allPages = StoryView.pages(s)
+            for (i, p) in allPages.enumerated() {
               let label = "\(p)".replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")
               if !only.isEmpty && !only.contains(label) { continue }
               for theme in themes {
                 var card = StoryCard(page: p, stats: s, name: name, posters: posters, accent: Theme.shared.color, deep: Theme.shared.deep)
                 card.theme = theme
+                card.scene = StoryScenery.scenes(allPages, s, month: theme?.month)[i]
+                card.facade = facade
+                card.index = i
                 let r = ImageRenderer(content: card.frame(width: 360, height: 640).environment(\.colorScheme, .dark))
                 r.scale = 3
                 if let data = r.uiImage?.pngData() {
@@ -1360,3 +1238,187 @@ enum StoryDump {
     }
 }
 #endif
+
+
+// MARK: - Scenery for the story: which landmark behind which page
+
+/// Your choice of scenery for the story: the landmarks you like, in order, shuffled, or always the same one.
+/// Your cinema stands behind the cinema page; March opens on the Oscars and May on Cannes.
+enum StoryScenery {
+    enum Mode: String, CaseIterable, Identifiable {
+        case order, random, one
+        var id: String { rawValue }
+        var label: LocalizedStringKey {
+            switch self {
+            case .order: return "In order"
+            case .random: return "Shuffled"
+            case .one: return "Always the same"
+            }
+        }
+    }
+
+    static var mode: Mode { Mode(rawValue: UserDefaults.standard.string(forKey: "storySceneryMode") ?? "") ?? .order }
+    /// The landmarks you picked (all of Paris when you haven't chosen).
+    static var chosen: [Landmark] {
+        let raw = UserDefaults.standard.string(forKey: "storyLandmarks") ?? ""
+        let list = raw.split(separator: ",").compactMap { Landmark(rawValue: String($0)) }
+        return list.isEmpty ? Landmark.paris : list
+    }
+    static var favourite: Landmark { Landmark(rawValue: UserDefaults.standard.string(forKey: "storyLandmark") ?? "") ?? .eiffel }
+
+    static func scenes(_ pages: [StoryPage], _ s: StatsSummary, month: Int? = nil) -> [SceneKind] {
+        let m = month ?? StoryTheme.of(s.period).month
+        var list: [Landmark]
+        switch mode {
+        case .one: list = [favourite]
+        case .order: list = chosen
+        case .random:
+            // Shuffled the same way every time for the same period, so a picture matches what you saw
+            var seed = UInt64(truncatingIfNeeded: s.period.id.hashValue == 0 ? 1 : s.period.id.unicodeScalars.reduce(7) { $0 &* 31 &+ Int($1.value) })
+            list = chosen
+            for i in stride(from: list.count - 1, to: 0, by: -1) {
+                seed = seed &* 6364136223846793005 &+ 1442695040888963407
+                list.swapAt(i, Int(seed >> 33) % (i + 1))
+            }
+        }
+        var next = 0
+        return pages.map { p in
+            switch p {
+            case .cinemas:
+                if let c = s.cinemas.first { return .cinema(c.name) }
+            case .intro where m == 3, .community:
+                return .oscars
+            case .intro where m == 5:
+                return .cannes
+            default: break
+            }
+            defer { next += 1 }
+            return .landmark(list[next % list.count])
+        }
+    }
+}
+
+/// Choosing the story's scenery: which landmarks, and in what order.
+struct ScenerySettingsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage("storySceneryMode") private var mode = StoryScenery.Mode.order.rawValue
+    @AppStorage("storyLandmarks") private var picked = ""
+    @AppStorage("storyLandmark") private var favourite = Landmark.eiffel.rawValue
+
+    private var set: Set<String> {
+        let s = Set(picked.split(separator: ",").map(String.init))
+        return s.isEmpty ? Set(Landmark.paris.map(\.rawValue)) : s
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Picker("Landmarks", selection: $mode) {
+                        ForEach(StoryScenery.Mode.allCases) { Text($0.label).tag($0.rawValue) }
+                    }
+                    .pickerStyle(.segmented)
+                } footer: {
+                    Text("Your cinema stands behind the cinema page. March opens on the Oscars, May on the Cannes Festival.")
+                }
+                Section(mode == StoryScenery.Mode.one.rawValue ? "Your landmark" : "Your landmarks") {
+                    ForEach(Landmark.paris) { l in
+                        Button {
+                            if mode == StoryScenery.Mode.one.rawValue { favourite = l.rawValue; return }
+                            var s = set
+                            if s.contains(l.rawValue) { if s.count > 1 { s.remove(l.rawValue) } } else { s.insert(l.rawValue) }
+                            picked = Landmark.paris.map(\.rawValue).filter { s.contains($0) }.joined(separator: ",")
+                        } label: {
+                            HStack(spacing: 12) {
+                                LandmarkView(landmark: l, color: Color.theme)
+                                    .frame(width: 44, height: 36)
+                                Text(l.name).foregroundStyle(.primary)
+                                Spacer()
+                                let on = mode == StoryScenery.Mode.one.rawValue ? favourite == l.rawValue : set.contains(l.rawValue)
+                                Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(on ? Color.theme : .secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Scenery")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+}
+
+// MARK: - Handwritten notes on the story pages
+
+/// A few words written by hand on some pages, as you'd add them yourself on Instagram: a marker headline,
+/// a pen comment, an arrow, a circle, and your signature on the last page. The words come from your figures.
+struct StoryNotes: View {
+    let page: StoryPage
+    let stats: StatsSummary
+    let name: String
+    let ink: StoryInk
+
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height, k = w / 360
+            ZStack {
+                switch page {
+                case .intro:
+                    pen("grab the popcorn 🍿", w * 0.7, h * 0.71, k, angle: -5)
+                case .numbers:
+                    marker(numbersHeadline, w * 0.3, h * 0.165, k, angle: -8, underline: true)
+                    if stats.hours >= 10 { pen("that's a lot\nof popcorn 🍿", w * 0.74, h * 0.745, k, angle: 6) }
+                case .topFilm:
+                    if let top = stats.topRated {
+                        marker(top.entry.value >= 5 ? "10/10!" : top.entry.value >= 4 ? "loved it ♥" : "my pick!", w * 0.17, h * 0.3, k, angle: -10)
+                        arrow(CGPoint(x: w * 0.15, y: h * 0.33), CGPoint(x: w * 0.27, y: h * 0.39), k, ink.headline, bend: 0.35)
+                    }
+                case .cinemas:
+                    if stats.cinemas.first != nil {
+                        pen("my second\nhome 🏠", w * 0.74, h * 0.25, k, angle: 6)
+                    }
+                case .earlyBird:
+                    pen("ahead of\nthe crowd 🐦", w * 0.74, h * 0.19, k, angle: 5)
+                case .buddy:
+                    pen("thanks for coming 🫶", w * 0.66, h * 0.72, k, angle: -5)
+                case .recap:
+                    if name.isEmpty {
+                        pen("see you at the cinema!", w * 0.66, h * 0.755, k, angle: -5)
+                    } else {
+                        HandSignature(name: name, color: ink.headline, size: 22 * k).position(x: w * 0.83, y: h * 0.785)
+                    }
+                default:
+                    EmptyView()
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private var numbersHeadline: String {
+        switch stats.count {
+        case 100...: return String(localized: "cinema addict!")
+        case 50..<100: return String(localized: "impressive!")
+        case 20..<50: return String(localized: "not bad!")
+        default: return String(localized: "every film counts")
+        }
+    }
+
+    private func marker(_ t: String, _ x: CGFloat, _ y: CGFloat, _ k: CGFloat, angle: Double, underline: Bool = false) -> some View {
+        HandNote(text: String(localized: String.LocalizationValue(t)), hand: .marker, size: 23 * k, color: ink.headline, angle: angle, underline: underline)
+            .position(x: x, y: y)
+    }
+
+    private func pen(_ t: String, _ x: CGFloat, _ y: CGFloat, _ k: CGFloat, angle: Double) -> some View {
+        HandNote(text: String(localized: String.LocalizationValue(t)), hand: .pen, size: 20 * k, color: ink.comment, angle: angle)
+            .position(x: x, y: y)
+    }
+
+    private func arrow(_ a: CGPoint, _ b: CGPoint, _ k: CGFloat, _ c: Color, bend: CGFloat) -> some View {
+        HandArrow(from: a, to: b, bend: bend)
+            .stroke(c, style: StrokeStyle(lineWidth: 2.6 * k, lineCap: .round, lineJoin: .round))
+            .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
+    }
+}

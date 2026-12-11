@@ -37,6 +37,13 @@
   .feedback { font-size: 15px; font-weight: 600; min-height: 20px; }
   .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; text-align: center; }
   .hidden { display: none; }
+  .stars { display: flex; justify-content: center; gap: 6px; }
+  .star { background: transparent; color: rgba(255,255,255,.35); font-size: 40px; line-height: 1; padding: 4px; }
+  .star.on { color: #ffd34d; }
+  .ctx { font-size: 14px; color: rgba(255,255,255,.7); }
+  .opt .rank { display: inline-block; min-width: 26px; height: 26px; border-radius: 13px; margin-right: 10px; text-align: center;
+               line-height: 26px; font-size: 14px; background: rgba(255,255,255,.18); }
+  .opt .rank:empty { background: transparent; border: 1.5px solid rgba(255,255,255,.35); }
 </style>
 </head>
 <body>
@@ -100,8 +107,24 @@
       director: n => `De quel cinéaste ${n} a vu le plus de films ?`,
       first: (n, p) => `Quel a été le premier film de ${n} en ${p} ?`,
       hours: (n, p) => `Combien d’heures ${n} a passé devant le grand écran en ${p} ?`,
-      rating: n => `Quelle note ${n} donne en moyenne aux films ?`
-    }
+      rating: n => `Quelle note ${n} donne en moyenne aux films ?`,
+      buddy: n => `Avec qui ${n} est le plus allé·e au cinéma ?`,
+      lowest: (n, p) => `Quel film ${n} a le moins bien noté en ${p} ?`,
+      time: n => `À quelle heure ${n} va le plus souvent au cinéma ?`,
+      country: n => `De quel pays venaient la plupart des films de ${n} ?`,
+      niche: n => `Quel film de ${n} a eu le moins de spectateurs en France ?`,
+      month: n => `Quel a été le mois le plus ciné de ${n} ?`,
+      longest: (n, p) => `Quel est le plus long film que ${n} a vu en ${p} ?`,
+      last: (n, p) => `Quel a été le dernier film de ${n} en ${p} ?`,
+      snub: n => `Quel film la presse a adoré, mais pas ${n} ?`,
+      stars: (n, p, q) => `Combien d’étoiles ${n} a donné à « ${q[2]} » ?`,
+      unseen: (n, p) => `Lequel de ces films ${n} n’a PAS vu en ${p} ?`,
+      critics: (n, p, q) => `La presse a donné ${q[4].replace('.', ',')} ★ à « ${q[3]} ». ${n} l’a noté plus haut ou plus bas ?`,
+      order: n => `Classe ces films dans l’ordre de ${n}, du préféré au moins aimé`
+    },
+    slots: ['Avant 14 h', '14 h – 18 h', '18 h – 21 h', 'À partir de 21 h'], higher: 'Plus haut', lower: 'Plus bas',
+    starsRight: v => `Bien vu, ${v} ★ 🎯`, starsWrong: v => `Raté : c’était ${v} ★`,
+    orderRight: 'Dans le bon ordre 🎯', orderWrong: o => `Raté : ${o}`, tapOrder: 'Touche les films du préféré au moins aimé'
   } : {
     friend: 'Your friend', go: 'Let’s go', next: 'Next question', last: 'See my score',
     title: n => `${n} challenges you`,
@@ -123,8 +146,24 @@
       director: n => `Which director did ${n} see the most films by?`,
       first: (n, p) => `What was ${n}’s first film of ${p}?`,
       hours: (n, p) => `How many hours did ${n} spend in front of the big screen in ${p}?`,
-      rating: n => `What rating does ${n} give films on average?`
-    }
+      rating: n => `What rating does ${n} give films on average?`,
+      buddy: n => `Who did ${n} go to the cinema with most?`,
+      lowest: (n, p) => `Which film did ${n} rate lowest in ${p}?`,
+      time: n => `When does ${n} usually go to the cinema?`,
+      country: n => `Which country did most of ${n}’s films come from?`,
+      niche: n => `Which of ${n}’s films had the fewest viewers in France?`,
+      month: n => `Which was ${n}’s busiest month at the cinema?`,
+      longest: (n, p) => `What was the longest film ${n} saw in ${p}?`,
+      last: (n, p) => `What was the last film ${n} saw in ${p}?`,
+      snub: n => `Which film did the critics love but ${n} didn’t?`,
+      stars: (n, p, q) => `How many stars did ${n} give “${q[2]}”?`,
+      unseen: (n, p) => `Which of these films did ${n} NOT see in ${p}?`,
+      critics: (n, p, q) => `Critics gave “${q[3]}” ${q[4]} ★. Did ${n} rate it higher or lower?`,
+      order: n => `Put these films in ${n}’s order, favourite first`
+    },
+    slots: ['Before 2 pm', '2 pm – 6 pm', '6 pm – 9 pm', 'From 9 pm'], higher: 'Higher', lower: 'Lower',
+    starsRight: v => `Spot on, ${v} ★ 🎯`, starsWrong: v => `Missed: it was ${v} ★`,
+    orderRight: 'Right order 🎯', orderWrong: o => `Missed: ${o}`, tapOrder: 'Tap the films from favourite to least favourite'
   };
 
   const $ = id => document.getElementById(id);
@@ -141,7 +180,9 @@
       const stream = new Blob([bytesOf(code.slice(1))]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
       const text = await new Response(stream).text();
       const [n, p, body] = text.split('\x1f');
-      const kinds = { c: 'count', t: 'top', m: 'cinema', g: 'genre', a: 'actor', d: 'day', r: 'director', f: 'first', h: 'hours', s: 'rating' };
+      const kinds = { c: 'count', t: 'top', m: 'cinema', g: 'genre', a: 'actor', d: 'day', r: 'director', f: 'first', h: 'hours', s: 'rating',
+                      b: 'buddy', l: 'lowest', k: 'time', o: 'country', n: 'niche', x: 'month', y: 'longest', e: 'last', i: 'snub',
+                      v: 'stars', u: 'unseen', p: 'critics', q: 'order' };
       const q = (body || '').split('\x1e').map(x => { const parts = x.split('\x1d'); return [kinds[parts[0]], ...parts.slice(1)]; });
       return { n, p, q };
     }
@@ -152,8 +193,19 @@
     if (kind === 'day') return T.days[(parseInt(v, 10) - 1 + 7) % 7] || v;
     if (kind === 'rating') return (fr ? v.replace('.', ',') : v) + ' ★';
     if (kind === 'hours') return v + (fr ? ' h' : ' h');
+    if (kind === 'time') return T.slots[parseInt(v, 10)] || v;
+    if (kind === 'critics') return v === 'h' ? T.higher : T.lower;
+    if (kind === 'month') {
+      const m = new Date(2026, parseInt(v, 10) - 1, 1).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { month: 'long' });
+      return m.charAt(0).toUpperCase() + m.slice(1);
+    }
+    if (kind === 'country') {
+      const flag = String.fromCodePoint(...[...v.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
+      try { return flag + ' ' + new Intl.DisplayNames([fr ? 'fr' : 'en'], { type: 'region' }).of(v); } catch (e) { return flag + ' ' + v; }
+    }
     return v;
   }
+  const stars = v => fr ? String(v).replace('.', ',') : String(v);
 
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -197,13 +249,22 @@
     const [kind, right, ...wrong] = quiz.q[i];
     $('progress').style.width = (100 * i / quiz.q.length) + '%';
     $('step').textContent = T.step(i + 1, quiz.q.length);
-    $('question').textContent = T.q[kind](name, period);
+    $('question').textContent = T.q[kind](name, period, quiz.q[i]);
     $('feedback').textContent = '';
     $('next').classList.add('hidden');
     $('next').textContent = i === quiz.q.length - 1 ? T.last : T.next;
     const box = $('options');
     box.innerHTML = '';
-    shuffle([right, ...wrong]).forEach(v => {
+    const done = ok => {
+      if (ok) score += 1;
+      $('next').classList.remove('hidden');
+      $('progress').style.width = (100 * (i + 1) / quiz.q.length) + '%';
+    };
+    if (kind === 'stars') return askStars(box, parseFloat(right), done);
+    if (kind === 'order') return askOrder(box, [right, ...wrong], done);
+    // "critics" carries the film and its press rating after the two answers
+    const options = kind === 'critics' ? [right, wrong[0]] : [right, ...wrong];
+    (kind === 'critics' ? options.sort() : shuffle(options)).forEach(v => {
       const b = document.createElement('button');
       b.className = 'opt';
       b.textContent = label(kind, v);
@@ -218,6 +279,57 @@
         $('progress').style.width = (100 * (i + 1) / quiz.q.length) + '%';
       };
       b.dataset.v = v;
+      box.appendChild(b);
+    });
+  }
+
+  // Guess the stars: within half a star counts
+  function askStars(box, value, done) {
+    const row = document.createElement('div');
+    row.className = 'stars';
+    for (let k = 1; k <= 5; k++) {
+      const b = document.createElement('button');
+      b.className = 'star';
+      b.textContent = '★';
+      b.setAttribute('aria-label', k + ' ★');
+      b.onclick = () => {
+        const ok = Math.abs(k - value) <= 0.5;
+        [...row.children].forEach((c, j) => {
+          c.disabled = true;
+          c.classList.toggle('on', j < k);
+        });
+        $('feedback').textContent = ok ? T.starsRight(stars(value)) : T.starsWrong(stars(value));
+        done(ok);
+      };
+      row.appendChild(b);
+    }
+    box.appendChild(row);
+  }
+
+  // Tap three films from favourite to least favourite; the link lists them in the right order
+  function askOrder(box, right, done) {
+    const picked = [];
+    $('feedback').textContent = T.tapOrder;
+    shuffle([...right]).forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="rank"></span>';
+      b.append(v);
+      b.dataset.v = v;
+      b.onclick = () => {
+        if (picked.includes(v)) return;
+        picked.push(v);
+        b.querySelector('.rank').textContent = picked.length;
+        b.disabled = true;
+        if (picked.length < right.length) return;
+        const ok = picked.every((p, k) => p === right[k]);
+        [...box.children].forEach(c => {
+          const t = c.dataset.v;
+          c.classList.add(picked.indexOf(t) === right.indexOf(t) ? 'right' : 'wrong');
+        });
+        $('feedback').textContent = ok ? T.orderRight : T.orderWrong(right.map((t, k) => `${k + 1}. ${t}`).join(' · '));
+        done(ok);
+      };
       box.appendChild(b);
     });
   }
