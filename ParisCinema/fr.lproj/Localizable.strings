@@ -1161,3 +1161,32 @@
 "🤔 A few things, promising" = "🤔 Quelques points, prometteur";
 "💪 More than half, don't give up!" = "💪 Plus de la moitié, lâche rien !";
 "😱 Almost there" = "😱 Presque !";
+
+/* Report an issue */
+"Showtimes" = "Séances";
+"Film info" = "Infos du film";
+"App" = "App";
+"Wrong time" = "Mauvais horaire";
+"Cinema closed or wrong address" = "Cinéma fermé ou mauvaise adresse";
+"Session missing" = "Séance manquante";
+"Wrong version (VO/VF)" = "Mauvaise version (VO/VF)";
+"Wrong poster" = "Mauvaise affiche";
+"Wrong synopsis" = "Mauvais synopsis";
+"Wrong cast or credits" = "Mauvais casting ou générique";
+"Wrong running time or date" = "Mauvaise durée ou date";
+"Wrong AlloCiné rating" = "Mauvaise note AlloCiné";
+"Missing rating" = "Note manquante";
+"Bug or crash" = "Bug ou plantage";
+"Display problem" = "Problème d'affichage";
+"Idea" = "Idée";
+"Report an issue" = "Signaler un problème";
+"A wrong time, a missing session, a bug or an idea: tell us and we'll fix it." = "Un mauvais horaire, une séance manquante, un bug ou une idée : dites-le-nous et on corrige.";
+"Sub-category" = "Sous-catégorie";
+"Which film, cinema or screen? What did you expect?" = "Quel film, cinéma ou écran ? Qu'attendiez-vous ?";
+"Details (optional)" = "Détails (facultatif)";
+"Send" = "Envoyer";
+"Couldn't send it. Check your connection and try again." = "Envoi impossible. Vérifiez votre connexion et réessayez.";
+"Sent without your name, with the app version." = "Envoyé sans votre nom, avec la version de l'app.";
+"Your report has been sent." = "Votre signalement a bien été envoyé.";
+"Something wrong?" = "Un souci ?";
+"A wrong time, a missing session, a bug or an idea? Go to Settings › Report an issue: pick a category, add a few words if you like, and send." = "Un mauvais horaire, une séance manquante, un bug ou une idée ? Allez dans Réglages › Signaler un problème : choisissez une catégorie, ajoutez quelques mots si vous voulez, et envoyez.";

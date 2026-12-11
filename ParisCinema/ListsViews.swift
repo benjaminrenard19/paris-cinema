@@ -533,6 +533,8 @@ struct DataView: View {
                     Text("Tutorial")
                 }
 
+                IssueSettings()
+
                 // Information
                 Section {
                     LabeledContent("Version", value: version)

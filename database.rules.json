@@ -46,6 +46,20 @@ done{
       }
     },
 
+    "issues": {
+      "$key": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['c', 's', 'u', 'ts']) && newData.child('u').val() === auth.uid",
+        "c": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "s": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "t": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+        "v": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "u": { ".validate": "newData.isString()" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+
     "players": {
       ".read": "auth != null",
       "$uid": {

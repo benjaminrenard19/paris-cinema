@@ -267,6 +267,16 @@ final class Community {
         _ = try? await json(req)
     }
 
+    /// Adds a document under a new random key (path/<key>), with your anonymous id as u.
+    func post(_ path: String, _ doc: [String: Any]) async -> Bool {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid, let u = url(path, token: token) else { return false }
+        var req = URLRequest(url: u)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: doc.merging(["u": uid]) { a, _ in a })
+        return (try? await json(req)) != nil
+    }
+
     private func json(_ req: URLRequest) async throws -> [String: Any] {
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }

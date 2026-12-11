@@ -37,6 +37,8 @@ struct TutorialView: View {
              text: "The button at the top of Films sums up your month with fun facts, ready to share on Instagram. Swipe back through past months and years."),
         Step(icon: "🎥", emoji: true, title: "What's new",
              text: "The camera at the top right gathers films to rate, today's plans and your OTW films on today. Settings let you choose your colour."),
+        Step(icon: "flag.fill", emoji: false, title: "Something wrong?",
+             text: "A wrong time, a missing session, a bug or an idea? Go to Settings › Report an issue: pick a category, add a few words if you like, and send."),
     ]
 
     var body: some View {
