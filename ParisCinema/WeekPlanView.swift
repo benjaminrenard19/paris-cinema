@@ -1,5 +1,10 @@
 import SwiftUI
 
+struct YearReplay: Identifiable {
+    let year: Int
+    var id: Int { year }
+}
+
 struct PlanTarget: Identifiable {
     let id = UUID()
     let day: String
@@ -18,6 +23,9 @@ struct WeekPlanView: View {
     @State private var year = Int(D.today.prefix(4)) ?? 2026
     @State private var planningWeek = false
     @State private var invitingWeek = false
+    /// The year whose review is replaying, and the note when the year isn't over yet.
+    @State private var replaying: YearReplay?
+    @State private var notReady = false
 
     private var scope: FilmsScope { FilmsScope(rawValue: scopeRaw) ?? .week }
 
@@ -42,6 +50,23 @@ struct WeekPlanView: View {
             .sheet(item: $inviting) { t in InviteSheet(filmId: t.id).environment(store) }
             .sheet(isPresented: $planningWeek) { PlanMyWeekView(week: week).environment(store) }
             .sheet(isPresented: $invitingWeek) { WeekInviteSheet(week: week).environment(store) }
+            .toolbar {
+                // On Year: replay that year's review, once its 31 December has passed
+                if scope == .year {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            if year < (Int(D.today.prefix(4)) ?? year) { replaying = YearReplay(year: year) } else { notReady = true }
+                        } label: { Image(systemName: "arrow.counterclockwise.circle") }
+                        .accessibilityLabel("Replay your year in review")
+                    }
+                }
+            }
+            .fullScreenCover(item: $replaying) { r in StoryView(period: .year(r.year)).environment(store) }
+            .alert("Your year in review isn't ready yet", isPresented: $notReady) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("It's saved here once 31 December has passed, to replay whenever you like.")
+            }
         }
     }
 

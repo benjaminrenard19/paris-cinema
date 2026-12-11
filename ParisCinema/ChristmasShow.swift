@@ -11,13 +11,18 @@ private func rnd(_ i: Int, _ k: Int) -> Double {
 /// The full-screen layer from the 25th door: the present show, then your year's story in its place.
 struct ChristmasYearCover: View {
     @State private var revealed = false
+    /// Marked as soon as the story is on screen: from then on the calendar's tower is lit.
+    @AppStorage("christmasReviewSeen") private var reviewSeen = 0
 
     var body: some View {
         ZStack {
             if revealed {
                 StoryView(period: .year(Advent.year)).transition(.opacity)
             } else {
-                ChristmasPresentShow { withAnimation(.easeOut(duration: 0.25)) { revealed = true } }
+                ChristmasPresentShow {
+                    reviewSeen = Advent.year
+                    withAnimation(.easeOut(duration: 0.25)) { revealed = true }
+                }
             }
         }
     }

@@ -163,7 +163,7 @@ struct AdventView: View {
                 if let n = shown { factCard(n) }
             }
             // The 25th: over the whole screen, the present opens on your year
-            .fullScreenCover(isPresented: $showYear, onDismiss: { reviewSeen = Advent.year }) {
+            .fullScreenCover(isPresented: $showYear) {
                 ChristmasYearCover().environment(store).presentationBackground(.clear)
             }
             .task(id: shown) {

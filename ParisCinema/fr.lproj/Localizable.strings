@@ -1347,3 +1347,7 @@
 "Can you beat me?" = "Tu fais mieux ?";
 "I got %lld/%lld on %@'s cinema quiz" = "J’ai eu %1$lld/%2$lld au quiz ciné de %3$@";
 "Be my cinema friend" = "Deviens mon ami·e ciné";
+
+"Replay your year in review" = "Revoir votre bilan de l’année";
+"Your year in review isn't ready yet" = "Votre bilan de l’année n’est pas encore prêt";
+"It's saved here once 31 December has passed, to replay whenever you like." = "Il est enregistré ici une fois le 31 décembre passé, pour le revoir quand vous voulez.";
