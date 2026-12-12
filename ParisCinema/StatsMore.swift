@@ -3,7 +3,7 @@ import SwiftUI
 
 // MARK: - More figures for a period: the world, the critics, when and where, your habits
 
-/// Figures worked out from the same films as `StatsSummary` (only those seen while out in cinemas).
+/// Figures worked out from the same films as `StatsSummary` (every film watched in the period).
 struct StatsExtras {
     // Around the world
     var countries: [(region: String, count: Int)] = []
@@ -138,7 +138,8 @@ extension Store {
             x.earliest = timed.min { $0.0 < $1.0 }.map { (time: $0.0, film: $0.1) }
             x.latest = timed.max { $0.0 < $1.0 }.map { (time: $0.0, film: $0.1) }
         }
-        let after = films.compactMap(\.daysAfterRelease)
+        // Films seen around their release (six months either way): one older film would drown the average
+        let after = films.compactMap(\.daysAfterRelease).filter { abs($0) <= 183 }
         if !after.isEmpty { x.averageDaysAfter = Int((Double(after.reduce(0, +)) / Double(after.count)).rounded()) }
         x.previews = after.filter { $0 < 0 }.count
         // Cinema weeks start on Wednesday, the day films come out
@@ -192,7 +193,7 @@ extension Store {
             }
         }()
         if let b = before {
-            let n = watched(b).films.count
+            let n = watched(b).count
             if n > 0 { x.previous = (period: b, count: n) }
         }
         return x

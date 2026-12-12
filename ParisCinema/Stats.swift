@@ -65,8 +65,12 @@ struct WatchedFilm: Identifiable {
     var category: Cat { film?.category ?? Cat.from(entry.c) }
     var release: String? { film?.date ?? entry.fd }
     var director: String? { (film?.dir ?? entry.dir)?.components(separatedBy: ",").first?.trimmingCharacters(in: .whitespaces).nilIfEmpty }
-    /// Days between release and the day you saw it (0: opening day).
-    var daysAfterRelease: Int? { release.flatMap { D.daysBetween($0, entry.d) } }
+    /// Days between release and the day you saw it (0: opening day). Classics back on screen have none:
+    /// their date is the day they're showing, not their release.
+    var daysAfterRelease: Int? {
+        guard !id.hasPrefix("rep-"), film?.isRepertory != true else { return nil }
+        return release.flatMap { D.daysBetween($0, entry.d) }
+    }
 }
 
 /// How early you saw a film compared with everyone in France (CBO admissions, week by week).
@@ -102,8 +106,6 @@ struct StatsSummary {
     var weekdays: [(day: Int, count: Int)] = []
     var months: [(month: Int, count: Int)] = []
     var planned = 0
-    /// Only films seen while they were out in cinemas count: how many others you saw then (older films).
-    var olderLeftOut = 0
     var facts: [String] = []
     var early: EarlyBird?
     var buddies: [(name: String, count: Int)] = []
@@ -121,7 +123,7 @@ struct StatsSummary {
 extension Store {
     func stats(_ period: StatsPeriod) -> StatsSummary {
         var s = StatsSummary(period: period)
-        (s.films, s.olderLeftOut) = watched(period)
+        s.films = watched(period)
         s.planned = plans.filter { period.contains($0.value.d) && seen[$0.key] == nil }.count
         s.minutes = s.films.compactMap { $0.duration }.reduce(0, +)
         let rated = s.films.filter { $0.entry.value > 0 }
@@ -161,16 +163,13 @@ extension Store {
         return s
     }
 
-    /// The films of a period that count, in the order you saw them: only those out in cinemas the
-    /// day you watched them (from a preview up to a month before release, to a month after it).
-    /// Older films are left out, the same way for a month, a year and all time, so the months add up
-    /// to the year. Also how many were left out.
-    func watched(_ period: StatsPeriod) -> (films: [WatchedFilm], olderLeftOut: Int) {
-        let all = seen.filter { period.contains($0.value.d) }
+    /// Every film you watched in a period, in the order you saw them: whenever it came out, alone or with
+    /// friends, from the film list or added by hand. The same rule for a month, a year and all time, so the
+    /// months add up to the year. Worked out from `seen` each time, so it follows any change.
+    func watched(_ period: StatsPeriod) -> [WatchedFilm] {
+        seen.filter { period.contains($0.value.d) }
             .map { WatchedFilm(id: $0.key, entry: $0.value, film: index[$0.key]) }
             .sorted { ($0.entry.d, $0.id) < ($1.entry.d, $1.id) }
-        let films = all.filter { $0.daysAfterRelease.map { $0 >= -30 && $0 <= 31 } ?? false }
-        return (films, all.count - films.count)
     }
 
     /// The film you saw earliest in its run, measured against France's weekly admissions.
@@ -850,7 +849,7 @@ struct PeriodListView: View {
     }
 
     private func row(_ p: StatsPeriod) -> some View {
-        let n = store.watched(p).films.count
+        let n = store.watched(p).count
         return Button {
             selected = p
             dismiss()
@@ -909,11 +908,7 @@ struct StatsList: View {
             } header: {
                 Text(stats.period.title)
             } footer: {
-                if stats.count + stats.olderLeftOut > 0 {
-                    Text(stats.olderLeftOut == 0 ? String(localized: "Films you saw while they were out in cinemas (up to a month after release).")
-                         : stats.olderLeftOut == 1 ? String(localized: "Films you saw while they were out in cinemas (up to a month after release): 1 older film isn't counted.")
-                         : String(localized: "Films you saw while they were out in cinemas (up to a month after release): \(stats.olderLeftOut) older films aren't counted."))
-                }
+                Text("Every film you've marked as watched. The figures update as soon as you add, change or remove one.")
             }
             if stats.count >= 2 {
                 Section {
