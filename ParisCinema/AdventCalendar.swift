@@ -179,7 +179,7 @@ struct AdventView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Advent.lightGold) }
             }
         }
         .environment(\.colorScheme, .dark)

@@ -822,6 +822,18 @@ struct StoryView: View {
         .environment(\.colorScheme, .dark)
     }
 
+    /// A period's first page as a still picture.
+    @MainActor
+    static func cover(_ period: StatsPeriod, store: Store, name: String) -> UIImage? {
+        let s = store.stats(period), pages = pages(s)
+        var c = StoryCard(page: .intro, stats: s, name: name, posters: [:], accent: Theme.shared.color, deep: Theme.shared.deep)
+        c.scene = StoryScenery.scenes(pages, s)[0]
+        c.still = true
+        let r = ImageRenderer(content: c.frame(width: 360, height: 640).environment(\.colorScheme, .dark))
+        r.scale = 3
+        return r.uiImage
+    }
+
     private func card(_ i: Int, _ pages: [StoryPage], _ s: StatsSummary) -> StoryCard {
         var c = StoryCard(page: pages[i], stats: s, name: userName, posters: posters, accent: Theme.shared.color, deep: Theme.shared.deep)
         c.scene = StoryScenery.scenes(pages, s)[i]

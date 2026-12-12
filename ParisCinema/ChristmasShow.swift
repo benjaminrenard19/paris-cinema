@@ -10,7 +10,12 @@ private func rnd(_ i: Int, _ k: Int) -> Double {
 
 /// The full-screen layer from the 25th door: the present show, then your year's story in its place.
 struct ChristmasYearCover: View {
+    @Environment(Store.self) private var store
+    @AppStorage("userName") private var userName = ""
     @State private var revealed = false
+    /// The story's first page, drawn once before the show: it's what rises out of the box.
+    @State private var cover: UIImage?
+    @State private var ready = false
     /// Marked as soon as the story is on screen: from then on the calendar's tower is lit.
     @AppStorage("christmasReviewSeen") private var reviewSeen = 0
 
@@ -18,12 +23,17 @@ struct ChristmasYearCover: View {
         ZStack {
             if revealed {
                 StoryView(period: .year(Advent.year)).transition(.opacity)
-            } else {
-                ChristmasPresentShow {
+            } else if ready {
+                ChristmasPresentShow(cover: cover) {
                     reviewSeen = Advent.year
                     withAnimation(.easeOut(duration: 0.25)) { revealed = true }
                 }
             }
+        }
+        .onAppear {
+            guard !ready else { return }
+            cover = StoryView.cover(.year(Advent.year), store: store, name: userName)
+            ready = true
         }
     }
 }
@@ -32,6 +42,7 @@ struct ChristmasYearCover: View {
 /// light and confetti burst out, and your year's story rises out of the box. `reveal` is called once
 /// the story card fills the screen, to put the real story in its place.
 struct ChristmasPresentShow: View {
+    var cover: UIImage?
     let reveal: () -> Void
     @AppStorage("userName") private var userName = ""
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -211,32 +222,30 @@ struct ChristmasPresentShow: View {
     @ViewBuilder
     private func storyCard(_ t: Double, w: CGFloat, h: CGFloat) -> some View {
         let rise = ease((t - tRise) / (tFull - tRise))
-        let period = StatsPeriod.year(Advent.year)
-        let title = userName.isEmpty ? period.title : String(localized: "\(userName)'s \(period.name)")
-        // From a small card at the box's mouth to the whole screen
-        let cardW = w * (0.22 + 0.78 * rise), cardH = h * (0.22 + 0.78 * rise) * 0.9 + h * 0.1 * rise
-        ZStack {
-            LinearGradient(colors: [Theme.shared.color, Theme.shared.deep, .black], startPoint: .top, endPoint: .bottom)
-            VStack(spacing: 10 * (0.4 + 0.6 * rise)) {
-                Text(merry)
-                    .font(.system(size: 30, weight: .bold, design: .serif)).foregroundStyle(gold)
-                    .multilineTextAlignment(.center)
-                Text(StoryAnimal.emoji + "🎄").font(.system(size: 76))
-                Text(title).font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                Text("at the cinema").font(.system(size: 20, design: .serif)).foregroundStyle(.white.opacity(0.85))
+        // From a small card at the box's mouth to its place in the story
+        let full = w - 44, scale = 0.22 + 0.78 * rise
+        Group {
+            if let cover {
+                Image(uiImage: cover).resizable().scaledToFit()
+            } else {
+                LinearGradient(colors: [Theme.shared.color, Theme.shared.deep, .black], startPoint: .top, endPoint: .bottom)
+                    .aspectRatio(9.0 / 16.0, contentMode: .fit)
             }
-            .padding(24)
-            .minimumScaleFactor(0.5)
-            .frame(width: w, height: h)
-            .scaleEffect(max(0.05, cardW / w))
         }
-        .frame(width: cardW, height: cardH)
-        .clipShape(RoundedRectangle(cornerRadius: 28 * (1 - rise) + 2, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 28 * (1 - rise) + 2, style: .continuous).strokeBorder(gold.opacity(1 - rise), lineWidth: 2))
+        .frame(width: full)
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(gold.opacity(1 - rise), lineWidth: 4))
         .shadow(color: Color(hex: 0xFFE29A).opacity(0.6 * (1 - rise)), radius: 24)
-        .position(x: w / 2, y: h * 0.5 - (1 - rise) * h * 0.04 + (1 - ease((t - tRise) / 0.5)) * h * 0.12)
+        .scaleEffect(scale)
+        .position(x: w / 2, y: h * 0.566 - (1 - rise) * h * 0.04 + (1 - ease((t - tRise) / 0.5)) * h * 0.12)
         .opacity(t > tRise ? clamp((t - tRise) / 0.25) : 0)
+        Text(merry)
+            .font(.system(size: 28, weight: .bold, design: .serif)).foregroundStyle(Color(hex: 0xFFE9B8))
+            .lineLimit(1).minimumScaleFactor(0.5)
+            .shadow(color: .black.opacity(0.7), radius: 6)
+            .frame(width: w - 44)
+            .position(x: w / 2, y: h * 0.11)
+            .opacity(clamp((t - tRise) / 0.4))
     }
 }
 
