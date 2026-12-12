@@ -60,7 +60,6 @@
 "Art-house" = "Art et essai";
 "At a glance" = "En bref";
 "at the cinema" = "au cinéma";
-"at the cinema, since the start" = "au cinéma, depuis le début";
 "Audience" = "Public";
 "Audience %@" = "Public %@";
 "Audience rating" = "Note du public";
@@ -1170,7 +1169,7 @@
 "Landmarks" = "Monuments";
 "Your landmark" = "Votre monument";
 "Your landmarks" = "Vos monuments";
-"Your cinema stands behind the cinema page. March opens on the Oscars, May on the Cannes Festival." = "Votre cinéma se dresse derrière la page cinéma. Mars s’ouvre sur les Oscars, mai sur le Festival de Cannes.";
+"In order, each month opens on its own monument: the Arc de Triomphe in January, the Eiffel Tower in December… March opens on the Oscars, May on the Cannes Festival. Your cinema stands behind the cinema page." = "Dans l’ordre, chaque mois s’ouvre sur son monument : l’Arc de Triomphe en janvier, la tour Eiffel en décembre… Mars s’ouvre sur les Oscars, mai sur le Festival de Cannes. Votre cinéma se dresse derrière la page cinéma.";
 "Eiffel Tower" = "Tour Eiffel";
 "Louvre Pyramid" = "Pyramide du Louvre";
 "Concorde Obelisk" = "Obélisque de la Concorde";
@@ -1185,7 +1184,8 @@
 
 /* Story handwriting */
 "grab the popcorn 🍿" = "à vos popcorns 🍿";
-"that's a lot\nof popcorn 🍿" = "ça fait beaucoup\nde popcorn 🍿";
+"happy birthday!" = "joyeux anniversaire !";
+"that's a lot\nof popcorn 🍿" = "ça fait 🍿\nbeaucoup de\npopcorn";
 "my pick!" = "mon choix !";
 "10/10!" = "10/10 !";
 "10/10, no notes" = "10/10, rien à redire";

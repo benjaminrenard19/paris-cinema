@@ -787,6 +787,11 @@ struct StoryScene: View {
     var posters: [Image] = []
     /// Off: frames without a real poster stay empty (an invitation shows only its own film).
     var drawnPosters = true
+    /// The Eiffel Tower lit up, sparkling, with its lighthouse beam turning; `still` stops the beam, for a picture.
+    var lighthouse = false
+    /// The month on the ground and in the air, over Paris (`SeasonGround`, `SeasonFall`).
+    var seasons = false
+    var still = false
 
     var body: some View {
         let pal = MonthPalette.of(month)
@@ -795,12 +800,22 @@ struct StoryScene: View {
             ZStack {
                 LinearGradient(colors: [pal.top, pal.top, pal.horizon], startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [pal.horizon.opacity(0.9), .clear], center: UnitPoint(x: 0.5, y: 1), startRadius: 0, endRadius: h * 0.55)
-                MonthLayer(month: month)
+                MonthLayer(month: month, rain: seasons && month == 11)
+                if seasons && month == 1 && kind == .landmark(.arc) {
+                    // Midnight on New Year's Eve: a darker sky, and fireworks over the Champs-Élysées
+                    LinearGradient(colors: [Color(hex: 0x070B26).opacity(0.2), Color(hex: 0x0B1238).opacity(0.85), Color(hex: 0x1B2454).opacity(0.75)],
+                                   startPoint: .top, endPoint: .bottom)
+                    MidnightFireworks(still: still)
+                }
                 switch kind {
                 case .landmark(let l): landmarkScene(l, pal, w, h)
                 case .cannes: cannesScene(pal, w, h)
                 case .oscars: oscarsScene(pal, w, h)
                 case .cinema(let name): cinemaScene(name, pal, w, h)
+                }
+                if seasons && kind != .cannes && kind != .oscars {
+                    SeasonGround(month: month, reflect: { if case .landmark(let l) = kind, !l.isBridge { return l } else { return nil } }())
+                    SeasonFall(month: month, still: still)
                 }
             }
             .frame(width: w, height: h)
@@ -837,9 +852,12 @@ struct StoryScene: View {
                 }
                 .padding(.bottom, h * 0.08)
                 // Kept below the page's text (which stops at 1/3 from the bottom): wide buildings narrower
-                LandmarkView(landmark: l, color: pal.silhouette, detail: pal.window.opacity(0.55))
+                let lit = lighthouse && l == .eiffel
+                LandmarkView(landmark: l, color: pal.silhouette, detail: lit ? Color(hex: 0xFFDE7A) : pal.window.opacity(0.55))
                     .frame(width: w * (l.size.width / l.size.height > 0.9 ? 0.56 : 0.7), height: h * 0.27, alignment: .bottom)
+                    .shadow(color: Color(hex: 0xFFC94D).opacity(lit ? 0.9 : 0), radius: lit ? 18 : 0)
                     .padding(.bottom, h * 0.045)
+                if lit { EiffelBeacon(height: h * 0.27, foot: h * 0.045, still: still) }
                 rooftopsRow(pal.silhouette, pal.window.opacity(0.6), height: h * 0.075, w: w)
             }
             .frame(width: w, height: h, alignment: .bottom)
@@ -1051,6 +1069,8 @@ private struct Sparkles: View {
 /// Drawn at fixed places, so the shared picture matches the screen.
 struct MonthLayer: View {
     let month: Int
+    /// November under the rain (`SeasonFall`): the leaves only, without the first flakes.
+    var rain = false
 
     var body: some View {
         Canvas { ctx, s in
@@ -1196,8 +1216,10 @@ struct MonthLayer: View {
             case 11:  // Start of winter: fallen leaves below, first flakes above
                 ctx.fill(Path(CGRect(origin: .zero, size: s)), with: .linearGradient(
                     Gradient(colors: [Color(hex: 0xBFE3FF).opacity(0.12), .clear]), startPoint: .zero, endPoint: CGPoint(x: 0, y: s.height * 0.4)))
-                dots(40, white, 0.8...2, 0.25...0.55)
-                symbols("snowflake", 5, [white], 12...20, 0.18...0.3)
+                if !rain {
+                    dots(40, white, 0.8...2, 0.25...0.55)
+                    symbols("snowflake", 5, [white], 12...20, 0.18...0.3)
+                }
                 symbols("leaf.fill", 12, [Color(hex: 0xC8402A), Color(hex: 0x9A5B2E), Color(hex: 0xE8772E)], 10...20, 0.3...0.5, low: 4)
             default:  // 12, Christmas: lights, snow, stars
                 dots(70, white, 0.8...2.4, 0.3...0.7)
@@ -1207,6 +1229,709 @@ struct MonthLayer: View {
             }
         }
         .allowsHitTesting(false)
+    }
+}
+
+// MARK: - The seasons over Paris
+
+/// The month along the bottom of a story page. Each month has its own, so two months in a row never look alike:
+/// deep snow and firs (12), a snowman (1), melting snow and roses (2), tulips (3), cherry trees in bloom (4),
+/// green trees (5), a picnic under the lanterns (6), sunflowers and suitcases (7), the beach (8), red maples, golden
+/// trees and the first leaves (9), heaps of leaves and pumpkins (10), bare trees over wet paving (11).
+struct SeasonGround: View {
+    let month: Int
+    /// The monument mirrored in November's wet paving.
+    var reflect: Landmark? = nil
+
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height
+            ZStack(alignment: .bottom) {
+                switch month {
+                case 1:
+                    ground(0xFFFFFF, 0xBFD0E8, h * 0.1, bumps: 5)
+                    prop("⛄️", 0.76, 0.905, 0.15, w, h)
+                case 2:
+                    // The snow is melting: grass shows through, with roses
+                    ground(0x7FA37A, 0x3F6548, h * 0.085, bumps: 5)
+                    ground(0xFFFFFF, 0xC9D6EA, h * 0.052, edge: 0.3, bumps: 9)
+                    ForEach(0..<13, id: \.self) { i in
+                        prop("🌹", 0.1 + 0.067 * CGFloat(i), [0.922, 0.945, 0.932][i % 3], [0.1, 0.075, 0.088][i % 3], w, h,
+                             turn: [-10, 6, 12, -4][i % 4])
+                    }
+                case 3:
+                    ground(0x8CC56A, 0x3E7A40, h * 0.06)
+                    ForEach(0..<11, id: \.self) { i in
+                        prop(i % 4 == 2 ? "🌼" : "🌷", 0.1 + 0.08 * CGFloat(i), 0.938 + 0.012 * CGFloat(i % 3), i % 4 == 2 ? 0.05 : 0.075, w, h,
+                             turn: Double(i % 3 - 1) * 8)
+                    }
+                case 4:
+                    Canvas { ctx, s in trees(&ctx, s, [[0xE889AE, 0xF7B2CB, 0xFFDCE8]]) }
+                    ground(0x7DB069, 0x3C7346, h * 0.06)
+                    Canvas { ctx, s in
+                        // Fallen petals on the grass
+                        for i in 0..<60 {
+                            let x = rnd(i, 1) * s.width, y = s.height * (0.955 + 0.022 * rnd(i, 2)), d = (3 + 3 * rnd(i, 3)) * s.width / 360
+                            ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: d * 1.5, height: d)), with: .color(Color(hex: 0xFFD3E2)))
+                        }
+                    }
+                case 5:
+                    Canvas { ctx, s in trees(&ctx, s, [[0x2F6E3B, 0x458F48, 0x6DB65C]]) }
+                    ground(0x6FAE5A, 0x2F6B3A, h * 0.06)
+                case 6:
+                    Canvas { ctx, s in lanterns(&ctx, s) }
+                    ground(0x7FB85A, 0x35703A, h * 0.07)
+                    prop("🧺", 0.24, 0.935, 0.12, w, h)
+                    prop("🍉", 0.37, 0.955, 0.07, w, h, turn: -8)
+                    prop("🍓", 0.62, 0.96, 0.05, w, h)
+                    prop("🎸", 0.77, 0.925, 0.14, w, h, turn: 12)
+                case 7:
+                    ground(0xA9B04E, 0x55702F, h * 0.07)
+                    ForEach(Array([0.12, 0.2, 0.28, 0.68, 0.9].enumerated()), id: \.offset) { i, x in
+                        prop("🌻", x, i % 2 == 0 ? 0.915 : 0.935, i % 2 == 0 ? 0.13 : 0.1, w, h, turn: Double(i % 3 - 1) * 6)
+                    }
+                    prop("🧳", 0.79, 0.94, 0.105, w, h)
+                case 8:
+                    palm(0.17, 0.2, 0.23, w, h)
+                    palm(0.86, 0.16, 0.18, w, h)
+                    ground(0xF6DDA4, 0xD9AE68, h * 0.085)
+                    prop("⛱️", 0.7, 0.925, 0.15, w, h)
+                    prop("🩴", 0.55, 0.962, 0.05, w, h, turn: -20)
+                    prop("🏐", 0.31, 0.955, 0.055, w, h)
+                case 9:
+                    Canvas { ctx, s in trees(&ctx, s, [[0x8E1C17, 0xC4342A, 0xE9604A], [0xA9641F, 0xD08A2C, 0xEDB84A]]) }
+                    ground(0xA39A4C, 0x5F6A33, h * 0.06)
+                    Canvas { ctx, s in leafPile(&ctx, s, 16, high: 0.015) }
+                case 10:
+                    Canvas { ctx, s in leafPile(&ctx, s, 70, high: 0.05) }
+                    prop("🎃", 0.2, 0.925, 0.12, w, h, turn: -6)
+                    prop("🎃", 0.8, 0.94, 0.085, w, h, turn: 8)
+                case 11:
+                    Canvas { ctx, s in bareTrees(&ctx, s) }
+                    wetPaving(w, h)
+                    prop("☂️", 0.7, 0.915, 0.1, w, h, turn: 18)
+                default:  // 12
+                    Canvas { ctx, s in firs(&ctx, s) }
+                    ground(0xFFFFFF, 0xBFD0E8, h * 0.1, edge: 0.35, bumps: 7)
+                }
+            }
+            .frame(width: w, height: h, alignment: .bottom)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func rnd(_ i: Int, _ k: Int) -> Double {
+        let x = sin(Double(i * 127 + k * 311) * 12.9898) * 43758.5453
+        return x - floor(x)
+    }
+
+    /// Gently rolling ground, lighter along its top.
+    private func ground(_ top: UInt32, _ bottom: UInt32, _ height: CGFloat, edge: CGFloat = 0.2, bumps: Int = 5) -> some View {
+        SnowDrift(edgePile: edge, bumps: bumps)
+            .fill(LinearGradient(colors: [Color(hex: top), Color(hex: bottom)], startPoint: .top, endPoint: .bottom))
+            .frame(height: height)
+    }
+
+    /// An emoji standing on the ground; place and size are shares of the page.
+    private func prop(_ e: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, _ w: CGFloat, _ h: CGFloat, turn: Double = 0) -> some View {
+        Text(e).font(.system(size: w * size)).rotationEffect(.degrees(turn)).position(x: w * x, y: h * y)
+    }
+
+    private func palm(_ x: CGFloat, _ wide: CGFloat, _ tall: CGFloat, _ w: CGFloat, _ h: CGFloat) -> some View {
+        LandmarkView(landmark: .palmTree, color: Color(hex: 0x1E5B40), detail: Color(hex: 0x5FA86A))
+            .frame(width: w * wide, height: h * tall, alignment: .bottom)
+            .scaleEffect(x: x > 0.5 ? -1 : 1)
+            .position(x: w * x, y: h * (0.96 - tall / 2))
+    }
+
+    /// Where trees stand, on either side of the monument: place and height, as shares of the page.
+    private static let spots: [(CGFloat, CGFloat)] = [(0.27, 0.095), (0.16, 0.14), (0.75, 0.1), (0.86, 0.135)]
+
+    /// Round trees, taking turns between the crowns given; a crown's colours go from the shade to the light.
+    private func trees(_ ctx: inout GraphicsContext, _ s: CGSize, _ crowns: [[UInt32]]) {
+        for (i, t) in Self.spots.enumerated() {
+            let leaf = crowns[i % crowns.count]
+            let x = s.width * t.0, base = s.height * 0.965, tall = s.height * t.1, r = tall * 0.36
+            ctx.fill(Path(roundedRect: CGRect(x: x - tall * 0.04, y: base - tall * 0.5, width: tall * 0.08, height: tall * 0.5), cornerRadius: 2),
+                     with: .color(Color(hex: 0x4A3020)))
+            let top = CGPoint(x: x, y: base - tall * 0.64)
+            for (n, hex) in leaf.enumerated() {
+                let c = Color(hex: hex)
+                // Each layer smaller and lighter, up towards the light
+                let k = 1 - CGFloat(n) * 0.27, dx = -r * 0.13 * CGFloat(n), dy = -r * 0.16 * CGFloat(n)
+                for b in 0..<7 {
+                    let a = Double(b) / 7 * 2 * .pi + Double(i), rr = r * 0.5 * k
+                    let p = CGPoint(x: top.x + dx + cos(a) * r * 0.55 * k, y: top.y + dy + sin(a) * r * 0.5 * k)
+                    ctx.fill(Path(ellipseIn: CGRect(x: p.x - rr, y: p.y - rr, width: rr * 2, height: rr * 2)), with: .color(c))
+                }
+                ctx.fill(Path(ellipseIn: CGRect(x: top.x + dx - r * 0.6 * k, y: top.y + dy - r * 0.6 * k, width: r * 1.2 * k, height: r * 1.2 * k)), with: .color(c))
+            }
+        }
+    }
+
+    /// Firs with snow on their branches.
+    private func firs(_ ctx: inout GraphicsContext, _ s: CGSize) {
+        for t in Self.spots {
+            let x = s.width * t.0, base = s.height * 0.955, tall = s.height * t.1
+            for n in 0..<3 {
+                let y = base - tall * (0.08 + 0.27 * CGFloat(n)), half = tall * (0.3 - 0.07 * CGFloat(n)), up = tall * 0.4
+                var tier = Path()
+                tier.move(to: CGPoint(x: x, y: y - up)); tier.addLine(to: CGPoint(x: x + half, y: y)); tier.addLine(to: CGPoint(x: x - half, y: y))
+                tier.closeSubpath()
+                ctx.fill(tier, with: .color(Color(hex: [0x17402F, 0x1D4F39, 0x256045][n])))
+                var snow = Path()
+                snow.move(to: CGPoint(x: x, y: y - up)); snow.addLine(to: CGPoint(x: x + half * 0.5, y: y - up * 0.5))
+                snow.addQuadCurve(to: CGPoint(x: x - half * 0.5, y: y - up * 0.5), control: CGPoint(x: x, y: y - up * 0.72))
+                snow.closeSubpath()
+                ctx.fill(snow, with: .color(.white.opacity(0.95)))
+            }
+        }
+    }
+
+    /// Paving shining with rain: the monument upside down in it, street lights stretched, rings where drops land.
+    private func wetPaving(_ w: CGFloat, _ h: CGFloat) -> some View {
+        let deep = h * 0.085
+        return ZStack(alignment: .top) {
+            LinearGradient(colors: [Color(hex: 0x7C93B5), Color(hex: 0x3A4A66)], startPoint: .top, endPoint: .bottom)
+            if let l = reflect {
+                LandmarkView(landmark: l, color: Color(hex: 0x0A0E16), detail: Color(hex: 0xFFD8A0).opacity(0.5))
+                    .frame(width: w * (l.size.width / l.size.height > 0.9 ? 0.56 : 0.7), height: h * 0.27, alignment: .bottom)
+                    // Upside down and squeezed, as seen from low over the ground
+                    .scaleEffect(x: 1, y: -0.24, anchor: .bottom)
+                    .offset(y: -h * 0.27)
+                    .opacity(0.5)
+                    .blur(radius: 1)
+            }
+            Canvas { ctx, s in
+                for (i, x) in [0.14, 0.3, 0.69, 0.87].enumerated() {
+                    let r = CGRect(x: s.width * x - 4, y: 0, width: 8, height: s.height * (0.6 + 0.1 * CGFloat(i % 3)))
+                    ctx.fill(Path(ellipseIn: r), with: .color(Color(hex: 0xFFD8A0).opacity(0.5)))
+                }
+                for i in 0..<9 {
+                    let rw = s.width * (0.03 + 0.03 * rnd(i, 2))
+                    let r = CGRect(x: s.width * (0.1 + 0.8 * rnd(i, 1)) - rw, y: s.height * (0.2 + 0.45 * rnd(i, 3)), width: rw * 2, height: rw * 0.55)
+                    ctx.stroke(Path(ellipseIn: r), with: .color(.white.opacity(0.5)), lineWidth: 1)
+                }
+            }
+        }
+        .frame(width: w, height: deep, alignment: .top)
+        .clipped()
+    }
+
+    /// Trees without their leaves.
+    private func bareTrees(_ ctx: inout GraphicsContext, _ s: CGSize) {
+        func branch(_ p: CGPoint, _ angle: Double, _ length: CGFloat, _ depth: Int, _ path: inout Path) {
+            let q = CGPoint(x: p.x + cos(angle) * length, y: p.y + sin(angle) * length)
+            path.move(to: p); path.addLine(to: q)
+            guard depth > 0 else { return }
+            branch(q, angle - 0.5, length * 0.72, depth - 1, &path)
+            branch(q, angle + 0.42, length * 0.74, depth - 1, &path)
+        }
+        for t in Self.spots {
+            let base = CGPoint(x: s.width * t.0, y: s.height * 0.925), tall = s.height * t.1
+            var thin = Path(), trunk = Path()
+            branch(base, -.pi / 2, tall * 0.36, 5, &thin)
+            trunk.move(to: base); trunk.addLine(to: CGPoint(x: base.x, y: base.y - tall * 0.36))
+            let bark = GraphicsContext.Shading.color(Color(hex: 0x2A1F1C))
+            ctx.stroke(thin, with: bark, style: StrokeStyle(lineWidth: max(1, tall * 0.014), lineCap: .round))
+            ctx.stroke(trunk, with: bark, style: StrokeStyle(lineWidth: tall * 0.05, lineCap: .round))
+        }
+    }
+
+    /// Paper lanterns strung between the curtains, above the picnic.
+    private func lanterns(_ ctx: inout GraphicsContext, _ s: CGSize) {
+        let y = s.height * 0.7, sag = s.height * 0.05
+        var wire = Path()
+        wire.move(to: CGPoint(x: 0, y: y))
+        wire.addQuadCurve(to: CGPoint(x: s.width, y: y), control: CGPoint(x: s.width / 2, y: y + sag * 2))
+        ctx.stroke(wire, with: .color(Color(hex: 0x2A1B3A).opacity(0.7)), lineWidth: 1.2)
+        let colors: [UInt32] = [0xFF7B7B, 0xFFD25A, 0x7FE0B0, 0x8FC1FF, 0xFF9DC8]
+        for i in 0..<8 {
+            let t = 0.12 + 0.76 * CGFloat(i) / 7, d = s.width * 0.052
+            let p = CGPoint(x: t * s.width, y: y + 4 * sag * t * (1 - t) + d * 0.6), c = Color(hex: colors[i % colors.count])
+            ctx.fill(Path(ellipseIn: CGRect(x: p.x - d, y: p.y - d, width: d * 2, height: d * 2)), with: .color(c.opacity(0.22)))
+            ctx.fill(Path(ellipseIn: CGRect(x: p.x - d / 2, y: p.y - d * 0.55, width: d, height: d * 1.1)), with: .color(c))
+        }
+    }
+
+    /// Maple leaves on the ground, heaped towards the sides.
+    private func leafPile(_ ctx: inout GraphicsContext, _ s: CGSize, _ n: Int, high: Double) {
+        for i in 0..<n {
+            let u = rnd(i, 1), x = (0.5 + (u - 0.5) * (0.8 + 0.2 * rnd(i, 2))) * s.width
+            let pile = 0.015 + high * pow(abs(u - 0.5) * 2, 2)
+            let size = (13 + rnd(i, 3) * 9) * s.width / 360
+            ctx.drawLayer { l in
+                l.translateBy(x: x, y: s.height * (0.974 - pile * rnd(i, 4)))
+                l.rotate(by: .degrees(rnd(i, 5) * 360))
+                l.draw(Text("🍁").font(.system(size: size)), at: .zero)
+            }
+        }
+    }
+}
+
+/// What falls from the sky: thick snow in December, less in January and February, cherry petals in April, a few
+/// maple leaves in September and many in October, rain in November. `still` for a picture.
+struct SeasonFall: View {
+    let month: Int
+    var still = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private func rnd(_ i: Int, _ k: Int) -> Double {
+        let x = sin(Double(i * 127 + k * 311) * 12.9898) * 43758.5453
+        return x - floor(x)
+    }
+
+    var body: some View {
+        if [1, 2, 4, 9, 10, 11, 12].contains(month) {
+            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: still || reduceMotion)) { tl in
+                let t = still || reduceMotion ? 3 : tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10_000)
+                Canvas { ctx, s in
+                    switch month {
+                    case 12: snow(&ctx, s, t, 110)
+                    case 1: snow(&ctx, s, t, 60)
+                    case 2: snow(&ctx, s, t, 30)
+                    case 11: rain(&ctx, s, t)
+                    case 4: petals(&ctx, s, t)
+                    case 9: leaves(&ctx, s, t, 9)
+                    default: leaves(&ctx, s, t, 24)
+                    }
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+
+    private func snow(_ ctx: inout GraphicsContext, _ s: CGSize, _ t: Double, _ n: Int) {
+        for i in 0..<n {
+            let fall = (rnd(i, 1) + t * (0.02 + 0.035 * rnd(i, 2))).truncatingRemainder(dividingBy: 1)
+            let x = rnd(i, 3) * s.width + sin(t * 0.7 + rnd(i, 4) * 6) * 8
+            let d = (2 + rnd(i, 5) * 3.5) * s.width / 360
+            ctx.fill(Path(ellipseIn: CGRect(x: x, y: fall * s.height, width: d, height: d)), with: .color(.white.opacity(0.5 + rnd(i, 6) * 0.45)))
+        }
+    }
+
+    private func rain(_ ctx: inout GraphicsContext, _ s: CGSize, _ t: Double) {
+        for i in 0..<120 {
+            let fall = (rnd(i, 1) + t * (0.55 + 0.35 * rnd(i, 2))).truncatingRemainder(dividingBy: 1)
+            let long = s.height * (0.018 + 0.02 * rnd(i, 3)), y = fall * s.height * 0.96
+            let x = rnd(i, 4) * s.width * 1.1 - y * 0.12
+            var drop = Path()
+            drop.move(to: CGPoint(x: x, y: y)); drop.addLine(to: CGPoint(x: x - long * 0.12, y: y + long))
+            ctx.stroke(drop, with: .color(Color(hex: 0xD6E6FF).opacity(0.22 + 0.33 * rnd(i, 5))), style: StrokeStyle(lineWidth: 1.2, lineCap: .round))
+        }
+    }
+
+    private func petals(_ ctx: inout GraphicsContext, _ s: CGSize, _ t: Double) {
+        for i in 0..<42 {
+            let fall = (rnd(i, 1) + t * (0.02 + 0.025 * rnd(i, 2))).truncatingRemainder(dividingBy: 1)
+            let x = rnd(i, 3) * s.width + sin(t * 0.7 + rnd(i, 4) * 6) * 16, d = (6 + rnd(i, 5) * 4) * s.width / 360
+            ctx.drawLayer { l in
+                l.translateBy(x: x, y: fall * s.height)
+                l.rotate(by: .degrees(rnd(i, 6) * 360 + t * 40))
+                l.fill(Path(ellipseIn: CGRect(x: -d / 2, y: -d / 3.2, width: d, height: d / 1.6)),
+                       with: .color(Color(hex: i % 2 == 0 ? 0xFFB7D0 : 0xFFE0EA).opacity(0.85)))
+            }
+        }
+    }
+
+    private func leaves(_ ctx: inout GraphicsContext, _ s: CGSize, _ t: Double, _ n: Int) {
+        let leaf = ctx.resolve(Text("🍁").font(.system(size: 20 * s.width / 360)))
+        for i in 0..<n {
+            let fall = (rnd(i, 1) + t * (0.025 + 0.03 * rnd(i, 2))).truncatingRemainder(dividingBy: 1)
+            // Down the sides, so the words in the middle stay clear
+            let side = 0.08 + rnd(i, 3) * 0.24
+            let x = (i % 2 == 0 ? side : 1 - side) * s.width + sin(t * 0.9 + rnd(i, 4) * 6) * 14
+            ctx.drawLayer { l in
+                l.translateBy(x: x, y: fall * s.height)
+                l.rotate(by: .degrees(rnd(i, 5) * 360 + sin(t * 1.3 + rnd(i, 6) * 6) * 50))
+                let k = 0.6 + rnd(i, 7) * 0.6
+                l.scaleBy(x: k, y: k)
+                l.draw(leaf, at: .zero)
+            }
+        }
+    }
+}
+
+// MARK: - The story's cover
+
+/// Fireworks going off one after the other over the monument; `still` for a picture.
+struct MidnightFireworks: View {
+    var still = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Place (shares of the page), size, colour, and the moment each one bursts in the round.
+    private static let bursts: [(CGFloat, CGFloat, CGFloat, UInt32, Double)] = [
+        (0.24, 0.6, 0.15, 0xFFD54A, 0.0), (0.76, 0.585, 0.16, 0xFF6F7D, 0.45), (0.5, 0.6, 0.13, 0x8FC1FF, 0.9),
+        (0.14, 0.72, 0.1, 0xFF9DC8, 1.35), (0.87, 0.73, 0.1, 0xFFE9B0, 1.8), (0.36, 0.555, 0.09, 0x9BE8A8, 2.25), (0.64, 0.655, 0.09, 0xC9A6FF, 2.6),
+    ]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: still || reduceMotion)) { tl in
+            let clock = still || reduceMotion ? nil : tl.date.timeIntervalSinceReferenceDate
+            Canvas { ctx, s in
+                for (n, b) in Self.bursts.enumerated() {
+                    // 0 at the burst, 1 once it has faded; every one open at its own stage in a picture
+                    let age = clock.map { (($0 - b.4).truncatingRemainder(dividingBy: 3.2) + 3.2).truncatingRemainder(dividingBy: 3.2) / 1.9 } ?? [0.42, 0.5, 0.36, 0.55, 0.45, 0.3, 0.4][n]
+                    guard age < 1 else { continue }
+                    let c = CGPoint(x: s.width * b.0, y: s.height * b.1), open = 1 - pow(1 - age, 3), r = s.width * b.2 * open
+                    let fade = 1 - pow(age, 2.2), color = Color(hex: b.3)
+                    ctx.fill(Path(ellipseIn: CGRect(x: c.x - r * 1.3, y: c.y - r * 1.3, width: r * 2.6, height: r * 2.6)),
+                             with: .radialGradient(Gradient(colors: [color.opacity(0.35 * fade), .clear]), center: c, startRadius: 0, endRadius: r * 1.3))
+                    for k in 0..<30 {
+                        let a = Double(k) / 15 * 2 * .pi + Double(n), ring = k < 15 ? 1.0 : 0.6, drop = r * 0.22 * age
+                        let end = CGPoint(x: c.x + cos(a) * r * ring, y: c.y + sin(a) * r * ring + drop)
+                        var ray = Path()
+                        ray.move(to: CGPoint(x: c.x + cos(a) * r * ring * 0.45, y: c.y + sin(a) * r * ring * 0.45 + drop * 0.4))
+                        ray.addLine(to: end)
+                        ctx.stroke(ray, with: .color((k < 15 ? color : .white).opacity(0.85 * fade)), style: StrokeStyle(lineWidth: s.width / 260, lineCap: .round))
+                        let d = s.width / 150
+                        ctx.fill(Path(ellipseIn: CGRect(x: end.x - d, y: end.y - d, width: d * 2, height: d * 2)), with: .color(.white.opacity(fade)))
+                    }
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// What your animal wears on a cover: a top hat for New Year, a bow for Valentine's, a bow tie at the Oscars, a
+/// flower in April, star glasses in Cannes, a straw hat, a beret for 14 July, sunglasses, a school cap, a witch's
+/// hat, a scarf, a Santa hat; a party hat for a year's review and in your birthday month.
+enum Outfit {
+    case party, topHat, bow, bowTie, flower, starGlasses, strawHat, beret, sunglasses, cap, witch, scarf, santa
+
+    static func of(month: Int?, birthday: Bool) -> Outfit {
+        guard let month, !birthday else { return .party }
+        return [.topHat, .bow, .bowTie, .flower, .starGlasses, .strawHat, .beret, .sunglasses, .cap, .witch, .scarf, .santa][(month - 1) % 12]
+    }
+
+    /// Where it goes: on the head, over the eyes or round the neck.
+    enum Spot { case head, eyes, neck }
+    var spot: Spot {
+        switch self {
+        case .starGlasses, .sunglasses: return .eyes
+        case .bowTie, .scarf: return .neck
+        default: return .head
+        }
+    }
+}
+
+/// Your animal in its outfit. Emojis seen face-on wear glasses on their eyes, heads in profile push them up; animals
+/// drawn whole, whose head could be anywhere, have the piece at their feet. The sloth hangs from its branch, its head
+/// on the left.
+struct DressedAnimal: View {
+    let size: CGFloat
+    let outfit: Outfit
+    var emoji = StoryAnimal.emoji
+
+    private static let faces: Set<String> = ["🐼", "🦊", "🐨", "🐯", "🦁", "🐸", "🐵", "🐶", "🐱", "🐰", "🐻", "🐻‍❄️", "🐹", "🐭", "🐺", "🐮", "🐷", "🐔", "🐲", "🦝", "🐗"]
+    private static let profiles: Set<String> = ["🐧", "🦄", "🐴", "🐦", "🫎"]
+
+    var body: some View {
+        Text(emoji).font(.system(size: size)).fixedSize()
+            .overlay {
+                GeometryReader { g in
+                    let sloth = emoji == Animal.sloth, face = Self.faces.contains(emoji)
+                    let whole = !sloth && !face && !Self.profiles.contains(emoji)
+                    let k: CGFloat = sloth ? 0.5 : whole ? 0.75 : 1
+                    let at: CGPoint = {
+                        if whole { return CGPoint(x: 0.84, y: 0.84) }
+                        switch outfit.spot {
+                        case .head: return sloth ? CGPoint(x: 0.2, y: 0.42) : CGPoint(x: 0.5, y: 0.1)
+                        case .eyes: return sloth ? CGPoint(x: 0.17, y: 0.55) : CGPoint(x: 0.5, y: face ? 0.5 : 0.18)
+                        case .neck: return sloth ? CGPoint(x: 0.24, y: 0.74) : CGPoint(x: 0.5, y: face ? 0.9 : 0.8)
+                        }
+                    }()
+                    piece(size * k)
+                        .rotationEffect(.degrees(sloth ? -20 : 0))
+                        .position(x: g.size.width * at.x, y: g.size.height * at.y)
+                }
+            }
+    }
+
+    /// Each piece is drawn so that its centre sits on the spot (a hat's brim rests just below it).
+    @ViewBuilder
+    private func piece(_ s: CGFloat) -> some View {
+        switch outfit {
+        case .party: PartyHat().frame(width: s * 0.4, height: s * 0.5).rotationEffect(.degrees(8)).offset(y: -s * 0.16)
+        case .santa: SantaHat().frame(width: s * 0.56, height: s * 0.42).rotationEffect(.degrees(-10)).offset(x: s * 0.05, y: -s * 0.08)
+        case .topHat: Text("🎩").font(.system(size: s * 0.52)).fixedSize().rotationEffect(.degrees(8)).offset(y: -s * 0.14)
+        case .bow: Text("🎀").font(.system(size: s * 0.42)).fixedSize().rotationEffect(.degrees(14)).offset(x: s * 0.2, y: s * 0.06)
+        case .flower: Text("🌺").font(.system(size: s * 0.36)).fixedSize().offset(x: -s * 0.24, y: s * 0.1)
+        case .strawHat: Text("👒").font(.system(size: s * 0.66)).fixedSize().offset(y: -s * 0.06)
+        case .cap: Text("🎓").font(.system(size: s * 0.6)).fixedSize().rotationEffect(.degrees(-6)).offset(y: -s * 0.06)
+        case .beret: Beret().frame(width: s * 0.66, height: s * 0.34).rotationEffect(.degrees(-10)).offset(x: -s * 0.04)
+        case .witch: WitchHat().frame(width: s * 0.74, height: s * 0.62).rotationEffect(.degrees(6)).offset(y: -s * 0.16)
+        case .bowTie: BowTie().frame(width: s * 0.44, height: s * 0.24)
+        case .scarf: Scarf().frame(width: s * 0.74, height: s * 0.48).offset(y: s * 0.1)
+        case .sunglasses: Glasses(stars: false).frame(width: s * 0.72, height: s * 0.26)
+        case .starGlasses: Glasses(stars: true).frame(width: s * 0.84, height: s * 0.36)
+        }
+    }
+}
+
+private struct Beret: View {
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height
+            var stalk = Path()
+            stalk.move(to: CGPoint(x: w * 0.5, y: h * 0.2)); stalk.addLine(to: CGPoint(x: w * 0.54, y: 0))
+            ctx.stroke(stalk, with: .color(Color(hex: 0x16255E)), style: StrokeStyle(lineWidth: h * 0.12, lineCap: .round))
+            ctx.fill(Path(ellipseIn: CGRect(x: 0, y: h * 0.12, width: w, height: h * 0.66)),
+                     with: .linearGradient(Gradient(colors: [Color(hex: 0x3D5CC4), Color(hex: 0x1B2E78)]), startPoint: .zero, endPoint: CGPoint(x: 0, y: h)))
+            ctx.fill(Path(roundedRect: CGRect(x: w * 0.2, y: h * 0.66, width: w * 0.62, height: h * 0.24), cornerRadius: h * 0.12), with: .color(Color(hex: 0x16255E)))
+        }
+    }
+}
+
+private struct WitchHat: View {
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height
+            var cone = Path()
+            cone.move(to: CGPoint(x: w * 0.24, y: h * 0.84))
+            cone.addQuadCurve(to: CGPoint(x: w * 0.68, y: h * 0.04), control: CGPoint(x: w * 0.42, y: h * 0.3))
+            cone.addQuadCurve(to: CGPoint(x: w * 0.76, y: h * 0.84), control: CGPoint(x: w * 0.6, y: h * 0.36))
+            cone.closeSubpath()
+            let cloth = GraphicsContext.Shading.linearGradient(Gradient(colors: [Color(hex: 0x6A44A8), Color(hex: 0x2E1A56)]), startPoint: .zero, endPoint: CGPoint(x: 0, y: h))
+            ctx.fill(Path(ellipseIn: CGRect(x: 0, y: h * 0.72, width: w, height: h * 0.26)), with: cloth)
+            ctx.fill(cone, with: cloth)
+            ctx.drawLayer { l in
+                l.clip(to: cone)
+                l.fill(Path(CGRect(x: 0, y: h * 0.66, width: w, height: h * 0.14)), with: .color(Color(hex: 0xFF9A2E)))
+            }
+        }
+    }
+}
+
+private struct BowTie: View {
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height, red = GraphicsContext.Shading.color(Color(hex: 0xC8202F))
+            for m in [CGFloat(0), 1] {
+                var wing = Path()
+                wing.move(to: CGPoint(x: w / 2, y: h / 2))
+                wing.addQuadCurve(to: CGPoint(x: w * m, y: 0), control: CGPoint(x: w * (0.5 + (m - 0.5) * 0.5), y: h * 0.1))
+                wing.addQuadCurve(to: CGPoint(x: w * m, y: h), control: CGPoint(x: w * (0.5 + (m - 0.5) * 0.86), y: h / 2))
+                wing.addQuadCurve(to: CGPoint(x: w / 2, y: h / 2), control: CGPoint(x: w * (0.5 + (m - 0.5) * 0.5), y: h * 0.9))
+                ctx.fill(wing, with: red)
+                ctx.stroke(wing, with: .color(Color(hex: 0xE8B931)), lineWidth: max(0.8, h * 0.07))
+            }
+            ctx.fill(Path(roundedRect: CGRect(x: w * 0.41, y: h * 0.26, width: w * 0.18, height: h * 0.48), cornerRadius: h * 0.12), with: .color(Color(hex: 0xE8B931)))
+        }
+    }
+}
+
+private struct Scarf: View {
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height, wool = Color(hex: 0xD8423A), stripe = Color(hex: 0xFFE6C2)
+            let tail = CGRect(x: w * 0.6, y: h * 0.2, width: w * 0.2, height: h * 0.76)
+            ctx.fill(Path(roundedRect: tail, cornerRadius: w * 0.03), with: .color(Color(hex: 0xB4322C)))
+            ctx.fill(Path(CGRect(x: tail.minX, y: h * 0.66, width: tail.width, height: h * 0.09)), with: .color(stripe))
+            var band = Path()
+            band.move(to: CGPoint(x: w * 0.07, y: h * 0.14))
+            band.addQuadCurve(to: CGPoint(x: w * 0.93, y: h * 0.14), control: CGPoint(x: w / 2, y: h * 0.5))
+            ctx.stroke(band, with: .color(wool), style: StrokeStyle(lineWidth: h * 0.28, lineCap: .round))
+            ctx.stroke(band, with: .color(stripe), style: StrokeStyle(lineWidth: h * 0.28, dash: [w * 0.05, w * 0.13], dashPhase: w * 0.04))
+        }
+    }
+}
+
+private struct Glasses: View {
+    let stars: Bool
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height, frame = Color(hex: stars ? 0xFFC933 : 0x111116)
+            var bridge = Path()
+            bridge.move(to: CGPoint(x: w * 0.36, y: h * 0.4)); bridge.addLine(to: CGPoint(x: w * 0.64, y: h * 0.4))
+            ctx.stroke(bridge, with: .color(frame), lineWidth: h * 0.12)
+            for x in [0.24, 0.76] {
+                let c = CGPoint(x: w * x, y: h * 0.5)
+                var lens = Path()
+                if stars {
+                    for i in 0..<10 {
+                        let a = Double(i) / 10 * 2 * .pi - .pi / 2, r = i % 2 == 0 ? h * 0.52 : h * 0.27
+                        let p = CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+                        i == 0 ? lens.move(to: p) : lens.addLine(to: p)
+                    }
+                    lens.closeSubpath()
+                } else {
+                    lens = Path(roundedRect: CGRect(x: c.x - w * 0.2, y: h * 0.12, width: w * 0.4, height: h * 0.8), cornerSize: CGSize(width: w * 0.12, height: h * 0.4))
+                }
+                ctx.fill(lens, with: .linearGradient(Gradient(colors: stars ? [Color(hex: 0x7A3FA0), Color(hex: 0x2A1440)] : [Color(hex: 0x3A3A48), Color(hex: 0x08080C)]),
+                                                     startPoint: CGPoint(x: 0, y: 0), endPoint: CGPoint(x: 0, y: h)))
+                ctx.stroke(lens, with: .color(frame), style: StrokeStyle(lineWidth: h * 0.1, lineJoin: .round))
+                var shine = Path()
+                shine.move(to: CGPoint(x: c.x - w * 0.07, y: h * 0.36)); shine.addLine(to: CGPoint(x: c.x - w * 0.02, y: h * 0.28))
+                ctx.stroke(shine, with: .color(.white.opacity(0.8)), style: StrokeStyle(lineWidth: h * 0.07, lineCap: .round))
+            }
+        }
+    }
+}
+
+/// The middle of the cover: the app's logo in your colour with your animal leaning on it, dressed for the occasion.
+/// A month adds its own emoji on the other side, or a cake with its candles in your birthday month.
+struct StoryCoverLogo: View {
+    let size: CGFloat
+    /// nil for a year or all time.
+    let month: Int?
+
+    private var birthday: Bool { month != nil && month == StoryAnimal.birthdayMonth }
+
+    var body: some View {
+        StoryLogo(size: size)
+            .overlay(alignment: .bottomTrailing) {
+                DressedAnimal(size: size * 0.56, outfit: .of(month: month, birthday: birthday))
+                    .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
+                    .offset(x: size * 0.42, y: size * 0.16)
+            }
+            .overlay(alignment: .bottomLeading) {
+                if let month {
+                    charm(month)
+                        .rotationEffect(.degrees(birthday ? 0 : -10))
+                        .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
+                        .offset(x: -size * (birthday ? 0.52 : month == 3 ? 0.2 : 0.36), y: size * 0.14)
+                }
+            }
+    }
+
+    /// Beside the logo: the cake, a little Oscar in March, a little César in May, the month's emoji otherwise.
+    @ViewBuilder
+    private func charm(_ month: Int) -> some View {
+        if birthday {
+            Text("🎂").font(.system(size: size * 0.66)).fixedSize()
+        } else if month == 3 {
+            LandmarkView(landmark: .oscar, detail: Color(hex: 0x7A5208)).frame(width: size * 0.21, height: size * 0.8)
+        } else if month == 5 {
+            MiniCesar().frame(width: size * 0.34, height: size * 0.62)
+        } else {
+            Text(StoryTheme(month: month).emoji).font(.system(size: size * 0.48)).fixedSize()
+        }
+    }
+}
+
+/// A little César: the sculptor's compressed block of bronze, strips and crushed tubes on a plain base.
+struct MiniCesar: View {
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height
+            let golds: [UInt32] = [0xF4CF63, 0xC98F1E, 0xE3B23C, 0x9C6A12, 0xFFE08A, 0xB57C18]
+            var block = Path()
+            block.move(to: CGPoint(x: w * 0.16, y: h * 0.04)); block.addLine(to: CGPoint(x: w * 0.82, y: 0))
+            block.addLine(to: CGPoint(x: w * 0.88, y: h * 0.86)); block.addLine(to: CGPoint(x: w * 0.12, y: h * 0.86))
+            block.closeSubpath()
+            ctx.fill(block, with: .color(Color(hex: 0xC98F1E)))
+            ctx.drawLayer { l in
+                l.clip(to: block)
+                // Rows of squashed metal, each cut in uneven pieces
+                let rows: [(CGFloat, CGFloat, [CGFloat])] = [(0, 0.15, [0, 0.45, 0.7, 1]), (0.15, 0.13, [0, 0.28, 0.82, 1]), (0.28, 0.17, [0, 0.56, 1]),
+                                                             (0.45, 0.12, [0, 0.34, 0.6, 1]), (0.57, 0.16, [0, 0.72, 1]), (0.73, 0.14, [0, 0.4, 0.66, 1])]
+                for (i, row) in rows.enumerated() {
+                    for k in 0..<(row.2.count - 1) {
+                        let box = CGRect(x: w * row.2[k], y: h * row.0, width: w * (row.2[k + 1] - row.2[k]), height: h * row.1)
+                        let piece = Path(roundedRect: box.insetBy(dx: w * 0.015, dy: h * 0.006), cornerRadius: h * 0.03)
+                        l.fill(piece, with: .linearGradient(Gradient(colors: [Color(hex: golds[(i * 2 + k) % 6]), Color(hex: golds[(i * 2 + k + 3) % 6])]),
+                                                            startPoint: box.origin, endPoint: CGPoint(x: box.maxX, y: box.maxY)))
+                        l.stroke(piece, with: .color(Color(hex: 0x5E3D08).opacity(0.75)), lineWidth: max(0.5, w * 0.022))
+                    }
+                }
+                l.fill(Path(CGRect(x: w * 0.2, y: 0, width: w * 0.08, height: h)), with: .color(.white.opacity(0.28)))
+            }
+            ctx.fill(Path(roundedRect: CGRect(x: w * 0.04, y: h * 0.86, width: w * 0.92, height: h * 0.14), cornerRadius: h * 0.02),
+                     with: .linearGradient(Gradient(colors: [Color(hex: 0xF4CF63), Color(hex: 0x8A5C0E)]), startPoint: CGPoint(x: 0, y: h * 0.86), endPoint: CGPoint(x: 0, y: h)))
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// A pointed party hat: pink with gold stripes and a pompom.
+struct PartyHat: View {
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height, top = CGPoint(x: w / 2, y: h * 0.14)
+            var cone = Path()
+            cone.move(to: top)
+            cone.addLine(to: CGPoint(x: w * 0.95, y: h * 0.92))
+            cone.addQuadCurve(to: CGPoint(x: w * 0.05, y: h * 0.92), control: CGPoint(x: w / 2, y: h * 1.06))
+            cone.closeSubpath()
+            ctx.fill(cone, with: .linearGradient(Gradient(colors: [Color(hex: 0xFF6FB1), Color(hex: 0xC2358A)]),
+                                                 startPoint: .zero, endPoint: CGPoint(x: w, y: h)))
+            ctx.drawLayer { l in
+                l.clip(to: cone)
+                for y in [0.3, 0.55, 0.8] {
+                    var stripe = Path()
+                    stripe.move(to: CGPoint(x: 0, y: h * (y + 0.12)))
+                    stripe.addLine(to: CGPoint(x: w, y: h * (y - 0.04)))
+                    l.stroke(stripe, with: .color(Color(hex: 0xFFD54A)), lineWidth: h * 0.08)
+                }
+            }
+            let r = w * 0.17
+            ctx.fill(Path(ellipseIn: CGRect(x: top.x - r, y: top.y - r, width: r * 2, height: r * 2)), with: .color(Color(hex: 0xFFF3B0)))
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// The party on the cover of a year's review, or of your birthday month: confetti falling, and emojis around the logo.
+struct StoryParty: View {
+    var birthday = false
+    /// For a picture to share: the confetti stops where it is.
+    var still = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let colors = [0xFFD54A, 0xFF6FB1, 0x5AC8FA, 0x7BE07B, 0xFF8A4C, 0xB58CFF].map { Color(hex: UInt32($0)) }
+    /// Emoji, place (shares of the page), size and tilt: clear of the logo, the title and the landmark.
+    private static let emojis: [(String, CGFloat, CGFloat, CGFloat, Double)] = [
+        ("🪩", 0.23, 0.265, 36, 0), ("🎈", 0.81, 0.25, 38, 8), ("🎉", 0.22, 0.395, 40, -8), ("🍾", 0.84, 0.385, 34, 14),
+        ("🥂", 0.24, 0.625, 34, -8), ("🎊", 0.77, 0.625, 36, 8),
+    ]
+    private static let birthdayEmojis: [(String, CGFloat, CGFloat, CGFloat, Double)] = [
+        ("🎈", 0.21, 0.245, 34, -8), ("🎈", 0.83, 0.225, 38, 8), ("🎁", 0.84, 0.325, 30, 6),
+    ]
+
+    private func rnd(_ i: Int, _ k: Int) -> Double {
+        let x = sin(Double(i * 127 + k * 311) * 12.9898) * 43758.5453
+        return x - floor(x)
+    }
+
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height
+            ZStack {
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: still || reduceMotion)) { tl in
+                    let t = still || reduceMotion ? 3 : tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10_000)
+                    Canvas { ctx, s in
+                        for i in 0..<70 {
+                            let fall = (rnd(i, 1) + t * (0.03 + 0.04 * rnd(i, 2))).truncatingRemainder(dividingBy: 1)
+                            let x = rnd(i, 3) * s.width + sin(t * (0.8 + rnd(i, 4)) + Double(i)) * 7
+                            let size = (5 + rnd(i, 5) * 5) * s.width / 360
+                            ctx.drawLayer { l in
+                                l.translateBy(x: x, y: fall * s.height)
+                                l.rotate(by: .degrees(rnd(i, 6) * 360 + t * 70 * (rnd(i, 7) - 0.5)))
+                                let box = CGRect(x: -size / 2, y: -size / 4, width: size, height: size / 2)
+                                // Thinner towards the bottom, so the city stays clear
+                                l.fill(i % 4 == 0 ? Path(ellipseIn: box) : Path(roundedRect: box, cornerRadius: 1),
+                                       with: .color(Self.colors[i % Self.colors.count].opacity(0.85 - 0.5 * fall)))
+                            }
+                        }
+                    }
+                }
+                let emojis = birthday ? Self.birthdayEmojis : Self.emojis
+                ForEach(emojis.indices, id: \.self) { i in
+                    let e = emojis[i]
+                    Text(e.0).font(.system(size: e.3 * w / 360))
+                        .rotationEffect(.degrees(e.4))
+                        .shadow(color: .black.opacity(0.4), radius: 4, y: 2)
+                        .position(x: w * e.1, y: h * e.2)
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -1394,8 +2119,8 @@ enum LandmarkDump {
         for (i, l) in Landmark.allCases.enumerated() {
             write(LandmarkCard(landmark: l), dir.appendingPathComponent(String(format: "a%02d-%@.png", i, l.rawValue)))
         }
-        for (m, kind) in LandmarkDump.monthScenes.enumerated() {
-            write(StoryScene(month: m + 1, kind: kind).frame(width: 360, height: 640), dir.appendingPathComponent(String(format: "m%02d.png", m + 1)))
+        for m in 1...12 {
+            write(StoryScene(month: m, kind: StoryScenery.monthScene(m)).frame(width: 360, height: 640), dir.appendingPathComponent(String(format: "m%02d.png", m)))
         }
         try? Data().write(to: dir.appendingPathComponent("done"))
     }
@@ -1408,12 +2133,6 @@ enum LandmarkDump {
     #endif
 }
 
-extension LandmarkDump {
-    /// One scene per month for the review sheet.
-    static let monthScenes: [SceneKind] = [.landmark(.eiffel), .landmark(.sacreCoeur), .oscars, .landmark(.louvre), .cannes,
-                                           .landmark(.opera), .landmark(.arc), .landmark(.pontNeuf), .landmark(.grandPalais),
-                                           .landmark(.notreDame), .landmark(.alexandreIII), .landmark(.grandRex)]
-}
 #endif
 
 /// One landmark alone on a night-blue card, for checking the drawings.

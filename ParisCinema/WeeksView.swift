@@ -111,6 +111,7 @@ struct WeeksView: View {
     @State private var query = ""
     @State private var showData = false
     @State private var showStats = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var showInbox = false
     @AppStorage("weekSort") private var sortRaw = WeekSort.standard.rawValue
     @AppStorage("userName") private var userName = ""
@@ -254,15 +255,19 @@ struct WeeksView: View {
                     Button { showStats = true } label: {
                         HStack(spacing: 5) {
                             Image(systemName: "chart.bar.fill").font(.caption)
-                            Text(String(localized: "Stats \(D.monthShort(D.today))"))
-                                .font(.subheadline.weight(.semibold))
-                                .lineLimit(1)
+                            // On an iPhone there's no room for the words: with them, iOS left the whole button out
+                            if sizeClass == .regular {
+                                Text(String(localized: "Stats \(D.monthShort(D.today))"))
+                                    .font(.subheadline.weight(.semibold))
+                                    .lineLimit(1)
+                            }
                         }
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(Color.theme.opacity(0.15), in: Capsule())
                         .foregroundStyle(Color.themeReadable)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(String(localized: "Stats \(D.monthShort(D.today))"))
                     .accessibilityHint("Your month at the cinema, as a story to share")
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {

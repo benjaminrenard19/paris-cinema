@@ -243,18 +243,23 @@ struct ChristmasPresentShow: View {
 // MARK: - After your year's story: the Eiffel Tower sparkles and sweeps its beacon
 
 /// Over AdventNight's tower, once you've watched your year on the 25th: gold sparkles all over it,
-/// and a lighthouse beam turning from the top, as on a real Paris night.
+/// and a lighthouse beam turning from the top, as on a real Paris night. Also on the story pages' tower.
 struct EiffelBeacon: View {
+    /// The tower's height, and how far its foot stands above the bottom. Left out: as AdventNight draws it.
+    var height: CGFloat? = nil
+    var foot: CGFloat? = nil
+    /// One fixed moment, with the beam wide open, for a picture.
+    var still = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             // Where AdventNight draws the tower: centred, w * 0.37 high, its foot on the snow
-            let towerH = w * 0.37, base = h - w * 0.07 + 2
+            let towerH = height ?? w * 0.37, base = h - (foot ?? w * 0.07 - 2)
             let tip = CGPoint(x: w / 2, y: base - towerH)
-            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { tl in
-                let t = reduceMotion ? 0.6 : tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10_000)
+            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || still)) { tl in
+                let t = reduceMotion || still ? 0.6 : tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10_000)
                 Canvas { ctx, _ in
                     // The beam: one each way, turning round the top; long and bright facing out, short side-on
                     let turn = t * 0.9
@@ -281,7 +286,7 @@ struct EiffelBeacon: View {
                     for i in 0..<46 {
                         let v = rnd(i, 21)
                         let y = tip.y + 8 + v * (towerH - 10)
-                        let half = w * 0.11 * pow(v, 1.6) + 2
+                        let half = towerH * 0.297 * pow(v, 1.6) + 2
                         let x = tip.x + (rnd(i, 22) - 0.5) * 2 * half
                         let a = max(0, sin(t * (5 + rnd(i, 23) * 6) + rnd(i, 24) * 20))
                         let s = 1.2 + 1.6 * a
@@ -290,7 +295,6 @@ struct EiffelBeacon: View {
                 }
             }
         }
-        .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

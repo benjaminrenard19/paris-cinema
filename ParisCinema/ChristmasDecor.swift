@@ -285,7 +285,7 @@ struct AdventNight: View {
                 }
                 .frame(width: w)
                 .position(x: w / 2, y: h - w * 0.07 - w * 0.37 / 2 + 2)
-                if beacon { EiffelBeacon() }
+                if beacon { EiffelBeacon().ignoresSafeArea() }
                 SnowDrift(edgePile: 0.3, bumps: 7)
                     .fill(LinearGradient(colors: [.white, Color(hex: 0xC9D6EA)], startPoint: .top, endPoint: .bottom))
                     .frame(height: w * 0.1)

@@ -277,14 +277,16 @@ extension Int {
 /// The animal you picked in your profile: it signs your story in place of the sloth.
 enum StoryAnimal {
     static var emoji: String { UserDefaults.standard.string(forKey: "animal") ?? Animal.sloth }
+    /// Your birthday's month ("MM-dd" in your profile), nil when you haven't said.
+    static var birthdayMonth: Int? { (UserDefaults.standard.string(forKey: "birthday")?.prefix(2)).flatMap { Int($0) } }
 }
 
-/// Sloth Cinema's mark on a story: the app icon you have (it follows your colour), on its own.
+/// Sloth Cinema's mark on a story: the app icon in your colour, on its own.
 struct StoryLogo: View {
     var size: CGFloat = 40
 
     private var image: String {
-        let icon = UIApplication.shared.alternateIconName ?? "AppIcon"
+        let icon = Theme.iconName(for: Theme.shared.hex) ?? "AppIcon"
         return icon.replacingOccurrences(of: "AppIcon", with: "Logo")
     }
 
@@ -323,10 +325,8 @@ struct StoryTheme: Hashable {
         return StoryTheme(month: D.cal.component(.month, from: Date()))
     }
 
-    static let all = (1...12).map { StoryTheme(month: $0) }
-
     var emoji: String {
-        ["🥂", "❤️", "🏆", "🌸", "🌴", "🎶", "🇫🇷", "☀️", "🌾", "🎃", "🌨️", "🎄"][(month - 1) % 12]
+        ["🥂", "❤️", "🏆", "🌸", "🎬", "🌴", "🇫🇷", "☀️", "🌾", "🎃", "🌧️", "🎄"][(month - 1) % 12]
     }
 }
 
@@ -338,16 +338,18 @@ struct StoryCard: View {
     let posters: [String: UIImage]
     let accent: Color
     let deep: Color
-    /// Left out: the period's own month.
-    var theme: StoryTheme? = nil
     /// The scene behind the page (a landmark, Cannes, the Oscars, your cinema). Left out: the page's own background.
     var scene: SceneKind? = nil
     /// The posters on your cinema's front, for the cinema scene.
     var facade: [Image] = []
     /// The page's place in the story, so the handwriting's ink changes from page to page.
     var index = 0
+    /// For a picture to share: the lighthouse beam stops where it looks best.
+    var still = false
 
-    private var theTheme: StoryTheme { theme ?? .of(stats.period) }
+    private var theTheme: StoryTheme { .of(stats.period) }
+    /// The month of a month's story; nil for a year or all time, which get a party instead.
+    private var ownMonth: Int? { if case let .month(_, m) = stats.period { return m } else { return nil } }
 
     /// Instagram covers about the top 14 % of a story (profile, progress bar) and the bottom 18 %
     /// (reply bar): text stays between them, on a 360 × 640 card.
@@ -367,12 +369,23 @@ struct StoryCard: View {
     private var card: some View {
         ZStack {
             if let scene {
-                StoryScene(month: theTheme.month, kind: scene, posters: facade)
+                StoryScene(month: theTheme.month, kind: scene, posters: facade, lighthouse: true, seasons: true, still: still)
                 // A soft shade behind the text, so the page reads well on any scenery
                 LinearGradient(stops: [.init(color: .black.opacity(0), location: 0.08), .init(color: .black.opacity(0.32), location: 0.3),
                                        .init(color: .black.opacity(0.32), location: 0.55), .init(color: .black.opacity(0), location: 0.75)],
                                startPoint: .top, endPoint: .bottom)
-                StoryStageFrame(month: theTheme.month, color: accent, deep: deep)
+                if page == .intro {
+                    if ownMonth == nil || ownMonth == StoryAnimal.birthdayMonth { StoryParty(birthday: ownMonth != nil, still: still) }
+                    // December: Santa's sleigh flies past the Eiffel Tower, as on the Advent calendar
+                    if ownMonth == 12 {
+                        GeometryReader { g in
+                            FlyingSleigh(crossing: 9, pause: 4, still: still ? 0.32 : nil, scale: 0.62 * g.size.width / 360)
+                                .frame(width: g.size.width, height: g.size.height * 0.14)
+                                .position(x: g.size.width / 2, y: g.size.height * 0.76)
+                        }
+                    }
+                }
+                StoryStageFrame(month: theTheme.month, color: accent, deep: deep, sloth: false)
             } else {
                 StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop, theme: theTheme)
             }
@@ -380,15 +393,33 @@ struct StoryCard: View {
                 .padding(.horizontal, 26)
                 .padding(.top, Self.safeTop)
                 .padding(.bottom, scene != nil ? Self.sceneBottom : Self.safeBottom)
-            // The app's logo up in the pelmet, clear of the page and its landmark
-            GeometryReader { g in
-                StoryLogo(size: g.size.width * 0.11).position(x: g.size.width / 2, y: g.size.height * 0.042)
+            // Up in the pelmet: the year on the cover (which has the logo in the middle), the app's logo on the others
+            if page == .intro {
+                GeometryReader { g in
+                    Text(stats.period.prefix.prefix(4))
+                        .font(.system(size: g.size.width * 0.095, weight: .heavy, design: .serif)).tracking(g.size.width * 0.012)
+                        .foregroundStyle(onCurtain)
+                        .position(x: g.size.width / 2, y: g.size.height * 0.04)
+                }
+            } else {
+                GeometryReader { g in
+                    StoryLogo(size: g.size.width * 0.11).position(x: g.size.width / 2, y: g.size.height * 0.042)
+                }
             }
             if scene != nil {
                 StoryNotes(page: page, stats: stats, name: name, ink: .of(month: theTheme.month, page: index))
             }
         }
         .foregroundStyle(.white)
+    }
+
+    /// Cream or near-black, whichever stands out more on the curtains' colour.
+    private var onCurtain: Color {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0
+        UIColor(accent).getRed(&r, green: &g, blue: &b, alpha: nil)
+        func linear(_ c: CGFloat) -> CGFloat { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        let light = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+        return light > 0.3 ? Color(hex: 0x1C0B08) : Color(hex: 0xFFE9B8)
     }
 
     /// Poster shown blurred behind the favourite-film and community pages.
@@ -407,18 +438,15 @@ struct StoryCard: View {
         case .intro:
             VStack(spacing: 18) {
                 Spacer()
-                Text(StoryAnimal.emoji + theTheme.emoji).font(.system(size: 80))
-                Text(name.isEmpty ? stats.period.title : String(localized: "\(name)'s \(stats.period.name)"))
+                StoryCoverLogo(size: ownMonth != nil ? 88 : 110, month: ownMonth)
+                Text(name.isEmpty ? (ownMonth != nil ? stats.period.name : stats.period.title) : String(localized: "\(name)'s \(stats.period.name)"))
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
-                    .multilineTextAlignment(.center)
-                Text(stats.period.prefix.isEmpty ? String(localized: "at the cinema, since the start") : String(localized: "at the cinema"))
-                    .font(.system(size: 22, weight: .medium, design: .serif)).opacity(0.9)
-                // A month's title names the month only: the year goes underneath (a year's title already says it)
-                if case .month = stats.period, !name.isEmpty {
-                    Text(stats.period.title).font(.headline).opacity(0.8).padding(.top, 20)
-                }
+                    .lineLimit(1).minimumScaleFactor(0.5)
+                    .padding(.horizontal, 18)  // clear of the curtains
                 Spacer()
             }
+            // Higher on a month's cover: the Oscar and the Palme d'or stand taller than the monuments
+            .padding(.bottom, ownMonth != nil && scene != nil ? 80 : 0)
         case .numbers:
             // Smaller figures when four of them share the space above a landmark
             let rows = 2 + (stats.hours > 0 ? 1 : 0) + (stats.planned > 0 ? 1 : 0) - (stats.averageRating == nil ? 1 : 0)
@@ -817,7 +845,9 @@ struct StoryView: View {
         var out: [Image] = []
         let pages = Self.pages(s)
         for i in pages.indices {
-            let renderer = ImageRenderer(content: card(i, pages, s).frame(width: 360, height: 640).environment(\.colorScheme, .dark))
+            var picture = card(i, pages, s)
+            picture.still = true
+            let renderer = ImageRenderer(content: picture.frame(width: 360, height: 640).environment(\.colorScheme, .dark))
             renderer.scale = 3
             if let ui = renderer.uiImage { out.append(Image(uiImage: ui)) }
         }
@@ -1263,10 +1293,10 @@ enum StoryDump {
         let y = c.year ?? 2026, m = c.month ?? 1
         let name = ProcessInfo.processInfo.environment["SLOTH_DEMO_NAME"] ?? (UserDefaults.standard.string(forKey: "userName") ?? "")
         let env = ProcessInfo.processInfo.environment
-        // SLOTH_DUMP_PAGES=intro,numbers: only these pages; SLOTH_DUMP_SEASONS=1: each of them in all twelve months' looks
+        // SLOTH_DUMP_PAGES=intro,numbers: only these pages; SLOTH_DUMP_SEASONS=1: the year, then each of its twelve months
         let only = Set((env["SLOTH_DUMP_PAGES"] ?? "").split(separator: ",").map(String.init))
-        let themes: [StoryTheme?] = env["SLOTH_DUMP_SEASONS"] == "1" ? StoryTheme.all : [nil]
-        for period in themes.count > 1 ? [StatsPeriod.year(y)] : [StatsPeriod.year(y), .month(y, max(1, m - 1))] {
+        let months = env["SLOTH_DUMP_SEASONS"] == "1" ? Array(1...12) : [max(1, m - 1)]
+        for period in [StatsPeriod.year(y)] + months.map({ .month(y, $0) }) {
             let s = store.stats(period)
             var posters: [String: UIImage] = [:]
             for u in Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }) {
@@ -1277,19 +1307,17 @@ enum StoryDump {
             for (i, p) in allPages.enumerated() {
               let label = "\(p)".replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")
               if !only.isEmpty && !only.contains(label) { continue }
-              for theme in themes {
                 var card = StoryCard(page: p, stats: s, name: name, posters: posters, accent: Theme.shared.color, deep: Theme.shared.deep)
-                card.theme = theme
-                card.scene = StoryScenery.scenes(allPages, s, month: theme?.month)[i]
+                card.scene = StoryScenery.scenes(allPages, s)[i]
                 card.facade = facade
                 card.index = i
+                card.still = true
                 let r = ImageRenderer(content: card.frame(width: 360, height: 640).environment(\.colorScheme, .dark))
                 r.scale = 3
                 if let data = r.uiImage?.pngData() {
-                    let file = String(format: "%@-%02d-%@", period.id, i, label) + (theme.map { String(format: "-m%02d", $0.month) } ?? "") + ".png"
+                    let file = String(format: "%@-%02d-%@", period.id, i, label) + ".png"
                     try? data.write(to: dir.appendingPathComponent(file))
                 }
-              }
             }
         }
         try? Data().write(to: dir.appendingPathComponent("done"))
@@ -1301,7 +1329,7 @@ enum StoryDump {
 // MARK: - Scenery for the story: which landmark behind which page
 
 /// Your choice of scenery for the story: the landmarks you like, in order, shuffled, or always the same one.
-/// Your cinema stands behind the cinema page; March opens on the Oscars and May on Cannes.
+/// A month's story opens on that month's own scene; your cinema stands behind the cinema page.
 enum StoryScenery {
     enum Mode: String, CaseIterable, Identifiable {
         case order, random, one
@@ -1324,12 +1352,29 @@ enum StoryScenery {
     }
     static var favourite: Landmark { Landmark(rawValue: UserDefaults.standard.string(forKey: "storyLandmark") ?? "") ?? .eiffel }
 
-    static func scenes(_ pages: [StoryPage], _ s: StatsSummary, month: Int? = nil) -> [SceneKind] {
-        let m = month ?? StoryTheme.of(s.period).month
+    /// Each month's own scene: New Year on the Champs-Élysées, Montmartre for Valentine's, the Oscars, the Tuileries
+    /// in bloom, Cannes, music at the Opéra, 14 July at the Bastille, the Seine in summer, back to school in the
+    /// Latin Quarter, gargoyles for Halloween, 11 November at Les Invalides, Christmas at the Eiffel Tower.
+    static func monthScene(_ month: Int) -> SceneKind {
+        let all: [SceneKind] = [.landmark(.arc), .landmark(.sacreCoeur), .oscars, .landmark(.louvre), .cannes, .landmark(.opera),
+                                .landmark(.bastille), .landmark(.pontNeuf), .landmark(.pantheon), .landmark(.notreDame),
+                                .landmark(.invalides), .landmark(.eiffel)]
+        return all[(month - 1) % 12]
+    }
+
+    static func scenes(_ pages: [StoryPage], _ s: StatsSummary) -> [SceneKind] {
         var list: [Landmark]
         switch mode {
         case .one: list = [favourite]
-        case .order: list = chosen
+        case .order:
+            list = chosen
+            // Each month starts from its own monument (unless you left it out) and goes on from there, so the pages
+            // of two months in a row stand in front of different ones. March and May open on a festival instead.
+            if case let .month(_, m) = s.period {
+                var first = m == 3 ? Landmark.orsay : .grandPalais
+                if case let .landmark(l) = monthScene(m) { first = l }
+                if let i = list.firstIndex(of: first) { list = Array(list[i...] + list[..<i]) }
+            }
         case .random:
             // Shuffled the same way every time for the same period, so a picture matches what you saw
             var seed = UInt64(truncatingIfNeeded: s.period.id.hashValue == 0 ? 1 : s.period.id.unicodeScalars.reduce(7) { $0 &* 31 &+ Int($1.value) })
@@ -1344,10 +1389,11 @@ enum StoryScenery {
             switch p {
             case .cinemas:
                 if let c = s.cinemas.first { return .cinema(c.name) }
-            case .intro where m == 3, .community:
+            case .community:
                 return .oscars
-            case .intro where m == 5:
-                return .cannes
+            case .intro:
+                // March opens on the Oscars, May on Cannes
+                if case let .month(_, m) = s.period, m == 3 || m == 5 { return monthScene(m) }
             default: break
             }
             defer { next += 1 }
@@ -1377,7 +1423,7 @@ struct ScenerySettingsView: View {
                     }
                     .pickerStyle(.segmented)
                 } footer: {
-                    Text("Your cinema stands behind the cinema page. March opens on the Oscars, May on the Cannes Festival.")
+                    Text("In order, each month opens on its own monument: the Arc de Triomphe in January, the Eiffel Tower in December… March opens on the Oscars, May on the Cannes Festival. Your cinema stands behind the cinema page.")
                 }
                 Section(mode == StoryScenery.Mode.one.rawValue ? "Your landmark" : "Your landmarks") {
                     ForEach(Landmark.paris) { l in
@@ -1423,10 +1469,17 @@ struct StoryNotes: View {
             ZStack {
                 switch page {
                 case .intro:
-                    pen("grab the popcorn 🍿", w * 0.7, h * 0.71, k, angle: -5)
+                    // Up between the garland and the logo, clear of every landmark
+                    let birthday: Bool = { if case let .month(_, m) = stats.period { return m == StoryAnimal.birthdayMonth } else { return false } }()
+                    pen(birthday ? "happy birthday!" : "grab the popcorn 🍿", w * 0.38, h * 0.175, k, angle: -5)
                 case .numbers:
-                    marker(numbersHeadline, w * 0.3, h * 0.165, k, angle: -8, underline: true)
-                    if stats.hours >= 10 { pen("that's a lot\nof popcorn 🍿", w * 0.215, h * 0.395, k, angle: -6) }
+                    // Both start just inside the left curtain, whatever their length; a long one is written smaller
+                    HandNote(text: numbersHeadline, hand: .marker, size: (numbersHeadline.count > 12 ? 18 : 23) * k, color: ink.headline, angle: -6, underline: true)
+                        .frame(width: w * 0.5, alignment: .leading).position(x: w * 0.4, y: h * 0.16)
+                    if stats.hours >= 10 {
+                        HandNote(text: String(localized: "that's a lot\nof popcorn 🍿"), hand: .pen, size: 17 * k, color: ink.comment, angle: -6)
+                            .frame(width: w * 0.5, alignment: .leading).position(x: w * 0.36, y: h * 0.395)
+                    }
                 case .topFilm:
                     if let top = stats.topRated {
                         marker(top.entry.value >= 5 ? "10/10!" : top.entry.value >= 4 ? "loved it ♥" : "my pick!", w * 0.17, h * 0.3, k, angle: -10)
