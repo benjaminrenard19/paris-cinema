@@ -1,9 +1,10 @@
 #!/bin/zsh
 # Send a new build of Sloth Cinema to App Store Connect (TestFlight).
 #
-#   scripts/release.sh            raise the build number, archive, sign, upload, commit the new number
-#   scripts/release.sh --dry-run  same, but export the .ipa to build/ instead of uploading (nothing is committed)
+#   scripts/release.sh            next build number, archive, sign, upload
+#   scripts/release.sh --dry-run  same, but export the .ipa to build/ instead of uploading
 #
+# The build number comes from App Store Connect (scripts/next_build.py), so the project file is never changed.
 # Signing uses the App Store Connect API key in ~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8.
 # Key ID and issuer ID are not secret; the .p8 file is, and stays out of the repo.
 set -euo pipefail
@@ -13,6 +14,7 @@ ISSUER_ID="${ASC_ISSUER_ID:-b850643f-d41a-4cd8-8657-afac7393fbe9}"
 KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
 TEAM_ID="C8X93FV7HX"
 SCHEME="ParisCinema"
+BUNDLE_ID="com.benjaminrenard.pariscinema"
 
 cd "${0:A:h}/.."
 PROJECT="ParisCinema.xcodeproj"
@@ -23,12 +25,10 @@ DRY=0
 
 [[ -f "$KEY_PATH" ]] || { echo "Missing API key: $KEY_PATH"; exit 1; }
 
-# 1. Next build number (Apple refuses one it has already received)
-OLD=$(grep -m1 -o 'CURRENT_PROJECT_VERSION = [0-9]*' "$PBX" | grep -o '[0-9]*$')
-NEW=$((OLD + 1))
+# 1. Next build number: one step above the latest build Apple has, whoever sent it (Xcode Cloud included)
+NEW=$(python3 scripts/next_build.py "$KEY_ID" "$ISSUER_ID" "$KEY_PATH" "$BUNDLE_ID") \
+  || { echo "✗ Couldn't read the latest build number from App Store Connect"; exit 1; }
 VERSION=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' "$PBX" | grep -o '[0-9.]*$')
-sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $NEW;/g" "$PBX"
-restore() { sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $OLD;/g" "$PBX"; }
 echo "▶ Sloth Cinema $VERSION ($NEW)"
 
 AUTH=(-allowProvisioningUpdates
@@ -43,8 +43,8 @@ mkdir -p build
 # 2. Archive a Release build for devices
 if ! xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
       -destination "generic/platform=iOS" -archivePath "$ARCHIVE" "${AUTH[@]}" \
-      archive -quiet; then
-  restore; echo "✗ Archive failed"; exit 1
+      CURRENT_PROJECT_VERSION="$NEW" archive -quiet; then
+  echo "✗ Archive failed"; exit 1
 fi
 
 # 3. Sign for the App Store and upload (or just export with --dry-run)
@@ -63,17 +63,12 @@ cat > "$OPTIONS" <<EOF
 EOF
 if ! xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$OPTIONS" \
       -exportPath "build/export-$NEW" "${AUTH[@]}"; then
-  restore; echo "✗ Export/upload failed"; exit 1
+  echo "✗ Export/upload failed"; exit 1
 fi
 
 if (( DRY )); then
-  restore
-  echo "✓ Dry run OK: signed app in build/export-$NEW (build number left at $OLD)"
+  echo "✓ Dry run OK: signed app in build/export-$NEW"
   exit 0
 fi
 
-# 4. Keep the new build number in git
-git add "$PBX"
-git commit -q -m "Release $VERSION ($NEW) to TestFlight"
 echo "✓ Uploaded $VERSION ($NEW). It shows in TestFlight once Apple has processed it (usually 10–30 min)."
-echo "  Commit made; push it when you like."
