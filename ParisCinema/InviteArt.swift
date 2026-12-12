@@ -14,6 +14,8 @@ struct InviteArtInfo {
     var duration: String? = nil
     var month: Int
     var from: String = ""
+    /// "Our 10th film together!", when it is one.
+    var milestone: String? = nil
 }
 
 /// Two looks for the invite: a cinema ticket in front of the cinema itself, or the film on the big screen.
@@ -101,6 +103,11 @@ struct InviteArt: View {
             if !info.from.isEmpty {
                 HandSignature(name: info.from, color: .white, size: 22).position(x: w * 0.78, y: h * 0.66)
             }
+            if let m = info.milestone {
+                MilestoneNote(text: m, width: w * 0.42, size: 15)
+                    // A chain's ticket is taller, by its band
+                    .position(x: w * 0.235, y: h * (TicketLook.of(info.cinema, accent: accent).band == nil ? 0.672 : 0.684))
+            }
         }
     }
 
@@ -114,6 +121,7 @@ struct InviteArt: View {
           if let band = look.band {
             Text(info.cinema.uppercased()).font(.system(size: 10, weight: .black)).tracking(2)
                 .foregroundStyle(look.bandText).lineLimit(1).minimumScaleFactor(0.6)
+                .padding(.leading, 12).padding(.trailing, width * 0.13 + 12)   // clear of the notch
                 .frame(maxWidth: .infinity).frame(height: 18).background(band)
           }
           HStack(spacing: 0) {
@@ -134,9 +142,12 @@ struct InviteArt: View {
                     }
                     if let d = info.duration { Text(d).font(.system(size: 11, weight: .medium)).opacity(0.6) }
                 }
-                Text(info.cinema).font(.system(size: 12, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                // A chain's band already says the cinema: the address gets its line
+                if look.band == nil {
+                    Text(info.cinema).font(.system(size: 12, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                }
                 if !info.address.isEmpty {
-                    Text(info.address).font(.system(size: 10)).opacity(0.6).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(info.address).font(.system(size: 10)).opacity(0.6).lineLimit(look.band == nil ? 1 : 2).minimumScaleFactor(0.7)
                 }
             }
             .foregroundStyle(ink)
@@ -162,12 +173,13 @@ struct InviteArt: View {
         .overlay(alignment: .bottomTrailing) {
             if look.retro {
                 // A red rubber stamp, a little crooked and faded
-                Text("ADMIS").font(.system(size: 13, weight: .black, design: .serif)).tracking(2)
+                Text("ADMIS").font(.system(size: 11, weight: .black, design: .serif)).tracking(1.5)
                     .foregroundStyle(look.accent.opacity(0.75))
-                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .padding(.horizontal, 6).padding(.vertical, 3)
                     .overlay(RoundedRectangle(cornerRadius: 3).stroke(look.accent.opacity(0.75), lineWidth: 2))
-                    .rotationEffect(.degrees(-24))
-                    .offset(x: 10, y: -height * 0.32)
+                    .rotationEffect(.degrees(-16))
+                    // Beside the time, before the stub: no word under it
+                    .offset(x: -width * 0.145, y: -height * 0.33)
             }
         }
         .shadow(color: .black.opacity(0.45), radius: 10, y: 5)
@@ -223,13 +235,19 @@ struct InviteArt: View {
                 if !info.address.isEmpty {
                     Text("📍 " + info.address).font(.system(size: 11, weight: .medium)).opacity(0.85).lineLimit(1).minimumScaleFactor(0.7)
                 }
+                if !info.from.isEmpty {
+                    HandSignature(name: info.from, color: .white, size: 20)
+                        .frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, 6).padding(.top, 2)
+                }
+                if let m = info.milestone {
+                    MilestoneNote(text: m, width: w * 0.56).frame(maxWidth: .infinity, alignment: .trailing)
+                }
             }
             .shadow(color: .black.opacity(0.5), radius: 4)
             .padding(.horizontal, 24)
-            .frame(width: w).position(x: w / 2, y: h * 0.27)
-            if !info.from.isEmpty {
-                HandSignature(name: info.from, color: .white, size: 20).position(x: w * 0.8, y: h * 0.43)
-            }
+            // From the top down: a long title pushes the rest lower, never the invitation up into the lights
+            .padding(.top, h * 0.125)
+            .frame(width: w, height: h, alignment: .top)
         }
     }
 
@@ -378,6 +396,7 @@ struct WeekInviteArt: View {
     let range: String
     let month: Int
     var from: String = ""
+    var milestone: String? = nil
     var accent: Color = Color(hex: 0xB3121F)
     var deep: Color = Color(hex: 0x5A0710)
 
@@ -433,6 +452,9 @@ struct WeekInviteArt: View {
                     HandSignature(name: from, color: .white, size: 22)
                         .position(x: w * 0.76, y: h - 98)
                 }
+                if let m = milestone {
+                    MilestoneNote(text: m, width: w * 0.5).position(x: w * 0.28, y: h - 92)
+                }
             }
             .frame(width: w, height: h)
             .clipped()
@@ -453,7 +475,7 @@ struct WeekInviteArt: View {
             .padding(.leading, 6)
             VStack(alignment: .leading, spacing: 1) {
                 Text(r.title).font(.system(size: 15, weight: .bold, design: look.serif ? .serif : .rounded))
-                    .lineLimit(1).minimumScaleFactor(0.65)
+                    .lineLimit(1).minimumScaleFactor(0.58)
                 HStack(spacing: 6) {
                     Text(r.when).font(.system(size: 17, weight: .black, design: look.retro ? .monospaced : .rounded))
                         .foregroundStyle(look.accent).lineLimit(1).minimumScaleFactor(0.7)
@@ -496,6 +518,7 @@ struct WeekCinemaArt: View {
     let range: String
     let month: Int
     var from: String = ""
+    var milestone: String? = nil
     var accent: Color = Color(hex: 0xB3121F)
     var deep: Color = Color(hex: 0x5A0710)
 
@@ -515,25 +538,27 @@ struct WeekCinemaArt: View {
                 MonthLayer(month: month)
                 Ellipse().fill(pal.horizon.opacity(0.6)).blur(radius: 34)
                     .frame(width: w * 1.1, height: h * 0.35).position(x: w / 2, y: h * 0.85)
-                StoryStageFrame(month: month, color: accent, deep: deep, full: false, sloth: false)
+                // Three narrow columns leave room above them: your animal hangs there
+                let roomy = shown.count == 3, more = extra + max(0, rows.count - Self.maxFilms)
+                StoryStageFrame(month: month, color: accent, deep: deep, full: false, sloth: roomy)
                 VStack(spacing: 2) {
                     HandNote(text: String(localized: "Cinema this week?"), hand: .marker, size: 27, color: gold, angle: -3, underline: true)
-                    HandNote(text: range, hand: .pen, size: 18, color: .white, angle: -2)
+                    HStack(spacing: 10) {
+                        HandNote(text: range, hand: .pen, size: from.isEmpty ? 18 : 16, color: .white, angle: -2)
+                        if !from.isEmpty { HandSignature(name: from, color: .white, size: 18) }
+                    }
+                    if more > 0 {
+                        HandNote(text: String(localized: "+ \(more) more"), hand: .pen, size: 16, color: gold, angle: -2)
+                    }
+                    if let m = milestone { MilestoneNote(text: m, width: w * 0.88, size: 16, lines: 1) }
                 }
-                // Low enough to clear the string of lights under the pelmet
-                .padding(.top, h * 0.155)
+                // Low enough to clear the string of lights under the pelmet (and the animal)
+                .padding(.top, h * (roomy ? 0.2 : 0.155))
                 HStack(alignment: .bottom, spacing: w * 0.02) {
                     ForEach(Array(shown.enumerated()), id: \.offset) { _, r in column(r, width: col, pal: pal) }
                 }
                 .frame(width: w, height: h, alignment: .bottom)
                 .padding(.bottom, h * 0.03)
-                if extra + max(0, rows.count - Self.maxFilms) > 0 {
-                    HandNote(text: String(localized: "+ \(extra + max(0, rows.count - Self.maxFilms)) more"), hand: .pen, size: 16, color: .white, angle: -3)
-                        .position(x: w * 0.15, y: h * 0.215)
-                }
-                if !from.isEmpty {
-                    HandSignature(name: from, color: .white, size: 20).position(x: w * 0.85, y: h * 0.215)
-                }
             }
             .frame(width: w, height: h)
             .clipped()
@@ -545,6 +570,8 @@ struct WeekCinemaArt: View {
     private func column(_ r: WeekInviteRow, width: CGFloat, pal: MonthPalette) -> some View {
         let parts = r.when.components(separatedBy: " · ")
         let day = parts.first ?? r.when, time = parts.count > 1 ? parts[1] : ""
+        // One or two big posters leave no room for the milestone: a little smaller, they do
+        let poster = min(width * 0.82, milestone != nil && rows.count < 3 ? 92 : 112)
         return VStack(spacing: 4) {
             Text(day).font(.system(size: 14, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
             if !time.isEmpty { DigitalClock(time: time, width: min(width * 0.9, 120)) }
@@ -553,10 +580,10 @@ struct WeekCinemaArt: View {
                 else { ZStack { LinearGradient(colors: [accent, deep], startPoint: .top, endPoint: .bottom)
                     Text(r.title).font(.system(size: 12, weight: .bold, design: .serif)).multilineTextAlignment(.center).padding(4) } }
             }
-            .frame(width: min(width * 0.82, 112), height: min(width * 0.82, 112) * 1.45).clipped()
+            .frame(width: poster, height: poster * 1.45).clipped()
             .padding(2.5).background(gold)
             .shadow(color: .black.opacity(0.5), radius: 6, y: 3)
-            Text(r.title).font(.system(size: 13, weight: .bold, design: .serif)).lineLimit(2).minimumScaleFactor(0.7)
+            Text(r.title).font(.system(size: 13, weight: .bold, design: .serif)).lineLimit(2).minimumScaleFactor(0.6)
                 .multilineTextAlignment(.center).frame(height: 34)
             CinemaFacade(name: r.cinema, color: pal.silhouette, window: pal.window, posters: r.poster.map { [$0] } ?? [], drawnPosters: false)
                 .frame(width: min(width, 170), height: min(width * 0.9, 150), alignment: .bottom)

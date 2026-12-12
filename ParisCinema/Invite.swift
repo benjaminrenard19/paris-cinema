@@ -41,16 +41,18 @@ struct InviteCard: View {
     /// Who's inviting: their signature on the picture.
     var from: String = ""
     var style: InviteArtStyle = .classic
+    var milestone: String? = nil
 
     @ViewBuilder
     var body: some View {
         if style == .classic {
-            ClassicInviteCard(film: film, plan: plan, address: address, poster: poster, version: version, accent: accent, deep: deep)
+            ClassicInviteCard(film: film, plan: plan, address: address, poster: poster, version: version, accent: accent, deep: deep, milestone: milestone)
         } else {
         InviteArt(info: InviteArtInfo(title: film.title, poster: poster.map { Image(uiImage: $0) },
                                       day: D.fmtCap(plan.d, "EEEE d MMMM"), time: plan.t, cinema: plan.cn, address: address,
                                       version: VersionPrefs.label(version), duration: film.durationText,
-                                      month: Int(plan.d.dropFirst(5).prefix(2)) ?? D.cal.component(.month, from: Date()), from: from),
+                                      month: Int(plan.d.dropFirst(5).prefix(2)) ?? D.cal.component(.month, from: Date()), from: from,
+                                      milestone: milestone),
                   style: style, accent: accent, deep: deep)
         }
     }

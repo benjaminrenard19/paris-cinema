@@ -361,6 +361,8 @@ struct WeekInviteSheet: View {
     @State private var image: UIImage?
     @AppStorage("inviteStyle") private var inviteStyle = InviteArtStyle.classic.rawValue
     @AppStorage("weekInviteStyle") private var weekStyle = "classic"
+    /// Whether a milestone ("Our 10th film together!") goes on the picture and in the message.
+    @AppStorage("inviteMilestone") private var showMilestone = true
     @State private var sharing: ShareItems?
     @State private var sent = false
 
@@ -386,11 +388,16 @@ struct WeekInviteSheet: View {
         store.weekInviteLink(selected, from: userName)
     }
 
+    /// The round number reached with this invitation, if any.
+    private var reached: String? { InviteMilestone.find(selected, with: who, in: store)?.text }
+    private var milestone: String? { showMilestone ? reached : nil }
+
     private var firstStep: Int { single == nil ? 0 : 1 }
 
     private var message: String {
         var lines = [single == nil ? String(localized: "Would you join me at the cinema this week?")
                                    : String(localized: "Would you join me at the cinema?")]
+        if let milestone { lines.append("🎉 " + milestone) }
         for (f, p) in selected {
             let v = VersionPrefs.label(version(f, p)).map { " (\($0))" } ?? ""
             lines.append("")
@@ -440,6 +447,8 @@ struct WeekInviteSheet: View {
             }
             .task { await prepare() }
             .onChange(of: chosen) { _, _ in render() }
+            .onChange(of: who) { _, _ in render() }
+            .onChange(of: showMilestone) { _, _ in render() }
             .sheet(item: $sharing) { s in
                 ActivitySheet(items: s.items) { completed in
                     sharing = nil
@@ -535,6 +544,16 @@ struct WeekInviteSheet: View {
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
         }
+        if let reached {
+            Section {
+                Toggle(isOn: $showMilestone) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Mention the milestone")
+                        Text("🎉 " + reached).font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
         Section {
             Text(message).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
         } header: {
@@ -624,7 +643,7 @@ struct WeekInviteSheet: View {
         if let (f, p) = single {
             let content = InviteCard(film: f, plan: p, address: address(p) ?? "", poster: posters[f.id], version: version(f, p),
                                      accent: Theme.shared.color, deep: Theme.shared.deep, from: userName,
-                                     style: InviteArtStyle(rawValue: inviteStyle) ?? .ticket)
+                                     style: InviteArtStyle(rawValue: inviteStyle) ?? .ticket, milestone: milestone)
                 .frame(width: InviteCard.size.width, height: InviteCard.size.height)
                 .environment(\.colorScheme, .dark)
             let renderer = ImageRenderer(content: content)
@@ -634,8 +653,8 @@ struct WeekInviteSheet: View {
         }
         let items = Array(selected.prefix(6)).map { (f, p) in WeekInviteCard.Item(film: f, plan: p, address: address(p)) }
         let content = WeekInviteCard(items: items, extra: max(0, selected.count - 6), posters: posters, range: D.weekRange(week),
-                                     accent: Theme.shared.color, deep: Theme.shared.deep, from: userName, style: weekStyle)
-            .frame(width: 360, height: WeekInviteCard.height(items.count, extra: max(0, selected.count - 6), style: weekStyle))
+                                     accent: Theme.shared.color, deep: Theme.shared.deep, from: userName, style: weekStyle, milestone: milestone)
+            .frame(width: 360, height: WeekInviteCard.height(items.count, extra: max(0, selected.count - 6), style: weekStyle, milestone: milestone != nil))
             .environment(\.colorScheme, .dark)
         let renderer = ImageRenderer(content: content)
         renderer.scale = 3
@@ -698,12 +717,13 @@ struct WeekInviteCard: View {
     var from: String = ""
     /// "classic" (the posters), "tickets" or "cinema" (three films at most, each in front of its cinema).
     var style = "classic"
+    var milestone: String? = nil
 
-    static func height(_ n: Int, extra: Int = 0, style: String = "classic") -> CGFloat {
+    static func height(_ n: Int, extra: Int = 0, style: String = "classic", milestone: Bool = false) -> CGFloat {
         switch style {
         case "tickets": return WeekInviteArt.height(n, extra: extra)
         case "cinema": return WeekCinemaArt.size.height
-        default: return ClassicWeekInviteCard.height(n)
+        default: return ClassicWeekInviteCard.height(n, extra: extra, milestone: milestone)
         }
     }
 
@@ -718,9 +738,9 @@ struct WeekInviteCard: View {
     @ViewBuilder
     var body: some View {
         if style == "cinema" {
-            WeekCinemaArt(rows: rows, extra: extra, range: range, month: month, from: from, accent: accent, deep: deep)
+            WeekCinemaArt(rows: rows, extra: extra, range: range, month: month, from: from, milestone: milestone, accent: accent, deep: deep)
         } else if style != "tickets" {
-            ClassicWeekInviteCard(items: items, extra: extra, posters: posters, range: range, accent: accent, deep: deep)
+            ClassicWeekInviteCard(items: items, extra: extra, posters: posters, range: range, accent: accent, deep: deep, milestone: milestone)
         } else {
         WeekInviteArt(rows: items.map { i in
                           WeekInviteRow(title: i.film.title, poster: posters[i.film.id].map { Image(uiImage: $0) },
@@ -728,7 +748,7 @@ struct WeekInviteCard: View {
                       },
                       extra: extra, range: range,
                       month: items.first.flatMap { Int($0.plan.d.dropFirst(5).prefix(2)) } ?? D.cal.component(.month, from: Date()),
-                      from: from, accent: accent, deep: deep)
+                      from: from, milestone: milestone, accent: accent, deep: deep)
         }
     }
 }
@@ -744,6 +764,7 @@ struct InviteDemo: ViewModifier {
     func body(content: Content) -> some View {
         content
             .task {
+                if ProcessInfo.processInfo.environment["SLOTH_DUMP_INVITES"] == "1" { await InviteDump.run(store) }
                 let mode = ProcessInfo.processInfo.environment["SLOTH_INVITE_DEMO"]
                 guard mode == "1" || mode == "2" else { return }
                 single = mode == "2"
@@ -767,6 +788,87 @@ struct InviteDemo: ViewModifier {
                                 startStep: Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_STEP"] ?? "") ?? 0).environment(store).tint(Theme.shared.color)
                 }
             }
+    }
+}
+
+/// SLOTH_DUMP_INVITES=1: draws the invite pictures, every look in each kind of cinema, to Documents/invites/*.png.
+@MainActor
+enum InviteDump {
+    static func run(_ store: Store) async {
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("invites", isDirectory: true)
+        try? FileManager.default.removeItem(at: dir)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        try? await Task.sleep(for: .seconds(2))
+        // One film per kind of cinema, then more of the same
+        let kinds: [(String, (String) -> Bool)] = [
+            ("mk2", { CinemaStyle.of($0) == .modern }), ("pathe", { CinemaStyle.of($0) == .neon }), ("ugc", { CinemaStyle.of($0) == .multiplex }),
+            ("indie", { CinemaStyle.independents.contains(CinemaStyle.of($0)) })]
+        var out: [(String, Film, Plan)] = []
+        for n in 0..<8 {
+            let kind = kinds[n % kinds.count]
+            search: for day in (0..<6).map({ D.addDays(D.today, (n + $0) % 6) }) {
+              for f in store.films where f.poster != nil && !out.contains(where: { $0.1.id == f.id }) {
+                guard let c = store.showtimes[f.id]?.cinemas?.first(where: { c in kind.1(c.name ?? "") && (c.times?[day] ?? []).contains { $0 >= "18:00" } }),
+                      let t = c.times?[day]?.first(where: { $0 >= "18:00" }), let name = c.name else { continue }
+                out.append((kind.0, f, Plan(d: day, t: t, cn: name, ca: c.address, title: f.title, ok: true)))
+                break search
+              }
+            }
+        }
+        let each = Array(out.prefix(4))
+        out.sort { ($0.2.d + $0.2.t) < ($1.2.d + $1.2.t) }
+        var posters: [String: UIImage] = [:]
+        for (_, f, _) in out { if let img = await PosterCache.shared.image(f.poster) { posters[f.id] = img } }
+        let name = UserDefaults.standard.string(forKey: "userName") ?? "", color = Theme.shared.color, deep = Theme.shared.deep
+        func address(_ p: Plan) -> String { p.ca ?? store.cinema(named: p.cn)?.address ?? "" }
+        func save(_ view: some View, _ size: CGSize, _ file: String) {
+            let r = ImageRenderer(content: view.frame(width: size.width, height: size.height).environment(\.colorScheme, .dark))
+            r.scale = 2
+            try? r.uiImage?.pngData()?.write(to: dir.appendingPathComponent(file + ".png"))
+        }
+        for (kind, f, p) in each {
+            for style in InviteArtStyle.allCases {
+                save(InviteCard(film: f, plan: p, address: address(p), poster: posters[f.id], version: store.version(f.id, at: p.cn, day: p.d, time: p.t),
+                                accent: color, deep: deep, from: name, style: style), InviteCard.size, "one-\(style.rawValue)-\(kind)")
+            }
+        }
+        // The same film in other months
+        if let (_, f, p) = out.first {
+            for m in [2, 5, 8, 10] {
+                var q = p
+                q.d = "\(p.d.prefix(5))\(String(format: "%02d", m))-14"
+                for style in [InviteArtStyle.ticket, .cinema] {
+                    save(InviteCard(film: f, plan: q, address: address(q), poster: posters[f.id], version: nil,
+                                    accent: color, deep: deep, from: name, style: style), InviteCard.size, "month-\(style.rawValue)-\(m)")
+                }
+            }
+        }
+        // The milestones: a short one and a long one
+        let together = String(localized: "Our \(InviteMilestone.ordinal(10)) film together!")
+        for (kind, f, p) in each {
+            let here = String(localized: "My \(InviteMilestone.ordinal(50)) film at \(p.cn)!")
+            for style in InviteArtStyle.allCases {
+                save(InviteCard(film: f, plan: p, address: address(p), poster: posters[f.id], version: nil, accent: color, deep: deep, from: name,
+                                style: style, milestone: kind == "indie" || kind == "pathe" ? together : here), InviteCard.size, "mile-\(style.rawValue)-\(kind)")
+            }
+        }
+        for style in ["classic", "tickets", "cinema"] {
+            for n in [1, 2, 3, 4] {
+                let items = out.prefix(n).map { WeekInviteCard.Item(film: $0.1, plan: $0.2, address: address($0.2)) }
+                let m = n % 2 == 1 ? together : String(localized: "My \(InviteMilestone.ordinal(50)) film at \(out[0].2.cn)!")
+                save(WeekInviteCard(items: items, posters: posters, range: D.weekRange(D.today), accent: color, deep: deep, from: name, style: style, milestone: m),
+                     CGSize(width: 360, height: WeekInviteCard.height(n, style: style, milestone: true)), "mileweek-\(style)-\(n)")
+            }
+        }
+        for style in ["classic", "tickets", "cinema"] {
+            for n in [1, 2, 3, 6] {
+                let items = out.prefix(n).map { WeekInviteCard.Item(film: $0.1, plan: $0.2, address: address($0.2)) }
+                let extra = n == 6 ? 2 : 0
+                save(WeekInviteCard(items: items, extra: extra, posters: posters, range: D.weekRange(D.today), accent: color, deep: deep, from: name, style: style),
+                     CGSize(width: 360, height: WeekInviteCard.height(items.count, extra: extra, style: style)), "week-\(style)-\(n)")
+            }
+        }
+        try? Data().write(to: dir.appendingPathComponent("done"))
     }
 }
 

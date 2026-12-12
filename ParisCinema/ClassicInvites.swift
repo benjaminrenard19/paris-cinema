@@ -2,6 +2,15 @@ import SwiftUI
 
 // MARK: - The first invite pictures, kept as the "Poster" choice
 
+/// The milestone on the poster pictures: one gold line.
+private struct ClassicMilestone: View {
+    let text: String
+    var body: some View {
+        Text("🎉 " + text).font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Color(hex: 0xFFD27A))
+            .lineLimit(1).minimumScaleFactor(0.65)
+    }
+}
+
 /// The original one-film invite picture: the app's colours, the poster, the session.
 struct ClassicInviteCard: View {
 
@@ -12,6 +21,7 @@ struct ClassicInviteCard: View {
     let version: String?
     let accent: Color
     let deep: Color
+    var milestone: String? = nil
 
     var body: some View {
         ZStack {
@@ -19,6 +29,7 @@ struct ClassicInviteCard: View {
             VStack(spacing: 8) {
                 Text("Would you join me?")
                     .font(.system(size: 24, weight: .heavy, design: .rounded))
+                if let milestone { ClassicMilestone(text: milestone) }
                 Group {
                     if let poster {
                         Image(uiImage: poster).resizable().scaledToFill()
@@ -68,13 +79,15 @@ struct ClassicWeekInviteCard: View {
     let range: String
     let accent: Color
     let deep: Color
+    var milestone: String? = nil
 
-    static func height(_ n: Int) -> CGFloat {
+    static func height(_ n: Int, extra: Int = 0, milestone: Bool = false) -> CGFloat {
+        let more: CGFloat = milestone ? 26 : 0
         switch n {
-        case ...1: return 500
+        case ...1: return 500 + more
         // Padding, title and footer, then each row (a 70-wide poster) and the gaps: no empty band at the bottom
-        case 2...3: return 138 + CGFloat(n) * 116
-        default: return 110 + CGFloat((n + 1) / 2) * 226 + 30
+        case 2...3: return 138 + CGFloat(n) * 116 + more
+        default: return 110 + CGFloat((n + 1) / 2) * 226 + 30 + (extra > 0 ? 30 : 0) + (milestone ? 40 : 0)   // "+ 2 more" takes a line
         }
     }
 
@@ -86,6 +99,7 @@ struct ClassicWeekInviteCard: View {
                     Text("Cinema this week?")
                         .font(.system(size: 26, weight: .heavy, design: .rounded))
                     Text(range).font(.system(size: 13, weight: .semibold)).opacity(0.85)
+                    if let milestone { ClassicMilestone(text: milestone).padding(.top, 4) }
                 }
                 if items.count == 1, let item = items.first {
                     single(item)
@@ -142,7 +156,7 @@ struct ClassicWeekInviteCard: View {
         HStack(spacing: 12) {
             poster(item, width: 70)
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.film.title).font(.system(size: 17, weight: .bold, design: .serif)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(item.film.title).font(.system(size: 17, weight: .bold, design: .serif)).lineLimit(2).minimumScaleFactor(0.8)
                 Text(when(item)).font(.system(size: 15, weight: .black, design: .rounded))
                 Text(item.plan.cn).font(.system(size: 12, weight: .semibold)).opacity(0.9).lineLimit(1)
                 if let a = item.address { Text("📍 " + a).font(.system(size: 11)).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8) }
