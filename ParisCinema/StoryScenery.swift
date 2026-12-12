@@ -1687,7 +1687,7 @@ private struct Beret: View {
     }
 }
 
-private struct WitchHat: View {
+struct WitchHat: View {
     var body: some View {
         Canvas { ctx, s in
             let w = s.width, h = s.height

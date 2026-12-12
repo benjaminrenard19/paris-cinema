@@ -18,12 +18,18 @@ struct StageHeader: View {
 
     private var mood: StageMood { StageMood.now(birthday: birthday) }
 
+    /// 31 October on the Films page: a foggy graveyard, zombies and pumpkins.
+    private var halloween: Bool { advent && mood == .halloween }
+
     /// Today's day of December when the calendar is on stage.
     private var adventDay: Int? { advent ? Advent.day : nil }
 
     private var greeting: String {
         if let d = adventDay, d == 25, mood != .birthday {
             return name.isEmpty ? String(localized: "Merry Christmas!") : String(localized: "Merry Christmas, \(name)!")
+        }
+        if halloween {
+            return name.isEmpty ? String(localized: "Happy Halloween!") : String(localized: "Happy Halloween, \(name)!")
         }
         if mood == .birthday {
             return name.isEmpty ? String(localized: "Happy birthday!") : String(localized: "Happy birthday, \(name)!")
@@ -44,7 +50,8 @@ struct StageHeader: View {
             let w = g.size.width, h = g.size.height
             ZStack {
                 // The back of the stage, lit from above: its colour changes as your year at the cinema fills up.
-                LinearGradient(colors: StageTier.colors(count ?? 0), startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: halloween ? [Color(hex: 0x0B0412), Color(hex: 0x3B1547), Color(hex: 0x6E2F1E)] : StageTier.colors(count ?? 0),
+                               startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
                                center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
                 // December: the advent calendar's doors on the back wall
@@ -52,7 +59,7 @@ struct StageHeader: View {
                     AdventWall(today: d, opened: Advent.opened(adventOpened))
                         .frame(width: w * 0.5, height: h * 0.3)
                         .position(x: w / 2, y: h * 0.39)
-                } else if showCount, let n = count, n > 0 {
+                } else if !halloween, showCount, let n = count, n > 0 {
                     // Your films this year, large and faint at the back of the stage.
                     VStack(spacing: -6) {
                         Text(verbatim: String(n))
@@ -70,6 +77,8 @@ struct StageHeader: View {
                     LinearGradient(colors: [Color(hex: 0x4A2512), Color(hex: 0x1E0D05)], startPoint: .top, endPoint: .bottom)
                         .frame(height: h * 0.14)
                 }
+                // Halloween: behind the curtains, so that the zombies come out from one and go off behind the other
+                if halloween { HalloweenGraveyard(count: showCount ? count : nil) }
                 // Curtains, drawn back on each side.
                 HStack(spacing: 0) {
                     Curtain(left: true).fill(curtainFill(theme)).frame(width: w * 0.25)
@@ -92,6 +101,7 @@ struct StageHeader: View {
                     Rectangle().fill(Color(hex: 0xE8B931).opacity(0.85)).frame(height: 1.5).offset(y: -h * 0.06)
                     Spacer()
                 }
+                if halloween { HalloweenFront(bats: true) }
                 // The curtain rod, with the sloth hanging from the middle.
                 Capsule()
                     .fill(LinearGradient(colors: [Color(hex: 0xF6D46B), Color(hex: 0xB8871A)], startPoint: .top, endPoint: .bottom))
@@ -102,14 +112,14 @@ struct StageHeader: View {
                 }
                 if pose == "stage" {
                     // Waiting on the boards, by the right-hand curtain
-                    StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth)
+                    StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth, witch: halloween)
                         .position(x: w * 0.76, y: h * 0.86 - 19)
                 } else if animal != Animal.sloth && animalOnStage {
-                    HangingAnimal(emoji: animal)
+                    HangingAnimal(emoji: animal, witch: halloween)
                         .frame(width: 54, height: 64)
                         .position(x: w / 2, y: h * 0.205 - 1 + 30)
                 } else {
-                    HangingSloth()
+                    HangingSloth(witch: halloween)
                         .frame(width: 54, height: 64)
                         .position(x: w / 2, y: h * 0.205 - 3 + 32)
                 }
@@ -127,7 +137,11 @@ struct StageHeader: View {
                         .position(x: w * 0.87, y: h * 0.9 - 24)
                 }
                 // The season (or your birthday) on stage.
-                StageEffects(mood: mood, lights: StageMood.isDecember && mood != .birthday)
+                if halloween {
+                    HalloweenFront()
+                } else {
+                    StageEffects(mood: mood, lights: StageMood.isDecember && mood != .birthday)
+                }
                 // December: Santa's sleigh crossing above the stage now and then
                 if adventDay != nil {
                     FlyingSleigh(crossing: 9, pause: 14, scale: 0.5)
@@ -139,17 +153,17 @@ struct StageHeader: View {
                     Text(greeting)
                         .font(.system(.title2, design: .serif).weight(.bold))
                         .foregroundStyle(.white)
-                        .lineLimit(1).minimumScaleFactor(0.6)
-                        .shadow(color: .black.opacity(adventDay != nil ? 0.9 : 0), radius: 4)
-                        .padding(.horizontal, w * 0.25)
+                        .lineLimit(1).minimumScaleFactor(0.5)
+                        .shadow(color: .black.opacity(adventDay != nil || halloween ? 0.9 : 0), radius: 4)
+                        .padding(.horizontal, w * (halloween ? 0.16 : 0.25))
                     Text(subtitle)
                         .font(.caption2.weight(.semibold)).textCase(.uppercase).tracking(2.5)
                         .foregroundStyle(Color(hex: 0xE8B931))
                 }
-                .position(x: w / 2, y: h * 0.69)
+                .position(x: w / 2, y: h * (halloween ? 0.58 : 0.69))
             }
         }
-        .frame(height: 186)
+        .frame(height: halloween ? 240 : 186)   // room for the graveyard under your name
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             if adventDay != nil {
@@ -166,6 +180,7 @@ struct StageHeader: View {
 
     private var subtitle: String {
         if mood == .birthday { return "🎂 Sloth Cinema 🎈" }
+        if halloween { return "🎃 Sloth Cinema 👻" }
         if let d = adventDay {
             if d >= 25 { return "🎄 Sloth Cinema 🎄" }
             if !Advent.opened(adventOpened).contains(d) { return String(localized: "🎁 Open today") }
@@ -227,6 +242,8 @@ struct Valance: Shape {
 
 /// A sloth hanging by its arms, swaying a little.
 struct HangingSloth: View {
+    /// Halloween: a witch's hat.
+    var witch = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var swing = false
 
@@ -279,6 +296,9 @@ struct HangingSloth: View {
             smile.move(to: CGPoint(x: s * 0.46, y: s * 0.608))
             smile.addQuadCurve(to: CGPoint(x: s * 0.54, y: s * 0.608), control: CGPoint(x: s * 0.5, y: s * 0.645))
             ctx.stroke(smile, with: .color(dark), style: StrokeStyle(lineWidth: s * 0.02, lineCap: .round))
+        }
+        .overlay(alignment: .top) {
+            if witch { WitchHat().frame(width: 27, height: 22).rotationEffect(.degrees(5)).offset(y: -2) }
         }
         .rotationEffect(.degrees(swing ? 3 : -3), anchor: UnitPoint(x: 0.5, y: 0.05))
         .onAppear {

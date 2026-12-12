@@ -9,6 +9,7 @@ enum Advent {
     /// Today's day of December (1–31), nil the rest of the year. Debug: SLOTH_ADVENT_DAY=12.
     static var day: Int? {
         #if DEBUG
+        if ProcessInfo.processInfo.environment["SLOTH_HALLOWEEN"] != nil { return nil }
         if let d = ProcessInfo.processInfo.environment["SLOTH_ADVENT_DAY"].flatMap(Int.init) { return d }
         #endif
         let c = D.cal.dateComponents([.month, .day], from: Date())

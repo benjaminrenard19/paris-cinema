@@ -25,13 +25,19 @@ enum Animal {
     static let sloth = "🦥"
 }
 
-/// The stage's mood: the season, December lights, or your birthday party.
+/// The stage's mood: the season, Halloween, December lights, or your birthday party.
 enum StageMood: Equatable {
-    case winter, spring, summer, autumn, birthday
+    case winter, spring, summer, autumn, halloween, birthday
 
-    /// Your birthday is "MM-dd" (no year), empty when you haven't said.
+    /// Your birthday is "MM-dd" (no year), empty when you haven't said. It comes before Halloween.
+    /// Debug: SLOTH_HALLOWEEN=1 shows 31 October.
     static func now(birthday: String, date: Date = Date()) -> StageMood {
-        if !birthday.isEmpty, birthday == String(D.str(date).suffix(5)) { return .birthday }
+        let today = String(D.str(date).suffix(5))
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SLOTH_HALLOWEEN"] != nil { return .halloween }
+        #endif
+        if !birthday.isEmpty, birthday == today { return .birthday }
+        if today == "10-31" { return .halloween }
         switch D.cal.component(.month, from: date) {
         case 12, 1, 2: return .winter
         case 3, 4, 5: return .spring
@@ -101,7 +107,7 @@ struct StageEffects: View {
                 ctx.fill(Path(ellipseIn: CGRect(x: x - 1.6, y: y - 1.6, width: 3.2, height: 3.2)),
                          with: .color(Color(hex: 0xFFF3A0).opacity(0.25 + 0.75 * glow)))
             }
-        case .autumn:
+        case .autumn, .halloween:   // (the Films page has its own graveyard on the 31st: Halloween.swift)
             let leaf = ctx.resolve(Text("🍁").font(.system(size: 13)))
             for i in 0..<9 {
                 let speed = 12 + r(i, 1) * 12, x0 = r(i, 2) * w
@@ -156,6 +162,8 @@ struct StageEffects: View {
 /// Your animal hanging from the curtain rod by two little paws, swaying like the sloth.
 struct HangingAnimal: View {
     let emoji: String
+    /// Halloween: a witch's hat, unless it already wears a crown or holds a trophy.
+    var witch = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var swing = false
 
@@ -170,7 +178,11 @@ struct HangingAnimal: View {
                 ctx.stroke(arms, with: .color(Color(hex: 0xE8B931)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
             }
             .frame(width: 40, height: 16)
-            HonouredAnimal(emoji: emoji, size: 38, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
+            if witch, !Leaderboard.shared.iLeadMonth, !Leaderboard.shared.iLeadYear {
+                DressedAnimal(size: 38, outfit: .witch, emoji: emoji)
+            } else {
+                HonouredAnimal(emoji: emoji, size: 38, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
+            }
         }
         .rotationEffect(.degrees(swing ? 4 : -4), anchor: .top)
         .onAppear {
