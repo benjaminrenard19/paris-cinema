@@ -160,7 +160,7 @@ struct GuessView: View {
                 Text("\(g.tries + 1)").font(.caption.weight(.bold)).monospacedDigit()
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(Color.theme.opacity(0.15), in: Capsule())
-                    .foregroundStyle(Color.theme)
+                    .foregroundStyle(Color.themeInk)
                     .accessibilityLabel(String(localized: "Try \(g.tries + 1)"))
             }
             .padding(12)
@@ -577,10 +577,10 @@ struct GuessResultCard: View {
     @ViewBuilder private var rank: some View {
         if let top = game.top, let n = game.players, n >= 2 {
             Label(String(localized: "Top \(top) % of \(n) Sloth Cinema players"), systemImage: "person.3")
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.theme)
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.themeInk)
         } else if game.won == true, game.players == 1 {
             Label("First Sloth Cinema player to find it", systemImage: "person")
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.theme)
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.themeInk)
         }
     }
 }
@@ -647,7 +647,7 @@ struct GuessArchiveView: View {
                         }
                         Spacer()
                         status(g)
-                        if d == current { Image(systemName: "checkmark").foregroundStyle(Color.theme) }
+                        if d == current { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
                     }
                     .contentShape(Rectangle())
                 }
@@ -668,7 +668,7 @@ struct GuessArchiveView: View {
         } else if g.tries > 0 {
             Text(String(localized: "In progress · \(g.tries)")).font(.caption).foregroundStyle(.orange)
         } else {
-            Text("To play").font(.caption).foregroundStyle(Color.theme)
+            Text("To play").font(.caption).foregroundStyle(Color.themeInk)
         }
     }
 }
@@ -774,7 +774,7 @@ struct GuessStatsView: View {
     private func tile(_ value: String, _ label: LocalizedStringKey) -> some View {
         VStack(spacing: 2) {
             Text(value).font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
-                .foregroundStyle(Color.theme)
+                .foregroundStyle(Color.themeInk)
             Text(label).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

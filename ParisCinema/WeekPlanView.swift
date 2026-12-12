@@ -708,7 +708,7 @@ struct TimeChip: View {
             .overlay(alignment: .topTrailing) {
                 if clash { Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 9)).offset(x: 3, y: -3) }
             }
-            .foregroundStyle(selected ? Color.white : (clash ? Color.orange : Color.theme))
+            .foregroundStyle(selected ? Color.white : (clash ? Color.orange : Color.themeInk))
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityHint(clash ? String(localized: "Overlaps another of your plans") : "")
     }
@@ -762,7 +762,7 @@ struct FilmChooserView: View {
                     Text("\(D.fmt(f.date, "d MMM")) · \(f.category.short)").font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                if selected == f.id { Image(systemName: "checkmark").foregroundStyle(Color.theme) }
+                if selected == f.id { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
             }
         }
     }

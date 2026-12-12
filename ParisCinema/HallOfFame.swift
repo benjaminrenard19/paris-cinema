@@ -265,7 +265,7 @@ struct HallOfFameView: View {
                             .overlay(RoundedRectangle(cornerRadius: width * 0.12, style: .continuous).strokeBorder(medal, lineWidth: 3))
                             .shadow(color: medal.opacity(rank == 0 ? 0.55 : 0.3), radius: 14)
                         Text(title(item)).font(.caption.weight(.bold)).multilineTextAlignment(.center).lineLimit(2)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color.primary)   // .primary alone takes the button's colour
                         RatingStars(value: item.1.value, size: 11)
                         Text("\(rank + 1)")
                             .font(.title2.weight(.black))

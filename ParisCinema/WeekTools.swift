@@ -476,7 +476,7 @@ struct WeekInviteSheet: View {
                 Button { toggle(item.0.id) } label: {
                     HStack(spacing: 12) {
                         Image(systemName: chosen.contains(item.0.id) ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(chosen.contains(item.0.id) ? Color.theme : .secondary)
+                            .foregroundStyle(chosen.contains(item.0.id) ? Color.themeInk : .secondary)
                             .font(.title3)
                         PosterTile(title: item.0.title, cat: item.0.category, width: 34, url: item.0.poster, year: item.0.year, orig: item.0.orig)
                         VStack(alignment: .leading, spacing: 2) {
@@ -782,10 +782,10 @@ struct InviteDemo: ViewModifier {
             }
             .sheet(isPresented: Binding(get: { items != nil }, set: { if !$0 { items = nil } })) {
                 if single, let first = items?.first {
-                    InviteSheet(filmId: first.0.id, demoPlan: first.1).environment(store).tint(Theme.shared.color)
+                    InviteSheet(filmId: first.0.id, demoPlan: first.1).environment(store).tint(Color.themeInk)
                 } else {
                 WeekInviteSheet(week: D.today, demo: items,
-                                startStep: Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_STEP"] ?? "") ?? 0).environment(store).tint(Theme.shared.color)
+                                startStep: Int(ProcessInfo.processInfo.environment["SLOTH_INVITE_STEP"] ?? "") ?? 0).environment(store).tint(Color.themeInk)
                 }
             }
     }

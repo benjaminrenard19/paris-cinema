@@ -204,7 +204,7 @@ struct CinemasView: View {
                     let n = store.filmsShowing(at: c.name).count
                     if n > 0 {
                         Text(n == 1 ? String(localized: "1 film showing") : String(localized: "\(n) films showing"))
-                            .font(.caption).foregroundStyle(Color.theme)
+                            .font(.caption).foregroundStyle(Color.themeInk)
                     }
                 }
             }
@@ -331,7 +331,7 @@ struct CinemaSheet: View {
                               f.spect.map { String(localized: "Audience \(String(format: "%.1f", $0))") }].compactMap { $0 }.joined(separator: " · "))
                             .font(.caption).foregroundStyle(.secondary)
                         if day != D.today {
-                            Text(D.fmtCap(day, "EEEE d MMMM")).font(.caption.weight(.semibold)).foregroundStyle(Color.theme)
+                            Text(D.fmtCap(day, "EEEE d MMMM")).font(.caption.weight(.semibold)).foregroundStyle(Color.themeInk)
                         }
                         if store.seen[f.id] != nil {
                             Label("Seen", systemImage: "checkmark.seal.fill").font(.caption2).foregroundStyle(.green)

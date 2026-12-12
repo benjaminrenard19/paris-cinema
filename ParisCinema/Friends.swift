@@ -367,7 +367,7 @@ struct FriendsView: View {
                     Text("Their quiz isn't online yet").font(.subheadline).foregroundStyle(.secondary)
                 }
                 if let m = hub.mine[f.id], m.count == 2 {
-                    Text("You: \(m[0])/\(m[1])").font(.caption.weight(.semibold)).foregroundStyle(Color.theme)
+                    Text("You: \(m[0])/\(m[1])").font(.caption.weight(.semibold)).foregroundStyle(Color.themeInk)
                 } else if card?.hasQuiz == true {
                     Text("Not played yet").font(.caption).foregroundStyle(.secondary)
                 }
@@ -375,7 +375,7 @@ struct FriendsView: View {
             Spacer(minLength: 0)
             Button { playing = f } label: { Label("Play", systemImage: "play.fill").labelStyle(.titleAndIcon) }
                 .buttonStyle(.borderedProminent)
-                .tint(Color.theme)
+                .tint(Color.themeInk)
                 .disabled(card?.hasQuiz != true)
         }
         .padding(.vertical, 2)

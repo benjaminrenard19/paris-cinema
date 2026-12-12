@@ -81,7 +81,7 @@ struct MyListView: View {
                                     FilmRow(film: item.0, showDate: true)
                                     Label("\(D.fmt(item.1.d, "EEE d MMM")) · \(item.1.t) · \(item.1.cn)", systemImage: "calendar")
                                         .font(.footnote.weight(.medium))
-                                        .foregroundStyle(item.1.d < D.today ? Color.red : Color.theme)
+                                        .foregroundStyle(item.1.d < D.today ? Color.red : Color.themeInk)
                                 }
                             }
                             .swipeActions { unfav(item.0) }

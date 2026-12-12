@@ -401,7 +401,7 @@ struct FilmDetailView: View {
             .frame(minWidth: 58)
             .padding(.horizontal, 8).padding(.vertical, 8)
             .background(selected ? Color.theme : Color.theme.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
-            .foregroundStyle(selected ? Color.white : Color.theme)
+            .foregroundStyle(selected ? Color.white : Color.themeInk)
     }
 
     private func setDay(_ f: Film, _ p: Plan, _ day: String) {

@@ -112,7 +112,7 @@ struct ContentView: View {
             CinemasView()
                 .tabItem { Label("Cinemas", systemImage: "map") }
         }
-        .tint(theme.color)
+        .tint(Color.themeInk)
         .overlay {
             if let m = store.milestone {
                 MilestoneCelebration(milestone: m) {
@@ -130,28 +130,28 @@ struct ContentView: View {
             case .welcome:
                 WelcomeView { welcomeDone = true; versionAsked = true; store.scheduleReleaseAlerts(ask: true) }
                     .environment(store)
-                    .tint(theme.color)
+                    .tint(Color.themeInk)
             case .tutorial:
                 TutorialView { tutorialSeen = true }
             case .versions:
                 VersionSetupView { versionAsked = true; store.scheduleReleaseAlerts(ask: true) }
-                    .tint(theme.color)
+                    .tint(Color.themeInk)
             }
         }
         .fullScreenCover(item: $model.releasesWeek) { t in
-            ReleasesSlideshowView(week: t.id).environment(store).tint(theme.color)
+            ReleasesSlideshowView(week: t.id).environment(store).tint(Color.themeInk)
         }
         .fullScreenCover(item: $model.openGuess) { t in
-            GuessView(day: t.id).environment(store).tint(theme.color)
+            GuessView(day: t.id).environment(store).tint(Color.themeInk)
         }
         .sheet(item: $model.openCinema) { t in
-            CinemaSheet(name: t.id).environment(store).tint(theme.color)
+            CinemaSheet(name: t.id).environment(store).tint(Color.themeInk)
         }
         .sheet(item: $model.receivedInvite) { i in
-            InvitationReceivedView(invite: i).environment(store).tint(theme.color)
+            InvitationReceivedView(invite: i).environment(store).tint(Color.themeInk)
         }
         .sheet(isPresented: $model.showFriends) {
-            FriendsView().environment(store).tint(theme.color)
+            FriendsView().environment(store).tint(Color.themeInk)
         }
         .alert(friendTitle, isPresented: Binding(get: { store.friendRequest != nil }, set: { if !$0 { store.friendRequest = nil } }),
                presenting: store.friendRequest) { r in
@@ -286,7 +286,7 @@ struct CatBadge: View {
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 7).padding(.vertical, 3)
             .background(cat.color.opacity(0.15), in: Capsule())
-            .foregroundStyle(cat.color)
+            .foregroundStyle(Color.ink(cat.color))
     }
 }
 

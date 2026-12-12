@@ -114,7 +114,7 @@ struct CinemaPickerView: View {
                             .font(.caption).foregroundStyle(.secondary).lineLimit(2)
                         if let n = showCount(c), n > 0 {
                             Text(n == 1 ? String(localized: "1 showtime for this film") : String(localized: "\(n) showtimes for this film"))
-                                .font(.caption2.weight(.semibold)).foregroundStyle(Color.theme)
+                                .font(.caption2.weight(.semibold)).foregroundStyle(Color.themeInk)
                         }
                     }
                     Spacer(minLength: 4)
@@ -122,7 +122,7 @@ struct CinemaPickerView: View {
                         Text(distanceText(distance(c, a))).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
                     }
                     if c.name == selected {
-                        Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(Color.theme)
+                        Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(Color.themeInk)
                     }
                 }
                 .contentShape(Rectangle())

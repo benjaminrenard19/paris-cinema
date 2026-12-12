@@ -170,7 +170,7 @@ struct MonthFilmsSections: View {
                             VStack(spacing: 3) {
                                 Text(D.fmt(day, "d"))
                                     .font(.subheadline.weight(day == D.today ? .bold : .regular))
-                                    .foregroundStyle(day == D.today ? Color.theme : .primary)
+                                    .foregroundStyle(day == D.today ? Color.themeInk : .primary)
                                 HStack(spacing: 2) {
                                     ForEach(Array(here.prefix(3).enumerated()), id: \.offset) { _, it in
                                         Circle().fill(it.seen != nil ? Color.green : Color.theme).frame(width: 6, height: 6)

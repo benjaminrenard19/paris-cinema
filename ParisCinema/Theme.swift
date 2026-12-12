@@ -108,6 +108,34 @@ extension Color {
     /// The colour chosen in Settings › Colours.
     static var theme: Color { Theme.shared.color }
 
+    /// The colour for text, icons and system buttons: in dark mode, a brighter shade of the same colour
+    /// when yours is too deep to read on black (and still dark enough for white text on top).
+    static var themeInk: Color { ink(Theme.shared.color) }
+
+    static func ink(_ color: Color) -> Color {
+        let base = UIColor(color)
+        return Color(UIColor { traits in
+            guard traits.userInterfaceStyle == .dark else { return base }
+            var h: CGFloat = 0, s: CGFloat = 0, v: CGFloat = 0, a: CGFloat = 0
+            guard base.getHue(&h, saturation: &s, brightness: &v, alpha: &a) else { return base }
+            var ink = base
+            // Brighter first, then a little paler: the colour stays itself
+            while luminance(ink) < 0.21, v < 0.95 || s > 0.1 {
+                if v < 0.95 { v = min(0.95, v + 0.03) } else { s -= 0.03 }
+                ink = UIColor(hue: h, saturation: s, brightness: v, alpha: a)
+            }
+            return ink
+        })
+    }
+
+    /// How light a colour looks, from 0 (black) to 1 (white), as in the WCAG contrast rules.
+    private static func luminance(_ c: UIColor) -> CGFloat {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard c.getRed(&r, green: &g, blue: &b, alpha: &a) else { return 1 }
+        func linear(_ x: CGFloat) -> CGFloat { x <= 0.03928 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4) }
+        return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+    }
+
     /// The colour for text and icons on a faint tint of itself: lighter in dark mode, where a deep red
     /// on a darker red is hard to read.
     static var themeReadable: Color {

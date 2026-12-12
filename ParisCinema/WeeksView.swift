@@ -428,7 +428,7 @@ struct WeeksView: View {
             }
             .padding(.horizontal, 12).padding(.vertical, 7)
             .background(on ? color : color.opacity(0.12), in: Capsule())
-            .foregroundStyle(on ? Color.white : color)
+            .foregroundStyle(on ? Color.white : Color.ink(color))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])

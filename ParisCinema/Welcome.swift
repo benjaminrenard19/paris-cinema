@@ -150,7 +150,7 @@ struct WelcomeView: View {
                         HStack {
                             Text(m.label).foregroundStyle(.primary)
                             Spacer()
-                            if showRaw == m.rawValue { Image(systemName: "checkmark").foregroundStyle(Color.theme) }
+                            if showRaw == m.rawValue { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
                         }
                     }
                 }
@@ -165,7 +165,7 @@ struct WelcomeView: View {
                         HStack {
                             Text(s.label).foregroundStyle(.primary)
                             Spacer()
-                            if sortRaw == s.rawValue { Image(systemName: "checkmark").foregroundStyle(Color.theme) }
+                            if sortRaw == s.rawValue { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
                         }
                     }
                 }

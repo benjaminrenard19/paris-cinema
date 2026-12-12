@@ -670,7 +670,7 @@ struct VersionQuestions: View {
                     Text(detail).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                if on { Image(systemName: "checkmark").foregroundStyle(Color.theme).fontWeight(.semibold) }
+                if on { Image(systemName: "checkmark").foregroundStyle(Color.themeInk).fontWeight(.semibold) }
             }
         }
         .accessibilityAddTraits(on ? .isSelected : [])

@@ -769,6 +769,7 @@ struct StoryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }
+                        .tint(StoryInk.gold)
                         .accessibilityLabel("Close")
                 }
                 ToolbarItem(placement: .principal) {
@@ -778,10 +779,12 @@ struct StoryView: View {
                             Image(systemName: "chevron.down").font(.caption.weight(.bold))
                         }
                     }
+                    .tint(StoryInk.gold)
                     .accessibilityLabel("Choose another month or year")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { scenery = true } label: { Image(systemName: "building.columns") }
+                        .tint(StoryInk.gold)
                         .accessibilityLabel("Scenery")
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -789,6 +792,7 @@ struct StoryView: View {
                         ShareLink(item: images[page], preview: SharePreview(Text(period.title), image: images[page])) {
                             Image(systemName: "square.and.arrow.up")
                         }
+                        .tint(StoryInk.gold)
                         .accessibilityLabel("Share this card")
                     }
                 }
@@ -909,7 +913,7 @@ struct PeriodListView: View {
                 Text(p.title).foregroundStyle(.primary)
                 Spacer()
                 Text(n == 1 ? String(localized: "1 film") : String(localized: "\(n) films")).foregroundStyle(.secondary)
-                if p == selected { Image(systemName: "checkmark").foregroundStyle(Color.theme) }
+                if p == selected { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
             }
         }
     }
@@ -1461,7 +1465,7 @@ struct ScenerySettingsView: View {
                                 Spacer()
                                 let on = mode == StoryScenery.Mode.one.rawValue ? favourite == l.rawValue : set.contains(l.rawValue)
                                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(on ? Color.theme : .secondary)
+                                    .foregroundStyle(on ? Color.themeInk : .secondary)
                             }
                         }
                     }

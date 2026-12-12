@@ -214,7 +214,7 @@ struct InARowRow: View {
                                 .padding(.horizontal, 10).padding(.vertical, 6)
                                 .frame(maxWidth: 170, alignment: .leading)
                                 .background(Color.theme.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
-                                .foregroundStyle(Color.theme)
+                                .foregroundStyle(Color.themeInk)
                             }
                             .buttonStyle(.plain)
                         }
