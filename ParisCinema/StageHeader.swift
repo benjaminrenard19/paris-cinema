@@ -9,6 +9,8 @@ struct StageHeader: View {
     /// The Films page: in December the back of the stage becomes an advent calendar you can open.
     var advent = false
     @AppStorage("adventOpened") private var adventOpened = ""
+    /// The year whose story was opened from the 25th door.
+    @AppStorage("christmasReviewSeen") private var reviewSeen = 0
     @State private var showAdvent = false
     @AppStorage("animal") private var animal = Animal.sloth
     @AppStorage("animalOnStage") private var animalOnStage = true
@@ -56,9 +58,9 @@ struct StageHeader: View {
                                center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
                 // December: the advent calendar's doors on the back wall
                 if let d = adventDay {
-                    AdventWall(today: d, opened: Advent.opened(adventOpened))
-                        .frame(width: w * 0.5, height: h * 0.3)
-                        .position(x: w / 2, y: h * 0.39)
+                    AdventWall(today: d, opened: Advent.opened(adventOpened), tall: pose == "stage")
+                        .frame(width: w * 0.52, height: h * 0.37)
+                        .position(x: w / 2, y: h * 0.425)
                 } else if !halloween, showCount, let n = count, n > 0 {
                     // Your films this year, large and faint at the back of the stage.
                     VStack(spacing: -6) {
@@ -113,7 +115,8 @@ struct StageHeader: View {
                 if pose == "stage" {
                     // Waiting on the boards, by the right-hand curtain
                     StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth, witch: halloween)
-                        .position(x: w * 0.76, y: h * 0.86 - 19)
+                        // (in December at the front, on the snow, clear of your name and the marquee)
+                        .position(x: w * (adventDay != nil ? 0.72 : 0.76), y: h * (adventDay != nil ? 0.97 : 0.86) - 19)
                 } else if animal != Animal.sloth && animalOnStage {
                     HangingAnimal(emoji: animal, witch: halloween)
                         .frame(width: 54, height: 64)
@@ -145,8 +148,8 @@ struct StageHeader: View {
                 // December: Santa's sleigh crossing above the stage now and then
                 if adventDay != nil {
                     FlyingSleigh(crossing: 9, pause: 14, scale: 0.5)
-                        .frame(width: w, height: h * 0.16)
-                        .position(x: w / 2, y: h * 0.08)
+                        .frame(width: w, height: h * 0.2)
+                        .position(x: w / 2, y: h * 0.1)
                 }
                 // On stage.
                 VStack(spacing: 2) {
@@ -160,10 +163,10 @@ struct StageHeader: View {
                         .font(.caption2.weight(.semibold)).textCase(.uppercase).tracking(2.5)
                         .foregroundStyle(Color(hex: 0xE8B931))
                 }
-                .position(x: w / 2, y: h * (halloween ? 0.58 : 0.69))
+                .position(x: w / 2, y: h * (halloween ? 0.58 : adventDay != nil ? 0.73 : 0.69))
             }
         }
-        .frame(height: halloween ? 240 : 186)   // room for the graveyard under your name
+        .frame(height: halloween ? 240 : adventDay != nil ? 212 : 186)   // room for the graveyard, or the calendar's doors
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             if adventDay != nil {
@@ -182,6 +185,7 @@ struct StageHeader: View {
         if mood == .birthday { return "🎂 Sloth Cinema 🎈" }
         if halloween { return "🎃 Sloth Cinema 👻" }
         if let d = adventDay {
+            if d >= 25, reviewSeen != Advent.year { return String(localized: "🎁 Your present") }
             if d >= 25 { return "🎄 Sloth Cinema 🎄" }
             if !Advent.opened(adventOpened).contains(d) { return String(localized: "🎁 Open today") }
         }

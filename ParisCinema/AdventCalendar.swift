@@ -73,17 +73,22 @@ enum Advent {
     static var doorColors: [Color] { [Theme.shared.color, green, Theme.shared.deep, red] }
 }
 
-/// The back of the stage in December: 24 little doors, today's glowing, the open ones showing a star.
+/// The back of the stage in December: 24 little doors, today's glowing, the open ones showing
+/// what they hold. They hang in two halves, the present of the 25th between them, under the animal on the rod.
 struct AdventWall: View {
     let today: Int
     let opened: Set<Int>
+    /// The present of the 25th is tall when nobody hangs above it.
+    var tall = false
+    /// The space between the two halves.
+    private let middle: CGFloat = 52
 
     var body: some View {
         let doors = Advent.layout
         let colors = Advent.doorColors
         GeometryReader { g in
-            let cols = 8, rows = 3, gap: CGFloat = 3
-            let w = (g.size.width - gap * CGFloat(cols - 1)) / CGFloat(cols)
+            let cols = 6, rows = 4, gap: CGFloat = 3
+            let w = (g.size.width - middle - gap * CGFloat(cols - 2)) / CGFloat(cols)
             let h = (g.size.height - gap * CGFloat(rows - 1)) / CGFloat(rows)
             ForEach(0..<24, id: \.self) { i in
                 let n = doors[i], open = opened.contains(n) || today >= 25, isToday = n == today
@@ -96,7 +101,7 @@ struct AdventWall: View {
                     RoundedRectangle(cornerRadius: 3)
                         .strokeBorder(Color(hex: 0xE8B931).opacity(isToday ? 1 : 0.45), lineWidth: isToday ? 1.5 : 0.6)
                     if open {
-                        Text("★").font(.system(size: 9)).foregroundStyle(Color(hex: 0xE8B931).opacity(0.8))
+                        Text(Advent.ornament(n)).font(.system(size: 10))
                     } else {
                         Text(verbatim: String(n)).font(.system(size: 10, weight: .bold, design: .serif))
                             .foregroundStyle(Color(hex: 0xF6D46B).opacity(n <= today ? 0.95 : 0.55))
@@ -104,10 +109,34 @@ struct AdventWall: View {
                 }
                 .shadow(color: isToday ? Color(hex: 0xFFD27A).opacity(0.9) : .clear, radius: 5)
                 .frame(width: w, height: h)
-                .position(x: CGFloat(i % cols) * (w + gap) + w / 2, y: CGFloat(i / cols) * (h + gap) + h / 2)
+                .position(x: CGFloat(i % cols) * (w + gap) + w / 2 + (i % cols >= cols / 2 ? middle - gap : 0),
+                          y: CGFloat(i / cols) * (h + gap) + h / 2)
             }
+            let tallness = tall ? g.size.height : h + 6
+            present
+                .frame(width: middle - 12, height: tallness)
+                .position(x: g.size.width / 2, y: g.size.height - tallness / 2)
         }
         .accessibilityHidden(true)
+    }
+}
+
+extension AdventWall {
+    /// The 25th door: a present tied with a gold ribbon, glowing on Christmas Day.
+    private var present: some View {
+        let christmas = today >= 25
+        return ZStack {
+            RoundedRectangle(cornerRadius: 4)
+                .fill(LinearGradient(colors: [Advent.red, Color(hex: 0x6E0F16)], startPoint: .top, endPoint: .bottom))
+            Rectangle().fill(Advent.gold).frame(width: 4)
+            Rectangle().fill(Advent.gold).frame(height: 3)
+            Circle().fill(Color(hex: 0x6E0F16)).frame(width: 19, height: 19)
+                .overlay(Circle().strokeBorder(Advent.gold, lineWidth: 1))
+            Text(verbatim: "25").font(.system(size: 11, weight: .bold, design: .serif)).foregroundStyle(Advent.lightGold)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 4))
+        .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Advent.gold.opacity(christmas ? 1 : 0.6), lineWidth: christmas ? 1.5 : 0.6))
+        .shadow(color: christmas ? Color(hex: 0xFFD27A).opacity(0.9) : .clear, radius: 6)
     }
 }
 
