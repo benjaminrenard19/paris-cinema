@@ -390,7 +390,7 @@ struct StoryCard: View {
                 StoryBackground(page: page, accent: accent, deep: deep, poster: backdrop, theme: theTheme)
             }
             content
-                .padding(.horizontal, 26)
+                .padding(.horizontal, sides)
                 .padding(.top, Self.safeTop)
                 .padding(.bottom, scene != nil ? Self.sceneBottom : Self.safeBottom)
             // Up in the pelmet: the year on the cover (which has the logo in the middle), the app's logo on the others
@@ -411,6 +411,15 @@ struct StoryCard: View {
             }
         }
         .foregroundStyle(.white)
+    }
+
+    /// On a stage the page stays between the curtains, gathered furthest in at the top (the cover and the quiz keep their own margins).
+    private var sides: CGFloat {
+        guard scene != nil else { return 26 }
+        switch page {
+        case .intro, .guess: return 26
+        default: return 46
+        }
     }
 
     /// Cream or near-black, whichever stands out more on the curtains' colour.
@@ -529,7 +538,7 @@ struct StoryCard: View {
                     .foregroundStyle(Color(hex: 0xFFD27A))
                 if let e = stats.early {
                     Text(e.week == 0 ? String(localized: "You saw \(e.title) in its first week") : String(localized: "You saw \(e.title) early"))
-                        .font(.system(size: 30, weight: .heavy, design: .rounded))
+                        .font(.system(size: scene != nil ? 26 : 30, weight: .heavy, design: .rounded))
                         .fixedSize(horizontal: false, vertical: true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(e.weekEntries.grouped).font(.system(size: big, weight: .black, design: .rounded))
@@ -597,7 +606,7 @@ struct StoryCard: View {
                 Spacer()
                 Text("Fun fact").font(.system(size: 18, weight: .semibold)).textCase(.uppercase).tracking(3).opacity(0.85)
                 Text(StoryText.keepLastWord(stats.facts.indices.contains(i) ? stats.facts[i] : ""))
-                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    .font(.system(size: scene != nil ? 25 : 28, weight: .bold, design: .rounded))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.6)
                 Spacer()
@@ -1482,17 +1491,18 @@ struct StoryNotes: View {
                     }
                 case .topFilm:
                     if let top = stats.topRated {
-                        marker(top.entry.value >= 5 ? "10/10!" : top.entry.value >= 4 ? "loved it ♥" : "my pick!", w * 0.17, h * 0.3, k, angle: -10)
-                        arrow(CGPoint(x: w * 0.15, y: h * 0.33), CGPoint(x: w * 0.31, y: h * 0.39), k, ink.headline, bend: 0.35)
+                        marker(top.entry.value >= 5 ? "10/10!" : top.entry.value >= 4 ? "loved it ♥" : "my pick!", w * 0.205, h * 0.3, k * 0.85, angle: -10)
+                        arrow(CGPoint(x: w * 0.17, y: h * 0.33), CGPoint(x: w * 0.31, y: h * 0.39), k, ink.headline, bend: 0.35)
                     }
                 case .cinemas:
-                    if stats.cinemas.first != nil {
-                        pen("my second\nhome 🏠", w * 0.74, h * 0.25, k, angle: 6)
+                    // (a single visit doesn't make it a home)
+                    if let top = stats.cinemas.first, top.count >= 3 {
+                        pen("my second\nhome 🏠", w * 0.72, h * 0.25, k * 0.85, angle: 6)
                     }
                 case .earlyBird:
-                    pen("ahead of\nthe crowd 🐦", w * 0.74, h * 0.19, k, angle: 5)
+                    pen("ahead of\nthe crowd 🐦", w * 0.7, h * 0.16, k * 0.85, angle: 5)
                 case .buddy:
-                    pen("thanks for coming 🫶", w * 0.66, h * 0.72, k, angle: -5)
+                    pen("thanks for coming 🫶", w * 0.62, h * 0.72, k, angle: -5)
                 case .recap:
                     if name.isEmpty {
                         pen("see you at the cinema!", w * 0.6, h * 0.7, k, angle: -5)
