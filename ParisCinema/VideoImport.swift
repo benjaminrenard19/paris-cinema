@@ -22,16 +22,24 @@ struct MovieFile: Transferable {
 
 /// One film read from the recording: its title, year and the stars you gave it.
 struct ReadFilm: Identifiable, Hashable {
-    let id: String          // folded title
+    let id: String          // folded title and year
     var title: String
     var year: String
     var stars: [Int: Int]   // stars counted → how many frames said so
+    var frames = 0          // frames it was read in
+    var confidence: Float = 0   // the best OCR confidence of its title
+    var lists: [Int: Int] = [:] // the year in the list's name ("Cinéma 2022") → how many frames said so
 
-    var rating: Int { stars.max { $0.value < $1.value }?.key ?? 0 }
+    /// The year you saw it: the year in the name of the list it was in, when there is one.
+    var listYear: Int? { lists.max { $0.value < $1.value || ($0.value == $1.value && $0.key < $1.key) }?.key }
+
+    var rating: Int { stars.max { $0.value < $1.value || ($0.value == $1.value && $0.key < $1.key) }?.key ?? 0 }
+    /// Read once, or only from a blurred frame while scrolling: most likely not a film at all.
+    var isDoubtful: Bool { frames < 2 || confidence < 0.5 }
 }
 
 enum RecordingReader {
-    /// Reads a frame every half second: each "title / year and genres / stars" row of a list.
+    /// Reads a frame every half second, then each "title (one to three lines) / year and genres / stars" row of the list.
     static func read(_ url: URL, progress: @escaping @Sendable (Double) -> Void) async -> [ReadFilm] {
         let asset = AVURLAsset(url: url)
         let loaded = try? await asset.load(.duration)
@@ -41,60 +49,100 @@ enum RecordingReader {
         gen.appliesPreferredTrackTransform = true
         gen.requestedTimeToleranceBefore = CMTime(value: 1, timescale: 10)
         gen.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 10)
-        var found: [String: ReadFilm] = [:]
-        var order: [String] = []
+        var frames: [Frame] = []
         let step = 0.5
         var t = 0.0
         while t < seconds {
             let result = try? await gen.image(at: CMTime(seconds: t, preferredTimescale: 600))
-            if let frame = result?.image {
-                for (title, year, stars) in rows(in: frame) {
-                    let key = slug(title)
-                    if found[key] == nil {
-                        found[key] = ReadFilm(id: key, title: title, year: year, stars: [:])
-                        order.append(key)
-                    }
-                    if stars > 0 { found[key]?.stars[stars, default: 0] += 1 }
-                }
-            }
+            if let frame = result?.image { frames.append(read(frame)) }
             t += step
             progress(min(1, t / seconds))
         }
-        return order.compactMap { found[$0] }
+        return rows(in: frames)
     }
 
-    private struct Line {
+    struct Line {
         let text: String
         let x: CGFloat, y: CGFloat, h: CGFloat    // top-left origin, 0…1
+        let confidence: Float
+        var stars = 0                              // for a "year · genres" line, the orange stars under it
+        var isYear: Bool { text.range(of: #"^(19|20)\d\d\b"#, options: .regularExpression) != nil }
     }
 
-    /// (title, year, stars) for each row of one frame.
-    private static func rows(in image: CGImage) -> [(String, String, Int)] {
+    struct Frame {
+        var listYear: Int?      // the year in the screen's title, as in "Cinéma 2022"
+        var lines: [Line]
+    }
+
+    /// The year in a list's name at the top of the screen ("Cinéma 2022", "Films vus en 2019").
+    static func listYear(_ lines: [Line]) -> Int? {
+        let thisYear = Calendar.current.component(.year, from: Date())
+        for l in lines where l.y > 0.04 && l.y < 0.12 && l.x < 0.6 {
+            guard let r = l.text.range(of: #"\b(19|20)\d\d\b"#, options: .regularExpression),
+                  let y = Int(l.text[r]), y <= thisYear else { continue }
+            return y
+        }
+        return nil
+    }
+
+    /// The text lines of one frame, top to bottom, without the status bar and the tab bar, and the list's year.
+    static func read(_ image: CGImage) -> Frame {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
         request.recognitionLanguages = ["fr-FR", "en-US"]
         try? VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
-        let lines: [Line] = (request.results ?? []).compactMap { o in
-            guard let s = o.topCandidates(1).first?.string else { return nil }
+        let pixels = Pixels(image)
+        let all = (request.results ?? []).compactMap { o -> Line? in
+            guard let c = o.topCandidates(1).first else { return nil }
             let b = o.boundingBox
-            return Line(text: s.trimmingCharacters(in: .whitespaces), x: b.minX, y: 1 - b.maxY, h: b.height)
+            var line = Line(text: c.string.trimmingCharacters(in: .whitespaces), x: b.minX, y: 1 - b.maxY, h: b.height,
+                            confidence: c.confidence)
+            if line.isYear, let pixels { line.stars = pixels.stars(below: line) }
+            return line
         }
-        .filter { $0.y > 0.07 && $0.y < 0.92 }
-        .sorted { $0.y < $1.y }
-        guard let pixels = Pixels(image) else { return [] }
-        var out: [(String, String, Int)] = []
-        for line in lines {
-            guard let m = line.text.range(of: #"^(19|20)\d\d\b"#, options: .regularExpression) else { continue }
-            let year = String(line.text[m])
-            // The title sits just above, starting at the same left edge.
-            let above = lines.last { t in
-                t.y < line.y && abs(t.x - line.x) < 0.04 && line.y - (t.y + t.h) < line.h * 2
+        return Frame(listYear: listYear(all), lines: all.filter { $0.y > 0.07 && $0.y < 0.92 }.sorted { $0.y < $1.y })
+    }
+
+    /// Every film of the recording, in the order first seen.
+    static func rows(in frames: [Frame]) -> [ReadFilm] {
+        // The list's column: the left edge most "year · genres" lines share. Lines elsewhere (another
+        // screen sliding in, the lists page, a poster's text) are left out.
+        var edges: [Int: Int] = [:]
+        for f in frames { for l in f.lines where l.isYear && l.confidence >= 0.5 { edges[Int((l.x * 100).rounded()), default: 0] += 1 } }
+        guard let edge = edges.max(by: { $0.value < $1.value || ($0.value == $1.value && $0.key > $1.key) })?.key else { return [] }
+        let column = CGFloat(edge) / 100
+        var found: [String: ReadFilm] = [:]
+        var order: [String] = []
+        for frame in frames {
+            let lines = frame.lines.filter { abs($0.x - column) < 0.025 }
+            for (i, line) in lines.enumerated() where line.isYear {
+                // The title sits just above, on one to three lines.
+                var parts: [Line] = []
+                var below = line
+                for t in lines[..<i].reversed() {
+                    let gap = below.y - (t.y + t.h)
+                    if t.isYear || gap > (parts.isEmpty ? 1.0 : 0.6) * line.h { break }
+                    if gap < -0.5 * t.h { continue }
+                    parts.insert(t, at: 0)
+                    below = t
+                    if parts.count == 3 { break }
+                }
+                let title = parts.map(\.text).joined(separator: " ")
+                guard !parts.isEmpty, isTitle(title) else { continue }
+                // Title and year: two films of the same name (a remake, a new version) stay apart.
+                let year = String(line.text.prefix(4))
+                let key = slug(title) + "-" + year
+                var film = found[key] ?? ReadFilm(id: key, title: title, year: year, stars: [:])
+                if found[key] == nil { order.append(key) }
+                film.frames += 1
+                film.confidence = max(film.confidence, parts.map(\.confidence).min() ?? 0)
+                if line.stars > 0 { film.stars[line.stars, default: 0] += 1 }
+                if let y = frame.listYear { film.lists[y, default: 0] += 1 }
+                found[key] = film
             }
-            guard let title = above?.text, isTitle(title) else { continue }
-            out.append((title, year, pixels.stars(below: line)))
         }
-        return out
+        return order.compactMap { found[$0] }
     }
 
     /// Leaves out lines that are stars or years read as text ("★★★", "KKK", "2026").
@@ -157,30 +205,91 @@ enum RecordingReader {
 
 // MARK: - Matching with Sloth Cinema's films
 
-extension Store {
-    /// The film a title read from another app stands for: same French or original title, or very close, same year.
-    func matchFilm(title: String, year: String) -> Film? {
-        let key = slug(title)
-        let y = Int(year) ?? 0
-        func nearYear(_ f: Film) -> Bool { abs((Int(f.date.prefix(4)) ?? 0) - y) <= 1 || y == 0 }
-        let candidates = films.filter(nearYear) + history.filter { !currentIds.contains($0.id) && nearYear($0) }
-        func sameTitle(_ f: Film) -> Bool {
-            if slug(f.title) == key { return true }
-            guard let o = f.orig, !o.allSatisfy(\.isNumber) else { return false }
-            return slug(o) == key
+/// Finds the film a title read in another app stands for, among this year's films and those since 2015.
+/// Other apps show the French, original or English title, sometimes cut short or with a different subtitle.
+struct FilmMatcher {
+    private struct Entry {
+        let film: Film
+        let year: Int
+        let keys: [String]          // each title, folded
+        let words: [[String]]       // each title's words, without "the", "le", "de"…
+    }
+    private let entries: [Entry]
+    private var byKey: [String: [Int]] = [:]
+    private var byWords: [String: [Int]] = [:]
+
+    private static let small: Set<String> = ["and", "et", "the", "le", "la", "les", "l", "a", "un", "une", "of", "de", "du", "des", "d"]
+    static func key(_ s: String) -> String { slug(s.replacingOccurrences(of: "&", with: " and ")) }
+    static func words(_ s: String) -> [String] { key(s).split(separator: "-").map(String.init).filter { !small.contains($0) } }
+
+    init(_ films: [Film]) {
+        entries = films.map { f in
+            var titles = [f.title]
+            if let o = f.orig, !o.allSatisfy(\.isNumber) { titles.append(o) }
+            titles += f.aka ?? []
+            return Entry(film: f, year: Int(f.date.prefix(4)) ?? 0, keys: titles.map(Self.key), words: titles.map(Self.words))
         }
-        if let f = candidates.first(where: sameTitle) { return f }
+        for (i, e) in entries.enumerated() {
+            for k in Set(e.keys) { byKey[k, default: []].append(i) }
+            for w in Set(e.words.map { $0.joined(separator: "-") }) { byWords[w, default: []].append(i) }
+        }
+    }
+
+    func match(title: String, year: String) -> Film? {
+        let y = Int(year) ?? 0
+        func gap(_ e: Entry) -> Int { y == 0 ? 0 : abs(e.year - y) }
+        func nearest(_ list: [Int]) -> Film? {
+            list.map { entries[$0] }.filter { gap($0) <= 1 }.min { gap($0) < gap($1) }?.film
+        }
+        let key = Self.key(title), words = Self.words(title)
+        // 1. The same title, or the same words ("Love & Friendship", "Love and Friendship"), within a year.
+        if let f = nearest(byKey[key] ?? []) ?? nearest(byWords[words.joined(separator: "-")] ?? []) { return f }
+        // 2. The same title, the only film called that: its release date here may be wrong.
+        if let list = byKey[key], Set(list.map { entries[$0].film.id }).count == 1 { return entries[list[0]].film }
+        // 3. A title cut short: "Fast & Furious Presents: Hobbs…".
+        let trimmed = title.trimmingCharacters(in: .whitespaces)
+        if trimmed.hasSuffix("...") || trimmed.hasSuffix("…") {
+            let start = Self.key(trimmed.trimmingCharacters(in: CharacterSet(charactersIn: ".… ")))
+            if start.count >= 6, let f = entries.filter({ e in gap(e) <= 1 && e.keys.contains { $0.hasPrefix(start) } })
+                .min(by: { gap($0) < gap($1) })?.film { return f }
+        }
+        // 4. One title inside the other: "The Mandalorian and Grogu" in "Star Wars : The Mandalorian and Grogu",
+        //    "La Bataille de Gaulle : L'âge de fer" in "La Bataille de Gaulle – Partie 1 : L'Âge de fer".
+        var hits: [(gap: Int, extra: Int, film: Film)] = []
+        for e in entries where gap(e) <= 1 {
+            for w in e.words {
+                let (a, b) = words.count <= w.count ? (words, w) : (w, words)
+                guard a != b, b.count - a.count <= 4, a.joined().count >= 8 else { continue }
+                if (a.count >= 2 && Self.contiguous(a, in: b)) || (a.count >= 3 && Self.inOrder(a, in: b)) {
+                    hits.append((gap(e), b.count - a.count, e.film))
+                    break
+                }
+            }
+        }
+        hits.sort { ($0.gap, $0.extra) < ($1.gap, $1.extra) }
+        if let first = hits.first, hits.count == 1 || (hits[1].gap, hits[1].extra) != (first.gap, first.extra) { return first.film }
+        // 5. Very close, for a letter or two misread.
         var best: (Film, Double)?
-        for f in candidates {
-            for t in [f.title, f.orig ?? ""] where !t.isEmpty {
-                let r = similarity(key, slug(t))
-                if r > (best?.1 ?? 0) { best = (f, r) }
+        for e in entries where gap(e) <= 1 {
+            for k in e.keys where abs(k.count - key.count) <= max(2, key.count * 3 / 10) {
+                let r = Self.similarity(key, k) - 0.02 * Double(gap(e))
+                if r > (best?.1 ?? 0) { best = (e.film, r) }
             }
         }
         return (best?.1 ?? 0) >= 0.85 ? best?.0 : nil
     }
 
-    private func similarity(_ a: String, _ b: String) -> Double {
+    private static func contiguous(_ a: [String], in b: [String]) -> Bool {
+        guard a.count <= b.count else { return false }
+        return (0...(b.count - a.count)).contains { Array(b[$0..<($0 + a.count)]) == a }
+    }
+
+    private static func inOrder(_ a: [String], in b: [String]) -> Bool {
+        var it = b.makeIterator()
+        return a.allSatisfy { w in while let x = it.next() { if x == w { return true } }; return false }
+    }
+
+    private static func similarity(_ a: String, _ b: String) -> Double {
         let x = Array(a), y = Array(b)
         guard !x.isEmpty, !y.isEmpty else { return 0 }
         var prev = Array(0...y.count)
@@ -193,6 +302,14 @@ extension Store {
         }
         return 1 - Double(prev[y.count]) / Double(max(x.count, y.count))
     }
+}
+
+extension Store {
+    /// This year's films, then the older ones, for imports.
+    var matcher: FilmMatcher { FilmMatcher(films + history.filter { !currentIds.contains($0.id) }) }
+
+    /// The film a title read from another app stands for: same French, original or English title, or very close, same year.
+    func matchFilm(title: String, year: String) -> Film? { matcher.match(title: title, year: year) }
 }
 
 // MARK: - The import screen
@@ -214,7 +331,7 @@ struct VideoImportView: View {
     @State private var item: PhotosPickerItem?
     @State private var progress: Double?
     @State private var rows: [Row] = []
-    @State private var dateRule = 0     // 0 release day, 1 1 January of its year, 2 today
+    @State private var dateRule = 0     // 0 release day, 1 1 January of its year, 2 today, 3 the year of its list
     @State private var choosing: String?
     @State private var note: String?
 
@@ -247,13 +364,19 @@ struct VideoImportView: View {
                             Text("Release day in Paris").tag(0)
                             Text("1 January of its year").tag(1)
                             Text("Today").tag(2)
+                            if hasListYears { Text("Year of the list").tag(3) }
                         }
                         LabeledContent("Rating", value: String(localized: "Stars from the video"))
                         LabeledContent("Cinema", value: String(localized: "Left empty"))
                     } header: {
                         Text("For all these films")
                     } footer: {
-                        Text("Tap a film's date to change it for that film only. The cinema stays empty. You can add it later on each film's page.")
+                        VStack(alignment: .leading, spacing: 6) {
+                            if dateRule == 3 {
+                                Text("Seen in the year in its list's name (\"Cinéma 2022\"): on its release day if it came out that year, otherwise on 1 January, or 31 December for a preview.")
+                            }
+                            Text("Tap a film's date to change it for that film only. The cinema stays empty. You can add it later on each film's page.")
+                        }
                     }
                     if !unmatched.isEmpty {
                         Section(String(localized: "To check · \(unmatched.count)")) {
@@ -298,7 +421,7 @@ struct VideoImportView: View {
             if let f { PosterTile(title: f.title, cat: f.category, width: 36, url: f.poster, year: f.year, orig: f.orig) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(f?.title ?? r.read.title).font(.subheadline.weight(.semibold))
-                if let f, slug(f.title) != r.read.id {
+                if let f, slug(f.title) != slug(r.read.title) {
                     Text(String(localized: "In the video: \(r.read.title)")).font(.caption).foregroundStyle(.secondary)
                 }
                 if already { Text("Already in Watched: the rating is updated").font(.caption).foregroundStyle(.secondary) }
@@ -366,10 +489,19 @@ struct VideoImportView: View {
         .font(.caption)
     }
 
+    private var hasListYears: Bool { rows.contains { $0.read.listYear != nil } }
+
     /// The day a film is added on: the one picked for it, else the rule for all.
     private func day(for r: Row) -> String {
         if let d = r.day { return d }
         let today = D.today
+        let release = r.filmId.flatMap { store.index[$0]?.date } ?? (r.read.year.isEmpty ? today : "\(r.read.year)-01-01")
+        if dateRule == 3, let y = r.read.listYear {
+            // Seen that year: on its release day if it came out then, else on 1 January, or on 31 December
+            // for a preview of a film out the year after.
+            let day = release.hasPrefix("\(y + 1)-") ? "\(y)-12-31" : release.hasPrefix("\(y)-") ? release : "\(y)-01-01"
+            return min(day, today)
+        }
         if let id = r.filmId, let f = store.index[id] {
             switch dateRule {
             case 1: return "\(f.date.prefix(4))-01-01"
@@ -405,12 +537,16 @@ struct VideoImportView: View {
             note = String(localized: "No films found in that video. Record a list showing each film's title, year and stars.")
             return
         }
+        let matcher = store.matcher
         var used = Set<String>()
         rows = read.compactMap { r -> Row? in
-            let f = store.matchFilm(title: r.title, year: r.year)
+            let f = matcher.match(title: r.title, year: r.year)
             if let f, !used.insert(f.id).inserted { return nil }    // the same film read twice
+            if f == nil, r.isDoubtful { return nil }                 // a blurred frame, not a film
             return Row(id: r.id, read: r, filmId: f?.id, rating: r.rating, include: f != nil)
         }
+        // A recording of lists named after years ("Cinéma 2022"): each film was seen in its list's year.
+        if hasListYears { dateRule = 3 }
     }
 
     private func importAll() {
@@ -443,7 +579,8 @@ struct FilmChooser: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(store.search(query).prefix(60)) { f in
+                // This year's films, then older ones (the films of a recording are often from past years).
+                ForEach(Array((store.search(query).prefix(30) + store.searchHistory(query).prefix(60)))) { f in
                     Button { onPick(f) } label: { FilmRow(film: f, showDate: true) }
                         .buttonStyle(.plain)
                 }

@@ -140,9 +140,10 @@ struct Film: Identifiable, Hashable, Codable {
     var ac: Int?            // AlloCiné film id
     var rep: Bool?          // a classic or older film still showing, not a release of the week
     var lang: [String]?     // spoken languages, as codes ("en", "fr")
+    var aka: [String]?      // English and original titles, when they differ (older films, from Wikidata)
 
     enum CodingKeys: String, CodingKey {
-        case id, week, date, title, cat, genre, origin, size, dir, cast, orig, note, syn, prod, poster, press, spect, duration, ac, rep, lang
+        case id, week, date, title, cat, genre, origin, size, dir, cast, orig, note, syn, prod, poster, press, spect, duration, ac, rep, lang, aka
         case synFr = "synfr"
     }
 
@@ -182,6 +183,7 @@ struct Film: Identifiable, Hashable, Codable {
         ac = try? c.decodeIfPresent(Int.self, forKey: .ac)
         rep = try? c.decodeIfPresent(Bool.self, forKey: .rep)
         lang = try? c.decodeIfPresent([String].self, forKey: .lang)
+        aka = try? c.decodeIfPresent([String].self, forKey: .aka)
     }
 
     /// Average of the press and audience ratings that exist.
@@ -259,7 +261,7 @@ struct Film: Identifiable, Hashable, Codable {
     }
 
     var searchText: String {
-        [title, orig, dir, cast, genre, origin].compactMap { $0 }.joined(separator: " ").folded
+        [title, orig, aka?.joined(separator: " "), dir, cast, genre, origin].compactMap { $0 }.joined(separator: " ").folded
     }
 
     var trailerURL: URL? {

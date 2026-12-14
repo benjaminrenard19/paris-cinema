@@ -28,7 +28,11 @@ extension Store {
             setHistory(file.films)
         }
         let last = UserDefaults.standard.double(forKey: "historyCheckedAt")
-        guard force || history.isEmpty || Date().timeIntervalSince1970 - last > 7 * 86_400 else { return }
+        // A copy from before other titles were added is fetched again once, at once: imports need them.
+        let noAka = !history.isEmpty && !UserDefaults.standard.bool(forKey: "historyAkaAsked")
+            && !history.contains { $0.aka != nil }
+        if noAka { UserDefaults.standard.set(true, forKey: "historyAkaAsked") }
+        guard force || history.isEmpty || noAka || Date().timeIntervalSince1970 - last > 7 * 86_400 else { return }
         guard let result = try? await URLSession.shared.data(from: Store.historyRemote) else { return }
         let (data, response) = result
         guard (response as? HTTPURLResponse)?.statusCode == 200,

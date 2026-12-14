@@ -119,6 +119,9 @@ def assemble():
             seen |= keys
             films.append(f)
     films.sort(key=lambda f: (f["date"], f["title"]))
+    from history_titles import CACHE, apply  # English and original titles (scripts/history_titles.py), kept on a rebuild
+    if CACHE.exists():
+        apply(films, json.loads(CACHE.read_text(encoding="utf-8")))
     OUT.write_text(json.dumps({"format": 1, "updatedAt": datetime.date.today().isoformat(), "films": films},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(films)} films in {OUT.relative_to(ROOT)}")
