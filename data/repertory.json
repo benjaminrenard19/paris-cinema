@@ -63,6 +63,21 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/60/ff/60ff242139138e74f6c182d7e6fd57b1.jpg",
   "checked": "2026-12-09"
  },
+ "rep-1000006173": {
+  "ac": 1000006173,
+  "title": "Crawlers",
+  "duration": 86,
+  "genre": "Horror, thriller",
+  "year": "2026",
+  "dir": "Angel Gómez Hernández",
+  "cast": "Chris Rogers, Matilda Lutz, Gregg Sulkin",
+  "origin": "USA",
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/2a/36/2a36fc4bd2242b5c0164182a723a6b3c.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-1000007200": {
   "ac": 1000007200,
   "title": "Sauvez le cinéma !",
@@ -86,6 +101,18 @@
   "spect": 3.5,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/e7/bd/e7bd80044c78b9a7de0edcb122c9e632.jpeg",
   "checked": "2026-12-08"
+ },
+ "rep-1000007611": {
+  "ac": 1000007611,
+  "title": "Super Nova",
+  "genre": "Drama",
+  "year": "2021",
+  "dir": "Juliette Saint-Sardos",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-14"
  },
  "rep-1000008280": {
   "ac": 1000008280,
@@ -200,6 +227,21 @@
   "spect": 2.7,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/48/1f/481fc08aa772fbef3dfa015ec35a929e.jpg",
   "checked": "2026-12-02"
+ },
+ "rep-1000022651": {
+  "ac": 1000022651,
+  "title": "Les Nouvelles Mésaventures de Cliff Booth",
+  "duration": 141,
+  "genre": "Drama, thriller",
+  "year": "2026",
+  "dir": "David Fincher",
+  "cast": "Brad Pitt, Elizabeth Debicki, Scott Caan",
+  "origin": "USA",
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/45/02/4502a0dc542f51765c5e1c15ce23e153.jpg",
+  "checked": "2026-12-14"
  },
  "rep-1000023996": {
   "ac": 1000023996,
@@ -378,6 +420,21 @@
   "origin": "Germany",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/b0/91/b0914a0a1804b589056b95c8af0fd157.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-1000034882": {
+  "ac": 1000034882,
+  "title": "River",
+  "duration": 92,
+  "genre": "Horror",
+  "year": "2027",
+  "dir": "Joshua Giuliano",
+  "cast": "Jane Levy, Jessica Rothe, Dane DiLiegro",
+  "origin": "USA",
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/99/c0/99c00e79c85621022c87b9721d46775f.jpg",
+  "checked": "2026-12-14"
  },
  "rep-1000036941": {
   "ac": 1000036941,
@@ -785,6 +842,21 @@
   "origin": "Egypte",
   "checked": "2026-11-26"
  },
+ "rep-1000051368": {
+  "ac": 1000051368,
+  "title": "Derrière le paravent",
+  "duration": 104,
+  "genre": "Drama",
+  "year": "2026",
+  "dir": "Ivan Heidsieck",
+  "cast": "Joelle Hélary, Allan Mac Horn, Fanny Gutkind",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/9b/da/9bda1e8138531888c62e672b664d5429.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-1000052183": {
   "ac": 1000052183,
   "title": "Kick On",
@@ -1185,6 +1257,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/35/66/18629177.jpg",
   "checked": "2026-12-10"
  },
+ "rep-108297": {
+  "ac": 108297,
+  "title": "Pusher 2 - Du sang sur les mains",
+  "duration": 96,
+  "genre": "Action, drama, thriller",
+  "year": "2004",
+  "dir": "Nicolas Winding Refn",
+  "cast": "Mads Mikkelsen, Zlatko Burić, Leif Sylvester Petersen",
+  "origin": "Denmark, UK",
+  "press": 4.7,
+  "spect": 3.8,
+  "lang": [
+   "da"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/d1/3f/d13f0311a7e143de4c89a8a29aafe52f.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-108901": {
   "ac": 108901,
   "title": "Y a erreur !",
@@ -1305,6 +1394,22 @@
   "spect": 3.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/12/88/18454857.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-111": {
+  "ac": 111,
+  "title": "Au-delà du réel",
+  "duration": 105,
+  "genre": "Drama, horror, fantasy, sci-fi",
+  "year": "1980",
+  "dir": "Ken Russell",
+  "cast": "William Hurt, Blair Brown, Bob Balaban",
+  "origin": "USA",
+  "spect": 3.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/69/56/92/19067698.jpg",
+  "checked": "2026-12-14"
  },
  "rep-111044": {
   "ac": 111044,
@@ -1742,6 +1847,22 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ae/f1/aef18dac92aed9b90807339fd498484f.jpg",
   "checked": "2026-12-06"
  },
+ "rep-12992": {
+  "ac": 12992,
+  "title": "La Cérémonie",
+  "duration": 111,
+  "genre": "Drama",
+  "year": "1995",
+  "dir": "Claude Chabrol",
+  "cast": "Isabelle Huppert, Sandrine Bonnaire, Jacqueline Bisset",
+  "origin": "France, Germany",
+  "spect": 3.7,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/20/10/20/15/13/4541558.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-129924": {
   "ac": 129924,
   "title": "Slumdog Millionaire",
@@ -2058,6 +2179,22 @@
   ],
   "checked": "2026-12-11"
  },
+ "rep-143115": {
+  "ac": 143115,
+  "title": "La Maison Bonnadieu",
+  "duration": 102,
+  "genre": "Comedy-drama",
+  "year": "1951",
+  "dir": "Carlo Rim",
+  "cast": "Danielle Darrieux, Bernard Blier, Françoise Arnoul",
+  "origin": "France",
+  "spect": 3.6,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/76/72/29/19303972.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-14388": {
   "ac": 14388,
   "title": "Les Anges déchus",
@@ -2263,6 +2400,25 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/02/10/15/44/058517.jpg",
   "checked": "2026-12-07"
  },
+ "rep-1628": {
+  "ac": 1628,
+  "title": "Le Parrain",
+  "duration": 175,
+  "genre": "Drama, crime",
+  "year": "1972",
+  "dir": "Francis Ford Coppola",
+  "cast": "Marlon Brando, Al Pacino, James Caan",
+  "origin": "USA",
+  "press": 4.6,
+  "spect": 4.6,
+  "lang": [
+   "en",
+   "it",
+   "la"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/01/14/08/39/1848157.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-166": {
   "ac": 166,
   "title": "Délivrance",
@@ -2355,6 +2511,22 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/15/65/18456482.jpg",
   "checked": "2026-12-05"
  },
+ "rep-173194": {
+  "ac": 173194,
+  "title": "Seul dans la nuit",
+  "duration": 100,
+  "genre": "Crime",
+  "year": "1945",
+  "dir": "Christian Stengel",
+  "cast": "Bernard Blier, Louis Salou, Jacques Pills",
+  "origin": "France",
+  "spect": 2.8,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/86/37/81/19838030.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-173662": {
   "ac": 173662,
   "title": "Kaboom",
@@ -2368,6 +2540,22 @@
   "spect": 3.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/78/09/19499881.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-1763": {
+  "ac": 1763,
+  "title": "Police Fédérale, Los Angeles",
+  "duration": 116,
+  "genre": "Crime, thriller",
+  "year": "1985",
+  "dir": "William Friedkin",
+  "cast": "William L. Petersen, Willem Dafoe, John Pankow",
+  "origin": "USA",
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/10/19/11/17/059619.jpg",
+  "checked": "2026-12-14"
  },
  "rep-177770": {
   "ac": 177770,
@@ -2406,6 +2594,23 @@
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/82/56/24/19627373.jpg",
   "checked": "2026-12-02"
+ },
+ "rep-178974": {
+  "ac": 178974,
+  "title": "Millenium : Les hommes qui n’aimaient pas les femmes",
+  "duration": 158,
+  "genre": "Crime, thriller",
+  "year": "2011",
+  "dir": "David Fincher",
+  "cast": "Rooney Mara, Daniel Craig, Christopher Plummer",
+  "origin": "USA, UK, Sweden, Germany",
+  "press": 3.8,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/84/61/15/19845839.jpg",
+  "checked": "2026-12-14"
  },
  "rep-179349": {
   "ac": 179349,
@@ -3429,6 +3634,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/04/66/25/046625_af.jpg",
   "checked": "2026-12-04"
  },
+ "rep-2303": {
+  "ac": 2303,
+  "title": "Umberto D.",
+  "duration": 89,
+  "genre": "Drama",
+  "year": "1952",
+  "dir": "Vittorio De Sica",
+  "cast": "Carlo Battisti, Maria-Pia Casilio, Lina Gennari",
+  "origin": "Italy",
+  "press": 4.5,
+  "spect": 4.3,
+  "lang": [
+   "it"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/21/10/12/16/58/4017348.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-230868": {
   "ac": 230868,
   "title": "The Strangers",
@@ -4093,6 +4315,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/18/09/07/14/34/0072709.jpg?coixp=43&amp;coiyp=33",
   "checked": "2026-12-05"
  },
+ "rep-263780": {
+  "ac": 263780,
+  "title": "Leto",
+  "duration": 126,
+  "genre": "Biopic, drama",
+  "year": "2018",
+  "dir": "Kirill Serebrennikov",
+  "cast": "Roman Bilyk, Irina Starshenbaum, Teo Yoo",
+  "origin": "Russia, France",
+  "press": 4.4,
+  "spect": 4.0,
+  "lang": [
+   "ru"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/10/19/10/44/4845503.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-2645": {
   "ac": 2645,
   "title": "Casablanca",
@@ -4604,6 +4843,21 @@
   "spect": 2.5,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/21/07/28/16/27/4449800.jpg",
   "checked": "2026-12-03"
+ },
+ "rep-277464": {
+  "ac": 277464,
+  "title": "Un Adieu",
+  "genre": "Drama",
+  "year": "2019",
+  "dir": "Mathilde Profit",
+  "cast": "Luna Carpiaux, Satya Dusaugey, Marc Henry Permeggiani",
+  "origin": "France",
+  "spect": 3.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/09/20/11/04/2458312.jpg",
+  "checked": "2026-12-14"
  },
  "rep-279214": {
   "ac": 279214,
@@ -5778,6 +6032,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d3/9f/d39f185fdfe196488c10138c69b30042.jpg",
   "checked": "2026-12-10"
  },
+ "rep-328445": {
+  "ac": 328445,
+  "title": "Viêt and Nam",
+  "duration": 129,
+  "genre": "Drama",
+  "year": "2024",
+  "dir": "Minh Quý Trương",
+  "cast": "Thanh Hai Pham, Duy Bao Dinh Dao, Viet Tung Le",
+  "origin": "Philippines, Vietnam, Switzerland, Singapore, France, Netherlands, Italy, Germany",
+  "press": 3.4,
+  "spect": 2.8,
+  "lang": [
+   "vi"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/e1/27/e127793a25dba0596913ac4ff9acd26c.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-3309": {
   "ac": 3309,
   "title": "Le Chat colla...",
@@ -5923,6 +6194,22 @@
   ],
   "checked": "2026-12-11"
  },
+ "rep-3618": {
+  "ac": 3618,
+  "title": "La Chinoise",
+  "duration": 96,
+  "genre": "Comedy, comedy-drama, drama",
+  "year": "1967",
+  "dir": "Jean-Luc Godard",
+  "cast": "Anne Wiazemsky, Juliet Berto, Jean-Pierre Léaud",
+  "origin": "France",
+  "spect": 3.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/36/14/16/19197473.jpg",
+  "checked": "2026-12-14"
+ },
  "rep-36725": {
   "ac": 36725,
   "title": "Bully",
@@ -5966,6 +6253,22 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/ec/01/ec01f7e4da0cb97c1498308c44f4a62b.jpg",
   "checked": "2026-12-12"
+ },
+ "rep-37188": {
+  "ac": 37188,
+  "title": "Le Président",
+  "duration": 110,
+  "genre": "Thriller",
+  "year": "1960",
+  "dir": "Henri Verneuil",
+  "cast": "Jean Gabin, Bernard Blier, Renée Faure",
+  "origin": "France, Italy",
+  "spect": 4.1,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/84/97/18429552.jpg",
+  "checked": "2026-12-14"
  },
  "rep-37485": {
   "ac": 37485,
@@ -6354,6 +6657,18 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/62/90/40/19087844.jpg",
   "checked": "2026-12-06"
  },
+ "rep-43140": {
+  "ac": 43140,
+  "title": "Femmes d'Aubervilliers",
+  "genre": "Documentary",
+  "year": "1977",
+  "dir": "Claudine Bories",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-14"
+ },
  "rep-4320": {
   "ac": 4320,
   "title": "Le Masque du démon",
@@ -6423,6 +6738,22 @@
   "spect": 3.3,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/65/45/19798748.jpg",
   "checked": "2026-12-03"
+ },
+ "rep-4405": {
+  "ac": 4405,
+  "title": "Bad Lieutenant",
+  "duration": 98,
+  "genre": "Drama, crime",
+  "year": "1992",
+  "dir": "Abel Ferrara",
+  "cast": "Harvey Keitel, Frankie Thorn, Victor Argo",
+  "origin": "USA",
+  "spect": 3.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/18/05/23/16/03/1453609.jpg",
+  "checked": "2026-12-14"
  },
  "rep-44130": {
   "ac": 44130,
@@ -7330,6 +7661,24 @@
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/97/60/19161654.jpg",
   "checked": "2026-12-02"
+ },
+ "rep-60593": {
+  "ac": 60593,
+  "title": "A bittersweet life",
+  "duration": 118,
+  "genre": "Action, drama, crime",
+  "year": "2005",
+  "dir": "Kim Jee-Woon",
+  "cast": "Lee Byung-Hun, Jung-Min Hwang, Yu-mi Jeong",
+  "origin": "South Korea",
+  "press": 3.5,
+  "spect": 4.0,
+  "lang": [
+   "ko",
+   "ru"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/09/25/14/34/4768352.jpg",
+  "checked": "2026-12-14"
  },
  "rep-60779": {
   "ac": 60779,
@@ -8377,5 +8726,22 @@
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/10/17/14/23/2462117.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-9955": {
+  "ac": 9955,
+  "title": "Conversation secrète",
+  "duration": 113,
+  "genre": "Drama, spy, thriller",
+  "year": "1974",
+  "dir": "Francis Ford Coppola",
+  "cast": "Gene Hackman, John Cazale, Allen Garfield",
+  "origin": "USA",
+  "press": 4.7,
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/06/b1/06b11504fe86b460ca43da6b1072bbba.jpg",
+  "checked": "2026-12-14"
  }
 }
