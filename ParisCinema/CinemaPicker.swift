@@ -230,7 +230,9 @@ func distanceText(_ m: CLLocationDistance) -> String {
 
 // MARK: - Current location (asks permission the first time)
 
-final class LocationFinder: NSObject, CLLocationManagerDelegate {
+/// Lives on the main thread: the manager is made there, so its delegate calls arrive there too.
+@MainActor
+final class LocationFinder: NSObject, @preconcurrency CLLocationManagerDelegate {
     static let shared = LocationFinder()
     private let manager = CLLocationManager()
     private var waiters: [(CLLocation?) -> Void] = []
@@ -250,9 +252,7 @@ final class LocationFinder: NSObject, CLLocationManagerDelegate {
 
     func current() async -> CLLocation? {
         await withCheckedContinuation { cont in
-            DispatchQueue.main.async {
-                self.locate { cont.resume(returning: $0) }
-            }
+            locate { cont.resume(returning: $0) }
         }
     }
 
