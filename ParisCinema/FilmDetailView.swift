@@ -84,11 +84,11 @@ struct FilmDetailView: View {
             Section("Credits") {
                 PeopleLinks(label: "Director", names: f.dir, role: .director, limit: 2)
                 PeopleLinks(label: "Cast", names: f.cast, role: .actor)
-                if !f.isRepertory && !store.isOld(f.id) { row("Producers", f.prod ?? String(localized: "Not listed yet. The Tuesday update adds them.")) }
+                if !f.isRepertory && !store.isOld(f.id) { row("Producers", f.prod ?? String(localized: "Not listed on AlloCiné yet. They appear here as soon as it lists them.")) }
                 row("Genres", f.genreText)
                 row("Origin", f.originText)
                 row("Languages", f.languagesText)
-                if let n = f.note, !n.isEmpty { row("Note", n) }
+                if let n = f.noteText, !n.isEmpty { row("Note", n) }
             }
 
             Section {

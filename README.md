@@ -3,7 +3,7 @@
 Every film released in Paris cinemas since January 2026, week by week, plus an iPhone app to browse them, keep favourites, plan your week at the cinema, and rate what you've seen.
 
 - `data/`: the film database. There is one file per French cinema week (Wednesday to Tuesday) in `data/weeks/`, plus producers and synopses (`details.json`), showtimes (`showtimes.json`), links to official posters (`posters.json`) and the Paris cinemas the app lists (`cinemas.json`).
-- `data/extras.json`: posters, critics and audience ratings and running times, read from AlloCiné's public pages by `scripts/allocine.py`.
+- `data/extras.json`: posters, critics and audience ratings, running times and producers (production companies, from each film's casting page: `python3 scripts/allocine.py producers 150`), read from AlloCiné's public pages by `scripts/allocine.py`.
 - `data/showtimes.json`: session times, refreshed every morning from two kinds of source:
   - the cinemas' own websites, by `python3 scripts/sessions.py sites`: UGC's 11 Paris cinemas (ugc.fr), Le Grand Rex, Le Grand Action, Le Balzac and Studio 28 from their pages, and Max Linder, Luminor, Le Louxor, Les 7 Parnassiens, Les 5 Caumartin and Elysées Lincoln by opening their pages in headless Chrome (they fill in the times in the browser). They list every day the cinema has published, normally up to next Tuesday (the new week comes out on Monday or Tuesday), plus special screenings further ahead. Every page is tried up to 5 times;
   - each cinema's public AlloCiné page, by `python3 scripts/allocine.py theaters` (71 cinemas and their codes in `data/theaters.json`, including the Latin Quarter independents, Pathé, mk2 and Gaumont Disney Village), which gives today and tomorrow.
@@ -14,7 +14,7 @@ Every film released in Paris cinemas since January 2026, week by week, plus an i
 - `data/paris-cinema.json`: everything combined into one file. This is the file the app downloads. It is built by `scripts/build.py`.
 - `ParisCinema/` and `ParisCinema.xcodeproj`: the SwiftUI iPhone app.
 
-Claude adds new weeks every Tuesday evening, once cinemas have published the new week's programme, and refreshes showtimes, posters, ratings and running times every morning before 7. Listings come from AlloCiné's weekly release calendar. Synopses are short summaries in Claude's own words.
+Claude adds new weeks every Tuesday evening, once cinemas have published the new week's programme, and refreshes showtimes, posters, ratings, running times and producers every morning before 7. Listings come from AlloCiné's weekly release calendar. Synopses are short summaries in Claude's own words.
 
 ## The app
 

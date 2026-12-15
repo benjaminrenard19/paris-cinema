@@ -132,6 +132,7 @@ struct Film: Identifiable, Hashable, Codable {
     var note: String?
     var syn: String?
     var synFr: String?      // the synopsis in French, when written
+    var noteFr: String?     // the note in French, when written
     var prod: String?
     var poster: String?
     var press: Double?      // AlloCiné press rating out of 5
@@ -145,6 +146,7 @@ struct Film: Identifiable, Hashable, Codable {
     enum CodingKeys: String, CodingKey {
         case id, week, date, title, cat, genre, origin, size, dir, cast, orig, note, syn, prod, poster, press, spect, duration, ac, rep, lang, aka
         case synFr = "synfr"
+        case noteFr = "notefr"
     }
 
     var isRepertory: Bool { rep == true }
@@ -155,6 +157,12 @@ struct Film: Identifiable, Hashable, Codable {
     var story: String? {
         if D.isFrench, let fr = synFr, !fr.isEmpty { return fr }
         return syn
+    }
+
+    /// The note in the app's language: French when the phone is in French and one is written.
+    var noteText: String? {
+        if D.isFrench, let fr = noteFr, !fr.isEmpty { return fr }
+        return note
     }
 
     init(from decoder: Decoder) throws {
@@ -175,6 +183,7 @@ struct Film: Identifiable, Hashable, Codable {
         note = try c.decodeIfPresent(String.self, forKey: .note)
         syn = try c.decodeIfPresent(String.self, forKey: .syn)
         synFr = try? c.decodeIfPresent(String.self, forKey: .synFr)
+        noteFr = try? c.decodeIfPresent(String.self, forKey: .noteFr)
         prod = try c.decodeIfPresent(String.self, forKey: .prod)
         poster = try? c.decodeIfPresent(String.self, forKey: .poster)
         press = try? c.decodeIfPresent(Double.self, forKey: .press)

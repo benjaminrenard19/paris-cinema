@@ -2,7 +2,7 @@
 """Builds data/paris-cinema.json (the feed the iPhone app downloads) from:
 
   data/weeks/<Wednesday>.json   one file per French cinema week (Wednesday to Tuesday)
-  data/details.json             {film id: {"synopsis", "synopsisFr", "producers", "cast", "checkedAt"}}
+  data/details.json             {film id: {"synopsis", "synopsisFr", "noteFr", "producers", "cast", "checkedAt"}}
   data/showtimes.json           {film id: {"week", "updatedAt", "cinemas": [{"name", "address", "times": {"YYYY-MM-DD": ["HH:MM"]}}]}}
   data/cinemas.json             the Paris cinemas shown on the map
   data/posters.json             {film id: official poster image URL (AlloCiné)}
@@ -104,7 +104,9 @@ def main():
             f["syn"] = f["syn"] or text(d.get("synopsis"))
             if f["syn"] and text(d.get("synopsisFr")):
                 f["synfr"] = text(d.get("synopsisFr"))
-            f["prod"] = f["prod"] or text(d.get("producers"))
+            if f["note"] and text(d.get("noteFr")):
+                f["notefr"] = text(d.get("noteFr"))
+            f["prod"] = f["prod"] or text(d.get("producers")) or text((extras.get(fid) or {}).get("prod"))
             cast = text(d.get("cast"))
             if cast and len(cast) > len(f["cast"] or ""):
                 f["cast"] = cast

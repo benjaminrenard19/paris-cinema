@@ -6,6 +6,7 @@ from AlloCiné's public weekly release pages and film pages.
   python3 scripts/allocine.py agenda --missing 8             # the 8 weeks with most gaps
   python3 scripts/allocine.py durations 120                  # running times for up to 120 films
   python3 scripts/allocine.py languages 200                  # spoken languages for up to 200 films
+  python3 scripts/allocine.py producers 150                  # production companies for up to 150 films
   python3 scripts/allocine.py theaters                       # session times at the cinemas in data/theaters.json
 
 data/showtimes.json: {film id: {"week", "updatedAt", "cinemas": [{"name", "address",
@@ -14,7 +15,7 @@ data/showtimes.json: {film id: {"week", "updatedAt", "cinemas": [{"name", "addre
   days are dropped, today's list is replaced, later days already collected are kept.
 
 data/extras.json: {film id: {"ac": AlloCiné id, "poster": url, "press": 3.8, "spect": 4.0,
-                              "duration": 157, "checked": "YYYY-MM-DD"}}
+                              "duration": 157, "prod": "Palomar, StudioCanal", "checked": "YYYY-MM-DD"}}
 Requests are spaced out (1.5 s) and use AlloCiné's ordinary public pages.
 """
 import datetime
@@ -236,6 +237,44 @@ def fill_languages(limit):
             save(extras)
     save(extras)
     print(f"languages found for {done} of {min(limit, len(todo))} films")
+
+
+def production(page):
+    """Production companies from a film's casting page ("Sociétés" section, role "Production"),
+    or, when none is listed, the people credited as "Producteur"."""
+    rows = re.findall(r'md-table-row[^>]*>\s*<(?:span|a)[^>]*>(.*?)</(?:span|a)>\s*<span class="item light">(.*?)</span>', page, re.S)
+    names = lambda role: list(dict.fromkeys(text(n) for n, r in rows if text(r) == role and text(n)))
+    return ", ".join((names("Production") or names("Producteur"))[:4]) or None
+
+
+def fill_producers(limit):
+    """Producers for films that don't have them yet, upcoming and most recent releases first."""
+    extras = load()
+    today = datetime.date.today().isoformat()
+    todo = [fid for fid, e in extras.items() if e.get("ac") and not e.get("prod") and e.get("noProd", "") < today]
+    todo.sort(reverse=True)  # upcoming and most recent releases first
+    done = 0
+    for n, fid in enumerate(todo[:limit], 1):
+        e = extras[fid]
+        try:
+            page = get(f"https://www.allocine.fr/film/fichefilm-{e['ac']}/casting/")
+        except Exception as ex:
+            print(f"{fid}: {ex}", file=sys.stderr)
+            time.sleep(PAUSE)
+            continue
+        time.sleep(PAUSE)
+        prod = production(page)
+        if prod:
+            e["prod"] = prod
+            e.pop("noProd", None)
+            done += 1
+        else:
+            # Often not listed before release: look again in a week
+            e["noProd"] = (datetime.date.today() + datetime.timedelta(days=7)).isoformat()
+        if n % 20 == 0:
+            save(extras)
+    save(extras)
+    print(f"producers found for {done} of {min(limit, len(todo))} films")
 
 
 THEATERS = DATA / "theaters.json"
@@ -495,6 +534,8 @@ if __name__ == "__main__":
         durations(int(sys.argv[2]) if len(sys.argv) > 2 else 100)
     elif cmd == "languages":
         fill_languages(int(sys.argv[2]) if len(sys.argv) > 2 else 200)
+    elif cmd == "producers":
+        fill_producers(int(sys.argv[2]) if len(sys.argv) > 2 else 150)
     elif cmd == "theaters":
         theaters()
     elif cmd == "boxoffice":
