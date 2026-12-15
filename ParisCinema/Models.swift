@@ -408,13 +408,15 @@ struct SeenEntry: Codable, Hashable {
     var h: Bool?           // half a star more than r (3 + h = 3.5)
     var w: [String]?       // who you went with
     var k: [String]?       // the words you picked to describe it (Words.swift)
+    var cr: [String: Double]? // stars per category, when you rate by category (Ratings.swift)
 
-    enum CodingKeys: String, CodingKey { case d, r, t, fd, c, dir, o, orig, p, cn, tm, h, w, k }
+    enum CodingKeys: String, CodingKey { case d, r, t, fd, c, dir, o, orig, p, cn, tm, h, w, k, cr }
 
     init(d: String, r: Int, t: String?, fd: String?, c: String?, dir: String?, o: String?, orig: String?,
-         p: String? = nil, cn: String? = nil, tm: String? = nil, h: Bool? = nil, w: [String]? = nil, k: [String]? = nil) {
+         p: String? = nil, cn: String? = nil, tm: String? = nil, h: Bool? = nil, w: [String]? = nil, k: [String]? = nil,
+         cr: [String: Double]? = nil) {
         self.d = d; self.r = r; self.t = t; self.fd = fd; self.c = c; self.dir = dir; self.o = o; self.orig = orig; self.p = p
-        self.cn = cn; self.tm = tm; self.h = h; self.w = w; self.k = k
+        self.cn = cn; self.tm = tm; self.h = h; self.w = w; self.k = k; self.cr = cr
     }
 
     /// Your rating out of 5, in half stars.
@@ -431,6 +433,7 @@ struct SeenEntry: Codable, Hashable {
         h = (try? c.decodeIfPresent(Bool.self, forKey: .h)) ?? (half ? true : nil)
         w = try? c.decodeIfPresent([String].self, forKey: .w)
         k = try? c.decodeIfPresent([String].self, forKey: .k)
+        cr = try? c.decodeIfPresent([String: Double].self, forKey: .cr)
         t = try? c.decodeIfPresent(String.self, forKey: .t)
         fd = try? c.decodeIfPresent(String.self, forKey: .fd)
         self.c = try? c.decodeIfPresent(String.self, forKey: .c)

@@ -777,6 +777,8 @@ struct CheckInView: View {
 
     @State private var watched = true
     @State private var rating = 0.0
+    @State private var parts: [String: Double] = [:]
+    @AppStorage(RatingMode.key) private var ratingMode = RatingMode.overall.rawValue
     @State private var with: [String] = []
     @State private var words: [String] = []
     @State private var watchedOn = Date()
@@ -812,12 +814,16 @@ struct CheckInView: View {
 
                     if watched {
                         Section("How was it?") {
-                            HStack {
-                                Spacer()
-                                HalfStarPicker(value: $rating, size: 32)
-                                Spacer()
+                            if byCategory {
+                                CategoryRatingPicker(parts: $parts, size: 22)
+                            } else {
+                                HStack {
+                                    Spacer()
+                                    HalfStarPicker(value: $rating, size: 32)
+                                    Spacer()
+                                }
                             }
-                            if rating > 0 { WordPicker(selected: $words, filmId: f.id) }
+                            if finalRating > 0 { WordPicker(selected: $words, filmId: f.id) }
                             CompanionPicker(selected: $with)
                             DatePicker("Watched on", selection: $watchedOn, in: ...Date(), displayedComponents: .date)
                                 .environment(\.timeZone, D.paris)
@@ -866,14 +872,19 @@ struct CheckInView: View {
         cinemaName = p?.cn ?? ""
         with = p?.w ?? []
         words = store.seen[checkIn.id]?.k ?? []
+        parts = store.seen[checkIn.id]?.cr ?? [:]
     }
+
+    private var byCategory: Bool { ratingMode == RatingMode.categories.rawValue }
+    private var finalRating: Double { byCategory ? RatingPart.overall(parts) : rating }
 
     private func save() {
         guard let f = film else { return }
         if watched {
-            store.setSeen(f, value: rating, on: D.str(watchedOn))
+            store.setSeen(f, value: finalRating, on: D.str(watchedOn))
+            store.setRatingParts(f.id, byCategory ? parts : [:])
             store.setCompanions(f.id, with)
-            store.setWords(f.id, rating > 0 ? words : [])
+            store.setWords(f.id, finalRating > 0 ? words : [])
         } else {
             if let q = store.requestPlan(f, day: newDay, time: newTime, cinemaName: cinemaName) {
                 clashAsk = q

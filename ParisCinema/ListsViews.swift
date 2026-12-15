@@ -252,6 +252,8 @@ struct AddWatchedView: View {
     @State private var title = ""
     @State private var day = Date()
     @State private var rating = 0.0
+    @State private var parts: [String: Double] = [:]
+    @AppStorage(RatingMode.key) private var ratingMode = RatingMode.overall.rawValue
     @State private var with: [String] = []
     @State private var words: [String] = []
     @State private var cat: Cat = .D
@@ -259,6 +261,9 @@ struct AddWatchedView: View {
     @State private var poster: String?
     @State private var hits: [ArtworkHit] = []
     @State private var searching = false
+
+    private var byCategory: Bool { ratingMode == RatingMode.categories.rawValue }
+    private var finalRating: Double { byCategory ? RatingPart.overall(parts) : rating }
 
     var body: some View {
         NavigationStack {
@@ -306,12 +311,19 @@ struct AddWatchedView: View {
                 Picker("Category", selection: $cat) {
                     ForEach(Cat.allCases) { c in Text(c.label).tag(c) }
                 }
-                HStack {
-                    Text("Rating")
-                    Spacer()
-                    HalfStarPicker(value: $rating, size: 20)
+                if byCategory {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Rating")
+                        CategoryRatingPicker(parts: $parts)
+                    }
+                } else {
+                    HStack {
+                        Text("Rating")
+                        Spacer()
+                        HalfStarPicker(value: $rating, size: 20)
+                    }
                 }
-                if rating > 0 { WordPicker(selected: $words, filmId: editingId) }
+                if finalRating > 0 { WordPicker(selected: $words, filmId: editingId) }
                 CompanionPicker(selected: $with)
             }
             .navigationTitle(editingId == nil ? String(localized: "Add a film") : String(localized: "Edit"))
@@ -320,13 +332,16 @@ struct AddWatchedView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(editingId == nil ? String(localized: "Add") : String(localized: "Save")) {
+                        let rating = finalRating
                         if let id = editingId {
                             store.updateCustomSeen(id, title: title, day: D.str(day), rating: Int(rating), category: cat, poster: poster,
                                                    half: rating - Double(Int(rating)) >= 0.5)
+                            store.setRatingParts(id, byCategory ? parts : [:])
                             store.setCompanions(id, with)
                             store.setWords(id, rating > 0 ? words : [])
                         } else if let id = store.addCustomSeen(title: title, day: D.str(day), rating: Int(rating), category: cat, poster: poster,
                                                                half: rating - Double(Int(rating)) >= 0.5) {
+                            store.setRatingParts(id, byCategory ? parts : [:])
                             store.setCompanions(id, with)
                             store.setWords(id, rating > 0 ? words : [])
                         }
@@ -342,6 +357,7 @@ struct AddWatchedView: View {
                     title = s.t ?? ""
                     day = D.date(s.d) ?? Date()
                     rating = s.value
+                    parts = s.cr ?? [:]
                     with = s.w ?? []
                     words = s.k ?? []
                     cat = Cat.from(s.c)
@@ -429,6 +445,14 @@ struct DataView: View {
                     Text("Watching")
                 } footer: {
                     Text("Seen films leave the Films list, the search and the cinema pages. Search still offers to show them.")
+                }
+
+                Section {
+                    RatingModeChoice()
+                } header: {
+                    Text("How you rate films")
+                } footer: {
+                    Text("Films you've already rated keep their stars. With categories, the overall rating is their average, to the nearest half star.")
                 }
 
                 NotificationSettings()

@@ -1407,3 +1407,21 @@
 "🐓 First Sloth Cinema player to find it %lld times" = "🐓 Premier joueur Sloth Cinema à le trouver %lld fois";
 "🐓 Among the first %lld players to find it once" = "🐓 Parmi les %lld premiers à le trouver, une fois";
 "🐓 Among the first %lld players to find it %lld times" = "🐓 Parmi les %lld premiers à le trouver %lld fois";
+
+/* Rating by category (Ratings.swift) */
+"One overall rating" = "Une note globale";
+"A rating per category" = "Une note par catégorie";
+"Up to 5 stars for the whole film. Quick and simple." = "Jusqu’à 5 étoiles pour le film entier. Simple et rapide.";
+"Up to 5 stars each for the plot, acting, visuals, music and emotion. Their average gives the film's overall rating." = "Jusqu’à 5 étoiles chacun pour le scénario, le jeu, l’image, la musique et l’émotion. Leur moyenne donne la note globale du film.";
+"Plot" = "Scénario";
+"Acting" = "Jeu d’acteurs";
+"Visuals" = "Image";
+"Music & sound" = "Musique et son";
+"Emotion" = "Émotion";
+"Overall" = "Globale";
+"Rate a category" = "Notez une catégorie";
+"How you rate films" = "Comment vous notez les films";
+"Films you've already rated keep their stars. With categories, the overall rating is their average, to the nearest half star." = "Les films déjà notés gardent leurs étoiles. Par catégorie, la note globale est leur moyenne, à la demi-étoile près.";
+"Your ratings" = "Vos notes";
+"How do you like to rate films?" = "Comment aimez-vous noter les films ?";
+"You can change it any time in Settings." = "Vous pourrez changer à tout moment dans les Réglages.";

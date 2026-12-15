@@ -6,6 +6,7 @@ import SwiftUI
 struct HalfStarPicker: View {
     @Binding var value: Double
     var size: CGFloat = 22
+    var label: LocalizedStringKey = "Your rating"
 
     var body: some View {
         HStack(spacing: 4) {
@@ -24,7 +25,7 @@ struct HalfStarPicker: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Your rating"))
+        .accessibilityLabel(Text(label))
         .accessibilityValue(value == 0 ? String(localized: "Not rated") : String(localized: "\(String(format: "%.1f", value)) out of 5"))
         .accessibilityAdjustableAction { direction in
             switch direction {

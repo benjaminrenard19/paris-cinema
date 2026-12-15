@@ -8,6 +8,7 @@ struct FilmDetailView: View {
     let id: String
 
     @State private var watchedOn = Date()
+    @AppStorage(RatingMode.key) private var ratingMode = RatingMode.overall.rawValue
     @State private var calendarEvent: CalendarDraft?
     @State private var alt: ArtworkHit?
     @State private var viewer: Film?
@@ -225,13 +226,27 @@ struct FilmDetailView: View {
                             ?? String(localized: "\(NSLocalizedString(title, comment: "")): no rating yet"))
     }
 
+    @ViewBuilder
     private func ratingRow(_ f: Film) -> some View {
-        HStack {
-            Text("Your rating")
-            Spacer()
-            HalfStarPicker(value: Binding(get: { store.seen[f.id]?.value ?? 0 },
-                                          set: { store.setSeen(f, value: $0, on: store.seen[f.id]?.d ?? D.str(watchedOn)) }),
-                           size: 22)
+        let day = store.seen[f.id]?.d ?? D.str(watchedOn)
+        if ratingMode == RatingMode.categories.rawValue {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Your rating")
+                CategoryRatingPicker(parts: Binding(get: { store.seen[f.id]?.cr ?? [:] },
+                                                    set: { parts in
+                                                        store.setSeen(f, value: RatingPart.overall(parts), on: day)
+                                                        store.setRatingParts(f.id, parts)
+                                                    }))
+            }
+        } else {
+            HStack {
+                Text("Your rating")
+                Spacer()
+                // A new overall rating replaces the categories it was the average of.
+                HalfStarPicker(value: Binding(get: { store.seen[f.id]?.value ?? 0 },
+                                              set: { store.setSeen(f, value: $0, on: day); store.setRatingParts(f.id, [:]) }),
+                               size: 22)
+            }
         }
     }
 

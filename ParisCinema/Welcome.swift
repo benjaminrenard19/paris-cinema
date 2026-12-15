@@ -10,7 +10,7 @@ struct WelcomeView: View {
     @AppStorage("weekSort") private var sortRaw = WeekSort.standard.rawValue
     @AppStorage("filmsShow") private var showRaw = FilmsShow.recent.rawValue
     @State private var step = 0
-    private let lastStep = 5
+    private let lastStep = 6
     @State private var name = ""
     @FocusState private var typing: Bool
     @State private var restoring = false
@@ -31,7 +31,8 @@ struct WelcomeView: View {
                 }
                 case 2: FavouriteCinemasList(intro: String(localized: "Star the cinemas you go to. They come first everywhere, with their session times."))
                 case 3: List { VersionQuestions() }
-                case 4: SeenSoFarPicker()
+                case 4: ratingStep
+                case 5: SeenSoFarPicker()
                 default: sortStep
                 }
                 Button {
@@ -69,7 +70,8 @@ struct WelcomeView: View {
         case 1: return String(localized: "About you")
         case 2: return String(localized: "Your cinemas")
         case 3: return String(localized: "VO or VF?")
-        case 4: return String(localized: "Films you've seen")
+        case 4: return String(localized: "Your ratings")
+        case 5: return String(localized: "Films you've seen")
         default: return String(localized: "Your Films page")
         }
     }
@@ -139,6 +141,18 @@ struct WelcomeView: View {
                 onDone()
             }
             .ignoresSafeArea()
+        }
+    }
+
+    private var ratingStep: some View {
+        List {
+            Section {
+                RatingModeChoice()
+            } header: {
+                Text("How do you like to rate films?")
+            } footer: {
+                Text("You can change it any time in Settings.")
+            }
         }
     }
 
