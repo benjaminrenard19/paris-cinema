@@ -518,6 +518,21 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/aa/57/aa576a25f47003d173b38964ac7d24fb.jpg",
   "checked": "2026-11-26"
  },
+ "rep-1000039229": {
+  "ac": 1000039229,
+  "title": "Le Château d'Arioka",
+  "duration": 147,
+  "genre": "Drama, historical, thriller",
+  "year": "2026",
+  "dir": "Kiyoshi Kurosawa",
+  "cast": "Masahiro Motoki, Masaki Suda, Yuriko Yoshitaka",
+  "origin": "Japan",
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/41/cf/41cf7861593b6db329d061fbed8e0577.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-1000039911": {
   "ac": 1000039911,
   "title": "Imposters",
@@ -1285,6 +1300,25 @@
   "spect": 3.1,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/77/96/04/19441081.jpg",
   "checked": "2026-12-02"
+ },
+ "rep-109118": {
+  "ac": 109118,
+  "title": "Pusher 3 - L'ange de la mort",
+  "duration": 102,
+  "genre": "Drama, crime, thriller",
+  "year": "2005",
+  "dir": "Nicolas Winding Refn",
+  "cast": "Zlatko Burić, Marinela Dekic, Ilyas Agac",
+  "origin": "Denmark",
+  "press": 4.6,
+  "spect": 3.6,
+  "lang": [
+   "da",
+   "pl",
+   "sr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/d1/3f/d13f0311a7e143de4c89a8a29aafe52f.jpg",
+  "checked": "2026-12-15"
  },
  "rep-10931": {
   "ac": 10931,
@@ -2985,6 +3019,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/09/23/11/37/330370.jpg",
   "checked": "2026-11-26"
  },
+ "rep-197686": {
+  "ac": 197686,
+  "title": "Blade Runner 2049",
+  "duration": 164,
+  "genre": "Sci-fi, thriller",
+  "year": "2017",
+  "dir": "Denis Villeneuve",
+  "cast": "Ryan Gosling, Harrison Ford, Ana de Armas",
+  "origin": "USA",
+  "press": 3.6,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/08/24/15/18/597734.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-19776": {
   "ac": 19776,
   "title": "Matrix",
@@ -3020,6 +3071,24 @@
   "origin": "USA",
   "spect": 3.1,
   "checked": "2026-12-09"
+ },
+ "rep-198666": {
+  "ac": 198666,
+  "title": "Le Sommeil d'or",
+  "duration": 100,
+  "genre": "Documentary",
+  "year": "2011",
+  "dir": "Davy Chou",
+  "cast": "Dy Saveth, Ly Bun Yim, Yvon Hem",
+  "origin": "France, Cambodge",
+  "press": 4.3,
+  "spect": 3.7,
+  "lang": [
+   "fr",
+   "km"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/91/32/77/20148018.jpg",
+  "checked": "2026-12-15"
  },
  "rep-199070": {
   "ac": 199070,
@@ -3578,6 +3647,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/19/06/24/15/20/0655565.jpg",
   "checked": "2026-12-12"
  },
+ "rep-225953": {
+  "ac": 225953,
+  "title": "Whiplash",
+  "duration": 107,
+  "genre": "Drama, musical",
+  "year": "2014",
+  "dir": "Damien Chazelle",
+  "cast": "Miles Teller, J.K. Simmons, Paul Reiser",
+  "origin": "USA",
+  "press": 4.1,
+  "spect": 4.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/09/26/17/53/345974.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-226004": {
   "ac": 226004,
   "title": "Le Chant de la Mer",
@@ -3591,6 +3677,23 @@
   "spect": 4.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/14/12/01/12/08/107961.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-226509": {
+  "ac": 226509,
+  "title": "Premier Contact",
+  "duration": 116,
+  "genre": "Sci-fi",
+  "year": "2016",
+  "dir": "Denis Villeneuve",
+  "cast": "Amy Adams, Jeremy Renner, Forest Whitaker",
+  "origin": "USA",
+  "press": 4.1,
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/10/24/15/52/414639.jpg",
+  "checked": "2026-12-15"
  },
  "rep-228247": {
   "ac": 228247,
@@ -4686,6 +4789,22 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/05/04/14/53/4306860.jpg",
   "checked": "2026-11-26"
  },
+ "rep-27453": {
+  "ac": 27453,
+  "title": "La Fête à Henriette",
+  "duration": 118,
+  "genre": "Comedy-drama",
+  "year": "1952",
+  "dir": "Julien Duvivier",
+  "cast": "Dany Robin, Michel Auclair, Hildegard Knef",
+  "origin": "France",
+  "spect": 3.8,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/66/95/93/18964711.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-27458": {
   "ac": 27458,
   "title": "La guerre des otages",
@@ -5042,6 +5161,23 @@
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/20/06/20/21/21/3194272.jpg",
   "checked": "2026-12-11"
+ },
+ "rep-28644": {
+  "ac": 28644,
+  "title": "Big Fish",
+  "duration": 125,
+  "genre": "Comedy-drama, fantasy",
+  "year": "2003",
+  "dir": "Tim Burton",
+  "cast": "Ewan McGregor, Albert Finney, Jessica Lange",
+  "origin": "USA",
+  "press": 4.3,
+  "spect": 4.2,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/35/13/25/18371040.jpg",
+  "checked": "2026-12-15"
  },
  "rep-28682": {
   "ac": 28682,
@@ -5770,6 +5906,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/66/81/43/18957030.jpg",
   "checked": "2026-12-11"
  },
+ "rep-314009": {
+  "ac": 314009,
+  "title": "En fanfare",
+  "duration": 102,
+  "genre": "Comedy, comedy-drama, drama",
+  "year": "2024",
+  "dir": "Emmanuel Courcol",
+  "cast": "Benjamin Lavernhe, Pierre Lottin, Sarah Suco",
+  "origin": "France",
+  "press": 3.8,
+  "spect": 4.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/64/74/647422e028e4ec2074828047f69efa08.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-314182": {
   "ac": 314182,
   "title": "Your Monster",
@@ -5912,6 +6065,20 @@
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/32/88/3288a42d9225f3c6740d82fb2c465dfb.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-326638": {
+  "ac": 326638,
+  "title": "La Bataille d'Alger, un film dans l'Histoire",
+  "duration": 117,
+  "genre": "Documentary",
+  "year": "2017",
+  "dir": "Malek Bensmail",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/18/10/1810448073987febc43a4220704f8043.jpeg",
+  "checked": "2026-12-15"
  },
  "rep-32684": {
   "ac": 32684,
@@ -6283,6 +6450,25 @@
   "spect": 4.4,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/36/71/chihiro.jpg",
   "checked": "2026-12-07"
+ },
+ "rep-3771": {
+  "ac": 3771,
+  "title": "Le Carrosse d'or",
+  "duration": 94,
+  "genre": "Comedy, comedy-drama, drama, historical, romance",
+  "year": "1952",
+  "dir": "Jean Renoir",
+  "cast": "Anna Magnani, Odoardo Spadaro, Nada Fiorelli",
+  "origin": "France, Italy",
+  "press": 4.5,
+  "spect": 3.9,
+  "lang": [
+   "en",
+   "fr",
+   "it"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/68/61/85/20287453.jpg",
+  "checked": "2026-12-15"
  },
  "rep-381": {
   "ac": 381,
@@ -6656,6 +6842,23 @@
   "spect": 3.3,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/62/90/40/19087844.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-42928": {
+  "ac": 42928,
+  "title": "La Famille indienne",
+  "duration": 210,
+  "genre": "Drama, romance",
+  "year": "2001",
+  "dir": "Karan Johar",
+  "cast": "Shah Rukh Khan, Kajol Devgn, Amitabh Bachchan",
+  "origin": "India",
+  "press": 3.5,
+  "spect": 3.7,
+  "lang": [
+   "hi"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/1a/5f/1a5f691db61ef1404623f1abfd4852b1.jpg",
+  "checked": "2026-12-15"
  },
  "rep-43140": {
   "ac": 43140,
@@ -7045,6 +7248,24 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/11/46/affiche.jpg",
   "checked": "2026-11-26"
  },
+ "rep-491": {
+  "ac": 491,
+  "title": "Quand la ville dort",
+  "duration": 112,
+  "genre": "Drama, crime",
+  "year": "1950",
+  "dir": "John Huston",
+  "cast": "Sterling Hayden, Jean Hagen, Louis Calhern",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "de"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/84/59/18869476.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-493": {
   "ac": 493,
   "title": "La Règle du jeu",
@@ -7072,6 +7293,21 @@
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/66/10/74/19097870.jpg",
   "checked": "2026-12-03"
+ },
+ "rep-49592": {
+  "ac": 49592,
+  "title": "La Prière aux étoiles (film inachevé)",
+  "duration": 89,
+  "genre": "Drama",
+  "year": "1941",
+  "dir": "Marcel Pagnol",
+  "cast": "Josette Day, Pierre Blanchar, Jean Chevrier",
+  "origin": "France",
+  "spect": 3.1,
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-15"
  },
  "rep-4963": {
   "ac": 4963,
@@ -7481,6 +7717,18 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/10/31/15/25/5234002.jpg",
   "checked": "2026-12-03"
  },
+ "rep-58309": {
+  "ac": 58309,
+  "title": "Algérie, année zéro",
+  "duration": 34,
+  "genre": "Documentary",
+  "year": "1963",
+  "dir": "Marceline Loridan-Ivens, Jean-Pierre Sergent",
+  "origin": "France",
+  "spect": 3.0,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/22/12/22/16/43/1225950.jpg",
+  "checked": "2026-12-15"
+ },
  "rep-58394": {
   "ac": 58394,
   "title": "Une Vie sans joie",
@@ -7506,6 +7754,23 @@
   "spect": 4.0,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/01/12/11/43/553073.jpg",
   "checked": "2026-12-03"
+ },
+ "rep-5862": {
+  "ac": 5862,
+  "title": "Adalen 31",
+  "duration": 110,
+  "genre": "Drama, historical, romance",
+  "year": "1969",
+  "dir": "Bo Widerberg",
+  "cast": "Peter Schildt, Kerstin Tidelius, Roland Hedlund",
+  "origin": "Sweden",
+  "press": 4.8,
+  "spect": 3.7,
+  "lang": [
+   "sv"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/86/d1/86d1a18e9d4c87f42dc03afba8dcc5cd.jpg",
+  "checked": "2026-12-15"
  },
  "rep-58911": {
   "ac": 58911,
@@ -7534,6 +7799,23 @@
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/96/38/18761684.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-59402": {
+  "ac": 59402,
+  "title": "Sheitan",
+  "duration": 95,
+  "genre": "Thriller",
+  "year": "2005",
+  "dir": "Kim Chapiron",
+  "cast": "Olivier Barthelemy, Nico Le Phat Tan, Roxane Mesquida",
+  "origin": "France",
+  "press": 2.7,
+  "spect": 2.4,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/79/14/59/20275925.jpg",
+  "checked": "2026-12-15"
  },
  "rep-5969": {
   "ac": 5969,
@@ -7724,6 +8006,22 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/27/03/18750985.jpg",
   "checked": "2026-12-13"
+ },
+ "rep-6179": {
+  "ac": 6179,
+  "title": "Mo' better blues",
+  "duration": 130,
+  "genre": "Drama, musical, romance",
+  "year": "1990",
+  "dir": "Spike Lee",
+  "cast": "Denzel Washington, Wesley Snipes, Giancarlo Esposito",
+  "origin": "USA",
+  "spect": 3.8,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/20/05/15/17/15/1936943.jpg",
+  "checked": "2026-12-15"
  },
  "rep-62": {
   "ac": 62,
@@ -8449,6 +8747,22 @@
   "spect": 4.0,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/56/54/18686564.jpg",
   "checked": "2026-12-07"
+ },
+ "rep-8586": {
+  "ac": 8586,
+  "title": "Les gens normaux n'ont rien d'exceptionnel",
+  "duration": 103,
+  "genre": "Comedy-drama",
+  "year": "1992",
+  "dir": "Laurence Ferreira Barbosa",
+  "cast": "Valeria Bruni Tedeschi, Melvil Poupaud, Marc Citti",
+  "origin": "France",
+  "spect": 3.2,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/40/85/18481829.jpg",
+  "checked": "2026-12-15"
  },
  "rep-863": {
   "ac": 863,
