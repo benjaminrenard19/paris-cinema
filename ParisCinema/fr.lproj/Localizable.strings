@@ -1000,7 +1000,7 @@
 "days in a row" = "jours de suite";
 "%lld %%" = "%lld %%";
 "average rank (top)" = "classement moyen (top)";
-"Your rank compares your tries with every Sloth Cinema player who found the same film. It needs \"Share my ratings, anonymously\" on in Settings." = "Votre classement compare vos essais à ceux des joueurs Sloth Cinema qui ont trouvé le même film. Il faut que « Partager mes notes, anonymement » soit activé dans les Réglages.";
+"Your rank compares your tries with every Sloth Cinema player who found the same film; the finding order counts who found it first on the day. It needs \"Share my ratings, anonymously\" on in Settings." = "Votre classement compare vos essais à ceux des joueurs Sloth Cinema qui ont trouvé le même film ; l’ordre d’arrivée compte qui l’a trouvé en premier le jour même. Il faut que « Partager mes notes, anonymement » soit activé dans les Réglages.";
 "Tries needed" = "Essais nécessaires";
 "Badges · %lld of %lld" = "Badges · %lld sur %lld";
 "Earned" = "Obtenu";
@@ -1391,3 +1391,19 @@
 "%lld words for %@. You had a lot to say 💬" = "%1$lld mots pour %2$@. Vous aviez des choses à dire 💬";
 "%lld words of your own invention to describe your films ✍️" = "%lld mots de votre invention pour décrire vos films ✍️";
 "You even made up your own word for a film: %@ ✍️" = "Vous avez même inventé votre propre mot pour un film : %@ ✍️";
+
+/* Film of the day: finding order */
+"Early bird" = "Lève-tôt";
+"Be among the first 10 Sloth Cinema players to find the film" = "Être parmi les 10 premiers joueurs Sloth Cinema à trouver le film";
+"First on the scene" = "Premier sur place";
+"Be the first Sloth Cinema player to find the film" = "Être le premier joueur Sloth Cinema à trouver le film";
+"First of %lld players to find it today" = "Premier des %lld joueurs à l’avoir trouvé aujourd’hui";
+"Found it #%lld of %lld players today" = "Trouvé en n° %lld sur %lld joueurs aujourd’hui";
+"among the first 10" = "parmi les 10 premiers";
+"first to find it" = "premier à trouver";
+"best finding order" = "meilleur ordre d’arrivée";
+"🐓 First to find it %lld×, among the first %lld %lld×" = "🐓 Premier à le trouver %1$lld×, parmi les %2$lld premiers %3$lld×";
+"🐓 First Sloth Cinema player to find it once" = "🐓 Premier joueur Sloth Cinema à le trouver, une fois";
+"🐓 First Sloth Cinema player to find it %lld times" = "🐓 Premier joueur Sloth Cinema à le trouver %lld fois";
+"🐓 Among the first %lld players to find it once" = "🐓 Parmi les %lld premiers à le trouver, une fois";
+"🐓 Among the first %lld players to find it %lld times" = "🐓 Parmi les %lld premiers à le trouver %lld fois";

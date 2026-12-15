@@ -207,6 +207,26 @@ final class Community {
         return all.values.compactMap { ($0 as? NSNumber)?.intValue }
     }
 
+    /// guessAt/<day>/<your anonymous id> = the server's time when you found the film, written once,
+    /// and only when you found it on the day itself: it says in what order players found it.
+    func postFound(day: String) async {
+        guard FirebaseConfig.isSet, CommunityCache.sharing, let token = try? await signIn(), let uid,
+              let u = url("guessAt/\(day)/\(uid)", token: token) else { return }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: [".sv": "timestamp"])
+        _ = try? await json(req)
+    }
+
+    /// When each player found a day's film (anonymous id → milliseconds), to place you in the order of finders.
+    func foundTimes(day: String) async -> (mine: Double?, all: [Double])? {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let u = url("guessAt/" + day, token: token),
+              let all = try? await json(URLRequest(url: u)) else { return nil }
+        let mine = uid.flatMap { (all[$0] as? NSNumber)?.doubleValue }
+        return (mine, all.values.compactMap { ($0 as? NSNumber)?.doubleValue })
+    }
+
     // MARK: Leaderboard
 
     /// Your anonymous id, to find yourself in the leaderboard.

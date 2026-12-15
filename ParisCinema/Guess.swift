@@ -91,6 +91,9 @@ struct GuessGame: Codable, Equatable {
     /// Your rank among Sloth Cinema players that day, as "top x %", once known.
     var top: Int?
     var players: Int?
+    /// Your place among the Sloth Cinema players who found it on the day (1 = first), and how many found it so far.
+    var order: Int?
+    var finders: Int?
     /// Help asked before giving up: 1 a clue, 2 the synopsis too. The clue is kept as it was shown.
     var help: Int?
     var clue: String?
@@ -463,7 +466,17 @@ final class Guess {
     func refreshRank(_ day: String, post: Bool = false) async {
         let g = game(day)
         guard g.finished else { return }
-        if post { await Community.shared.postGuess(day: day, tries: g.won == true ? g.tries : 0) }
+        let foundOnTheDay = g.won == true && g.ended == day
+        if post {
+            await Community.shared.postGuess(day: day, tries: g.won == true ? g.tries : 0)
+            if foundOnTheDay { await Community.shared.postFound(day: day) }
+        }
+        if foundOnTheDay, let times = await Community.shared.foundTimes(day: day), let mine = times.mine {
+            var updated = game(day)
+            updated.order = times.all.filter { $0 < mine }.count + 1
+            updated.finders = times.all.count
+            if updated != game(day) { save(day, updated); checkBadges() }
+        }
         guard let all = await Community.shared.guessResults(day: day), !all.isEmpty else { return }
         var updated = game(day)
         updated.players = all.count
@@ -486,7 +499,13 @@ final class Guess {
         var best: Int?
         var averageTop: Int?
         var distribution: [Int: Int] = [:]   // tries (7 = 7 or more) → games
+        /// Days you were the very first player to find the film, days among the first ten, and your best place.
+        var firstFinds = 0, earlyFinds = 0
+        var bestOrder: Int?
     }
+
+    /// Among the first ten Sloth Cinema players to find the film of the day.
+    static let earlyPlaces = 10
 
     /// Games that ended in a month ("2026-12"), or all of them.
     func summary(month: String?) -> Summary {
@@ -500,6 +519,10 @@ final class Guess {
             s.best = wins.map(\.tries).min()
             for w in wins { s.distribution[min(w.tries, 7), default: 0] += 1 }
         }
+        let orders = wins.compactMap(\.order)
+        s.firstFinds = orders.filter { $0 == 1 }.count
+        s.earlyFinds = orders.filter { $0 <= Self.earlyPlaces }.count
+        s.bestOrder = orders.min()
         let tops = wins.compactMap(\.top)
         if !tops.isEmpty { s.averageTop = Int((Double(tops.reduce(0, +)) / Double(tops.count)).rounded()) }
         return s
@@ -544,6 +567,8 @@ final class Guess {
             b("quick", "⚡️", String(localized: "Quick eye"), String(localized: "Find a film in 3 tries or fewer"), wins.contains { $0.tries <= 3 }),
             b("bullseye", "🎯", String(localized: "Bullseye"), String(localized: "Find a film on the first try"), wins.contains { $0.tries == 1 }),
             b("top10", "🏅", String(localized: "Top 10 %"), String(localized: "Finish in the top 10 % of Sloth Cinema players"), wins.contains { ($0.top ?? 100) <= 10 && ($0.players ?? 0) >= 5 }),
+            b("early", "🐓", String(localized: "Early bird"), String(localized: "Be among the first 10 Sloth Cinema players to find the film"), wins.contains { ($0.order ?? 99) <= Self.earlyPlaces }),
+            b("pioneer", "🥇", String(localized: "First on the scene"), String(localized: "Be the first Sloth Cinema player to find the film"), wins.contains { $0.order == 1 }),
             b("streak3", "🔥", String(localized: "On a roll"), String(localized: "Find the film 3 days in a row"), streak >= 3),
             b("streak7", "📅", String(localized: "Week of cinema"), String(localized: "Find the film 7 days in a row"), streak >= 7),
             b("streak30", "🌕", String(localized: "Month of cinema"), String(localized: "Find the film 30 days in a row"), streak >= 30),

@@ -1257,6 +1257,10 @@ struct GuessStoryPage: View {
                 .frame(height: 84, alignment: .bottom)
                 .padding(.horizontal, 10)
             }
+            if let early = earlyLine(s) {
+                Text(early).font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if leader {
                 LeaderStoryBlock(prefix: period.prefix)
             } else if let top = s.averageTop, top <= 50 {
@@ -1273,6 +1277,23 @@ struct GuessStoryPage: View {
             }
             Spacer(minLength: 0)
         }
+    }
+
+    /// How often you were among the first players to find the film, on the day it came out.
+    private func earlyLine(_ s: Guess.Summary) -> String? {
+        let n = Guess.earlyPlaces
+        if s.firstFinds > 0 && s.earlyFinds > s.firstFinds {
+            return String(localized: "🐓 First to find it \(s.firstFinds)×, among the first \(n) \(s.earlyFinds)×")
+        }
+        if s.firstFinds > 0 {
+            return s.firstFinds == 1 ? String(localized: "🐓 First Sloth Cinema player to find it once")
+                                     : String(localized: "🐓 First Sloth Cinema player to find it \(s.firstFinds) times")
+        }
+        if s.earlyFinds > 0 {
+            return s.earlyFinds == 1 ? String(localized: "🐓 Among the first \(n) players to find it once")
+                                     : String(localized: "🐓 Among the first \(n) players to find it \(s.earlyFinds) times")
+        }
+        return nil
     }
 
     private func stat(_ value: String, _ label: String) -> some View {

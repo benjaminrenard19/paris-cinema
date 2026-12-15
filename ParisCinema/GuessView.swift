@@ -582,6 +582,12 @@ struct GuessResultCard: View {
             Label("First Sloth Cinema player to find it", systemImage: "person")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(Color.themeInk)
         }
+        if let o = game.order, (game.finders ?? 0) >= 2 || o > 1 {
+            Label(o == 1 ? String(localized: "First of \(game.finders ?? 1) players to find it today")
+                         : String(localized: "Found it #\(o) of \(game.finders ?? o) players today"),
+                  systemImage: o == 1 ? "medal" : "stopwatch")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.themeInk)
+        }
     }
 }
 
@@ -703,10 +709,13 @@ struct GuessStatsView: View {
                         tile(s.best.map { "\($0)" } ?? "–", "best score")
                         tile("\(guess.streak)", "days in a row")
                         tile(s.averageTop.map { String(localized: "\($0) %") } ?? "–", "average rank (top)")
+                        tile("\(s.earlyFinds)", "among the first 10")
+                        tile("\(s.firstFinds)", "first to find it")
+                        tile(s.bestOrder.map { "#\($0)" } ?? "–", "best finding order")
                     }
                     .padding(.vertical, 6)
                 } footer: {
-                    Text("Your rank compares your tries with every Sloth Cinema player who found the same film. It needs \"Share my ratings, anonymously\" on in Settings.")
+                    Text("Your rank compares your tries with every Sloth Cinema player who found the same film; the finding order counts who found it first on the day. It needs \"Share my ratings, anonymously\" on in Settings.")
                 }
                 Section {
                     NavigationLink { LeaderboardView() } label: {
