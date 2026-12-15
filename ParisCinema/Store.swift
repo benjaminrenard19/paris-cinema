@@ -41,6 +41,10 @@ final class Store {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(hallOrder), forKey: "hallOrder") }
     }
     var extraCinemas: [Cinema] = []
+    /// Words you made up to describe films (Words.swift), offered again for every film.
+    var customWords: [String] = UserDefaults.standard.stringArray(forKey: "customWords") ?? [] {
+        didSet { UserDefaults.standard.set(customWords, forKey: "customWords") }
+    }
 
     var checkIn: CheckIn?
     /// The week's releases slideshow, and a cinema, opened from a notification.
@@ -569,7 +573,7 @@ final class Store {
         plans[f.id] = nil
         favs.remove(f.id)          // seen: it leaves One To Watch
         seen[f.id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: f.title, fd: f.date, c: f.cat, dir: f.dir, o: f.origin, orig: f.orig,
-                               cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w)
+                               cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w, k: old?.k)
         saveUser()
         if old == nil { checkMilestones() }
         updateDoneCinemas(notify: false)

@@ -113,6 +113,9 @@ struct StatsSummary {
     var directors: [(name: String, count: Int)] = []
     var producers: [(name: String, count: Int)] = []
     var genres: [(name: String, count: Int)] = []
+    /// The words you picked for the period's films (Words.swift), most used first, and the facts they make.
+    var words: [(name: String, count: Int)] = []
+    var wordFacts: [String] = []
     /// The year's release Sloth Cinema users rated best (year recaps, when shared ratings are shown).
     var communityBest: (film: Film, rating: CommunityRating)?
 
@@ -156,7 +159,9 @@ extension Store {
         s.directors = ranked(s.films.compactMap { $0.director }).map { (name: $0.0, count: $0.1) }
         s.producers = ranked(s.films.flatMap { Store.names($0.film?.prod) }).map { (name: $0.0, count: $0.1) }
         s.genres = ranked(s.films.flatMap { $0.film?.genres ?? [] }).map { (name: Film.genreLabel($0.0), count: $0.1) }
+        s.words = ranked(s.films.flatMap { $0.entry.k ?? [] }).map { (name: $0.0, count: $0.1) }
         if case let .year(y) = period { s.communityBest = communityBest(year: y) }
+        s.wordFacts = wordFacts(s)
         s.early = earlyBird(s)
         s.facts = funFacts(s)
         if let e = s.early { s.facts.insert(e.text, at: 0) }
@@ -233,7 +238,7 @@ extension Store {
             out.append(String(localized: "\(s.hours) hours in front of the big screen 🍿"))
         }
         // The newer facts come first, so the story's few fact pages show them
-        return moreFacts(s) + out
+        return moreFacts(s) + s.wordFacts + out
     }
 
     /// Periods for the list: this year's months back to January, this year, then each past year
@@ -250,7 +255,7 @@ extension Store {
 // MARK: - Story (Instagram story format, 9:16)
 
 enum StoryPage: Hashable {
-    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, fact(Int), months, guess, community, recap
+    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, words, fact(Int), months, guess, community, recap
 }
 
 extension Int {
@@ -601,6 +606,8 @@ struct StoryCard: View {
                 }
                 Spacer()
             }
+        case .words:
+            StoryWordsPage(stats: stats, onStage: scene != nil)
         case .fact(let i):
             VStack(spacing: 20) {
                 Spacer()
@@ -721,8 +728,14 @@ struct StoryView: View {
             if (s.buddies.first?.count ?? 0) >= 2 { out.append(.buddy) }
             out.append(.cinemas)
             if s.categories.count > 1 { out.append(.genres) }
+            // Your words, once at least two films have some
+            let described = s.films.filter { !($0.entry.k ?? []).isEmpty }.count
+            let words = described >= 2 && !s.words.isEmpty
+            if words { out.append(.words) }
             if case .month = period {} else if s.count > 2 { out.append(.months) }
-            for i in s.facts.indices.filter({ s.facts[$0] != s.early?.text && !s.facts[$0].contains("🍿") }).prefix(3) { out.append(.fact(i)) }
+            for i in s.facts.indices.filter({ s.facts[$0] != s.early?.text && !s.facts[$0].contains("🍿") && !(words && s.wordFacts.contains(s.facts[$0])) }).prefix(3) {
+                out.append(.fact(i))
+            }
             if s.communityBest != nil { out.append(.community) }
             out.append(.recap)
         }
@@ -957,6 +970,7 @@ struct StatsList: View {
                 if let c = stats.cinemas.first { LabeledContent("Your cinema", value: c.name) }
                 if let b = stats.buddies.first { LabeledContent("Best cinema buddy", value: "\(b.name) · \(b.count)") }
                 if let g = stats.genres.first { LabeledContent("Favourite genre", value: g.name) }
+                if let w = stats.words.first { LabeledContent("Your word", value: "\(FilmWord.label(w.name)) · \(w.count)") }
                 if let w = stats.weekdays.first, stats.count >= 3 {
                     LabeledContent("Your cinema day", value: D.fmtCap(D.addDays("2026-11-29", w.day - 1), "EEEE"))
                 }
@@ -975,6 +989,17 @@ struct StatsList: View {
                     Text("Who and what you watch most")
                 } footer: {
                     Text("Films seen in this period. Tap a name for their best-known films.")
+                }
+            }
+            if stats.words.count >= 2 {
+                Section {
+                    ForEach(Array(stats.words.prefix(6).enumerated()), id: \.offset) { _, w in
+                        LabeledContent(FilmWord.label(w.name), value: w.count == 1 ? String(localized: "1 film") : String(localized: "\(w.count) films"))
+                    }
+                } header: {
+                    Text("In your words")
+                } footer: {
+                    Text("The words you picked after rating your films.")
                 }
             }
             StatsMoreSections(stats: stats)
@@ -1048,6 +1073,10 @@ struct StoryBackground: View {
                 case .genres:
                     LinearGradient(colors: [Color(hex: 0x14807A), Color(hex: 0x063A37), Color(hex: 0x021413)], startPoint: .topLeading, endPoint: .bottom)
                     Stripes().stroke(.white.opacity(0.06), lineWidth: 14)
+                case .words:
+                    LinearGradient(colors: [Color(hex: 0xC2410C), Color(hex: 0x7A1F3D), Color(hex: 0x200818)], startPoint: .topLeading, endPoint: .bottom)
+                    Text("Aa").font(.system(size: s.width * 0.8, weight: .black, design: .serif))
+                        .foregroundStyle(.white.opacity(0.06)).rotationEffect(.degrees(-10)).offset(x: s.width * 0.22, y: s.height * 0.28)
                 case .fact:
                     LinearGradient(colors: [Color(hex: 0x4B2BB0), Color(hex: 0x1D0F4A), Color(hex: 0x0A0520)], startPoint: .top, endPoint: .bottom)
                     Text("?").font(.system(size: s.width * 1.2, weight: .black, design: .rounded))
@@ -1293,6 +1322,8 @@ extension Store {
         guard !pool.isEmpty else { return }
         let names = cinemas.prefix(6).map(\.name)
         let buddies: [[String]] = [["Camille"], ["Camille", "Léo"], [], ["Inès"], [], ["Camille"]]
+        let demoWords: [[String]?] = [["funny", "feelgood"], ["moving", "masterpiece", "beautiful", "tearjerker"], nil, ["slow", "boring"],
+                                      ["funny"], ["gripping", "epic"], ["weird", "Wes-Andersonesque"], nil, ["funny", "clever"]]
         let step = max(1, pool.count / 26)
         var out: [String: SeenEntry] = [:]
         for (n, f) in stride(from: 0, to: pool.count, by: step).map({ pool[$0] }).prefix(26).enumerated() {
@@ -1300,7 +1331,8 @@ extension Store {
             let d = min(D.addDays(f.date, offset), today)
             out[f.id] = SeenEntry(d: d, r: [4, 5, 3, 2, 4, 5, 1, 3, 4][n % 9], t: nil, fd: f.date, c: f.category.rawValue,
                                   dir: nil, o: nil, orig: nil, cn: names.isEmpty ? nil : names[[0, 0, 1, 2, 0, 3, 1, 4, 5][n % 9] % names.count],
-                                  h: n % 4 == 1, w: buddies[n % buddies.count].isEmpty ? nil : buddies[n % buddies.count])
+                                  h: n % 4 == 1, w: buddies[n % buddies.count].isEmpty ? nil : buddies[n % buddies.count],
+                                  k: demoWords[n % demoWords.count])
         }
         seen = out
     }

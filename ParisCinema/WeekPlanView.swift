@@ -778,6 +778,7 @@ struct CheckInView: View {
     @State private var watched = true
     @State private var rating = 0.0
     @State private var with: [String] = []
+    @State private var words: [String] = []
     @State private var watchedOn = Date()
     @State private var newDay = D.today
     @State private var newTime = "20:00"
@@ -816,6 +817,7 @@ struct CheckInView: View {
                                 HalfStarPicker(value: $rating, size: 32)
                                 Spacer()
                             }
+                            if rating > 0 { WordPicker(selected: $words, filmId: f.id) }
                             CompanionPicker(selected: $with)
                             DatePicker("Watched on", selection: $watchedOn, in: ...Date(), displayedComponents: .date)
                                 .environment(\.timeZone, D.paris)
@@ -863,6 +865,7 @@ struct CheckInView: View {
         newTime = p?.t ?? "20:00"
         cinemaName = p?.cn ?? ""
         with = p?.w ?? []
+        words = store.seen[checkIn.id]?.k ?? []
     }
 
     private func save() {
@@ -870,6 +873,7 @@ struct CheckInView: View {
         if watched {
             store.setSeen(f, value: rating, on: D.str(watchedOn))
             store.setCompanions(f.id, with)
+            store.setWords(f.id, rating > 0 ? words : [])
         } else {
             if let q = store.requestPlan(f, day: newDay, time: newTime, cinemaName: cinemaName) {
                 clashAsk = q

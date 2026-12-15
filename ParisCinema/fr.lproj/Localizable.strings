@@ -1357,3 +1357,37 @@
 "It's saved here once 31 December has passed, to replay whenever you like." = "Il est enregistré ici une fois le 31 décembre passé, pour le revoir quand vous voulez.";
 "Year of the list" = "Année de la liste";
 "Seen in the year in its list's name (\"Cinéma 2022\"): on its release day if it came out that year, otherwise on 1 January, or 31 December for a preview." = "Vu l'année du nom de sa liste (« Cinéma 2022 ») : le jour de sa sortie s'il est sorti cette année-là, sinon le 1er janvier, ou le 31 décembre pour une avant-première.";
+
+/* Words that describe a film (Words.swift) */
+"Funny" = "Drôle";
+"Moving" = "Émouvant";
+"Gripping" = "Haletant";
+"Beautiful" = "Beau";
+"Clever" = "Malin";
+"Feel-good" = "Feel-good";
+"Surprising" = "Surprenant";
+"Romantic" = "Romantique";
+"Scary" = "Flippant";
+"Epic" = "Épique";
+"Weird" = "Bizarre";
+"Tearjerker" = "Lacrymal";
+"Inspiring" = "Inspirant";
+"Masterpiece" = "Chef-d’œuvre";
+"Slow" = "Lent";
+"Boring" = "Ennuyeux";
+"Overrated" = "Surcoté";
+"In a few words" = "En quelques mots";
+"Add a word" = "Ajouter un mot";
+"Word" = "Mot";
+"It will be offered for your other films too." = "Il vous sera aussi proposé pour vos autres films.";
+"Stop offering this word" = "Ne plus proposer ce mot";
+"Your word" = "Votre mot";
+"In your words" = "Avec vos mots";
+"The words you picked after rating your films." = "Les mots choisis après avoir noté vos films.";
+"Your word for %@: %@, %lld films 🏷️" = "Votre mot pour %1$@ : %2$@, %3$lld films 🏷️";
+"Films you called %@ got %@★ on average. Clearly your thing ⭐" = "Les films que vous avez trouvés %1$@ ont eu %2$@★ en moyenne. Clairement votre truc ⭐";
+"Films you called %@ only got %@★ from you 🙃" = "Les films que vous avez trouvés %1$@ n’ont eu que %2$@★ de votre part 🙃";
+"%@: %@, and still %@★. It's complicated 🤷" = "%1$@ : %2$@, et pourtant %3$@★. C’est compliqué 🤷";
+"%lld words for %@. You had a lot to say 💬" = "%1$lld mots pour %2$@. Vous aviez des choses à dire 💬";
+"%lld words of your own invention to describe your films ✍️" = "%lld mots de votre invention pour décrire vos films ✍️";
+"You even made up your own word for a film: %@ ✍️" = "Vous avez même inventé votre propre mot pour un film : %@ ✍️";

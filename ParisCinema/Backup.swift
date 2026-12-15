@@ -126,6 +126,7 @@ extension Store {
         }
         if let s = obj["settings"] as? [String: Any] {
             let people = companions
+            let words = customWords
             let defaults = UserDefaults.standard
             // Games played on this phone are kept: the backup's are added to them
             let phoneGames = defaults.string(forKey: "guessGames")
@@ -139,6 +140,8 @@ extension Store {
             // People from both, the Hall of Fame order and the colour straight away
             let restored = defaults.stringArray(forKey: "companions") ?? []
             companions = people + restored.filter { r in !people.contains { $0.caseInsensitiveCompare(r) == .orderedSame } }
+            let restoredWords = defaults.stringArray(forKey: "customWords") ?? []
+            customWords = words + restoredWords.filter { r in !words.contains { $0.caseInsensitiveCompare(r) == .orderedSame } }
             if let d = defaults.data(forKey: "hallOrder"), let h = try? JSONDecoder().decode([String: [String]].self, from: d) { hallOrder = h }
             if let h = s["accentHex"] as? Int { Theme.shared.hex = UInt32(h) }
             Community.shared.rememberIdentity()

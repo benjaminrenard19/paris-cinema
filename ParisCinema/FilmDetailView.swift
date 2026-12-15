@@ -51,6 +51,10 @@ struct FilmDetailView: View {
                           systemImage: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
                 }
                 ratingRow(f)
+                // Once rated: a few words for it, which come back in your recaps
+                if (store.seen[f.id]?.value ?? 0) > 0 {
+                    WordPicker(selected: Binding(get: { store.seen[f.id]?.k ?? [] }, set: { store.setWords(f.id, $0) }), filmId: f.id)
+                }
                 if store.seen[f.id] != nil {
                     CompanionPicker(selected: Binding(get: { store.seen[f.id]?.w ?? [] }, set: { store.setCompanions(f.id, $0) }))
                     SeenCinemaPicker(id: f.id)
