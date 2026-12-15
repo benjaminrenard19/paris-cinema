@@ -163,7 +163,9 @@ final class PosterCache {
         prefetching = true
         let session = self.session
         Task.detached(priority: .utility) {
-            let missing = Array(Set(urls)).filter { !FileManager.default.fileExists(atPath: Self.file($0).path) }
+            // Keep the order given (most wanted first), without repeats
+            var seen = Set<String>()
+            let missing = urls.filter { seen.insert($0).inserted && !FileManager.default.fileExists(atPath: Self.file($0).path) }
             await withTaskGroup(of: Void.self) { group in
                 var it = missing.makeIterator()
                 func next() -> Bool {
@@ -218,6 +220,7 @@ extension Store {
         }
         for f in films where f.date >= from && f.date <= to { if let p = f.poster { urls.append(p) } }
         for (id, e) in seen { if let p = index[id]?.poster ?? e.p { urls.append(p) } }
+        // The film-of-the-day posters go last: there are thousands of them
         urls += Guess.shared.offlinePosterURLs
         return urls
     }

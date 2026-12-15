@@ -331,13 +331,20 @@ final class Guess {
         try? data.write(to: Self.cacheURL, options: .atomic)
     }
 
-    /// Posters of the films you guessed, and of the answers you've already found or seen.
+    /// Every poster of the game, kept on the phone: each day's film first (today's, then the next and
+    /// past days, nearest first), then all the other films you could guess.
     var offlinePosterURLs: [String] {
+        guard let c = catalog, !c.daily.isEmpty else { return [] }
         var urls: [String] = []
-        for (day, g) in games {
-            urls += g.guesses.compactMap { byId[$0]?.i }
-            if g.finished, let p = answer(day)?.i { urls.append(p) }
+        let today = max(0, number(D.today) - 1)
+        let count = c.daily.count
+        for k in 0..<count {
+            // 0, +1, -1, +2, -2… around today
+            let offset = k % 2 == 0 ? -(k / 2) : (k + 1) / 2
+            let n = ((today + offset) % count + count) % count
+            if let p = byId[c.daily[n]]?.i { urls.append(p) }
         }
+        urls += c.films.compactMap(\.i)
         return urls
     }
 
