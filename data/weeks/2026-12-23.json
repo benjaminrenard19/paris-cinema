@@ -1,7 +1,7 @@
 {
   "week": "2026-12-23",
   "source": "AlloCiné",
-  "updatedAt": "2026-11-26T15:00:00Z",
+  "updatedAt": "2026-12-15T19:40:02Z",
   "films": [
     ["2026-12-23", "Jumanji : Bienvenue dans notre monde", "B", "Action, adventure, comedy", "USA", "W", "Jake Kasdan", "Dwayne Johnson, Jack Black, Karen Gillan", "Jumanji: Open World", null, "The players thought they'd escaped Jumanji, but now the game breaks out into the real world."],
     ["2026-12-23", "Angry Birds – La grande envolée", "A", "Animation, adventure, comedy", "USA / Finland", "W", "John Rice", "Jason Sudeikis, Josh Gad, Rachel Bloom", "The Angry Birds Movie 3", null, "Over the holidays, a young Angry Bird has to handle fatherhood and save the world at the same time."],
@@ -13,14 +13,18 @@
     ["2026-12-23", "Solo Mamma", "D", "Drama", "Norway", "L", "Janicke Askevold", "Lisa Loven Kongsli, Herbert Nordrum, Celine Engebrigtsen", "Solomamma", null, "A single-mother journalist finds out her son's sperm donor is a star video-game creator and sets up a meeting disguised as an interview."],
     ["2026-12-23", "The Education of Jane Cumming", "D", "Drama", null, "L", "Sophie Heldman", "Flora Nicholson, Clare Dunne, Mia Tharia", null, null, "Edinburgh, 1810: two teachers' girls' school is upset by the arrival of a mixed-heritage teenager from India."],
     ["2026-12-23", "Les Carnets d'Ozu", "V", "Documentary", null, "L", "Daniel Raim", "Yasujirô Ozu", null, null, "The young Yasujirō Ozu in early 20th-century Tokyo, on his way to directing silent comedies."],
-    ["2026-12-23", "La Brèche de Roland", "R", "Comedy-drama", "France", "L", "Jean-Marie & Arnaud Larrieu", null, "2000", "From the 'Décadrage' mid-length collection; also at mk2 Bibliothèque × Centre Pompidou on Mon 21 Dec."],
-    ["2026-12-23", "Du soleil pour les gueux", "R", "Comedy, drama", "France", "L", "Alain Guiraudie", null, "2001", "Same batch of 1999–2001 auteur films."],
-    ["2026-12-23", "Promène-toi donc tout nu !", "R", "Comedy", "France", "L", "Emmanuel Mouret", null, "1999", "Same batch of 1999–2001 auteur films."],
-    ["2026-12-23", "La Beauté du monde", "R", "Comedy-drama", "France", "L", "Yves Caumon", null, "1999", "Same batch of 1999–2001 auteur films."],
-    ["2026-12-23", "L'Arche de Noé", "R", "Comedy-drama", "France", "L", "Philippe Ramos", null, "2000", "Same batch of 1999–2001 auteur films."],
-    ["2026-12-23", "Soins et beauté", "R", "Drama", "France", "L", "Alejandra Rojo", null, "2000", "Same batch of 1999–2001 auteur films."],
+    ["2026-12-23", "La Brèche de Roland", "R", "Comedy-drama", "France", "L", "Jean-Marie & Arnaud Larrieu", "Mathieu Amalric, Cécile Reigher, Anaïs Chunleau", "2000", "From the 'Décadrage' mid-length collection; also at mk2 Bibliothèque × Centre Pompidou on Mon 21 Dec.", null, null],
+    ["2026-12-23", "Du soleil pour les gueux", "R", "Comedy, drama", "France", "L", "Alain Guiraudie", "Isabelle Girardet, Jean-Paul Jourdaa, Michel Turquin", "2001", "Same batch of 1999–2001 auteur films.", null, null],
+    ["2026-12-23", "Promène-toi donc tout nu !", "R", "Comedy", "France", "L", "Emmanuel Mouret", "Emmanuel Mouret, Marie Piemontese, Maïté Maillé", "1999", "Same batch of 1999–2001 auteur films.", null, null],
+    ["2026-12-23", "La Beauté du monde", "R", "Comedy-drama", "France", "L", "Yves Caumon", "Martine Vandeville, Violeta Ferrer, Bernard Blancan", "1999", "Same batch of 1999–2001 auteur films.", null, null],
+    ["2026-12-23", "L'Arche de Noé", "R", "Comedy-drama", "France", "L", "Philippe Ramos", "Philippe Garziano, Emmanuelle Cornet", "2000", "Same batch of 1999–2001 auteur films.", null, null],
+    ["2026-12-23", "Soins et beauté", "R", "Drama", "France", "L", "Alejandra Rojo", "Viviane De Muynck, Elsa Bouchain, Jean-Louis Coulloc'h", "2000", "Same batch of 1999–2001 auteur films.", null, null],
     ["2026-12-23", "Mysterious Skin", "R", "Drama", "USA", "L", "Gregg Araki", "Joseph Gordon-Levitt, Brady Corbet", "2004", null, "Two young men marked by the same childhood summer try, in very different ways, to make sense of what happened to them."],
     ["2026-12-24", "Thagappan", "T", "Action, drama, family", "India", "L", "Ra. Venkat", "Jiiva, Rajisha Vijayan, Lakshmi Ramakrishnan", null, "Indian release.", "Near Madurai, a family drama about a father and son rooted in Tamil Nadu culture."],
-    ["2026-12-29", "BTS World Tour 'Arirang' in Jakarta: Live Viewing", "E", "Concert", "South Korea", "X", "Jungjae Ha", "BTS", null, "Live concert relay.", "BTS's Jakarta concert, the last stop of their Asian tour, on the big screen."]
+    ["2026-12-29", "BTS World Tour 'Arirang' in Jakarta: Live Viewing", "E", "Concert", "South Korea", "X", "Jungjae Ha", "BTS", null, "Live concert relay.", "BTS's Jakarta concert, the last stop of their Asian tour, on the big screen."],
+    ["2026-12-24", "King", "T", "Action, thriller", "India", "L", "Siddharth Anand", "Shah Rukh Khan, Suhana Khan, Deepika Padukone", null, "Indian release.", "A feared hitman moves through the underworld while a love story pulls him in two.", null],
+    ["2026-12-24", "Athimanoharam", "D", "Drama, crime", "India", "L", "Tharun Moorthy", "Mohanlal, Meera Jasmine, Manoj K. Jayan", null, "Indian release.", "A police sub-inspector juggles work and family troubles that test his convictions and his sense of duty.", null],
+    ["2026-12-24", "Moonwalk", "C", "Comedy", "India", "L", "Manoj Nirmala Sreedharan", "Prabhu Deva, A. R. Rahman, Yogi Babu", null, "Indian release.", "A dance-mad choreographer's life is upended when two women arrive and the misunderstandings pile up.", null],
+    ["2026-12-25", "Rafadan Tayfa: Gordion", "A", "Animation, adventure, family", "Turkey", "L", "İsmail Fidan", "Hakan Coşar, Yağmur Sergen, Levent Kol", null, "Turkish release.", "In Ankara to shoot a music video, a gang of friends chase a stolen vase into a forgotten legend about the seal of Midas.", null]
   ]
 }

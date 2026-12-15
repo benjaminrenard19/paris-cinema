@@ -5851,10 +5851,11 @@
  },
  "2026-11-18_hunger-games-lever-de-soleil-sur-la-moisson": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Préquel de la saga Hunger Games.",
+  "producers": "Nina Jacobson, Brad Simpson, Francis Lawrence, Meredith Wieck (Color Force, Lionsgate)",
   "synopsis": null,
-  "synopsisFr": "Des décennies avant Katniss, Haymitch, 16 ans, est désigné pour les 50es Hunger Games, l'édition la plus cruelle de toutes.",
-  "noteFr": "Préquel de la saga Hunger Games."
+  "synopsisFr": "Des décennies avant Katniss, Haymitch, 16 ans, est désigné pour les 50es Hunger Games, l'édition la plus cruelle de toutes."
  },
  "2026-11-18_jupiter": {
   "cast": null,
@@ -5965,40 +5966,49 @@
   "synopsisFr": "Cinq courts métrages d'animation pour le jeune public, issus du Poitiers Film Festival et signés de jeunes cinéastes européens.",
   "noteFr": "Programme de cinq courts métrages pour enfants."
  },
+ "2026-11-24_chicken-shop-date-the-final-series": {
+  "noteFr": "Séance unique."
+ },
  "2026-11-25_3670": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Hyein Lee, Joon-ho Park (Orot Films)",
   "synopsis": null,
   "synopsisFr": "Cheol-jun, transfuge nord-coréen gay de 27 ans, peine à se faire des amis au Sud, jusqu'à ce qu'un nouveau venu lui ouvre un autre monde."
  },
  "2026-11-25_billie-a-la-croisee-des-mondes": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Le film original 2026 de Walt Disney Animation.",
+  "producers": "Roy Conli, Yvett Merino, Juan Pablo Reyes (Walt Disney Pictures)",
   "synopsis": null,
-  "synopsisFr": "Une adolescente rebelle libère sans le vouloir une magie cachée et se retrouve entraînée dans une aventure au royaume de Hexe.",
-  "noteFr": "Le film original 2026 de Walt Disney Animation."
+  "synopsisFr": "Une adolescente rebelle libère sans le vouloir une magie cachée et se retrouve entraînée dans une aventure au royaume de Hexe."
  },
  "2026-11-25_congo-boy": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Boris Lojkine, Elvis Sabin Ngaibino, Daniele Incalcaterra, Caroline Nataf, Dieudo Hamadi, Marco Bechis (Makongo Films, UNITÉ, Kiripifilms, Karta Film)",
   "synopsis": null,
   "synopsisFr": "À Bangui, Robert, réfugié de 17 ans qui rêve de musique, doit s'occuper de ses quatre frères et sœurs après l'arrestation de leurs parents."
  },
  "2026-11-25_demain-je-tombe-amoureux": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "François Kraus, Denis Pineau-Valencienne (Les Films du Kiosque)",
   "synopsis": null,
   "synopsisFr": "Le jour de sa retraite, un professeur de lettres apprend que sa femme l'a quitté ; trois rencontres l'aident à repartir."
  },
  "2026-11-25_espoir-sierra-de-teruel": {
-  "cast": null,
-  "producers": null,
+  "cast": "Andrés Mejuto, Nicolás Rodríguez",
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Roland Tual, Édouard Corniglion-Molinier",
   "synopsis": null,
   "synopsisFr": "Le film de Malraux sur la guerre d'Espagne, aux côtés des aviateurs républicains et des villageois qui les aident."
  },
  "2026-11-25_forty-love": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Hugo Sélignac, Paco De Bary (CHI-FOU-MI Productions)",
   "synopsis": null,
   "synopsisFr": "Un joueur de tennis de 21 ans rencontre un rival qui ébranle ses certitudes, sur le court et en amour."
  },
@@ -6055,7 +6065,8 @@
  },
  "2026-11-25_merci-d-etre-venu": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Michel Seydoux (Camera One)",
   "synopsis": null,
   "synopsisFr": "Alain Cavalier, plus âgé mais toujours fidèle à sa caméra, continue de filmer la vie et ce qu'elle lui apprend."
  },
@@ -6087,6 +6098,7 @@
  },
  "2026-11-26_des-k-soss-comme-vous-dites": {
   "cast": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Quatre adolescents placés écrivent et mettent en musique leurs histoires, leurs colères et leurs rêves lors d'un atelier."
@@ -6121,138 +6133,163 @@
   "synopsisFr": "Lors d'une fête de Noël, Clara reçoit un casse-noisette du magicien Drosselmeyer, qui l'emmène dans un voyage magique.",
   "noteFr": "Ballet retransmis."
  },
+ "2026-12-01_concert-de-noel-2026-d-andre-rieu-let-it-snow": {
+  "noteFr": "Concert de Noël retransmis."
+ },
  "2026-12-02_100-litres": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "It's Alive Films, TCB Productions",
   "synopsis": null,
   "synopsisFr": "Deux sœurs boivent les 100 litres de bière traditionnelle finlandaise brassée pour le mariage de leur sœur, et ont 24 heures pour les remplacer."
  },
  "2026-12-02_1984": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Umbrella Films, Virgin",
   "synopsis": null,
   "synopsisFr": "Dans l'Océania totalitaire d'Orwell, Winston Smith risque tout pour une histoire d'amour interdite."
  },
  "2026-12-02_27-ans-et-demi": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Blue Monday Productions, Geko Films, Arte France, Wrong Men Productions, Belleville Production",
   "synopsis": null,
   "synopsisFr": "Un professeur stagiaire s'effondre pendant une inspection et est ramené chez lui par son père, renouant avec des proches perdus de vue."
  },
  "2026-12-02_aisha-ne-peut-plus-s-envoler": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Nomadis Images, Film Clinic, Coorigines Production",
   "synopsis": null,
   "synopsisFr": "Au Caire, une aide-soignante soudanaise, prise entre les tensions entre migrants, les gangs locaux et un jeune cuisinier, se retrouve face à un marché impossible."
  },
  "2026-12-02_ardeche": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Ilyos Media",
   "synopsis": null,
   "synopsisFr": "Deux cinéastes nés au Brésil et en Inde parcourent l'Ardèche en se demandant ce qui fait qu'un lieu devient un chez-soi."
  },
  "2026-12-02_asterix-le-royaume-de-nubie": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "M6 Films, SND, Les Editions Albert René, M6 Studio",
   "synopsis": null,
   "synopsisFr": "Une potion magique transforme les villageois gaulois en enfants : Astérix et Obélix partent en Nubie chercher un remède."
  },
  "2026-12-02_avant-apres": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Les Films de la Récré, RTBF, Proximus, Shelter Prod",
   "synopsis": null,
   "synopsisFr": "Deux hommes dégarnis se rendent dans une clinique de greffe de cheveux à Istanbul et nouent un lien fragile."
  },
  "2026-12-02_behemoth": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Searchlight Pictures",
   "synopsis": null,
   "synopsisFr": "Un violoncelliste virtuose revient à Los Angeles après vingt ans sur la route, et la musique l'entraîne dans une aventure qui va changer sa vie."
  },
  "2026-12-02_claude": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Atelier de Production, France 3 Cinéma, UGC Fiction",
   "synopsis": null,
   "synopsisFr": "Mis à la porte par sa quatrième femme, un charmant septuagénaire irresponsable s'installe chez les enfants qu'il a délaissés."
  },
  "2026-12-02_du-fioul-dans-les-arteres": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "noteFr": "Étienne est un routier passionné et dévoué.",
+  "producers": "Ex Nihilo, Agat Films & Cie",
   "synopsis": null,
-  "synopsisFr": "Les rencontres anonymes au bord des routes d'un routier solitaire changent quand il fait la connaissance de Bartosz, un chauffeur polonais.",
-  "noteFr": "Étienne est un routier passionné et dévoué."
+  "synopsisFr": "Les rencontres anonymes au bord des routes d'un routier solitaire changent quand il fait la connaissance de Bartosz, un chauffeur polonais."
  },
  "2026-12-02_fatherland": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Our Films, Extreme Emotions, Nine Hours, Chapter 2, Circle One, MUBI",
   "synopsis": null,
   "synopsisFr": "En 1949, le prix Nobel Thomas Mann et sa fille traversent en voiture l'Allemagne d'après-guerre, le pays qu'ils avaient fui."
  },
  "2026-12-02_la-vie-est-belle": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "noteFr": "Classique de Noël.",
+  "producers": "Liberty Films, RKO Radio Pictures",
   "synopsis": null,
-  "synopsisFr": "Le soir de Noël, un ange montre à George Bailey, désespéré, ce que serait sa ville sans lui.",
-  "noteFr": "Classique de Noël."
+  "synopsisFr": "Le soir de Noël, un ange montre à George Bailey, désespéré, ce que serait sa ville sans lui."
  },
  "2026-12-02_le-lievre": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Bright Lights Films, Same Player, Kissfilms, Particles Films, Enable Prod, Kobayashi Prod.",
   "synopsis": null,
   "synopsisFr": "Humilié par un rival, le coureur Ian participe à une course clandestine mortelle pour un gain qui pourrait changer la vie de sa famille."
  },
  "2026-12-02_les-horizons-disparus": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Andreas Mendritzki, Aonan Yang, Julien Elie",
   "synopsis": null,
   "synopsisFr": "À Boca Chica, au Texas, un village tranquille fait face à un bouleversement irréversible tandis que la fusée géante de SpaceX s'élève au-dessus de sa plage."
  },
  "2026-12-02_les-nuits-fauves": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Banfilm, La Sept Cinéma, Erre Produzioni, Société Nouvelle de Cinématographie, Canal+",
   "synopsis": null,
   "synopsisFr": "Le drame brut et autobiographique de Cyril Collard sur l'amour, le désir et le VIH dans le Paris du début des années 1990."
  },
  "2026-12-02_mon-fils-president": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Same Player, Youri Films, LM for Life",
   "synopsis": null,
   "synopsisFr": "Un cinéaste et son ami sillonnent la France pour aider son fils cadet à réunir les 500 parrainages nécessaires pour se présenter à la présidentielle."
  },
  "2026-12-02_operation-tramway": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Triptyque Films",
   "synopsis": null,
   "synopsisFr": "Seine-Saint-Denis, années 1980 : une émission de télévision locale a pesé sur l'opinion à propos d'un projet de tramway ; des décennies plus tard, des habitants revisitent ses images."
  },
  "2026-12-02_queer-me": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Corpus Films, Du Cardelin Studio",
   "synopsis": null,
   "synopsisFr": "En 2015, un cinéaste espagnol filme un squat toulousain tenu par de jeunes queers radicaux : leurs joies, leurs combats et leurs amours."
  },
  "2026-12-02_spider-man-brand-new-brand-new-day": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Version longue du succès de juillet : environ 7 minutes de plus, 2h32 en tout.",
+  "producers": "Amy Pascal, Avi Arad, Kevin Feige, Rachel O'Connor",
   "synopsis": null,
-  "synopsisFr": "Dans un monde qui l'a oublié, Peter Parker continue de combattre le crime pendant que ses amis avancent sans lui.",
-  "noteFr": "Version longue du succès de juillet : environ 7 minutes de plus, 2h32 en tout."
+  "synopsisFr": "Dans un monde qui l'a oublié, Peter Parker continue de combattre le crime pendant que ses amis avancent sans lui."
  },
  "2026-12-02_un-peu-avant-minuit": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Bizibi, Dimanche Soir",
   "synopsis": null,
   "synopsisFr": "Sur le point de se séparer de sa compagne, Léo, 49 ans, apprend la mort du père biologique qu'il n'a jamais connu."
  },
  "2026-12-02_violent-night-2": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Suite d'action de Noël.",
+  "producers": "87North, Universal Pictures",
   "synopsis": null,
-  "synopsisFr": "Le Père Noël est de retour : des cadeaux pour les enfants sages, une revanche pour les vilains.",
-  "noteFr": "Suite d'action de Noël."
+  "synopsisFr": "Le Père Noël est de retour : des cadeaux pour les enfants sages, une revanche pour les vilains."
  },
  "2026-12-03_dejouer-le-loto": {
   "cast": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "L'histoire vraie d'un complot visant à déjouer la loterie nationale irlandaise."
@@ -6266,18 +6303,19 @@
  },
  "2026-12-04_maatrubhumi": {
   "cast": null,
-  "checkedAt": "2026-11-27T00:07:59Z",
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Film en hindi.",
+  "producers": "Salman Khan (Salman Khan Films)",
   "synopsis": "Galwan Valley, 15 June 2020: 200 Indian soldiers refuse to retreat before a far larger Chinese force. Based on a true clash in the Himalayas.",
-  "synopsisFr": "Vallée de Galwan, 15 juin 2020 : 200 soldats indiens refusent de reculer face à une force chinoise bien plus nombreuse. D'après un affrontement réel dans l'Himalaya.",
-  "noteFr": "Film en hindi."
+  "synopsisFr": "Vallée de Galwan, 15 juin 2020 : 200 soldats indiens refusent de reculer face à une force chinoise bien plus nombreuse. D'après un affrontement réel dans l'Himalaya."
  },
  "2026-12-04_train": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "noteFr": "Film en tamoul.",
+  "producers": "V Creations (Kalaipuli S. Thanu)",
   "synopsis": null,
-  "synopsisFr": "Un homme affronte des assaillants armés à bord d'un train en marche pour libérer les otages.",
-  "noteFr": "Film en tamoul."
+  "synopsisFr": "Un homme affronte des assaillants armés à bord d'un train en marche pour libérer les otages."
  },
  "2026-12-05_samson-et-dalila-metropolitan-opera": {
   "cast": null,
@@ -6300,19 +6338,22 @@
  },
  "2026-12-07_confluence": {
   "cast": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "En pleine crise de milieu de vie, Lucie songe à quitter sa voie pour une autre radicalement différente et saisit une occasion inattendue."
  },
  "2026-12-09_antarctique-une-aventure-au-c-ur-de-la-banquise": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "SK films",
   "synopsis": null,
   "synopsisFr": "Un documentaire immersif au milieu des phoques, des colonies de manchots et des créatures marines géantes qui vivent sous la banquise antarctique."
  },
  "2026-12-09_barca-zou": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Les Films du Sursaut",
   "synopsis": null,
   "synopsisFr": "Quatre amis partis à Barcelone à l'adolescence se retrouvent dix ans plus tard pour revivre ce voyage."
  },
@@ -6331,17 +6372,19 @@
  },
  "2026-12-09_changer-l-eau-des-fleurs": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Adapté du best-seller de Valérie Perrin.",
+  "producers": "Palomar, 24 25 Films, StudioCanal",
   "synopsis": null,
-  "synopsisFr": "Une gardienne de cimetière bourguignonne recueille les confidences des visiteurs, jusqu'à l'arrivée d'un policier venu déposer les cendres de sa mère sur une tombe.",
-  "noteFr": "Adapté du best-seller de Valérie Perrin."
+  "synopsisFr": "Une gardienne de cimetière bourguignonne recueille les confidences des visiteurs, jusqu'à l'arrivée d'un policier venu déposer les cendres de sa mère sur une tombe."
  },
  "2026-12-09_everybody-digs-bill-evans": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "noteFr": "Portrait du pianiste de jazz Bill Evans.",
+  "producers": "Hot Property Films, Cowtown Pictures, Bona Fide Productions, Screen Ireland, Metropolitan",
   "synopsis": null,
-  "synopsisFr": "New York, 1961 : Bill Evans forme son trio avec Scott LaFaro et enregistre en public au Village Vanguard.",
-  "noteFr": "Portrait du pianiste de jazz Bill Evans."
+  "synopsisFr": "New York, 1961 : Bill Evans forme son trio avec Scott LaFaro et enregistre en public au Village Vanguard."
  },
  "2026-12-09_holy-motors": {
   "cast": null,
@@ -6352,13 +6395,15 @@
  },
  "2026-12-09_hot-spot": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Madants Film, Neda Film, Film i Väst, Zentropa International Sweden, Canal+ Polska, Moderator Inwestycje",
   "synopsis": null,
   "synopsisFr": "Dans une société dirigée par une IA douée de conscience, un détective enquêtant sur un meurtre rencontre des rebelles qui pourraient la défier."
  },
  "2026-12-09_i-m-still-kind-of-a-daydreamer": {
-  "cast": null,
-  "producers": null,
+  "cast": "Ariel Deng, Fong Ku, Po-Yun Yu, Jing-Wen Zheng",
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Eva Y.C. Chen",
   "synopsis": null,
   "synopsisFr": "À l'approche de son diplôme, une apprentie romancière remet tout à plus tard, tandis que ses rêves, sa vie et son roman se confondent."
  },
@@ -6377,13 +6422,15 @@
  },
  "2026-12-09_le-chat-chapeaute": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Warner Bros. Pictures, Illumination Entertainment, Dr. Seuss Enterprises, Universal Pictures",
   "synopsis": null,
   "synopsisFr": "La mission la plus ardue du Chat chapeauté : aider un frère et une sœur à s'installer dans une nouvelle ville."
  },
  "2026-12-09_mariage-au-gout-d-orange": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Les Films Pelléas, CHI-FOU-MI Productions",
   "synopsis": null,
   "synopsisFr": "Nantes, 1978 : une grande famille se réunit pour le mariage du fils cadet, tandis que le père banni reste à l'écart."
  },
@@ -6402,7 +6449,8 @@
  },
  "2026-12-09_tanger-blues": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "Volume Image, Antara Films",
   "synopsis": null,
   "synopsisFr": "Après une violente dispute avec son compagnon, une avocate part seule à Tanger en quête de liberté."
  },
@@ -6420,24 +6468,26 @@
  },
  "2026-12-09_wildwood-la-prophetie-de-la-foret": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Animation image par image du studio Laika.",
+  "producers": "Laika Entertainment",
   "synopsis": null,
-  "synopsisFr": "Une fillette courageuse s'aventure dans une forêt interdite peuplée de créatures enchantées pour sauver son petit frère enlevé.",
-  "noteFr": "Animation image par image du studio Laika."
+  "synopsisFr": "Une fillette courageuse s'aventure dans une forêt interdite peuplée de créatures enchantées pour sauver son petit frère enlevé."
  },
  "2026-12-10_all-in-blue": {
   "cast": null,
-  "checkedAt": "2026-11-27T00:07:59Z",
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Olibrius",
   "synopsis": "Unable to win the League of Legends world championship as a player, a young man founds Karmine Corp, which becomes a phenomenon of European e-sports.",
   "synopsisFr": "Faute d'avoir pu remporter le championnat du monde de League of Legends en tant que joueur, un jeune homme fonde la Karmine Corp, qui devient un phénomène de l'e-sport européen."
  },
  "2026-12-11_mr-bhaarath": {
-  "cast": null,
-  "producers": null,
+  "cast": "Bhaarath Balraj, Samyuktha Viswanathan, Bala Saravanan, Nidhi Pradeep, R. Sunder Rajan, Linga, Adithya Kathir",
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Sortie indienne.",
+  "producers": "Sudhan Sundaram, Lokesh Kanagaraj, Jagadish Palanisamy (Passion Studios, G Squad, The Route)",
   "synopsis": null,
-  "synopsisFr": "Un jeune homme naïf fait échouer par accident les projets de mariage arrangé de son frère aîné, et une romance inattendue s'ensuit.",
-  "noteFr": "Sortie indienne."
+  "synopsisFr": "Un jeune homme naïf fait échouer par accident les projets de mariage arrangé de son frère aîné, et une romance inattendue s'ensuit."
  },
  "2026-12-13_le-lac-des-cygnes-opera-de-paris": {
   "cast": null,
@@ -6454,16 +6504,18 @@
  },
  "2026-12-15_la-voie-de-la-nature-l-appel-de-l-hygienisme": {
   "cast": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "L'hygiénisme, à l'origine de la naturopathie, vu à travers douze praticiens de toute la France."
  },
  "2026-12-16_avengers-doomsday": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Sort le même jour que Dune 3.",
+  "producers": "Marvel Entertainment",
   "synopsis": null,
-  "synopsisFr": "Des héros venus de tout le multivers s'unissent face à une menace existentielle sans précédent.",
-  "noteFr": "Sort le même jour que Dune 3."
+  "synopsisFr": "Des héros venus de tout le multivers s'unissent face à une menace existentielle sans précédent."
  },
  "2026-12-16_carmen-l-oiseau-rebelle": {
   "cast": null,
@@ -6479,10 +6531,11 @@
  },
  "2026-12-16_dune-troisieme-partie": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Sort le même jour qu'Avengers: Doomsday.",
+  "producers": "Legendary Entertainment",
   "synopsis": null,
-  "synopsisFr": "Paul Atréides règne désormais en empereur impitoyable, face à d'anciens alliés, à de nouveaux dangers et aux conséquences de son règne.",
-  "noteFr": "Sort le même jour qu'Avengers: Doomsday."
+  "synopsisFr": "Paul Atréides règne désormais en empereur impitoyable, face à d'anciens alliés, à de nouveaux dangers et aux conséquences de son règne."
  },
  "2026-12-16_je-vois-des-immeubles-tomber-comme-la-foudre": {
   "cast": null,
@@ -6504,7 +6557,8 @@
  },
  "2026-12-16_la-ou-l-herbe-est-plus-verte": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Rebecca Houzel (Petit à Petit Production), COfilms",
   "synopsis": null,
   "synopsisFr": "Sylvain, agriculteur qui voit le bio comme un retour en arrière, et les contradictions de la vie rurale."
  },
@@ -6524,6 +6578,7 @@
  },
  "2026-12-16_leo-le-chant-des-oceans": {
   "cast": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Un jeune baleineau à bosse cherche sa voix pour perpétuer l'héritage de son père et arrêter le monstrueux Léviathan."
@@ -6555,7 +6610,8 @@
  },
  "2026-12-23_angry-birds-la-grande-envolee": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Rovio Entertainment Corporation, SEGA Enterprises Ltd., Prime Focus",
   "synopsis": null,
   "synopsisFr": "Pendant les fêtes, un jeune Angry Bird doit à la fois assumer sa paternité et sauver le monde."
  },
@@ -6569,14 +6625,16 @@
  },
  "2026-12-23_i-play-rocky": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "noteFr": "Comment Stallone a fait naître Rocky.",
+  "producers": "Amazon MGM Studios, FilmNation Entertainment",
   "synopsis": null,
-  "synopsisFr": "Un acteur inconnu, persuadé qu'il doit écrire Rocky et incarner lui-même Rocky Balboa, poursuit son rêve contre vents et marées.",
-  "noteFr": "Comment Stallone a fait naître Rocky."
+  "synopsisFr": "Un acteur inconnu, persuadé qu'il doit écrire Rocky et incarner lui-même Rocky Balboa, poursuit son rêve contre vents et marées."
  },
  "2026-12-23_jumanji-bienvenue-dans-notre-monde": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-02T12:50:00Z",
+  "producers": "Matt Tomalch, Dwayne Johnson, Jake Kasdan, Dany Garcia",
   "synopsis": null,
   "synopsisFr": "Les joueurs pensaient s'être échappés de Jumanji, mais cette fois le jeu fait irruption dans le monde réel."
  },
@@ -6589,12 +6647,12 @@
   "noteFr": "Même série de films d'auteur de 1999–2001."
  },
  "2026-12-23_la-beaute-du-monde": {
-  "cast": null,
-  "checkedAt": "2026-11-27T00:07:59Z",
-  "producers": null,
+  "cast": "Martine Vandeville, Violeta Ferrer, Bernard Blancan, Jean-Marie Combelles",
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Même série de films d'auteur de 1999–2001.",
+  "producers": "Bertrand Gore (Sunday Morning Productions)",
   "synopsis": "A woman who withdraws to the countryside but struggles with solitude leads to a reflection on the mystery of life and creation.",
-  "synopsisFr": "Une femme qui se retire à la campagne mais peine à supporter la solitude ouvre une réflexion sur le mystère de la vie et de la création.",
-  "noteFr": "Même série de films d'auteur de 1999–2001."
+  "synopsisFr": "Une femme qui se retire à la campagne mais peine à supporter la solitude ouvre une réflexion sur le mystère de la vie et de la création."
  },
  "2026-12-23_la-breche-de-roland": {
   "cast": null,
@@ -6612,7 +6670,8 @@
  },
  "2026-12-23_les-carnets-d-ozu": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Yuki Machida, Daniel Raim (Adama Films)",
   "synopsis": null,
   "synopsisFr": "Le jeune Yasujirō Ozu dans le Tokyo du début du XXe siècle, en route vers la réalisation de comédies muettes."
  },
@@ -6632,17 +6691,18 @@
  },
  "2026-12-23_roma-elastica": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-08T19:39:39Z",
+  "producers": "L'Atelier de Production, Dugong Productions, Redibis Film",
   "synopsis": null,
   "synopsisFr": "Rome, 1982 : une star américaine sur le déclin tient le premier rôle d'un film de science-fiction qui pourrait être son dernier, avec sa fidèle maquilleuse."
  },
  "2026-12-23_soins-et-beaute": {
-  "cast": null,
-  "checkedAt": "2026-11-27T00:07:59Z",
-  "producers": null,
+  "cast": "Viviane De Muynck, Lei Dinety, Elsa Bouchain, Jean-Louis Coulloc'h",
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Même série de films d'auteur de 1999–2001.",
+  "producers": "Jérôme Vidal, Laurent Bénégui, Laurence Berreur (Quo Vadis Cinéma, Magouric Productions)",
   "synopsis": "An elderly Latin American refugee with a murky past runs a nail salon with her two daughters, but the back room hides other business.",
-  "synopsisFr": "Une réfugiée latino-américaine âgée au passé trouble tient un salon de manucure avec ses deux filles, mais l'arrière-boutique abrite d'autres affaires.",
-  "noteFr": "Même série de films d'auteur de 1999–2001."
+  "synopsisFr": "Une réfugiée latino-américaine âgée au passé trouble tient un salon de manucure avec ses deux filles, mais l'arrière-boutique abrite d'autres affaires."
  },
  "2026-12-23_solo-mamma": {
   "cast": null,
@@ -6657,8 +6717,9 @@
   "synopsisFr": "Le soir de Noël, un humoriste en plein rétablissement et une dentiste fraîchement divorcée partagent une odyssée à travers Baltimore sous la glace."
  },
  "2026-12-23_the-education-of-jane-cumming": {
-  "cast": null,
-  "producers": null,
+  "cast": "Flora Nicholson, Clare Dunne, Mia Tharia, Fiona Shaw, Sadie Shimmin",
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "producers": "Bettina Brokemper, Karin Koch, Paul Welsh, Nadira Murray (Heimatfilm, Dschoint Ventschr Filmproduktion, Edge City Films, Sylph Productions)",
   "synopsis": null,
   "synopsisFr": "Édimbourg, 1810 : le pensionnat de jeunes filles de deux enseignantes est bouleversé par l'arrivée d'une adolescente métisse venue d'Inde."
  },
@@ -6670,10 +6731,11 @@
  },
  "2026-12-24_thagappan": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-15T19:40:02Z",
+  "noteFr": "Sortie indienne.",
+  "producers": "K Kumar (Lark Studios)",
   "synopsis": null,
-  "synopsisFr": "Près de Madurai, un drame familial sur un père et son fils, ancré dans la culture du Tamil Nadu.",
-  "noteFr": "Sortie indienne."
+  "synopsisFr": "Près de Madurai, un drame familial sur un père et son fils, ancré dans la culture du Tamil Nadu."
  },
  "2026-12-29_bts-world-tour-arirang-in-jakarta-live-viewing": {
   "cast": null,
@@ -11204,11 +11266,5 @@
   "producers": null,
   "synopsis": "A secretive surveillance expert in San Francisco becomes convinced that the couple he has been hired to record are in danger, and is consumed by guilt and paranoia. Francis Ford Coppola.",
   "synopsisFr": "À San Francisco, un spécialiste de la surveillance très secret se persuade que le couple qu'on l'a chargé d'enregistrer est en danger, et se laisse dévorer par la culpabilité et la paranoïa. Francis Ford Coppola."
- },
- "2026-11-24_chicken-shop-date-the-final-series": {
-  "noteFr": "Séance unique."
- },
- "2026-12-01_concert-de-noel-2026-d-andre-rieu-let-it-snow": {
-  "noteFr": "Concert de Noël retransmis."
  }
 }

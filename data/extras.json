@@ -10121,7 +10121,7 @@
   "checked": "2026-12-15",
   "duration": 86,
   "press": 3.4,
-  "spect": 3.6,
+  "spect": 3.5,
   "lang": [
    "fr"
   ],
@@ -10220,6 +10220,13 @@
   ],
   "prod": "Hallejuah films, Belstar Productions, Films 66, Maran films"
  },
+ "2026-12-09_la-famille-indienne": {
+  "ac": 42928,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/1a/5f/1a5f691db61ef1404623f1abfd4852b1.jpg",
+  "press": 3.5,
+  "spect": 3.7,
+  "checked": "2026-12-15"
+ },
  "2026-12-09_la-la-land": {
   "ac": 229490,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/11/10/13/52/169386.jpg",
@@ -10237,7 +10244,7 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/f6/50/f6509a9e13b24278f5961d06bbbbf393.jpg",
   "checked": "2026-12-15",
   "duration": 114,
-  "press": 3.4,
+  "press": 3.3,
   "spect": 3.2,
   "lang": [
    "en"
@@ -10286,7 +10293,7 @@
   "checked": "2026-12-15",
   "duration": 102,
   "press": 1.1,
-  "spect": 2.6,
+  "spect": 2.5,
   "lang": [
    "fr"
   ],
@@ -10312,7 +10319,7 @@
   "checked": "2026-12-15",
   "duration": 102,
   "press": 4.2,
-  "spect": 4.0,
+  "spect": 4.1,
   "lang": [
    "fa"
   ],
@@ -10338,8 +10345,19 @@
   "lang": [
    "fr"
   ],
-  "spect": 2.9,
+  "spect": 3.0,
   "noProd": "2026-12-22"
+ },
+ "2026-12-11_godzilla-minus-zero-minus-color": {
+  "ac": 1000056086,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/94/aa/94aabb136b4deab4bbe5536ee9e1bd32.jpg",
+  "spect": 3.3,
+  "checked": "2026-12-15"
+ },
+ "2026-12-11_makkal-kaavalan": {
+  "ac": 1000050550,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/28/dc/28dcb78fe119ba6944cb56be7e49cb66.jpg",
+  "checked": "2026-12-15"
  },
  "2026-12-11_mr-bhaarath": {
   "ac": 1000050084,
@@ -10351,13 +10369,25 @@
   ],
   "noProd": "2026-12-22"
  },
+ "2026-12-11_munna-bhai-m-b-b-s": {
+  "ac": 68389,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/d3/f0/d3f0d6dc3a4d7292efe61164391e7bd9.jpg",
+  "spect": 2.9,
+  "checked": "2026-12-15"
+ },
+ "2026-12-12_annamalai": {
+  "ac": 146827,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/a3/35/a3352fa5c294d878f29e848f6c9cf2b9.jpg",
+  "spect": 3.4,
+  "checked": "2026-12-15"
+ },
  "2026-12-13_le-lac-des-cygnes-opera-de-paris": {
   "ac": 1000046257,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/a2/32/a2323739cd38d060e85a85646eef1359.jpg",
   "checked": "2026-12-15",
   "duration": 140,
   "noLang": true,
-  "spect": 3.1,
+  "spect": 3.4,
   "noProd": "2026-12-22"
  },
  "2026-12-14_dionysos-le-retour": {
@@ -10378,11 +10408,12 @@
   "lang": [
    "fr"
   ],
-  "noProd": "2026-12-22"
+  "noProd": "2026-12-22",
+  "spect": 3.1
  },
  "2026-12-16_avengers-doomsday": {
   "ac": 269068,
-  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/d3/5f/d35f9f0615c4f5113709105a3590b362.jpg",
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/96/b8/96b820cf08a6a55ab2349f24a374567f.jpg",
   "checked": "2026-12-15",
   "duration": 151,
   "lang": [
@@ -10531,6 +10562,16 @@
    "es"
   ],
   "prod": "Bruna Haddad, Carlos H. Quiñónez, Bruno Santamaría Razo"
+ },
+ "2026-12-18_les-24h-du-mans-2026": {
+  "ac": 1000056620,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/bb/31/bb313936ee3502570a370fbf1625c68c.jpg",
+  "checked": "2026-12-15"
+ },
+ "2026-12-18_love-bite": {
+  "ac": 1000055368,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ab/02/ab02769bceb671f377c8e02bb377bfd6.jpg",
+  "checked": "2026-12-15"
  },
  "2026-12-23_angry-birds-la-grande-envolee": {
   "ac": 1000004507,
@@ -10703,6 +10744,21 @@
   ],
   "prod": "Agat Films & Cie, Giraffe Pictures"
  },
+ "2026-12-24_athimanoharam": {
+  "ac": 1000054547,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a2/f1/a2f1a73276d8177bacf2eaa2067d6ae7.jpg",
+  "checked": "2026-12-15"
+ },
+ "2026-12-24_king": {
+  "ac": 1000039097,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/7d/6e/7d6e3900a628e9d2ec12df35461214c9.jpg",
+  "checked": "2026-12-15"
+ },
+ "2026-12-24_moonwalk": {
+  "ac": 1000038950,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/f7/9d/f79d4a3088931668fe57587e18c9398c.jpg",
+  "checked": "2026-12-15"
+ },
  "2026-12-24_thagappan": {
   "ac": 1000054604,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/77/dd/77ddcbfa105f2c6590000150c734bc74.jpg",
@@ -10712,6 +10768,11 @@
    "ta"
   ],
   "noProd": "2026-12-22"
+ },
+ "2026-12-25_rafadan-tayfa-gordion": {
+  "ac": 1000029965,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/b7/39/b7399f05acdad3bab46c5b2d84726807.jpg",
+  "checked": "2026-12-15"
  },
  "2026-12-29_bts-world-tour-arirang-in-jakarta-live-viewing": {
   "ac": 1000054151,
@@ -10726,8 +10787,8 @@
  },
  "2026-12-30_9-temples-vers-le-ciel": {
   "ac": 1000042575,
-  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/fc/96/fc960f224748084e477e4be84e9ef71b.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/61/3f/613f5db7551b94cc327c07408b1a2a97.jpg",
+  "checked": "2026-12-15",
   "duration": 140,
   "lang": [
    "th"
@@ -10737,7 +10798,7 @@
  "2026-12-30_avis-de-tempete": {
   "ac": 1000031926,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ea/82/ea82a83d6de64982d08541efb4ae1ca5.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "noDuration": true,
   "lang": [
    "fr"
@@ -10747,7 +10808,7 @@
  "2026-12-30_l-homme-qui-s-envola": {
   "ac": 1000036227,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/8b/ca/8bca462d9e107ceacccff8e106e52baa.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "duration": 97,
   "lang": [
    "fr"
@@ -10756,8 +10817,8 @@
  },
  "2026-12-30_les-c-urs-affames": {
   "ac": 1000026193,
-  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/f3/7e/f37eafb0c5cce96eccd95c1cf08dae61.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/91/ab/91abe5e588536a8e640791f469a3032a.jpg",
+  "checked": "2026-12-15",
   "duration": 103,
   "lang": [
    "it"
@@ -10767,17 +10828,22 @@
  "2026-12-30_les-filles-d-abraham": {
   "ac": 1000048761,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/a2/c5/a2c5589d3885f0bf8d41d7e14f054929.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "duration": 93,
   "lang": [
    "fr"
   ],
   "prod": "CG Cinéma, France 2 Cinéma"
  },
+ "2026-12-30_les-week-ends-de-neron": {
+  "ac": 50526,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/f5/ee/f5eeb7b8d55203639135eb8e9ac0ef5a.jpg",
+  "checked": "2026-12-15"
+ },
  "2026-12-30_the-last-pickpocket-in-new-york": {
   "ac": 1000022811,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/86/5e/865e07afd33e1d6f2aede0414620f15d.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "duration": 89,
   "lang": [
    "en"
@@ -10786,8 +10852,8 @@
  },
  "2026-12-30_tie-man": {
   "ac": 1000014942,
-  "poster": "https://fr.web.img5.acsta.net/c_215_286/img/e1/e2/e1e26762a29dabe9fec6d1bf189bb4fa.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/71/91/7191f6115022066b3d54f13c3fce81d0.jpg",
+  "checked": "2026-12-15",
   "duration": 99,
   "lang": [
    "fr"
@@ -10797,7 +10863,7 @@
  "2026-12-30_un-monde-entre-nous": {
   "ac": 1000036365,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/4b/80/4b80d2ea202a480020dc7f12813f75e8.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "duration": 117,
   "lang": [
    "ja"
@@ -10807,7 +10873,7 @@
  "2026-12-30_white-snail": {
   "ac": 1000022458,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/7f/bd/7fbdf1c0b687fc82be3b35bc482d6392.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "duration": 115,
   "lang": [
    "en",
@@ -10819,12 +10885,17 @@
  "2026-12-30_you-can-see-everything": {
   "ac": 1000051707,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/b4/56/b45682ba461782651cb4202b9a1c41f6.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "duration": 174,
   "lang": [
    "en"
   ],
   "prod": "A24, Blow Out"
+ },
+ "2027-01-01_kaz-m-yar-m-kalan": {
+  "ac": 1000054377,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/91/0191b6243792838a413feb29e86aa0b8.jpg",
+  "checked": "2026-12-15"
  },
  "2027-01-06_c-ur-secret": {
   "ac": 1000044050,

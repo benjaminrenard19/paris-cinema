@@ -1,7 +1,7 @@
 {
   "week": "2026-12-09",
   "source": "AlloCiné",
-  "updatedAt": "2026-11-26T15:00:00Z",
+  "updatedAt": "2026-12-15T19:40:02Z",
   "films": [
     ["2026-12-09", "Changer l'eau des fleurs", "D", "Drama", "France", "W", "Jean-Pierre Jeunet", "Leïla Bekhti, Matthias Schoenaerts, Melvil Poupaud", null, "Adapted from Valérie Perrin's bestselling novel.", "A Burgundy cemetery keeper listens to visitors' confidences until a policeman arrives to lay his mother's ashes on a grave."],
     ["2026-12-09", "Le Chat chapeauté", "A", "Animation, adventure, comedy", "USA", "W", "Alessandro Carloni, Erica Rivinoja", "Bill Hader, Xochitl Gomez, Matt Berry", "The Cat in the Hat", null, "The Cat in the Hat's toughest mission yet: helping two siblings settle into a new town."],
@@ -25,7 +25,11 @@
     ["2026-12-10", "All in Blue", "V", "Documentary", "France", "X", "David Amouzegh", "Kameto", null, null],
     ["2026-12-11", "Mr Bhaarath", "C", "Comedy, romance", "India", "L", "Niranjan", "Bhaarath Balraj, Samyuktha Viswanathan, Bala Saravanan", null, "Indian release.", "A naive young man accidentally wrecks his elder brother's arranged-marriage plans, and an unexpected romance follows."],
     ["2026-12-13", "Le Lac des cygnes (Opéra de Paris)", "E", "Ballet", "France", "X", "Isabelle Julien", "Sae Eun Park, Paul Marque, Pablo Legasa", null, "Paris Opera Ballet relay.", "Prince Siegfried falls for the swan-maiden Odette but is deceived by the black swan Odile."],
-    ["2026-12-14", "Dionysos, le retour", "V", "Documentary", "Greece", "X", "Spiros Tsiftis", null, "Dionysos, i epistrofi", null, "Theatre director Theodoros Terzopoulos and his approach to acting."],
-    ["2026-12-15", "La Voie de la Nature : L'appel de l'hygiénisme", "V", "Documentary", null, "X", "Fabien Moine", null, null, null, "Hygienism, the root of naturopathy, seen through twelve practitioners across France."]
+    ["2026-12-15", "La Voie de la Nature : L'appel de l'hygiénisme", "V", "Documentary", null, "X", "Fabien Moine", null, null, null, "Hygienism, the root of naturopathy, seen through twelve practitioners across France."],
+    ["2026-12-11", "Godzilla Minus Zero/Minus Color", "T", "Sci-fi", "Japan", "X", "Takashi Yamazaki", "Ryûnosuke Kamiki, Minami Hamabe, Yuki Yamada", null, "Black-and-white version, in cinemas only on 11 and 13 December.", "A black-and-white remaster of Godzilla Minus Zero, in which a new monster threatens a Japan only just recovering from war.", "Kazuaki Kishida, Go Abe"],
+    ["2026-12-11", "Makkal Kaavalan", "T", "Action, drama, crime", "India", "L", "Santosh Kumar", "Manikandan K, Divya Sripada, Kavitha Ravi", null, "Indian release.", "An honest man who only wants a quiet life runs up against a corrupt system, and his fight to survive turns him into a reluctant champion of ordinary people.", null],
+    ["2026-12-09", "La Famille indienne", "R", "Drama, romance", "India", "L", "Karan Johar", "Shah Rukh Khan, Kajol, Amitabh Bachchan", "Kabhi Khushi Kabhie Gham... (2001)", null, "A wealthy couple disown their adopted son when he marries a woman from a humbler background.", "Yash Johar"],
+    ["2026-12-11", "Munna Bhai M.B.B.S.", "R", "Comedy, drama", "India", "L", "Rajkumar Hirani", "Sanjay Dutt, Arshad Warsi, Gracy Singh", "2003", "Indian release.", "A Mumbai gangster who has been pretending to be a doctor is found out by his father, and enrols in medical school to win back his respect.", null],
+    ["2026-12-12", "Annamalai", "R", "Action, drama", "India", "L", "Suresh Krishna", "Rajinikanth, Sarath Babu, Khushbu Sundar", "1992", "Indian release.", "A humble milkman builds a fortune through hard work, while class and ambition tear apart his friendship with a rich childhood friend.", null]
   ]
 }

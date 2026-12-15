@@ -1,7 +1,7 @@
 {
   "week": "2026-12-30",
   "source": "AlloCiné",
-  "updatedAt": "2026-11-26T15:00:00Z",
+  "updatedAt": "2026-12-15T19:40:02Z",
   "films": [
     ["2026-12-30", "Avis de tempête", "C", "Comedy", "France", "W", "Ludovic Bernard", "Christian Clavier, Elsa Zylberstein, Maxime Gasteuil", null, null, "To ease tensions, France lends the Mona Lisa to the US, and it vanishes mid-Atlantic aboard the new liner France."],
     ["2026-12-30", "L'Homme qui s'envola", "T", "Thriller", "France", "M", "Olivier Ducray", "Yvan Attal, Charlotte Gainsbourg, Pierre Deladonchamps", null, null, "After her rich husband dies in a private-jet crash, Sarah must run the family empire while an insurance investigator digs in."],
@@ -12,6 +12,8 @@
     ["2026-12-30", "Un monde entre nous", "A", "Animation", "Japan", "L", "Kohei Kadowaki", "Ryota Bando, Amane Okayama, Reika Ohzeki", "Wareware wa Uchuujin", null, "Two eight-year-old boys share their own little world until an incident separates them as they grow up."],
     ["2026-12-30", "9 Temples vers le ciel", "D", "Drama", "Thailand", "L", "Sompot Chidgasornpongse", null, "9 Temples to Heaven", null, "A son and his mother make a one-day pilgrimage to nine temples, a journey through the seasons of life."],
     ["2026-12-30", "White Snail", "D", "Drama, romance", null, "L", "Elsa Kremser, Levin Peter", "Marya Imbro, Mikhail Senkov, Olga Reptukh", null, null, "A Belarusian model chasing a career in China is drawn to a solitary night-shift morgue worker."],
-    ["2026-12-30", "Tie Man", "T", "Action, comedy, horror", null, "L", "Rémi Fréchette", "Catherine Beauchemin, Jérémie Earp, Peter Seaborn", null, null, "A police officer hunts for her kidnapped sister after their parents' murder and suspects a megalomaniac businessman running for mayor."]
+    ["2026-12-30", "Tie Man", "T", "Action, comedy, horror", null, "L", "Rémi Fréchette", "Catherine Beauchemin, Jérémie Earp, Peter Seaborn", null, null, "A police officer hunts for her kidnapped sister after their parents' murder and suspects a megalomaniac businessman running for mayor."],
+    ["2026-12-30", "Les Week-ends de Néron", "R", "Comedy, historical", "Italy / France", "L", "Steno", "Alberto Sordi, Vittorio De Sica, Gloria Swanson", "Mio figlio Nerone (1956)", null, "Nero, who fancies himself a singer, holidays with his mistress, his scheming mother and his adviser Seneca while the murder attempts mount up.", "Franco Cristaldi (Titanus, Les Films Marceau)"],
+    ["2027-01-01", "Kazım: Yarım Kalan", "M", "Biopic, drama", "Turkey", "L", "Özcan Alper", "Cem Yiğit Üzümoglu, Fikret Kuşkan, Ayça Bingöl", null, "Turkish release.", "The life of Kazım Koyuncu, who mixed Black Sea folk music, rock and the Laz language and left his mark on 1990s Turkish music.", "Nar Film"]
   ]
 }
