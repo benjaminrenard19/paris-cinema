@@ -255,7 +255,7 @@ extension Store {
 // MARK: - Story (Instagram story format, 9:16)
 
 enum StoryPage: Hashable {
-    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, words, fact(Int), months, guess, community, recap
+    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, words, fact(Int), months, guess, awards, community, recap
 }
 
 extension Int {
@@ -646,6 +646,8 @@ struct StoryCard: View {
             }
         case .guess:
             GuessStoryPage(period: stats.period)
+        case .awards:
+            AwardsStoryPage(period: stats.period)
         case .recap:
             VStack(spacing: scene != nil ? 10 : 14) {
                 Spacer(minLength: 0)
@@ -741,6 +743,10 @@ struct StoryView: View {
         }
         if Guess.shared.summary(month: period.prefix.isEmpty ? nil : period.prefix).played > 0 {
             out.insert(.guess, at: out.last == .recap ? out.count - 1 : out.count)
+        }
+        // The César (February) or the Oscars (March), and both in the year: your picks and your score
+        if !period.prefix.isEmpty, !Awards.shared.played(in: period.prefix).isEmpty {
+            out.insert(.awards, at: out.last == .recap ? out.count - 1 : out.count)
         }
         return out
     }
@@ -1089,6 +1095,9 @@ struct StoryBackground: View {
                 case .guess:
                     LinearGradient(colors: [Color(hex: 0x3A2A08), Color(hex: 0x16110A), .black], startPoint: .top, endPoint: .bottom)
                     GuessTiles(size: s)
+                case .awards:
+                    LinearGradient(colors: [Color(hex: 0x6E0E1C), Color(hex: 0x2B1A08), .black], startPoint: .top, endPoint: .bottom)
+                    AwardsLights(cesar: false, still: true)
                 case .community:
                     LinearGradient(colors: [Color(hex: 0x2E8A4E), Color(hex: 0x0E3A1E), Color(hex: 0x041209)], startPoint: .top, endPoint: .bottom)
                     PosterBackdrop(poster: poster, tint: Color(hex: 0x0E3A1E)).opacity(poster == nil ? 0 : 0.6)
@@ -1467,7 +1476,7 @@ enum StoryScenery {
             switch p {
             case .cinemas:
                 if let c = s.cinemas.first { return .cinema(c.name) }
-            case .community:
+            case .community, .awards:
                 return .oscars
             case .intro:
                 // March opens on the Oscars, May on Cannes

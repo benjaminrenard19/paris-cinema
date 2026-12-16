@@ -482,3 +482,24 @@ enum Keychain {
         }
     }
 }
+
+// MARK: - Awards ballots: ballots/<your id>/<ceremony> = {n: name, a: animal, b: your picks as JSON, ts}
+
+extension Community {
+    func putBallot(_ key: String, _ doc: [String: Any]) async -> Bool {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid,
+              let u = url("ballots/\(uid)/\(key)", token: token) else { return false }
+        var req = URLRequest(url: u)
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: doc)
+        return (try? await json(req)) != nil
+    }
+
+    /// A friend's ballot for a ceremony: empty when they have none, nil when the server can't be reached.
+    func ballot(of id: String, _ key: String) async -> [String: Any]? {
+        guard FirebaseConfig.isSet, Self.validId(id), let token = try? await signIn(),
+              let u = url("ballots/\(id)/\(key)", token: token) else { return nil }
+        return try? await json(URLRequest(url: u))
+    }
+}

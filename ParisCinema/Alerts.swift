@@ -178,6 +178,8 @@ extension Store {
             openGuess = EditTarget(id: tap.value.isEmpty ? D.today : tap.value)
         case "friends":
             showFriends = true
+        case "awards":
+            openAwards = EditTarget(id: tap.value)
         default:
             if tap.action == "MARK_SEEN" { markSeenFromInbox(tap.film); return }
             if !tap.film.isEmpty { openCheckIn(tap.film, action: tap.action) }

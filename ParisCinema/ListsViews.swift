@@ -550,6 +550,21 @@ struct DataView: View {
                     Text("The colour of buttons, the stage curtains and your stats.")
                 }
 
+                // Awards season and the notes of each update
+                Section {
+                    if let c = Awards.shared.featured {
+                        Button {
+                            dismiss()
+                            Task { try? await Task.sleep(for: .milliseconds(450)); store.openAwards = EditTarget(id: c.key) }
+                        } label: {
+                            Label(String(localized: "\(c.name): calendar and ballot"), systemImage: "trophy")
+                        }
+                    }
+                    NavigationLink { WhatsNewListView() } label: {
+                        Label("What's new", systemImage: "gift")
+                    }
+                }
+
                 // Tutorial
                 Section {
                     Button { tutorialSeen = false; dismiss() } label: {

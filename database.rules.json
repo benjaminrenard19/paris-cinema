@@ -103,6 +103,21 @@
       }
     },
 
+    "ballots": {
+      "$uid": {
+        ".read": "auth != null",
+        "$ceremony": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "$ceremony.matches(/^(cesar|oscars)-20[0-9][0-9]$/)",
+          "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "a": { ".validate": "newData.isString() && newData.val().length <= 16" },
+          "b": { ".validate": "newData.isString() && newData.val().length < 20000" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
     "players": {
       ".read": "auth != null",
       "$uid": {

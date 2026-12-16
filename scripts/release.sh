@@ -31,6 +31,24 @@ NEW=$(python3 scripts/next_build.py "$KEY_ID" "$ISSUER_ID" "$KEY_PATH" "$BUNDLE_
 VERSION=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' "$PBX" | grep -o '[0-9.]*$')
 echo "▶ Sloth Cinema $VERSION ($NEW)"
 
+# 1b. Every update comes with a note and a picture for "What's new" (ParisCinema/whats-new.json, newest first).
+#     NO_NEWS=1 sends a build without one (a fix nobody will notice).
+NEWS=$(python3 -c 'import json; print(json.load(open("ParisCinema/whats-new.json"))["items"][0]["id"])') \
+  || { echo "✗ ParisCinema/whats-new.json is missing or broken"; exit 1; }
+NEWS_IMG=$(python3 -c 'import json; print(json.load(open("ParisCinema/whats-new.json"))["items"][0].get("image") or "")')
+NEWS_FILE="$(git rev-parse --git-common-dir)/sloth-last-whats-new"
+if [[ "${NO_NEWS:-0}" != 1 ]]; then
+  if [[ "$NEWS" == "$(cat "$NEWS_FILE" 2>/dev/null)" ]]; then
+    echo "✗ No new note in ParisCinema/whats-new.json since the last build (still \"$NEWS\")."
+    echo "  Add one at the top of the list, with a screenshot in Assets.xcassets, or run with NO_NEWS=1."
+    exit 1
+  fi
+  if [[ -n "$NEWS_IMG" && ! -d "ParisCinema/Assets.xcassets/$NEWS_IMG.imageset" ]]; then
+    echo "✗ The note \"$NEWS\" shows $NEWS_IMG, which isn't in ParisCinema/Assets.xcassets"; exit 1
+  fi
+  echo "  What's new: $NEWS"
+fi
+
 AUTH=(-allowProvisioningUpdates
       -authenticationKeyPath "$KEY_PATH"
       -authenticationKeyID "$KEY_ID"
@@ -71,4 +89,5 @@ if (( DRY )); then
   exit 0
 fi
 
+[[ "${NO_NEWS:-0}" != 1 ]] && echo "$NEWS" > "$NEWS_FILE"
 echo "✓ Uploaded $VERSION ($NEW). It shows in TestFlight once Apple has processed it (usually 10–30 min)."

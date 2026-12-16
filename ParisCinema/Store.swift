@@ -58,6 +58,8 @@ final class Store {
     var receivedInvite: ReceivedInvite?
     /// Friends (Friends.swift): the screen, opened from the Films page or a notification, and a friend link to accept.
     var showFriends = false
+    /// The awards season's calendar and ballot (Awards.swift), opened from a notification: a ceremony key.
+    var openAwards: EditTarget?
     var friendRequest: FriendRequest?
     /// A milestone just reached (the 10th, 50th, 100th… film), shown full screen.
     var milestone: Milestone?

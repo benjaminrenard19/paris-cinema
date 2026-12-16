@@ -53,6 +53,8 @@ struct ParisCinemaApp: App {
                 Guess.shared.scheduleReminders()
                 FriendsHub.shared.store = store
                 await FriendsHub.shared.sync()
+                await Awards.shared.refresh()
+                await AwardsFriends.shared.publishAll()
                 store.keepPostersOffline()
             }
         }
@@ -77,6 +79,8 @@ struct ContentView: View {
     @AppStorage("versionAsked") private var versionAsked = false
     /// The film of the day opens by itself once, after the first-launch screens (and once for people updating).
     @AppStorage("guessIntroShown") private var guessIntroShown = false
+    /// What's new since the last update (WhatsNew.swift), shown once the first-launch screens are done.
+    @State private var whatsNew: [WhatsNewItem] = []
 
     /// First the welcome (name, cinemas, versions, sorting), then the tutorial.
     enum Cover: String, Identifiable {
@@ -153,6 +157,18 @@ struct ContentView: View {
         .sheet(isPresented: $model.showFriends) {
             FriendsView().environment(store).tint(Color.themeInk)
         }
+        .sheet(item: $model.openAwards) { t in
+            AwardsCalendarView(key: t.id.isEmpty ? nil : t.id).environment(store).tint(Color.themeInk)
+        }
+        .sheet(isPresented: Binding(get: { !whatsNew.isEmpty }, set: { if !$0 { whatsNew = [] } })) {
+            WhatsNewView(items: whatsNew) { action in
+                if action == "awards" {
+                    Task { try? await Task.sleep(for: .milliseconds(500)); store.openAwards = EditTarget(id: Awards.shared.featured?.key ?? "") }
+                }
+            }
+            .presentationDetents([.large])
+            .tint(Color.themeInk)
+        }
         .alert(friendTitle, isPresented: Binding(get: { store.friendRequest != nil }, set: { if !$0 { store.friendRequest = nil } }),
                presenting: store.friendRequest) { r in
             Button(String(localized: "Add \(r.name.isEmpty ? String(localized: "A friend") : r.name)")) {
@@ -166,6 +182,8 @@ struct ContentView: View {
         }
         .onOpenURL { store.openLink($0) }
         .onChange(of: cover == nil, initial: true) { _, ready in
+            // A fresh install has just been through the welcome: its notes are marked as seen, not shown
+            if ready { whatsNew = WhatsNew.unseen(firstLaunch: !guessIntroShown) }
             guard ready, !guessIntroShown, Guess.shared.catalog != nil else { return }
             guessIntroShown = true
             // Let the first-launch cover finish closing before the game opens
@@ -195,7 +213,8 @@ struct PosterTile: View {
 
     var body: some View {
         ZStack {
-            if let image {
+            // From memory at once too: share pictures are drawn in one go, before any task runs
+            if let image = image ?? PosterCache.shared.memory(url) {
                 Image(uiImage: image).resizable().scaledToFill()
                     .transition(.opacity)
             } else if noPoster {

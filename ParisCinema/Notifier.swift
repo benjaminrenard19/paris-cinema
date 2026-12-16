@@ -161,6 +161,23 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
+    /// The awards season (Awards.swift): nomination days, the eve of each night, the results, replacing the previous ones.
+    func scheduleAwards(_ items: [(id: String, at: Date, title: String, body: String, key: String)]) {
+        let requests: [UNNotificationRequest] = items.map { item in
+            let content = UNMutableNotificationContent()
+            content.title = item.title
+            content.body = item.body
+            content.sound = .default
+            content.userInfo = ["type": "awards", "day": item.key]
+            let parts = D.cal.dateComponents([.timeZone, .year, .month, .day, .hour, .minute], from: item.at)
+            return UNNotificationRequest(identifier: item.id, content: content,
+                                         trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+        }
+        replace(prefix: "awards-") { center in
+            for r in requests { center.add(r) }
+        }
+    }
+
     /// A notification shown straight away (or as soon as iOS allows).
     func notifyNow(id: String, title: String, body: String, info: [String: String]) {
         let content = UNMutableNotificationContent()

@@ -31,6 +31,8 @@ Claude adds new weeks every Tuesday evening, once cinemas have published the new
 | **Watched** | Your watched films by year, with ratings and your average. Add or edit films you saw elsewhere, with their poster. **Import from a screen recording**: record your screen while scrolling a list in another film app; the app reads each title, year and your stars on the phone, matches them with its films, and adds them without a cinema (you can add it later). |
 | **Tutorial** | Shown on first launch, can be skipped at any time and shown again from Settings. |
 | **Cinemas** | A map and a list of 80 Paris cinemas, with a search bar to add them to My cinemas. Tap a cinema for its films, sorted like the Films page, with the sessions left today; 🎉 when you've seen them all. |
+| **Awards season** | From nomination day (22 January) the stage turns into the César, then the Oscars (from 26 February): a door a day until the ceremony (a nominated film or a story from the ceremony), a ballot for every prize (tap a nominee for who **will** win ●, the heart for who **should** ♥), the friends' tournament and a prize-by-prize comparison, and the nominated films to see in Paris or on French platforms. Picks lock when the show starts; winners and scores appear during the night. The ballot also goes into the monthly and yearly recaps. Also in Settings, under "César: calendar and ballot" (or Oscars). |
+| **What's new** | After an update, a short note with a picture of each new feature, shown once. All of them stay in Settings › What's new. |
 
 The app downloads `data/paris-cinema.json` from this repo when you open it, so new weeks appear without rebuilding the app. Your favourites, ratings and plans stay on your phone and are never uploaded.
 
@@ -84,8 +86,23 @@ python3 scripts/build.py
 
 The script rebuilds `data/paris-cinema.json` and the copy built into the app (`ParisCinema/paris-cinema.json`). Film IDs are `date_slug-of-title`, the same as on the Claude page, so favourites and ratings carry across.
 
+### Awards (César and Oscars)
+
+```sh
+python3 scripts/awards.py
+```
+
+Fetches the nominees and winners of the coming César and Oscars from French and English Wikipedia and Wikidata, keeps only what the sources agree on, matches each film with the app's films (by AlloCiné id, then title and year) and adds where to stream it in France (JustWatch). It writes `data/awards.json` and the copy built into the app (`ParisCinema/awards.json`); the app downloads the new file at most every 20 minutes. Anything only one source has goes to `data/awards-review.md`, to check by hand. Run it on nomination day, then every hour on ceremony night so winners appear live (2027: César nominations 22 January, ceremony 25 February; Oscar nominations 21 January, ceremony 14 March, midnight Paris time).
+
+Friends' ballots are stored in the shared database under `ballots/`: deploy `database.rules.json` before releasing.
+
+### What's new after an update
+
+Add an entry at the top of `ParisCinema/whats-new.json` (a new `id`, English and French text, an `image` from `Assets.xcassets`, and an optional `action`: `awards`). `scripts/release.sh` refuses to upload a build whose newest entry was already released, or whose picture is missing; `NO_NEWS=1 scripts/release.sh` skips the check for a fix-only build.
+
 ## Credits
 
 - Film listings, ratings and poster links come from AlloCiné. The posters are loaded from AlloCiné's servers and are not stored in this repo.
 - When AlloCiné has no poster, the app looks one up in Apple's iTunes film catalogue.
+- Awards nominees and winners come from Wikipedia and Wikidata; streaming offers in France from JustWatch.
 - The sloth on the app icon is from [Twemoji](https://github.com/jdecked/twemoji), licensed under CC-BY 4.0.
