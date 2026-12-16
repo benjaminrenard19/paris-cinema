@@ -133,17 +133,30 @@ final class AwardsFriends {
     }
 
     #if DEBUG
-    /// Made-up friends with made-up picks (SLOTH_DEMO_LEADERBOARD=1), to check the screens without the server.
+    /// Made-up friends (SLOTH_DEMO_LEADERBOARD=1), to check the screens without the server. Five ways of playing,
+    /// so the screens show friends who agree and friends who don't:
+    /// Camille copies your picks, Léo backs the most nominated film every time, Inès too but her heart goes
+    /// elsewhere, Hugo always bets on the outsider, Zoé has only done half her ballot, like Léo's.
     private func demo(_ c: Ceremony) {
-        let names = [("Camille", "🦊"), ("Léo", "🐼"), ("Inès", "🦉"), ("Hugo", "🐯")]
-        ballots[c.key] = names.enumerated().map { i, n in
+        let mine = Awards.shared.ballot(c)
+        func favourite(_ cat: AwardCategory) -> Nominee {
+            cat.nominees.max { (c.film($0.film)?.nominations ?? 0) < (c.film($1.film)?.nominations ?? 0) } ?? cat.nominees[0]
+        }
+        func ballot(_ pick: (Int, AwardCategory) -> AwardPick?) -> Ballot {
             var b: Ballot = [:]
-            for (k, cat) in c.categories.enumerated() where (k + i) % 5 != 0 {
-                let w = cat.nominees[(k * (i + 2) + i) % cat.nominees.count]
-                let s = cat.nominees[(k + i * 3) % cat.nominees.count]
-                b[cat.id] = AwardPick(will: w.id, should: (k + i) % 3 == 0 ? s.id : nil)
-            }
-            return FriendBallot(id: "demo\(i)", name: n.0, animal: n.1, ballot: b, isMe: false)
+            for (k, cat) in c.categories.enumerated() where !cat.nominees.isEmpty { b[cat.id] = pick(k, cat) }
+            return b
+        }
+        let favourites = ballot { _, cat in AwardPick(will: favourite(cat).id, should: favourite(cat).id) }
+        let friends: [(String, String, Ballot)] = [
+            ("Camille", "🦊", mine.isEmpty ? favourites : mine),
+            ("Léo", "🐼", favourites),
+            ("Inès", "🦉", ballot { _, cat in AwardPick(will: favourite(cat).id, should: cat.nominees.last?.id) }),
+            ("Hugo", "🐯", ballot { _, cat in AwardPick(will: cat.nominees.last?.id, should: nil) }),
+            ("Zoé", "🐨", ballot { k, cat in k % 2 == 0 ? AwardPick(will: favourite(cat).id, should: nil) : nil }),
+        ]
+        ballots[c.key] = friends.enumerated().map { i, f in
+            FriendBallot(id: "demo\(i)", name: f.0, animal: f.1, ballot: f.2, isMe: false)
         }
     }
     #endif

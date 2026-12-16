@@ -180,7 +180,6 @@
 "Language and notifications" = "Langue et notifications";
 "Last change" = "Dernière modification";
 "Last checked" = "Dernière vérification";
-"Later" = "Plus tard";
 "Light" = "Clair";
 "Limited" = "Limitée";
 "Loaded %lld films across %lld weeks." = "%1$lld films chargés sur %2$lld semaines.";
@@ -311,7 +310,6 @@
 "Shows this year" = "Affiche cette année";
 "Showtimes checked %@." = "Horaires vérifiés le %@.";
 "Showtimes: %@" = "Séances : %@";
-"Skip" = "Passer";
 "Sloth Cinema" = "Sloth Cinema";
 "Sloth red" = "Rouge Sloth";
 "Sort" = "Trier";
@@ -1497,9 +1495,11 @@
 "Nominee spotlight" = "Pleins feux sur un nommé";
 "1 nomination" = "1 nomination";
 "%lld nominations" = "%lld nominations";
+"+%lld more" = "+%lld autres";
 "Who will win, who should?" = "Qui va gagner, qui devrait ?";
 "Open my ballot" = "Ouvrir mes pronostics";
 "right picks so far" = "pronostics justes pour l’instant";
+"right picks" = "pronostics justes";
 "Tonight at the Olympia" = "Ce soir à l’Olympia";
 "Tonight in Hollywood" = "Ce soir à Hollywood";
 "Your picks lock when the show starts. The winners appear here as they're announced." = "Vos pronostics se ferment au début de la cérémonie. Les lauréats apparaissent ici au fil de la soirée.";
@@ -1571,3 +1571,15 @@
 "Merged" = "Réunis";
 "The 📺 button at the top left of My films, OTW and the Hall of Fame goes from all films to cinema only, then home only. OTW at home lists films to watch out of cinemas." = "Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame passe de tous les films au cinéma seulement, puis à la maison seulement. OTW à la maison liste les films à voir hors des salles.";
 "Films watched at home and at the cinema are shown together, and OTW at home comes after your cinema OTW." = "Les films vus à la maison et au cinéma sont montrés ensemble, et OTW à la maison suit votre OTW cinéma.";
+
+/* The red-carpet arrival on nomination day (AwardsPremiere.swift) */
+"Skip" = "Passer";
+"The nominees are…" = "Les nommés sont…";
+"%lld films in the running" = "%lld films en lice";
+"What's your guess?" = "Quels sont vos pronostics ?";
+"%lld prizes to call. Who will win, who should? Your ballot locks when the show starts: %@." = "%lld prix à pronostiquer. Qui va gagner, qui le mérite ? Votre bulletin se ferme au début de la cérémonie : %@.";
+"Fill in my ballot" = "Remplir mon bulletin";
+"Later" = "Plus tard";
+"THE NOMINEES" = "LES NOMMÉS";
+"No hearts given" = "Aucun cœur donné";
+"Same score: the most hearts won goes first. Still level: same place." = "À score égal, le plus de cœurs gagnés passe devant. Toujours à égalité : même place.";

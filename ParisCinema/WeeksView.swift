@@ -361,9 +361,10 @@ struct WeeksView: View {
             HStack(spacing: 8) {
                 if nowMode {
                     Menu {
+                        let now = store.nowShowing
                         Picker("Show", selection: $showRaw) {
                             ForEach(FilmsShow.allCases) { m in
-                                Text("\(m.label) (\(store.nowShowing.filter { m.includes($0, store: store) }.count))\n\(m.hint)").tag(m.rawValue)
+                                Text("\(m.label) (\(now.filter { m.includes($0, store: store) }.count))\n\(m.hint)").tag(m.rawValue)
                             }
                         }
                     } label: {

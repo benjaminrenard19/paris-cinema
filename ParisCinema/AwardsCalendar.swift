@@ -6,6 +6,7 @@ import SwiftUI
 enum AwardsDoor: Hashable {
     /// A nominated film: its nominations, where to see it.
     case spotlight(String)
+    /// A fun fact: about the ceremony's history, or (past the history ones) about this season's nominees.
     case fact(Int)
     /// Every 7th door: your ballot.
     case ballot
@@ -14,28 +15,55 @@ enum AwardsDoor: Hashable {
 }
 
 extension Ceremony {
-    /// The same door holds the same thing all season: nominated films (most nominated first) and facts in turn.
+    /// Every fact a door can hold: the ceremony's history first, then this season's nominees.
+    var allFacts: [AwardFact] { AwardFact.all(cesar: isCesar) + facts }
+    func fact(_ i: Int) -> AwardFact { allFacts[safe: i] ?? AwardFact.all(cesar: isCesar)[0] }
+
+    /// The same door holds the same thing all season for you; your friends get other facts in another order.
+    /// Two doors in three: a story from the ceremony's history. The third: the nominees, a film in the
+    /// spotlight (most nominated first) or a fun fact about a film or an actor, in turn.
     func door(_ n: Int) -> AwardsDoor {
         let days = calendarDays.count
         if n >= days { return .night }
         if n % 7 == 0 && announced { return .ballot }
-        let facts = AwardFact.all(cesar: isCesar)
-        let films = filmsByNominations.map(\.id)
-        // Doors before the ballot ones, counted apart: odd ones a film, even ones a fact
+        let history = AwardFact.all(cesar: isCesar).count
+        let films = filmOrder
+        // Doors other than the ballot ones, counted from 1
         let k = n - n / 7
-        if announced, !films.isEmpty, k % 2 == 1 {
-            return .spotlight(films[(k / 2) % films.count])
+        if announced, !films.isEmpty, k % 3 == 0 {
+            let j = k / 3 - 1
+            if !facts.isEmpty, j % 2 == 1 {
+                return .fact(history + Self.shuffled(facts.count, key + "-nominees")[(j / 2) % facts.count])
+            }
+            return .spotlight(films[(facts.isEmpty ? j : (j + 1) / 2) % films.count])
         }
-        // A shuffle of the facts, the same for everyone this season
-        var order = Array(facts.indices)
-        var seed = UInt64(year) &* 2654435761 &+ (isCesar ? 3 : 5)
+        let m = announced && !films.isEmpty ? k - k / 3 - 1 : k - 1
+        return .fact(Self.shuffled(history, key)[m % history])
+    }
+
+    /// 0..<count in an order of your own: drawn from a number made once on this phone, so it stays all season.
+    private static func shuffled(_ count: Int, _ salt: String) -> [Int] {
+        var order = Array(0..<max(1, count))
+        // FNV-1a over the salt (Swift's own hashes change at every launch), mixed with this phone's number
+        var seed = salt.utf8.reduce(UInt64(14695981039346656037)) { ($0 ^ UInt64($1)) &* 1099511628211 } ^ factSeed
         for i in stride(from: order.count - 1, to: 0, by: -1) {
             seed = seed &* 6364136223846793005 &+ 1442695040888963407
             order.swapAt(i, Int((seed >> 33) % UInt64(i + 1)))
         }
-        let index = announced && !films.isEmpty ? k / 2 : k
-        return .fact(order[index % order.count])
+        return order
     }
+
+    private static let factSeed: UInt64 = {
+        let d = UserDefaults.standard
+        #if DEBUG
+        // SLOTH_FACT_SEED=42: someone else's doors
+        if let s = ProcessInfo.processInfo.environment["SLOTH_FACT_SEED"].flatMap(UInt64.init) { return s }
+        #endif
+        if let s = d.string(forKey: "awardsFactSeed").flatMap(UInt64.init) { return s }
+        let s = UInt64.random(in: 1...UInt64.max)
+        d.set(String(s), forKey: "awardsFactSeed")
+        return s
+    }()
 
     /// "Thursday 25 February".
     var nightLabel: String { date.map { D.fmtCap($0, "EEEE d MMMM") } ?? "" }
@@ -55,8 +83,8 @@ struct AwardsCalendarView: View {
 
     private var awards: Awards { Awards.shared }
     private var ceremony: Ceremony? { key.flatMap { awards.ceremony($0) } ?? awards.today?.ceremony ?? awards.featured }
-    /// Today's door (the last one once the night has passed).
-    private var today: Int {
+    /// Today's door (the last one once the night has passed). Read once per redraw: every door needs it.
+    private var todayDoor: Int {
         guard let c = ceremony else { return 0 }
         if let t = awards.today, t.ceremony.key == c.key { return t.door }
         return D.today > (c.calendarTo ?? "") ? c.calendarDays.count : 0
@@ -66,12 +94,12 @@ struct AwardsCalendarView: View {
         NavigationStack {
             ZStack {
                 if let c = ceremony {
-                    let look = AwardsLook(cesar: c.isCesar)
+                    let look = AwardsLook(cesar: c.isCesar), today = todayDoor
                     LinearGradient(colors: look.wall, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                     AwardsLights(cesar: c.isCesar).ignoresSafeArea()
                     ScrollView {
                         VStack(spacing: 14) {
-                            header(c)
+                            header(c, today)
                             actions(c)
                             Group {
                                 if let l = locked, let day = c.calendarDays[safe: l - 1] {
@@ -86,9 +114,9 @@ struct AwardsCalendarView: View {
                             .multilineTextAlignment(.center).frame(minHeight: 40)
                             let n = c.calendarDays.count
                             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 8) {
-                                ForEach(1..<max(n, 2), id: \.self) { d in door(c, d, look) }
+                                ForEach(1..<max(n, 2), id: \.self) { d in door(c, d, look, today) }
                             }
-                            nightDoor(c, look)
+                            nightDoor(c, look, today)
                         }
                         .padding(16)
                         .padding(.bottom, 40)
@@ -128,7 +156,7 @@ struct AwardsCalendarView: View {
 
     // MARK: Top
 
-    private func header(_ c: Ceremony) -> some View {
+    private func header(_ c: Ceremony, _ today: Int) -> some View {
         let left = max(0, c.calendarDays.count - today)
         return HStack(spacing: 14) {
             AwardsStatuette(cesar: c.isCesar).frame(width: c.isCesar ? 40 : 22, height: 58)
@@ -192,7 +220,7 @@ struct AwardsCalendarView: View {
 
     // MARK: Doors
 
-    private func door(_ c: Ceremony, _ d: Int, _ look: AwardsLook) -> some View {
+    private func door(_ c: Ceremony, _ d: Int, _ look: AwardsLook, _ today: Int) -> some View {
         let open = awards.isOpen(c, d), canOpen = d <= today
         let content = c.door(d)
         return Button {
@@ -229,14 +257,14 @@ struct AwardsCalendarView: View {
     private func doorInside(_ c: Ceremony, _ content: AwardsDoor) -> some View {
         switch content {
         case .spotlight: Text(verbatim: "🎞️")
-        case .fact(let i): Text(verbatim: AwardFact.all(cesar: c.isCesar)[i].emoji)
+        case .fact(let i): Text(verbatim: c.fact(i).emoji)
         case .ballot: Text(verbatim: "🗳️")
         case .night: AwardsStatuette(cesar: c.isCesar).frame(width: 20, height: 34)
         }
     }
 
     /// The last door, the width of the calendar: the ceremony.
-    private func nightDoor(_ c: Ceremony, _ look: AwardsLook) -> some View {
+    private func nightDoor(_ c: Ceremony, _ look: AwardsLook, _ today: Int) -> some View {
         let n = c.calendarDays.count, ready = today >= n
         return Button {
             guard ready else { withAnimation { locked = n }; return }
@@ -329,13 +357,16 @@ struct AwardsDoorContent: View {
                     Text(f.title).font(.system(.title3, design: .serif).weight(.bold)).multilineTextAlignment(.center)
                     Text(f.nominations == 1 ? String(localized: "1 nomination") : String(localized: "\(f.nominations) nominations"))
                         .font(.subheadline.weight(.semibold)).foregroundStyle(AwardsLook.lightGold)
-                    Text(c.categories(of: id).prefix(4).map(\.name).joined(separator: " · "))
+                    let cats = c.categories(of: id).map(\.name)
+                    // Four at most, so the card and its share picture keep their size; say how many are left out
+                    Text(cats.prefix(4).joined(separator: " · ")
+                         + (cats.count > 4 ? " · " + String(localized: "+\(cats.count - 4) more") : ""))
                         .font(.caption).multilineTextAlignment(.center).opacity(0.85)
                     if !still { where_(f) }
                 }
             }
         case .fact(let i):
-            let fact = AwardFact.all(cesar: c.isCesar)[i]
+            let fact = c.fact(i)
             VStack(spacing: 12) {
                 ZStack(alignment: .bottomTrailing) {
                     Text(animal).font(.system(size: 60))
@@ -365,7 +396,8 @@ struct AwardsDoorContent: View {
                     .shadow(color: AwardsLook.gold.opacity(0.8), radius: 12)
                 if s.known > 0 {
                     Text("\(s.right)/\(s.known)").font(.system(size: 44, weight: .black, design: .rounded))
-                    Text("right picks so far").font(.subheadline).opacity(0.85)
+                    Text(c.finished ? String(localized: "right picks") : String(localized: "right picks so far"))
+                        .font(.subheadline).opacity(0.85)
                 } else {
                     Text(c.isCesar ? String(localized: "Tonight at the Olympia") : String(localized: "Tonight in Hollywood"))
                         .font(.system(.title3, design: .serif).weight(.bold))
@@ -426,7 +458,7 @@ extension Array {
 enum AwardsShare {
     static func text(_ c: Ceremony, _ d: Int) -> String {
         switch c.door(d) {
-        case .fact(let i): return "\(c.name) · " + AwardFact.all(cesar: c.isCesar)[i].text + "\n\nSloth Cinema: \(Feed.web.absoluteString)"
+        case .fact(let i): return "\(c.name) · " + c.fact(i).text + "\n\nSloth Cinema: \(Feed.web.absoluteString)"
         case .spotlight(let id): return "\(c.name) · \(c.film(id)?.title ?? "")\n\nSloth Cinema: \(Feed.web.absoluteString)"
         default: return "\(c.name) 🏆 Sloth Cinema: \(Feed.web.absoluteString)"
         }
@@ -494,7 +526,8 @@ struct AwardsShareFrame<Content: View>: View {
                     .foregroundStyle(.white)
                     .padding(20)
                     .frame(maxWidth: .infinity)
-                    .background(.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 18))
+                    // Darker over the Oscars' Hollywood scene: its sign and statuette showed through the text
+                    .background(.black.opacity(ceremony.isCesar ? 0.45 : 0.8), in: RoundedRectangle(cornerRadius: 18))
                     .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(AwardsLook.gold.opacity(0.5), lineWidth: 1))
                 Text(verbatim: "🦥 Sloth Cinema").font(.footnote.weight(.semibold)).textCase(.uppercase).tracking(2)
                     .foregroundStyle(AwardsLook.gold)

@@ -102,14 +102,31 @@ struct AwardsBallotView: View {
                 HStack(spacing: 12) {
                     Image(systemName: will ? "largecircle.fill.circle" : "circle")
                         .font(.title3).foregroundStyle(will ? AwardsLook.gold : .secondary)
-                    PosterTile(title: f?.title ?? n.title(c), cat: .D, width: 36,
-                               url: f?.poster ?? f?.app.flatMap { store.index[$0]?.poster }, year: f?.year.map(String.init))
+                    let poster = PosterTile(title: f?.title ?? n.title(c), cat: .D, width: cat.namesPeople && n.faces != nil ? 22 : 36,
+                                            url: f?.poster ?? f?.app.flatMap { store.index[$0]?.poster }, year: f?.year.map(String.init))
+                    if cat.namesPeople, let face = n.faces?.first {
+                        // A person: their face, the film's poster tucked at the corner
+                        AwardFaceView(face: face, size: 44)
+                            .overlay(alignment: .bottomTrailing) { poster.offset(x: 8, y: 6).shadow(radius: 2) }
+                            .padding(.trailing, 6)
+                    } else {
+                        poster
+                    }
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 4) {
                             Text(n.title(c)).font(.subheadline.weight(will ? .bold : .regular)).lineLimit(2)
                             if n.won { Text(verbatim: "🏆").accessibilityLabel("Winner") }
                         }
                         if let sub = n.subtitle(c) { Text(sub).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+                        // A film's producers, or the other people of a shared nomination
+                        let more = Array((n.faces ?? []).dropFirst(cat.namesPeople ? 1 : 0))
+                        if !more.isEmpty {
+                            HStack(spacing: -6) {
+                                ForEach(more, id: \.self) { AwardFaceView(face: $0, size: 22) }
+                                Text(more.map(\.n).joined(separator: ", ")).font(.caption2).foregroundStyle(.secondary)
+                                    .lineLimit(1).padding(.leading, 10)
+                            }
+                        }
                         // Friends who picked it
                         let others = (votes?.will ?? []).filter { !$0.isMe }
                         let hearts = (votes?.should ?? []).filter { !$0.isMe }
@@ -232,7 +249,7 @@ struct AwardsFriendsView: View {
 
     @ViewBuilder
     private func tournament(_ c: Ceremony, _ rows: [TournamentRow]) -> some View {
-        Section(c.winnersKnown > 0 ? String(localized: "Right picks") : String(localized: "Picks made")) {
+        Section {
             ForEach(rows) { r in
                 HStack(spacing: 10) {
                     Text(r.rank == 1 && c.winnersKnown > 0 ? "🏆" : "\(r.rank)").font(.headline.monospacedDigit()).frame(width: 30)
@@ -240,7 +257,10 @@ struct AwardsFriendsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(r.entry.isMe && r.entry.name != String(localized: "You") ? String(localized: "\(r.entry.name) (you)") : r.entry.name).font(.headline)
                         let split = friends.splits(c, r.entry)
-                        Text(split > 1 ? String(localized: "Head and heart disagree on \(split) prizes")
+                        // No heart given at all: there's nothing for the head to agree with
+                        let hearts = r.entry.ballot.values.contains { $0.should != nil }
+                        Text(!hearts ? String(localized: "No hearts given")
+                             : split > 1 ? String(localized: "Head and heart disagree on \(split) prizes")
                              : split == 1 ? String(localized: "Head and heart disagree on 1 prize") : String(localized: "Head and heart agree"))
                             .font(.caption).foregroundStyle(.secondary)
                     }
@@ -255,6 +275,11 @@ struct AwardsFriendsView: View {
                     }
                 }
             }
+        } header: {
+            Text(c.winnersKnown > 0 ? String(localized: "Right picks") : String(localized: "Picks made"))
+        } footer: {
+            // Two friends on the same score: the one whose hearts were right goes first
+            if c.winnersKnown > 0 { Text("Same score: the most hearts won goes first. Still level: same place.") }
         }
         // You and each friend: how often you picked the same winner
         let all = friends.everyone(c)
@@ -379,5 +404,29 @@ struct AwardsStoryPage: View {
             }
         }
         .padding(.vertical, 8)
+    }
+}
+
+/// A nominee's face in a circle; their initials while it loads, or if there's no portrait.
+struct AwardFaceView: View {
+    let face: AwardFace
+    var size: CGFloat = 40
+
+    var body: some View {
+        AsyncImage(url: face.p.flatMap(URL.init(string:))) { phase in
+            if let img = phase.image {
+                img.resizable().scaledToFill()
+            } else {
+                ZStack {
+                    LinearGradient(colors: [AwardsLook.bronze, Color(hex: 0x3A2A12)], startPoint: .top, endPoint: .bottom)
+                    Text(face.n.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined())
+                        .font(.system(size: size * 0.36, weight: .bold)).foregroundStyle(.white)
+                }
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .overlay(Circle().strokeBorder(AwardsLook.gold.opacity(0.6), lineWidth: 1))
+        .accessibilityHidden(true)
     }
 }

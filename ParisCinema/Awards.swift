@@ -30,6 +30,44 @@ struct Ceremony: Codable, Identifiable, Hashable {
     let calendarTo: String?
     let categories: [AwardCategory]
     let films: [String: AwardFilm]
+    /// Fun facts about this season's nominees, from data/awards-facts.json (the doors' other third).
+    let facts: [AwardFact]
+    /// The calendar's days, first to last (the last is the ceremony). Worked out once, when the file is read:
+    /// every door asks for them, and building them each time froze the calendar for a second.
+    let calendarDays: [String]
+    /// Nominated film ids, most nominations first (the doors' spotlights).
+    let filmOrder: [String]
+
+    private enum CodingKeys: String, CodingKey {
+        case key, kind, number, year, nominations, date, start, announced, calendarFrom, calendarTo, categories, films, facts
+    }
+
+    init(from decoder: Decoder) throws {
+        let k = try decoder.container(keyedBy: CodingKeys.self)
+        key = try k.decode(String.self, forKey: .key)
+        kind = try k.decode(String.self, forKey: .kind)
+        number = try k.decode(Int.self, forKey: .number)
+        year = try k.decode(Int.self, forKey: .year)
+        nominations = try k.decodeIfPresent(String.self, forKey: .nominations)
+        date = try k.decodeIfPresent(String.self, forKey: .date)
+        start = try k.decodeIfPresent(String.self, forKey: .start)
+        announced = try k.decode(Bool.self, forKey: .announced)
+        calendarFrom = try k.decodeIfPresent(String.self, forKey: .calendarFrom)
+        calendarTo = try k.decodeIfPresent(String.self, forKey: .calendarTo)
+        categories = try k.decode([AwardCategory].self, forKey: .categories)
+        films = try k.decode([String: AwardFilm].self, forKey: .films)
+        facts = (try? k.decodeIfPresent([AwardFact].self, forKey: .facts)) ?? []
+        calendarDays = Self.days(from: calendarFrom, to: calendarTo)
+        filmOrder = films.sorted { $0.value.nominations != $1.value.nominations ? $0.value.nominations > $1.value.nominations
+                                                                                : $0.value.title < $1.value.title }.map(\.key)
+    }
+
+    private static func days(from: String?, to: String?) -> [String] {
+        guard let from, let to, from <= to else { return [] }
+        var out: [String] = [], d = from
+        while d <= to && out.count < 60 { out.append(d); d = D.addDays(d, 1) }
+        return out
+    }
 
     var id: String { key }
     var isCesar: Bool { kind == "cesar" }
@@ -44,9 +82,11 @@ struct Ceremony: Codable, Identifiable, Hashable {
                    : "\(number.ordinal) " + (isCesar ? "César Awards" : "Academy Awards")
     }
 
+    private static let iso = ISO8601DateFormatter()
+
     /// When the ballot closes: the start of the show.
     var startDate: Date? {
-        if let s = start, let d = ISO8601DateFormatter().date(from: s) { return d }
+        if let s = start, let d = Self.iso.date(from: s) { return d }
         return date.flatMap { D.date($0) }.flatMap { D.cal.date(byAdding: .hour, value: 21, to: $0) }
     }
 
@@ -65,8 +105,7 @@ struct Ceremony: Codable, Identifiable, Hashable {
 
     /// Nominated films, most nominations first.
     var filmsByNominations: [(id: String, film: AwardFilm)] {
-        films.map { ($0.key, $0.value) }
-            .sorted { $0.film.nominations != $1.film.nominations ? $0.film.nominations > $1.film.nominations : $0.film.title < $1.film.title }
+        filmOrder.compactMap { id in films[id].map { (id, $0) } }
     }
 
     /// The categories a film is nominated in.
@@ -74,13 +113,6 @@ struct Ceremony: Codable, Identifiable, Hashable {
         categories.filter { c in c.nominees.contains { $0.film == filmId } }
     }
 
-    /// The calendar's days, first to last (the last is the ceremony).
-    var calendarDays: [String] {
-        guard let from = calendarFrom, let to = calendarTo, from <= to else { return [] }
-        var out: [String] = [], d = from
-        while d <= to && out.count < 60 { out.append(d); d = D.addDays(d, 1) }
-        return out
-    }
 }
 
 struct AwardCategory: Codable, Identifiable, Hashable {
@@ -101,6 +133,8 @@ struct Nominee: Codable, Hashable, Identifiable {
     let whoAlt: String?
     let winner: Bool?
     let sources: Int
+    /// The people behind it, with a portrait: the actor or director named, or a best film's producers.
+    let faces: [AwardFace]?
 
     /// The same nominee whatever the order of the list.
     var id: String { (film ?? "") + "|" + (who ?? "") }
@@ -119,6 +153,12 @@ struct Nominee: Codable, Hashable, Identifiable {
     func subtitle(_ c: Ceremony) -> String? {
         person(c) != nil ? c.film(film)?.title : nil
     }
+}
+
+/// A nominated person's name and portrait (Wikimedia Commons).
+struct AwardFace: Codable, Hashable {
+    let n: String
+    let p: String?
 }
 
 struct AwardFilm: Codable, Hashable {
@@ -237,9 +277,24 @@ final class Awards {
         for u in sources {
             if let data = try? Data(contentsOf: u), let f = try? JSONDecoder().decode(AwardsFile.self, from: data) {
                 apply(f)
-                return
+                break
             }
         }
+        #if DEBUG
+        // SLOTH_DUMP_DOORS=1: what's behind every door, in the console
+        if ProcessInfo.processInfo.environment["SLOTH_DUMP_DOORS"] == "1" {
+            for c in ceremonies {
+                print("DOORS \(c.key):", (1...max(1, c.calendarDays.count)).map { n -> String in
+                    switch c.door(n) {
+                    case .spotlight(let id): return "\(n):FILM[\(c.film(id)?.title ?? id)]"
+                    case .fact(let i): return "\(n):" + (i < AwardFact.all(cesar: c.isCesar).count ? "HIST" : "NOMINEE") + "#\(i)"
+                    case .ballot: return "\(n):BALLOT"
+                    case .night: return "\(n):NIGHT"
+                    }
+                }.joined(separator: " "))
+            }
+        }
+        #endif
     }
 
     private func apply(_ f: AwardsFile) {
@@ -298,6 +353,27 @@ final class Awards {
         let t = D.today
         return ceremonies.filter { $0.announced && ($0.date ?? "") >= t }.min { ($0.date ?? "") < ($1.date ?? "") }
             ?? ceremonies.filter(\.announced).max { ($0.date ?? "") < ($1.date ?? "") }
+    }
+
+    // MARK: The red-carpet arrival
+
+    /// Ceremonies whose arrival you've watched.
+    @ObservationIgnored private var premieresSeen = Set(UserDefaults.standard.stringArray(forKey: "awardsPremieres") ?? [])
+
+    /// The ceremony whose red-carpet arrival (AwardsPremiere.swift) opens the app: once, while its calendar runs,
+    /// as long as you haven't made a pick. Debug: SLOTH_PREMIERE=1 shows it whatever.
+    var premiereDue: Ceremony? {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SLOTH_PREMIERE"] == "1" { return today?.ceremony ?? featured }
+        #endif
+        guard let c = today?.ceremony, c.announced, !c.categories.isEmpty, !c.locked,
+              ballot(c).isEmpty, !premieresSeen.contains(c.key) else { return nil }
+        return c
+    }
+
+    func premiereSeen(_ c: Ceremony) {
+        premieresSeen.insert(c.key)
+        UserDefaults.standard.set(premieresSeen.sorted(), forKey: "awardsPremieres")
     }
 
     // MARK: Doors

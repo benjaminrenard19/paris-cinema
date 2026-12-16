@@ -157,6 +157,16 @@ struct ContentView: View {
         .sheet(isPresented: $model.showFriends) {
             FriendsView().environment(store).tint(Color.themeInk)
         }
+        .fullScreenCover(item: $model.openPremiere) { t in
+            AwardsPremiereView(key: t.id) {
+                // Once the cover has gone, straight to the ballot
+                Task { try? await Task.sleep(for: .milliseconds(450)); store.openBallot = EditTarget(id: t.id) }
+            }
+            .environment(store)
+        }
+        .sheet(item: $model.openBallot) { t in
+            AwardsBallotView(key: t.id).environment(store).tint(Color.themeInk)
+        }
         .sheet(item: $model.openAwards) { t in
             AwardsCalendarView(key: t.id.isEmpty ? nil : t.id).environment(store).tint(Color.themeInk)
         }
@@ -183,11 +193,20 @@ struct ContentView: View {
         .onOpenURL { store.openLink($0) }
         .onChange(of: cover == nil, initial: true) { _, ready in
             // A fresh install has just been through the welcome: its notes are marked as seen, not shown
+            // Nomination day: the red carpet first; what's new waits for the next launch
+            if ready, guessIntroShown, let c = Awards.shared.premiereDue {
+                Task { try? await Task.sleep(for: .milliseconds(400)); store.openPremiere = EditTarget(id: c.key) }
+                return
+            }
             if ready { whatsNew = WhatsNew.unseen(firstLaunch: !guessIntroShown) }
             guard ready, !guessIntroShown, Guess.shared.catalog != nil else { return }
             guessIntroShown = true
             // Let the first-launch cover finish closing before the game opens
             Task { try? await Task.sleep(for: .milliseconds(700)); store.openGuess = EditTarget(id: D.today) }
+        }
+        .onChange(of: Awards.shared.premiereDue?.key) { _, key in
+            guard let key, cover == nil, guessIntroShown, store.openPremiere == nil else { return }
+            store.openPremiere = EditTarget(id: key)
         }
         .onChange(of: store.inboxBadge, initial: true) { _, n in store.updateIconBadge(n) }
     }

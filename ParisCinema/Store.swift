@@ -62,6 +62,9 @@ final class Store {
     var showFriends = false
     /// The awards season's calendar and ballot (Awards.swift), opened from a notification: a ceremony key.
     var openAwards: EditTarget?
+    /// The red-carpet arrival on nomination day (AwardsPremiere.swift), and the ballot it leads to: a ceremony key.
+    var openPremiere: EditTarget?
+    var openBallot: EditTarget?
     var friendRequest: FriendRequest?
     /// A milestone just reached (the 10th, 50th, 100th… film), shown full screen.
     var milestone: Milestone?
@@ -395,11 +398,12 @@ final class Store {
 
     /// Every film with a session in the coming days (today to next Tuesday), for the Films page.
     var nowShowing: [Film] {
-        let end = D.addDays(currentWeek, 6)
         let today = D.today
+        // Worked out once: inside the loop it ran for every day of every cinema of every film
+        let last = max(D.addDays(currentWeek, 6), D.addDays(today, 6))
         let ids = showtimes.compactMap { entry -> String? in
             let days = (entry.value.cinemas ?? []).flatMap { ($0.times ?? [:]).keys }
-            return days.contains { $0 >= today && $0 <= max(end, D.addDays(today, 6)) } ? entry.key : nil
+            return days.contains { $0 >= today && $0 <= last } ? entry.key : nil
         }
         let set = Set(ids)
         return films.filter { set.contains($0.id) && !(hideSeen && seen[$0.id] != nil) }

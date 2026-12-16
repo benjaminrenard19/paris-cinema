@@ -1,0 +1,77 @@
+{
+ "_about": "Fun facts about each season's nominees, by ceremony key: a third of the calendar's doors. scripts/awards.py copies them into awards.json. Check every one before adding it.",
+ "cesar-2026": [
+  {
+   "emoji": "🎬",
+   "en": "In Nouvelle Vague, the American Richard Linklater recreates the shooting of Godard's Breathless, in French and in black and white.",
+   "fr": "Dans Nouvelle Vague, l’Américain Richard Linklater reconstitue le tournage d’À bout de souffle de Godard, en français et en noir et blanc."
+  },
+  {
+   "emoji": "🌴",
+   "en": "Jafar Panahi's It Was Just an Accident won the Palme d'or in 2025.",
+   "fr": "Un simple accident, de Jafar Panahi, a remporté la Palme d’or en 2025."
+  },
+  {
+   "emoji": "🥇",
+   "en": "Nadia Melliti, in her first role, won Best Actress at Cannes for The Little Sister, directed by Hafsia Herzi.",
+   "fr": "Pour son premier rôle, Nadia Melliti a reçu le prix d’interprétation à Cannes pour La Petite Dernière, réalisé par Hafsia Herzi."
+  },
+  {
+   "emoji": "📐",
+   "en": "The Great Arch tells how a little-known Danish architect, Otto von Spreckelsen, won the competition for the Grande Arche; Claes Bang plays him.",
+   "fr": "L’Inconnu de la Grande Arche raconte comment un architecte danois méconnu, Otto von Spreckelsen, a gagné le concours de la Grande Arche ; Claes Bang l’incarne."
+  },
+  {
+   "emoji": "🚔",
+   "en": "In Case 137, Léa Drucker plays an investigator of the IGPN, the police of the police.",
+   "fr": "Dans Dossier 137, Léa Drucker joue une enquêtrice de l’IGPN, la police des polices."
+  },
+  {
+   "emoji": "💎",
+   "en": "Isabelle Huppert, nominated for The Richest Woman in the World, has had more Best Actress nominations than anyone at the César.",
+   "fr": "Isabelle Huppert, nommée pour La Femme la plus riche du monde, est l’actrice la plus souvent nommée de l’histoire des César."
+  }
+ ],
+ "oscars-2026": [
+  {
+   "emoji": "👯",
+   "en": "In Sinners, Michael B. Jordan plays twin brothers, Smoke and Stack.",
+   "fr": "Dans Sinners, Michael B. Jordan joue des frères jumeaux, Smoke et Stack."
+  },
+  {
+   "emoji": "🏓",
+   "en": "Marty Supreme is loosely inspired by the table-tennis hustler Marty Reisman; it's Timothée Chalamet's third nomination for Best Actor.",
+   "fr": "Marty Supreme s’inspire librement du joueur de ping-pong flambeur Marty Reisman ; c’est la troisième nomination de Timothée Chalamet comme meilleur acteur."
+  },
+  {
+   "emoji": "🧟",
+   "en": "Guillermo del Toro dreamed of making Frankenstein for decades; Jacob Elordi plays the creature.",
+   "fr": "Guillermo del Toro rêvait depuis des décennies de tourner Frankenstein ; Jacob Elordi joue la créature."
+  },
+  {
+   "emoji": "🎶",
+   "en": "Golden, from KPop Demon Hunters, went to number one in the American charts.",
+   "fr": "Golden, de KPop Demon Hunters, a été numéro un des ventes aux États-Unis."
+  },
+  {
+   "emoji": "🪶",
+   "en": "Hamnet, by Chloé Zhao, adapts Maggie O'Farrell's novel about Shakespeare's son; Jessie Buckley plays his mother, Agnes.",
+   "fr": "Hamnet, de Chloé Zhao, adapte le roman de Maggie O’Farrell sur le fils de Shakespeare ; Jessie Buckley joue sa mère, Agnes."
+  },
+  {
+   "emoji": "🇧🇷",
+   "en": "The Secret Agent won two prizes at Cannes in 2025: Best Actor for Wagner Moura and Best Director for Kleber Mendonça Filho.",
+   "fr": "L’Agent secret a remporté deux prix à Cannes en 2025 : l’interprétation pour Wagner Moura et la mise en scène pour Kleber Mendonça Filho."
+  },
+  {
+   "emoji": "🇳🇴",
+   "en": "Sentimental Value, by Joachim Trier, won the Grand Prix at Cannes in 2025.",
+   "fr": "Valeur sentimentale, de Joachim Trier, a reçu le Grand Prix à Cannes en 2025."
+  },
+  {
+   "emoji": "📚",
+   "en": "One Battle After Another, loosely inspired by Vineland, is Paul Thomas Anderson's second film from Thomas Pynchon, after Inherent Vice.",
+   "fr": "Une bataille après l’autre, librement inspiré de Vineland, est le deuxième film de Paul Thomas Anderson d’après Thomas Pynchon, après Inherent Vice."
+  }
+ ]
+}

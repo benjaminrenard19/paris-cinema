@@ -144,6 +144,8 @@ def entities(ids):
                 "ac": first("P1265"),
                 "imdb": first("P345"),
                 "year": int(date["time"][1:5]) if isinstance(date, dict) and date.get("time") else None,
+                # The portrait on Wikimedia Commons, for the faces on the ballot
+                "image": first("P18"),
                 "human": any(c.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id") == "Q5"
                              for c in claims.get("P31", [])),
             }
@@ -210,15 +212,20 @@ def parse_entry(line):
     # "X pour le rôle de Y dans" / "X – " / "X as Y": keep who
     who = clean(re.split(r"\s+pour\s+(?:le|les|la)\s+r[ôo]les?\b|\s+pour\s*$|\s+dans\s*$", before)[0])
     who = re.sub(r"\s+(pour|dans|from|for|in)$", "", who).strip(" –-:\"")
-    who_links = [m.group(1).strip() for m in LINK.finditer(before) if not m.group(1).startswith(("Fichier:", "File:"))]
+    # Links before "pour le rôle de": the character played (a real person, sometimes) is not the nominee
+    named = re.split(r"\s+pour\s+(?:le|les|la)\s+r[ôo]les?\b", before)[0]
+    who_links = [m.group(1).strip() for m in LINK.finditer(named) if not m.group(1).startswith(("Fichier:", "File:"))]
     if not who and at is not None and at > 0:
         who = None
     # Names after the film ("– produced by X, Y", "– X and Y"): only used to compare the sources
+    # People linked after the film: the producers of a best film, a song's writers
+    after_links = [m.group(1).strip() for m in LINK.finditer(body[at:]) if not m.group(1).startswith(("Fichier:", "File:"))][1:] \
+        if at is not None and films else []
     after = clean(body[at:]) if at is not None else ""
     after = after.split("–", 1)[1] if "–" in after else ""
     after_names = [n for n in re.split(r",| et | and |produced by|directed by|produit par|réalisé par", after) if len(slug(n)) > 3]
     return {"film": film, "filmLabel": label, "who": who or None, "whoLinks": who_links, "winner": winner,
-            "after": after_names, "raw": body}
+            "after": after_names, "afterLinks": after_links, "raw": body}
 
 
 CATEGORY_TEMPLATE = re.compile(r"\{\{Award category\|[^|]*\|\s*\[\[([^\]|]+)\|?([^\]]*)\]\]")
@@ -406,6 +413,7 @@ def build(c, by_ac, by_title, with_streaming, review):
                 if e["film"]:
                     out.add(e["film"])
                 out.update(e["whoLinks"])
+                out.update(e["afterLinks"])
         return out
 
     q_main = qids(main_lang, links(main) | {main_title})
@@ -423,7 +431,9 @@ def build(c, by_ac, by_title, with_streaming, review):
                 names = {"t:" + slug(e["filmLabel"])} if e["filmLabel"] else set()
                 names |= {"p:" + slug(n) for n in re.split(r",| et | and ", e["who"] or "") + e["after"] if len(slug(n)) > 3}
                 entries.append(dict(e, filmQ=q.get(e["film"]) if e["film"] else None,
-                                    peopleQ=sorted(people), keys=(ids | people | names) - {None}))
+                                    peopleQ=sorted(people), keys=(ids | people | names) - {None},
+                                    afterQ=[q.get(l) for l in e["afterLinks"] if q.get(l)],
+                                    whoQ=list(dict.fromkeys(q.get(l) for l in e["whoLinks"] if q.get(l)))))
             out.append({"q": q.get(cat["link"]), "label": cat["label"], "entries": entries})
         return out
 
@@ -450,6 +460,7 @@ def build(c, by_ac, by_title, with_streaming, review):
     for cat in main_k + other_k:
         for e in cat["entries"]:
             all_q.update(k for k in e["keys"] if k.startswith("Q"))
+            all_q.update(e["afterQ"])
     ent = entities(sorted(all_q))
 
     start_utc = None
@@ -495,12 +506,14 @@ def build(c, by_ac, by_title, with_streaming, review):
                 info[main_lang] = main_label or info.get(main_lang)
                 info[other_lang] = twin_label or info.get(other_lang) or main_label
                 films[fid] = info
-            people = []
-            for pq in e["peopleQ"]:
+            # Faces: the people named, or else those linked after the film (a best film's producers), with a portrait
+            faces = []
+            for pq in [pq for pq in e["whoQ"] if ent.get(pq, {}).get("human")] or [a for a in e["afterQ"] if ent.get(a, {}).get("human")]:
                 p = ent.get(pq, {})
-                name = p.get("fr") if main_lang == "fr" else p.get("en")
-                if name:
-                    people.append(name)
+                name = p.get(main_lang) or p.get(other_lang)
+                if name and p.get("image") and len(faces) < 4:
+                    faces.append({"n": name, "p": "https://commons.wikimedia.org/wiki/Special:FilePath/"
+                                  + urllib.parse.quote(p["image"].replace(" ", "_")) + "?width=240"})
             nominees.append({
                 "film": fid,
                 "who": e["who"],
@@ -508,6 +521,7 @@ def build(c, by_ac, by_title, with_streaming, review):
                 "whoAlt": twin_e["who"] if twin_e and twin_e["who"] and twin_e["who"] != e["who"] else None,
                 "winner": winner or None,
                 "sources": sources,
+                "faces": faces or None,
             })
             if sources < 2:
                 issues.append(f"- {cat['label']}: **{e['who'] or ''} {('— ' + e['filmLabel']) if e['filmLabel'] else ''}** only on {main_lang} Wikipedia")
@@ -585,6 +599,12 @@ def main():
         after = (datetime.date.fromisoformat(cesar["date"]) + datetime.timedelta(days=1)).isoformat() if cesar["date"] else None
         oscars["calendarFrom"] = after if after and after < oscars["date"] else oscars["date"][:8] + "01"
         oscars["calendarTo"] = oscars["date"]
+    # The nominees' fun facts, written by hand (data/awards-facts.json), for a third of the calendar's doors
+    facts_file = pathlib.Path(__file__).resolve().parent.parent / "data" / "awards-facts.json"
+    hand = json.loads(facts_file.read_text(encoding="utf-8")) if facts_file.exists() else {}
+    for c in cer:
+        if c.get("announced") and hand.get(c["key"]):
+            c["facts"] = hand[c["key"]]
     doc = {"format": 1, "updatedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "ceremonies": cer}
     target = OUT if "--out" not in args else pathlib.Path(args[args.index("--out") + 1])
     target.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

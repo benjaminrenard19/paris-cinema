@@ -596,7 +596,16 @@ enum D {
 
     static func date(_ s: String) -> Date? { isoF.date(from: s) }
     static func str(_ d: Date) -> String { isoF.string(from: d) }
-    static var today: String { str(Date()) }
+    static var today: String {
+        #if DEBUG
+        // SLOTH_TODAY=2026-01-27: pretend it's that day, to try the dated seasons (awards, advent) in the simulator
+        if let t = debugToday { return t }
+        #endif
+        return str(Date())
+    }
+    #if DEBUG
+    private static let debugToday: String? = ProcessInfo.processInfo.environment["SLOTH_TODAY"].flatMap { isDay($0) ? $0 : nil }
+    #endif
 
     static func isDay(_ s: String?) -> Bool {
         guard let s, s.count == 10 else { return false }
