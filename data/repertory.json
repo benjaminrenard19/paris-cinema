@@ -63,6 +63,19 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/60/ff/60ff242139138e74f6c182d7e6fd57b1.jpg",
   "checked": "2026-12-09"
  },
+ "rep-1000005750": {
+  "ac": 1000005750,
+  "title": "La Guerre des centimes",
+  "duration": 37,
+  "genre": "Documentary",
+  "year": "2018",
+  "dir": "Nader S. Ayache",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-16"
+ },
  "rep-1000006173": {
   "ac": 1000006173,
   "title": "Crawlers",
@@ -189,6 +202,19 @@
   "spect": 3.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/c8/17/c817390c86c250c7a10d296b88c25e65.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-1000017765": {
+  "ac": 1000017765,
+  "title": "Bobblehead",
+  "genre": "Comedy",
+  "year": "2024",
+  "dir": "Pierre-Marie Charbonnier, Simon Pierrat",
+  "cast": "Marc Fraize, Nicole Ferroni, Julien Pestel",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-16"
  },
  "rep-1000018387": {
   "ac": 1000018387,
@@ -328,6 +354,20 @@
   "origin": "France, UK",
   "spect": 3.1,
   "checked": "2026-12-03"
+ },
+ "rep-1000027874": {
+  "ac": 1000027874,
+  "title": "Becoming Human",
+  "duration": 99,
+  "genre": "Drama, fantasy",
+  "year": "2025",
+  "dir": "Polen Ly",
+  "cast": "Savorn Serak, Piseth Chhun",
+  "origin": "Cambodge, Singapore, Belgium",
+  "lang": [
+   "km"
+  ],
+  "checked": "2026-12-16"
  },
  "rep-1000027939": {
   "ac": 1000027939,
@@ -517,6 +557,32 @@
   "origin": "Kazakhstan",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/aa/57/aa576a25f47003d173b38964ac7d24fb.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-1000039171": {
+  "ac": 1000039171,
+  "title": "La Dernière neige",
+  "genre": "Thriller",
+  "year": "2025",
+  "dir": "Rodolphe Bouquet-Populus",
+  "cast": "Guillaume Pottier, Dinara Drukarova",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-16"
+ },
+ "rep-1000039173": {
+  "ac": 1000039173,
+  "title": "Exsanguina",
+  "genre": "Thriller",
+  "year": "2025",
+  "dir": "Jonas Brisé",
+  "cast": "Capucine Valmary, Isïa Arcangeletti, Yuming Hey",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-16"
  },
  "rep-1000039229": {
   "ac": 1000039229,
@@ -1817,6 +1883,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/80/5d/805df6dab1a943eabc3fd73803a8cd2a.jpg",
   "checked": "2026-12-10"
  },
+ "rep-12700": {
+  "ac": 12700,
+  "title": "Ed Wood",
+  "duration": 126,
+  "genre": "Biopic, comedy-drama, fantasy",
+  "year": "1994",
+  "dir": "Tim Burton",
+  "cast": "Martin Landau, Johnny Depp, Bill Murray",
+  "origin": "USA",
+  "press": 4.4,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/56/74/aff.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-12704": {
   "ac": 12704,
   "title": "Suspiria",
@@ -1880,6 +1963,22 @@
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ae/f1/aef18dac92aed9b90807339fd498484f.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-12907": {
+  "ac": 12907,
+  "title": "À l'est de Shanghaï",
+  "duration": 83,
+  "genre": "Comedy-drama",
+  "year": "1931",
+  "dir": "Alfred Hitchcock",
+  "cast": "Henry Kendall, Joan Barry, Betty Amann",
+  "origin": "UK",
+  "spect": 2.8,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/af/bb/afbb392478a8840c544336e6a7d508d2.jpg",
+  "checked": "2026-12-16"
  },
  "rep-12992": {
   "ac": 12992,
@@ -3228,6 +3327,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/210/616/21061685_20131128104756505.jpg",
   "checked": "2026-11-26"
  },
+ "rep-206799": {
+  "ac": 206799,
+  "title": "Her",
+  "duration": 126,
+  "genre": "Drama, romance, sci-fi",
+  "year": "2013",
+  "dir": "Spike Jonze",
+  "cast": "Joaquin Phoenix, Scarlett Johansson, Amy Adams",
+  "origin": "USA",
+  "press": 3.9,
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/03/10/10/26/014107.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-207003": {
   "ac": 207003,
   "title": "Les Saphirs",
@@ -3434,6 +3550,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/91/48/30/20147702.jpg",
   "checked": "2026-12-13"
+ },
+ "rep-217882": {
+  "ac": 217882,
+  "title": "Gone Girl",
+  "duration": 149,
+  "genre": "Drama, crime, thriller",
+  "year": "2014",
+  "dir": "David Fincher",
+  "cast": "Ben Affleck, Rosamund Pike, Neil Patrick Harris",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 4.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/09/11/17/05/508784.jpg",
+  "checked": "2026-12-16"
  },
  "rep-2191": {
   "ac": 2191,
@@ -3795,6 +3928,22 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/16/09/22/14/47/451429.jpg",
   "checked": "2026-12-04"
  },
+ "rep-232534": {
+  "ac": 232534,
+  "title": "Le Petit monde de Leo: 5 contes de Lionni",
+  "duration": 30,
+  "genre": "Animation",
+  "year": "2014",
+  "dir": "Giulio Gianini",
+  "origin": "Switzerland",
+  "press": 4.5,
+  "spect": 3.0,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/10/24/10/16/128500.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-2342": {
   "ac": 2342,
   "title": "Nosferatu le vampire",
@@ -4138,6 +4287,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/19/03/26/13/47/5414029.jpg",
   "checked": "2026-12-08"
  },
+ "rep-2527": {
+  "ac": 2527,
+  "title": "Wattstax",
+  "duration": 107,
+  "genre": "Documentary, musical",
+  "year": "1973",
+  "dir": "Mel Stuart",
+  "cast": "Isaac Hayes, Rufus Thomas, Richard Pryor",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/81/84/18791007.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-252734": {
   "ac": 252734,
   "title": "Quel cirque !",
@@ -4336,6 +4502,23 @@
   "origin": "France",
   "spect": 3.0,
   "checked": "2026-12-12"
+ },
+ "rep-26171": {
+  "ac": 26171,
+  "title": "L'Inconnu du Nord-Express",
+  "duration": 100,
+  "genre": "Crime, thriller",
+  "year": "1951",
+  "dir": "Alfred Hitchcock",
+  "cast": "Farley Granger, Ruth Roman, Robert Walker",
+  "origin": "USA",
+  "press": 4.8,
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/34/70/18387371.jpg",
+  "checked": "2026-12-16"
  },
  "rep-26186": {
   "ac": 26186,
@@ -5051,6 +5234,22 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/91/04/20183103.jpg",
   "checked": "2026-11-26"
  },
+ "rep-280244": {
+  "ac": 280244,
+  "title": "Les Rivières",
+  "duration": 95,
+  "genre": "Documentary",
+  "year": "2019",
+  "dir": "Mai Hua",
+  "origin": "France",
+  "spect": 3.8,
+  "lang": [
+   "fr",
+   "vi"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/20/02/04/13/45/0520775.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-280452": {
   "ac": 280452,
   "title": "En attendant la neige",
@@ -5476,6 +5675,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/64/44/09/18778794.jpg",
   "checked": "2026-12-07"
  },
+ "rep-298018": {
+  "ac": 298018,
+  "title": "Le Grand Noël des animaux",
+  "duration": 72,
+  "genre": "Animation, family",
+  "year": "2024",
+  "dir": "Caroline Attia Larivière, Ceylan Beyoglu, Oleysha Shchukina",
+  "cast": "Marie Facundo, Marie Nonnenmacher, Bruno Magne",
+  "origin": "France, Germany",
+  "press": 3.8,
+  "spect": 3.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/83/8c/838c1716340088cf339686e0796ae416.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-298726": {
   "ac": 298726,
   "title": "Valeur sentimentale",
@@ -5851,6 +6067,34 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/e6/d8/e6d82915805ee123142545c6c742f37d.jpg",
   "checked": "2026-12-13"
  },
+ "rep-311446": {
+  "ac": 311446,
+  "title": "Ceux qui tiennent la laisse",
+  "genre": "Documentary",
+  "year": "2026",
+  "dir": "Gilles Balbastre",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/4a/7e/4a7e8a99924250896da063e5c7aa5ee3.jpg",
+  "checked": "2026-12-16"
+ },
+ "rep-3119": {
+  "ac": 3119,
+  "title": "El extraño viaje",
+  "duration": 98,
+  "genre": "Crime",
+  "year": "1964",
+  "dir": "Fernando Fernán Gómez",
+  "cast": "Carlos Larrañaga, Tota Alba, Lina Canalejas",
+  "origin": "Spain",
+  "spect": 3.3,
+  "lang": [
+   "es"
+  ],
+  "checked": "2026-12-16"
+ },
  "rep-312": {
   "ac": 312,
   "title": "Théorème",
@@ -6038,6 +6282,20 @@
   "cast": "Engin Günaydın, Demet Evgar, Erdal Özyağcılar",
   "origin": "Turkey",
   "checked": "2026-12-04"
+ },
+ "rep-325263": {
+  "ac": 325263,
+  "title": "La Détention",
+  "duration": 132,
+  "genre": "Documentary",
+  "year": "2026",
+  "dir": "Guillaume Massart",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/0b/e9/0be915867d13f510c87a86e7a44b8c75.jpg",
+  "checked": "2026-12-16"
  },
  "rep-32544": {
   "ac": 32544,
@@ -6332,6 +6590,22 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/21/61/18656844.jpg",
   "checked": "2026-12-02"
  },
+ "rep-34507": {
+  "ac": 34507,
+  "title": "Cutter's way (la blessure)",
+  "duration": 109,
+  "genre": "Drama, thriller",
+  "year": "1981",
+  "dir": "Ivan Passer",
+  "cast": "Jeff Bridges, John Heard, Lisa Eichhorn",
+  "origin": "USA",
+  "spect": 3.2,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/05/19/09/52/161362.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-34531": {
   "ac": 34531,
   "title": "Le Dernier samaritain",
@@ -6345,6 +6619,23 @@
   "spect": 3.3,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/06/01/14/25/0574663.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-34873": {
+  "ac": 34873,
+  "title": "Millennium Mambo",
+  "duration": 105,
+  "genre": "Comedy, comedy-drama, drama",
+  "year": "2001",
+  "dir": "Hou Hsiao-Hsien",
+  "cast": "Shu Qi, Jack Kao, Tuan Chun-Hao",
+  "origin": "Taiwan, France",
+  "press": 4.1,
+  "spect": 3.6,
+  "lang": [
+   "zh"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/10/06/09/40/0880879.jpg",
+  "checked": "2026-12-16"
  },
  "rep-34965": {
   "ac": 34965,
@@ -6644,6 +6935,23 @@
   "spect": 4.0,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/17/09/19542895.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-40133": {
+  "ac": 40133,
+  "title": "Le Château dans le ciel",
+  "duration": 124,
+  "genre": "Animation, adventure, family, fantasy",
+  "year": "1986",
+  "dir": "Hayao Miyazaki",
+  "cast": "Mayumi Tanaka, Jim Cummings, Hiroshi Ito",
+  "origin": "Japan",
+  "press": 5.0,
+  "spect": 4.3,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/00/02/55/80/affiche.jpg",
+  "checked": "2026-12-16"
  },
  "rep-40147": {
   "ac": 40147,
@@ -7094,6 +7402,22 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/20/10/20/15/19/5138796.jpg",
   "checked": "2026-12-13"
  },
+ "rep-4603": {
+  "ac": 4603,
+  "title": "L'arbre, le maire et la médiathèque",
+  "duration": 105,
+  "genre": "Comedy-drama",
+  "year": "1992",
+  "dir": "Eric Rohmer",
+  "cast": "Pascal Greggory, Arielle Dombasle, Fabrice Luchini",
+  "origin": "France",
+  "spect": 3.5,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/46/95/18895102.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-46077": {
   "ac": 46077,
   "title": "Network, main basse sur la télévision",
@@ -7169,6 +7493,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/97/08/83/20536438.jpg",
   "checked": "2026-12-12"
+ },
+ "rep-47101": {
+  "ac": 47101,
+  "title": "The Descent",
+  "duration": 99,
+  "genre": "Horror",
+  "year": "2005",
+  "dir": "Neil Marshall",
+  "cast": "Shauna Macdonald, Natalie Jackson Mendoza, Alex Reid (II)",
+  "origin": "UK",
+  "press": 4.1,
+  "spect": 3.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/36/02/57/18446284.jpg",
+  "checked": "2026-12-16"
  },
  "rep-47395": {
   "ac": 47395,
@@ -8265,6 +8606,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/18/07/30/10/17/5492139.jpg",
   "checked": "2026-11-26"
  },
+ "rep-679": {
+  "ac": 679,
+  "title": "Rendez-vous",
+  "duration": 99,
+  "genre": "Comedy, romance",
+  "year": "1940",
+  "dir": "Ernst Lubitsch",
+  "cast": "Margaret Sullavan, James Stewart, Frank Morgan",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 4.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/36/21/31/19501486.jpg",
+  "checked": "2026-12-16"
+ },
  "rep-680": {
   "ac": 680,
   "title": "Docteur Folamour",
@@ -8931,6 +9289,23 @@
   "spect": 3.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/56/19/affiche.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-94896": {
+  "ac": 94896,
+  "title": "Control",
+  "duration": 119,
+  "genre": "Biopic, drama, musical",
+  "year": "2007",
+  "dir": "Anton Corbijn",
+  "cast": "Sam Riley, Samantha Morton, Alexandra Maria Lara",
+  "origin": "USA, UK, Japan, Australia",
+  "press": 3.8,
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/64/29/26/18795453.jpg",
+  "checked": "2026-12-16"
  },
  "rep-950": {
   "ac": 950,
