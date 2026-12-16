@@ -8,6 +8,10 @@ from AlloCiné's public weekly release pages and film pages.
   python3 scripts/allocine.py languages 200                  # spoken languages for up to 200 films
   python3 scripts/allocine.py producers 150                  # production companies for up to 150 films
   python3 scripts/allocine.py theaters                       # session times at the cinemas in data/theaters.json
+                                                             # (then a backfill of up to 40 films)
+  python3 scripts/allocine.py backfill 60                    # posters and ratings still missing a week
+                                                             # after release; films without a synopsis
+                                                             # listed in data/synopses-todo.json
 
 data/showtimes.json: {film id: {"week", "updatedAt", "cinemas": [{"name", "address",
                                "times": {"YYYY-MM-DD": ["HH:MM"]}}]}}
@@ -28,6 +32,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -452,6 +457,146 @@ def theaters():
     col.report("AlloCiné")
     repertory(col.new_rep)
     sessions.merge(col.scraped, col.covered, addresses, col.versions)
+    backfill(40)
+
+
+DETAILS = DATA / "details.json"
+SYNOPSES_TODO = DATA / "synopses-todo.json"
+BACKFILL_AFTER = 7  # days after release: by then AlloCiné normally has the poster and ratings
+
+
+def decode_link(cls):
+    """AlloCiné hides some links in a class: "ACr" + base64 of the path, with "ACr" scattered in it."""
+    import base64
+    try:
+        return base64.b64decode(cls.replace("ACr", "") + "===").decode("utf-8", "ignore")
+    except Exception:
+        return ""
+
+
+def search(title, date, orig=None):
+    """AlloCiné id of a film from the public search page: same title (or original title),
+    released within two months of `date`, or made in the year given as `orig` (re-releases)."""
+    year = re.match(r"^(\d{4})", orig or "")
+    wanted = {slug(title)} | ({slug(orig)} if orig and not year else set())
+    day = datetime.date.fromisoformat(date)
+    months = {m: i for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+                                          "août", "septembre", "octobre", "novembre", "décembre"], 1)}
+    made = range(int(year.group(1)), int(year.group(1)) + 3) if year else range(0)
+    queries = [title] + ([orig] if orig and not year and slug(orig) != slug(title) else [])
+    for query in queries:
+        page = get("https://www.allocine.fr/rechercher/movie/?q=" + urllib.parse.quote(query))
+        for card in page.split('<h2 class="meta-title">')[1:8]:
+            link = re.search(r'class="(ACr[A-Za-z0-9+/=]+) meta-title-link">(.*?)</span>', card, re.S)
+            ac = re.search(r"cfilm=(\d+)", decode_link(link.group(1))) if link else None
+            if not ac:
+                continue
+            # "À bras-le-corps (Silent Rebellion)": the French title, then the original one
+            name = text(link.group(2))
+            names = {slug(name), slug(re.sub(r"\s*\(.*\)\s*$", "", name))} | {slug(x) for x in re.findall(r"\((.*?)\)", name)}
+            if not names & wanted:
+                continue
+            d = re.search(r'class="date">\s*(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})', card)
+            if d and months.get(d.group(2).lower()):
+                released = datetime.date(int(d.group(3)), months[d.group(2).lower()], int(d.group(1)))
+                if abs((released - day).days) <= 62 or released.year in made:
+                    return int(ac.group(1))
+            elif made and any(re.search(rf"\b{y}\b", card) for y in made):
+                return int(ac.group(1))
+        time.sleep(PAUSE)
+    return None
+
+
+def backfill(limit=60, today=None):
+    """For films released more than a week ago that still have no poster or no ratings, reads their
+    AlloCiné page again (finding the film by its title when we don't have its AlloCiné id yet) and
+    adds whatever is now there. A film that is still missing something is looked at again a week
+    later (a month later once it is three months old).
+
+    Synopses are short summaries in our own words, so they can't be copied: films with none go to
+    data/synopses-todo.json, with their AlloCiné page, for the daily run to write them into
+    data/details.json ("synopsis" and "synopsisFr")."""
+    today = today or datetime.date.today()
+    cut = (today - datetime.timedelta(days=BACKFILL_AFTER)).isoformat()
+    extras = load()
+    rep = json.loads(REPERTORY.read_text(encoding="utf-8")) if REPERTORY.exists() else {}
+    details = json.loads(DETAILS.read_text(encoding="utf-8")) if DETAILS.exists() else {}
+    terms = english_terms()
+
+    films = []  # (id, title, date, original title, record holding poster and ratings, synopsis in week file)
+    for path in sorted((DATA / "weeks").glob("*.json")):
+        for r in json.loads(path.read_text(encoding="utf-8")).get("films", []):
+            if isinstance(r, list) and len(r) > 1 and str(r[0]) <= cut:
+                fid = f"{r[0]}_{slug(r[1])}"
+                orig = str(r[8]) if len(r) > 8 and r[8] else None
+                films.append((fid, str(r[1]), str(r[0]), orig, extras.setdefault(fid, {}), len(r) > 10 and bool(r[10])))
+    showing = set(json.loads((DATA / "showtimes.json").read_text(encoding="utf-8")))
+    for fid, e in rep.items():  # classics: only those cinemas are showing, the others aren't in the app
+        if e.get("checked") and e.get("title") and fid in showing:
+            films.append((fid, e["title"], e["checked"], e.get("year"), e, False))
+
+    def missing(e):
+        return [k for k in ("poster", "press", "spect") if not e.get(k)]
+
+    def due(e, date):
+        last = e.get("backfilled")
+        if not last:
+            return True
+        wait = 30 if date < (today - datetime.timedelta(days=90)).isoformat() else 7
+        return last <= (today - datetime.timedelta(days=wait)).isoformat()
+
+    todo = [f for f in films if missing(f[4]) and due(f[4], f[2])]
+    todo.sort(key=lambda f: f[2], reverse=True)  # most recent first
+    found = {"poster": 0, "press": 0, "spect": 0, "ids": 0}
+    for n, (fid, title, date, orig, e, _) in enumerate(todo[:limit], 1):
+        before = missing(e)
+        try:
+            if not e.get("ac"):
+                ac = search(title, date, orig)
+                time.sleep(PAUSE)
+                if ac:
+                    e["ac"] = ac
+                    found["ids"] += 1
+            if e.get("ac"):
+                page = film_page(e["ac"], terms)
+                time.sleep(PAUSE)
+                for key in before:
+                    if page.get(key):
+                        e[key] = page[key]
+                        found[key] += 1
+                for key in ("duration", "lang"):
+                    if page.get(key) and not e.get(key):
+                        e[key] = page[key]
+        except Exception as ex:
+            print(f"{fid}: {ex}", file=sys.stderr)
+            time.sleep(PAUSE)
+        e["backfilled"] = today.isoformat()
+        if n % 20 == 0:
+            save(extras)
+    for fid, *_ in films:  # films with nothing yet stay out of extras.json
+        if extras.get(fid) == {}:
+            del extras[fid]
+    save(extras)
+    if rep:
+        REPERTORY.write_text(json.dumps(dict(sorted(rep.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    no_syn = []
+    for fid, title, date, orig, e, in_week in films:
+        if in_week or (details.get(fid) or {}).get("synopsis"):
+            continue
+        item = {"id": fid, "title": title, "date": date}
+        if orig:
+            item["orig"] = orig
+        if e.get("ac"):
+            item["allocine"] = f"https://www.allocine.fr/film/fichefilm_gen_cfilm={e['ac']}.html"
+        no_syn.append(item)
+    no_syn.sort(key=lambda x: x["date"], reverse=True)
+    SYNOPSES_TODO.write_text(json.dumps(no_syn, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    left = sum(1 for f in films if missing(f[4]))
+    print(f"backfill: {min(limit, len(todo))} of {len(todo)} films due looked up; found {found['ids']} AlloCiné ids, "
+          f"{found['poster']} posters, {found['press']} press and {found['spect']} audience ratings; "
+          f"{left} films still missing a poster or a rating; {len(no_syn)} synopses to write (data/synopses-todo.json)")
 
 
 BOXOFFICE = DATA / "boxoffice.json"
@@ -538,6 +683,8 @@ if __name__ == "__main__":
         fill_producers(int(sys.argv[2]) if len(sys.argv) > 2 else 150)
     elif cmd == "theaters":
         theaters()
+    elif cmd == "backfill":
+        backfill(int(sys.argv[2]) if len(sys.argv) > 2 else 60)
     elif cmd == "boxoffice":
         boxoffice(int(sys.argv[2]) if len(sys.argv) > 2 else 400)
     else:

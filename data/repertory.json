@@ -8,7 +8,11 @@
   "dir": "Sandra Kogut",
   "origin": "Brazil",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ea/01/ea01bf9fa4eb2d46affec78fce5ed83c.png",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "pt"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000000503": {
   "ac": 1000000503,
@@ -20,7 +24,11 @@
   "cast": "Julia Louis-Dreyfus, Abbi Jacobson, Bryan Cranston",
   "origin": "Canada, USA",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/18/b1/18b194114a13847688c945c446d3318c.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000003552": {
   "ac": 1000003552,
@@ -32,7 +40,11 @@
   "origin": "Iran",
   "spect": 3.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/1b/0a/1b0a9ee4fd7bbdf047de9d8150c01634.jpeg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fa"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000004446": {
   "ac": 1000004446,
@@ -61,7 +73,11 @@
   "cast": "Deborah Ann Woll, Jeffrey Donovan, Gretchen Corbett",
   "origin": "UK",
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/60/ff/60ff242139138e74f6c182d7e6fd57b1.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000005750": {
   "ac": 1000005750,
@@ -74,7 +90,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-1000006173": {
   "ac": 1000006173,
@@ -89,7 +106,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/2a/36/2a36fc4bd2242b5c0164182a723a6b3c.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-1000007200": {
   "ac": 1000007200,
@@ -99,7 +117,8 @@
   "year": "2021",
   "origin": "France",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/30/e8/30e865dbd7082d093fb6d93f525f3908.JPG",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000007242": {
   "ac": 1000007242,
@@ -125,7 +144,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-1000008280": {
   "ac": 1000008280,
@@ -137,7 +157,11 @@
   "cast": "Ema Inês, Ry Barrett, Ivano DiCaro",
   "origin": "USA",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/70/79/7079a0c8d64063f44e1a8173e9c8bdcf.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000010267": {
   "ac": 1000010267,
@@ -147,7 +171,8 @@
   "year": "2024",
   "origin": "France",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/f9/c8/f9c8c9c9297b8b35d56803ca99546208.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "backfilled": "2026-12-16"
  },
  "rep-1000010805": {
   "ac": 1000010805,
@@ -156,7 +181,8 @@
   "year": "2024",
   "origin": "Inconnue",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/6f/e9/6fe95594a03c6af44c10894725b7bdde.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "backfilled": "2026-12-16"
  },
  "rep-1000015671": {
   "ac": 1000015671,
@@ -166,7 +192,11 @@
   "year": "2024",
   "dir": "Raed Rafei",
   "origin": "Lebanon",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "ar"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000016065": {
   "ac": 1000016065,
@@ -178,7 +208,12 @@
   "cast": "Nisrin Erradi, Hajar Graigaa, Fatima Attif",
   "origin": "France, Spain, Morocco, Belgium",
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/67/16/67160b0735692417ed3ca86b737ba4a3.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "ar",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000016561": {
   "ac": 1000016561,
@@ -188,7 +223,8 @@
   "year": "2024",
   "origin": "France, Spain, Australia, UK, USA",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ee/70/ee70b6e03006f9d45e532fb653db0c98.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000016604": {
   "ac": 1000016604,
@@ -201,7 +237,11 @@
   "origin": "USA",
   "spect": 3.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/c8/17/c817390c86c250c7a10d296b88c25e65.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000017765": {
   "ac": 1000017765,
@@ -214,7 +254,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-1000018387": {
   "ac": 1000018387,
@@ -239,7 +280,11 @@
   "dir": "Richard Oswald",
   "cast": "Maria Jacobini, Hans Stüwe, Eve Gray",
   "origin": "Germany, Italy",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000022216": {
   "ac": 1000022216,
@@ -267,7 +312,8 @@
    "en"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/45/02/4502a0dc542f51765c5e1c15ce23e153.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-1000023996": {
   "ac": 1000023996,
@@ -279,7 +325,11 @@
   "cast": "Deborah Mailman, Thomas M. Wright, Pedrea Jackson",
   "origin": "Australia",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/6d/42/6d422dd1fa472cb5f93e28cb63bd879a.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000024873": {
   "ac": 1000024873,
@@ -294,7 +344,8 @@
    "zh"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/88/77/88773dd3fa49ea4182e5693f1b3c0a59.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1000024987": {
   "ac": 1000024987,
@@ -306,7 +357,11 @@
   "cast": "Moeka Hoshi, Kurumi Inagaki, Kento Kaku",
   "origin": "Japan",
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/73/28/7328d2c7514dad7e18e3c167a57a6245.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000026457": {
   "ac": 1000026457,
@@ -321,7 +376,8 @@
    "en"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/1d/b4/1db43bdc53918860eeef9bc18704ca84.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000027132": {
   "ac": 1000027132,
@@ -332,7 +388,11 @@
   "dir": "Abbas Fahdel",
   "origin": "Lebanon",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/08/d7/08d70c5de33db0feb040117d08d4809a.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "ar"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000027833": {
   "ac": 1000027833,
@@ -342,7 +402,11 @@
   "year": "2025",
   "dir": "Jihan K",
   "origin": "Libye, USA",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "ar"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000027870": {
   "ac": 1000027870,
@@ -353,7 +417,11 @@
   "dir": "Yves Montmayeur",
   "origin": "France, UK",
   "spect": 3.1,
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000027874": {
   "ac": 1000027874,
@@ -367,7 +435,8 @@
   "lang": [
    "km"
   ],
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-1000027939": {
   "ac": 1000027939,
@@ -382,7 +451,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/75/82/75824f51f9702ea2efd3ea8071b8d3a5.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000028205": {
   "ac": 1000028205,
@@ -397,7 +467,8 @@
    "ja"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/61/de/61de0fb2800a26279930a2fb0c01f5fa.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1000029532": {
   "ac": 1000029532,
@@ -412,7 +483,8 @@
    "es"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a6/f2/a6f22d04a4bd858fc4c3c0012167bccf.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000030703": {
   "ac": 1000030703,
@@ -436,7 +508,11 @@
   "dir": "Jérôme Clément-Wilz",
   "origin": "France",
   "spect": 3.8,
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000032879": {
   "ac": 1000032879,
@@ -447,7 +523,11 @@
   "origin": "France",
   "spect": 2.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/e2/ba/e2ba83f88f73e9ed8206c8622f7d8158.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "ar"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000034183": {
   "ac": 1000034183,
@@ -459,7 +539,11 @@
   "cast": "Sandra Guldberg Kampp, Elina Löwensohn, Tracy Gotoas",
   "origin": "Germany",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/b0/91/b0914a0a1804b589056b95c8af0fd157.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000034882": {
   "ac": 1000034882,
@@ -474,7 +558,8 @@
    "en"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/99/c0/99c00e79c85621022c87b9721d46775f.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-1000036941": {
   "ac": 1000036941,
@@ -484,7 +569,8 @@
   "dir": "Carlos Vander Tolosa",
   "cast": "Rogelio de la Rosa, Mari Velez",
   "origin": "Philippines",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "backfilled": "2026-12-16"
  },
  "rep-1000037509": {
   "ac": 1000037509,
@@ -494,7 +580,12 @@
   "dir": "Maciek Szczerbowski, Chris Lavis",
   "cast": "Gabrielle Dallaire, James Hyndman, Colm Feore",
   "origin": "Canada",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000037622": {
   "ac": 1000037622,
@@ -506,7 +597,11 @@
   "cast": "Lorelei Olivia Mote, Amanda Crew, Lili Taylor",
   "origin": "USA",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ee/65/ee654f1613ab667c78df339c4bec3ec6.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000038054": {
   "ac": 1000038054,
@@ -517,7 +612,11 @@
   "dir": "Javier Corcuera",
   "origin": "Peru",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/36/2a/362a54afb03e16da0433549de789ff15.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000038670": {
   "ac": 1000038670,
@@ -529,7 +628,12 @@
   "cast": "Aoi Yūki, Chiwa Saito, Kaori Mizuhashi",
   "origin": "Japan",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/d2/36/d236b77b2771fb1da03da1af56c27573.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "spect": 3.2,
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000038685": {
   "ac": 1000038685,
@@ -544,7 +648,8 @@
    "id"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/87/b5/87b57561d1033660e99bc626df1a2dc4.png",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1000039014": {
   "ac": 1000039014,
@@ -556,7 +661,8 @@
   "cast": "Dilnaz Kurmangali, Aida Kurmangaliyeva, Ayan Utebergen",
   "origin": "Kazakhstan",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/aa/57/aa576a25f47003d173b38964ac7d24fb.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000039171": {
   "ac": 1000039171,
@@ -569,7 +675,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-1000039173": {
   "ac": 1000039173,
@@ -582,7 +689,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-1000039229": {
   "ac": 1000039229,
@@ -597,7 +705,8 @@
    "ja"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/41/cf/41cf7861593b6db329d061fbed8e0577.jpg",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-1000039911": {
   "ac": 1000039911,
@@ -612,7 +721,8 @@
    "en"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/49/cd/49cd066249e2ffe2fa06ef2b0154e51c.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1000040385": {
   "ac": 1000040385,
@@ -625,7 +735,11 @@
   "origin": "France",
   "spect": 3.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/cc/78/cc785bd3c90b702e7076e013b75e7a74.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000041226": {
   "ac": 1000041226,
@@ -639,7 +753,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/45/af/45af07d9b7c62a60fb7b49f35d6d238e.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1000041526": {
   "ac": 1000041526,
@@ -654,7 +769,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/c8/37/c837c013d89894c759b79e95e258fd99.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000042326": {
   "ac": 1000042326,
@@ -666,7 +782,8 @@
   "cast": "Asel Sadvakasova, Sanurzhan Suleimenov, Zhaksylyk Aitkurman",
   "origin": "Kazakhstan",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/00/07/0007bcc3836305440b6948eef5184225.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000043346": {
   "ac": 1000043346,
@@ -678,7 +795,11 @@
   "cast": "Clémentine U. Nyirinkindi, Isabelle Kabano, Kesia Kelly Nishimwe",
   "origin": "Rwanda, Gabon, France, Norway",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/45/4c/454c0d4ccedff4453eb357db61eb2fa5.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000044070": {
   "ac": 1000044070,
@@ -691,7 +812,8 @@
    "ja"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/b5/2a/b52ab8730c235f2c47960a2d064df6a1.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000044181": {
   "ac": 1000044181,
@@ -702,7 +824,12 @@
   "cast": "Claire Contival",
   "origin": "France",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/4e/84/4e844168320998b10fb4b20edbd1c251.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "fr",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000044335": {
   "ac": 1000044335,
@@ -714,7 +841,11 @@
   "cast": "Valeria Bruni Tedeschi, Vincent Perez, Zahia Dehar",
   "origin": "France",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/4e/44/4e4423f087a49d60e1b49ba17a8106e1.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000044594": {
   "ac": 1000044594,
@@ -727,7 +858,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/d6/3a/d63a5b874b1eb5a770c24ae3fa68f8cc.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1000044596": {
   "ac": 1000044596,
@@ -741,7 +873,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/c8/80/c8809f714f07d6350b9f2cbd8b574c4a.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000044597": {
   "ac": 1000044597,
@@ -751,7 +884,11 @@
   "dir": "Niki Lindroth Von Bahr",
   "origin": "France, Sweden, Denmark",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/cc/d6/ccd65f896e8a7c6dcdf18f1d9374b3b6.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "sv"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000044875": {
   "ac": 1000044875,
@@ -765,7 +902,8 @@
    "pt"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/43/11/43117d82d0f909f3ca89bc446b6ec8d0.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000045333": {
   "ac": 1000045333,
@@ -776,7 +914,11 @@
   "dir": "Jean-Gabriel Périot",
   "origin": "France",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/84/b4/84b45e19333290c0bf50535b127028a3.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000046021": {
   "ac": 1000046021,
@@ -787,7 +929,9 @@
   "dir": "Lino Brocka",
   "cast": "Lolita Rodriguez, Christopher De Leon, Lorli Villanueva",
   "origin": "Philippines",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "spect": 3.2,
+  "backfilled": "2026-12-16"
  },
  "rep-1000046176": {
   "ac": 1000046176,
@@ -798,7 +942,12 @@
   "dir": "David Bickerstaff",
   "origin": "UK",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/bf/8f/bf8fe9644cfbbce3bf0dda5fa0f670e8.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "spect": 2.7,
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000047098": {
   "ac": 1000047098,
@@ -813,7 +962,8 @@
    "en"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/c9/16/c916a48e195b1e3a47eb9a0a2c58da01.jpeg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000047479": {
   "ac": 1000047479,
@@ -825,7 +975,8 @@
   "origin": "Australia",
   "spect": 3.4,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/8c/62/8c62dab5f867526b407950758b4ccc3f.jpeg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "backfilled": "2026-12-16"
  },
  "rep-1000047569": {
   "ac": 1000047569,
@@ -839,7 +990,8 @@
    "en"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/20/56/20563480444a9b6890dd87f7d70566e3.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000047942": {
   "ac": 1000047942,
@@ -853,7 +1005,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/c2/2e/c22e976d5c75b7511b44f52af9798a2b.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000047975": {
   "ac": 1000047975,
@@ -865,7 +1018,12 @@
   "cast": "Shraddha Kapoor, Randeep Hooda, Anant Joshi",
   "origin": "India",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d0/6d/d06d123354f2e72de759ea48a0899401.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "spect": 3.2,
+  "lang": [
+   "hi"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000049596": {
   "ac": 1000049596,
@@ -876,7 +1034,11 @@
   "dir": "Boris Hadžija, Hoda Taheri",
   "cast": "Hoda Taheri, Boris Hadžija, Branka Hadžija",
   "origin": "Serbia, Germany",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000049605": {
   "ac": 1000049605,
@@ -887,7 +1049,11 @@
   "dir": "Amos Gitaï",
   "cast": "Irène Jacob, Jeanne Moreau, Arthur Miller",
   "origin": "Israel, France, UK",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000049617": {
   "ac": 1000049617,
@@ -899,7 +1065,11 @@
   "cast": "Ethan Juan, Ying-Hsuan Hsieh, Moon Lee",
   "origin": "Japan, Taiwan",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/71/c0/71c0e639022b42a28680af70da554ee7.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000049618": {
   "ac": 1000049618,
@@ -910,7 +1080,8 @@
   "dir": "Lav Diaz",
   "cast": "Bart Guingona, Ronnie Lazaro, Isabel Sandoval",
   "origin": "Philippines",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000050925": {
   "ac": 1000050925,
@@ -921,7 +1092,11 @@
   "dir": "Mazen Ashraf",
   "cast": "Maged El-Masri, Ahmed Helmy, Amina Khalil",
   "origin": "Egypte",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "ar"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000051368": {
   "ac": 1000051368,
@@ -936,7 +1111,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/9b/da/9bda1e8138531888c62e672b664d5429.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-1000052183": {
   "ac": 1000052183,
@@ -951,7 +1127,8 @@
    "en"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/a7/52/a7529596c5d6b654840934b7d96b547d.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000052205": {
   "ac": 1000052205,
@@ -969,7 +1146,8 @@
    "te"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/82/e2/82e2dc1d0c633d085ed4ec645f9396b7.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000053408": {
   "ac": 1000053408,
@@ -981,7 +1159,8 @@
   "cast": "Aiswarya Raj, Jayasurya, Gibin Gopinath",
   "origin": "India",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/80/42/80425e1d77e66992e67643d48a0f3045.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "backfilled": "2026-12-16"
  },
  "rep-1000053417": {
   "ac": 1000053417,
@@ -992,7 +1171,13 @@
   "dir": "Emma Konstantinova",
   "origin": "Bulgaria",
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a7/4a/a74aa3bbb1ff2a51e580839af7e5a478.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "bg",
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000053724": {
   "ac": 1000053724,
@@ -1003,7 +1188,8 @@
   "cast": "Annabelle Martella, Aurore Jacquet",
   "origin": "France",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/f6/1d/f61d67309e9abe505040a0dc652d30f6.png",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000053725": {
   "ac": 1000053725,
@@ -1014,7 +1200,11 @@
   "cast": "Mathilde Girard, Françoise Lebrun",
   "origin": "France",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/e5/ee/e5ee2940d7b5950c894be27d51aae573.png",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000054144": {
   "ac": 1000054144,
@@ -1026,7 +1216,11 @@
   "cast": "Cole Asher Phillips, Robb Wells, Enrico Colantoni",
   "origin": "Canada",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/1c/5b/1c5b99cac93967f206fff39b32e748b8.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000054475": {
   "ac": 1000054475,
@@ -1039,7 +1233,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a4/43/a4434d69f5db4549bbabc239f5f7090b.webp",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-1000054581": {
   "ac": 1000054581,
@@ -1050,7 +1245,8 @@
   "dir": "Jaap Speyer",
   "cast": "Mia Pankau, Bruno Eichgrün, Reinhold Schünzel",
   "origin": "Germany",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000054589": {
   "ac": 1000054589,
@@ -1061,7 +1257,8 @@
   "dir": "Mario Almirante",
   "cast": "Italia Almirante Manzini, Annibale Betrone, Oreste Bilancia",
   "origin": "Italy",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000054746": {
   "ac": 1000054746,
@@ -1073,7 +1270,8 @@
   "cast": "Sandeep Pradeep, Miya George, Riyaa Jithu",
   "origin": "India",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/72/ea/72ea3d8a0e787371c521688fc4a4eab0.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "backfilled": "2026-12-16"
  },
  "rep-1000054887": {
   "ac": 1000054887,
@@ -1088,7 +1286,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/58/4b/584bbf2acd89339d00fd0227a743a860.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000055488": {
   "ac": 1000055488,
@@ -1099,7 +1298,11 @@
   "cast": "Samy Naceri, Lou Attal",
   "origin": "France",
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/9e/2c/9e2c35c34985bfa4dc917ee48947e242.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000055493": {
   "ac": 1000055493,
@@ -1110,7 +1313,8 @@
   "cast": "Gulzhan Saginova, Dana Mussa",
   "origin": "Kazakhstan",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/56/71/5671fb25074274317a505b26ded4648d.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000055602": {
   "ac": 1000055602,
@@ -1121,7 +1325,8 @@
   "dir": "Marianna Economou",
   "origin": "Greece, Canada",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/7e/43/7e43daf6bf1575cffd5a0af37c15ea40.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-1000055709": {
   "ac": 1000055709,
@@ -1135,7 +1340,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/f6/2e/f62ee78525af97774cf7854b68fb0927.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000055719": {
   "ac": 1000055719,
@@ -1149,7 +1355,8 @@
    "el"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/b3/e8/b3e8dc589433ea3aa5cd77f0938760c0.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-1000055797": {
   "ac": 1000055797,
@@ -1160,7 +1367,11 @@
   "dir": "Paul Powell",
   "cast": "Carmel Myers, Rudolph Valentino, Charles Dorian",
   "origin": "USA",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000055936": {
   "ac": 1000055936,
@@ -1171,7 +1382,11 @@
   "cast": "Yasser Sotomayor Ramos",
   "origin": "Cuba",
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/96/ec/96ec3116dcf800161d72337495eb57fc.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000056086": {
   "ac": 1000056086,
@@ -1183,7 +1398,12 @@
   "cast": "Ryûnosuke Kamiki, Minami Hamabe, Yamada Yuki",
   "origin": "Japan",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/94/aa/94aabb136b4deab4bbe5536ee9e1bd32.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "spect": 3.3,
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1000056403": {
   "ac": 1000056403,
@@ -1193,7 +1413,8 @@
   "dir": "Chris Lavis, Maciek Szczerbowski",
   "origin": "Inconnue",
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/54/f3/54f359c4bb9bf00da685dda336538f3c.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "backfilled": "2026-12-16"
  },
  "rep-1000056404": {
   "ac": 1000056404,
@@ -1202,7 +1423,8 @@
   "year": "2026",
   "dir": "Stéphane Aubier, Vincent Patar",
   "origin": "Inconnue",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-100714": {
   "ac": 100714,
@@ -1229,7 +1451,11 @@
   "origin": "Iran, France",
   "spect": 3.8,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/21/05/26/17/34/4869880.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fa"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-10126": {
   "ac": 10126,
@@ -1253,7 +1479,11 @@
   "dir": "Artavazd Pelechian",
   "origin": "USSR",
   "spect": 2.9,
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "hy"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1048": {
   "ac": 1048,
@@ -1294,7 +1524,13 @@
   "origin": "France, Grande-bretagne",
   "spect": 3.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ef/63/ef633baf8aba1840cf329258f19d5e83.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "ar",
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-105754": {
   "ac": 105754,
@@ -1365,7 +1601,11 @@
   "origin": "USA",
   "spect": 3.1,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/77/96/04/19441081.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-109118": {
   "ac": 109118,
@@ -1397,7 +1637,11 @@
   "origin": "Italy",
   "spect": 2.3,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/96/87/61/20494130.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-10954": {
   "ac": 10954,
@@ -1410,7 +1654,11 @@
   "origin": "USA",
   "spect": 3.3,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/76/37/22/19284665.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-109680": {
   "ac": 109680,
@@ -1437,7 +1685,11 @@
   "origin": "USA",
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/35/34/18857550.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-110204": {
   "ac": 110204,
@@ -1509,7 +1761,8 @@
    "en"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/69/56/92/19067698.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-111044": {
   "ac": 111044,
@@ -1550,7 +1803,11 @@
   "origin": "Argentina, France, Netherlands",
   "spect": 2.6,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/60/17/58/18616221.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-111835": {
   "ac": 111835,
@@ -1622,7 +1879,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/37/02/19199578.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-115": {
   "ac": 115,
@@ -1663,7 +1921,11 @@
   "origin": "USA",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/210/428/21042887_20130923111327536.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1165": {
   "ac": 1165,
@@ -1676,7 +1938,11 @@
   "origin": "France",
   "spect": 4.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/12/02/16/05/423695.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-11886": {
   "ac": 11886,
@@ -1689,7 +1955,11 @@
   "origin": "China, Hong-kong",
   "spect": 4.0,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "zh"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1191": {
   "ac": 1191,
@@ -1702,7 +1972,11 @@
   "origin": "Italy, France",
   "spect": 4.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/02/02/19/29/214563.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-119303": {
   "ac": 119303,
@@ -1714,7 +1988,11 @@
   "cast": "Shigeru Amachi, Utako Mitsuya, Yôichi Numata",
   "origin": "Japan",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/64/31/6431dec4ab94c4823b7832ab471a99c8.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-12025": {
   "ac": 12025,
@@ -1727,7 +2005,11 @@
   "origin": "Hong-kong, China",
   "spect": 3.8,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "zh"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-120920": {
   "ac": 120920,
@@ -1738,7 +2020,8 @@
   "dir": "Yolande Zauberman",
   "origin": "France",
   "spect": 3.1,
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "backfilled": "2026-12-16"
  },
  "rep-12190": {
   "ac": 12190,
@@ -1748,7 +2031,8 @@
   "year": "1966",
   "cast": "Alexis Damianos, Christos Tsangas, Venia Paliri",
   "origin": "Greece",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-122336": {
   "ac": 122336,
@@ -1761,7 +2045,11 @@
   "origin": "USA",
   "spect": 3.5,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/73/47/49/19204182.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-12359": {
   "ac": 12359,
@@ -1788,7 +2076,11 @@
   "origin": "Spain, Mexico",
   "spect": 4.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/27/75/19097838.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-124659": {
   "ac": 124659,
@@ -1800,7 +2092,11 @@
   "cast": "Mae Murray, Harry Rattenberry, Richard Cummings",
   "origin": "USA",
   "spect": 3.1,
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-124786": {
   "ac": 124786,
@@ -1811,7 +2107,8 @@
   "dir": "Sam Wood",
   "origin": "Inconnue",
   "spect": 2.9,
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "backfilled": "2026-12-16"
  },
  "rep-12551": {
   "ac": 12551,
@@ -1854,7 +2151,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/64/36/47/18773107.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-12630": {
   "ac": 12630,
@@ -1867,7 +2165,11 @@
   "origin": "USA",
   "spect": 3.5,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/72/01/63/20460937.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-12695": {
   "ac": 12695,
@@ -1911,7 +2213,12 @@
   "origin": "Italy",
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/20/18/18836278.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en",
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-127704": {
   "ac": 127704,
@@ -1923,7 +2230,8 @@
   "cast": "Alla Nazimova, Rudolph Valentino, Arthur Hoyt",
   "origin": "USA",
   "spect": 2.4,
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "backfilled": "2026-12-16"
  },
  "rep-128368": {
   "ac": 128368,
@@ -1934,7 +2242,8 @@
   "origin": "Canada",
   "spect": 3.5,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/64/31/85/18775966.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "backfilled": "2026-12-16"
  },
  "rep-12837": {
   "ac": 12837,
@@ -1978,7 +2287,8 @@
    "en"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/af/bb/afbb392478a8840c544336e6a7d508d2.jpg",
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-12992": {
   "ac": 12992,
@@ -1994,7 +2304,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/20/10/20/15/13/4541558.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-129924": {
   "ac": 129924,
@@ -2032,7 +2343,8 @@
   "year": "2006",
   "dir": "Philippe Côte",
   "origin": "Inconnue",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-132232": {
   "ac": 132232,
@@ -2041,7 +2353,8 @@
   "year": "2007",
   "dir": "Philippe Côte",
   "origin": "Inconnue",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-132244": {
   "ac": 132244,
@@ -2068,7 +2381,11 @@
   "origin": "Japan, Taiwan",
   "spect": 3.3,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/50/87/goodbye.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "zh"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1323": {
   "ac": 1323,
@@ -2095,7 +2412,12 @@
   "origin": "Italy",
   "spect": 3.4,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/23/06/13/09/20/4307983.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "en",
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-133201": {
   "ac": 133201,
@@ -2164,7 +2486,11 @@
   "origin": "Hong-kong",
   "spect": 3.7,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "zh"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-13705": {
   "ac": 13705,
@@ -2176,7 +2502,11 @@
   "origin": "France",
   "spect": 2.6,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/c2/57/c257e529b34ecb31a944814cac778f9f.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-137570": {
   "ac": 137570,
@@ -2201,7 +2531,11 @@
   "dir": "Willi Forst",
   "cast": "Adolf Wohlbruck, Paula Wessely",
   "origin": "Austria",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-13892": {
   "ac": 13892,
@@ -2227,7 +2561,11 @@
   "origin": "USA",
   "spect": 2.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/79/90/97/19537999.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-14041": {
   "ac": 14041,
@@ -2240,7 +2578,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/73/99/65/19225588.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-14046": {
   "ac": 14046,
@@ -2295,7 +2637,12 @@
   "origin": "USA",
   "spect": 3.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/20/06/24/16/16/1680064.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-14272": {
   "ac": 14272,
@@ -2310,7 +2657,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-143115": {
   "ac": 143115,
@@ -2326,7 +2674,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/76/72/29/19303972.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-14388": {
   "ac": 14388,
@@ -2339,7 +2688,11 @@
   "origin": "Hong-kong",
   "spect": 3.8,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "yue"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-144685": {
   "ac": 144685,
@@ -2366,7 +2719,11 @@
   "origin": "USA",
   "spect": 2.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/60/09/55/19127396.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-14790": {
   "ac": 14790,
@@ -2407,7 +2764,11 @@
   "origin": "USA",
   "spect": 3.7,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/18/10/18/18/23/1539132.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1535": {
   "ac": 1535,
@@ -2420,7 +2781,13 @@
   "origin": "West Germany",
   "spect": 3.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/44/07/19184925.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en",
+   "fr",
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-15586": {
   "ac": 15586,
@@ -2435,7 +2802,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/04/23/14/28/2411353.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-15682": {
   "ac": 15682,
@@ -2448,7 +2816,11 @@
   "origin": "France, USA",
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/10/27/16/38/1152463.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-157": {
   "ac": 157,
@@ -2531,7 +2903,11 @@
   "origin": "USA",
   "spect": 2.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/02/10/15/44/058517.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1628": {
   "ac": 1628,
@@ -2573,7 +2949,8 @@
   "year": "1966",
   "dir": "Cecile Fontaine",
   "origin": "France",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1681": {
   "ac": 1681,
@@ -2600,7 +2977,8 @@
   "origin": "Italy",
   "spect": 3.2,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/71/76/86/19144808.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "backfilled": "2026-12-16"
  },
  "rep-171": {
   "ac": 171,
@@ -2617,7 +2995,8 @@
    "ru"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/24/02/23/08/58/3986009.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-17271": {
   "ac": 17271,
@@ -2629,7 +3008,11 @@
   "origin": "USA",
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/56/6e/566e517fa16b3a412da782036b5b57e9.png",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1729": {
   "ac": 1729,
@@ -2642,7 +3025,11 @@
   "origin": "USA",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/15/65/18456482.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-173194": {
   "ac": 173194,
@@ -2658,7 +3045,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/86/37/81/19838030.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-173662": {
   "ac": 173662,
@@ -2688,7 +3076,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/10/19/11/17/059619.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-177770": {
   "ac": 177770,
@@ -2700,7 +3089,11 @@
   "origin": "USA",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/06/03/14/16/598104.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1780": {
   "ac": 1780,
@@ -2713,7 +3106,11 @@
   "origin": "USA",
   "spect": 3.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/71/10/89/19154515.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1787": {
   "ac": 1787,
@@ -2726,7 +3123,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/82/56/24/19627373.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-178974": {
   "ac": 178974,
@@ -2797,7 +3198,8 @@
   "origin": "Inconnue",
   "spect": 3.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/81/06/19431307.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "backfilled": "2026-12-16"
  },
  "rep-181976": {
   "ac": 181976,
@@ -2809,7 +3211,8 @@
   "origin": "Canada",
   "spect": 3.5,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/78/28/40/19454839.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-1826": {
   "ac": 1826,
@@ -2853,7 +3256,11 @@
   "origin": "USA",
   "spect": 3.5,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/05/04/15/15/200444.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-183189": {
   "ac": 183189,
@@ -2863,7 +3270,11 @@
   "year": "1983",
   "dir": "Shinji Sōmai",
   "origin": "Japan",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-1832": {
   "ac": 1832,
@@ -2888,7 +3299,8 @@
   "cast": "Rudolph Valentino, Kathleen Kirkham",
   "origin": "Inconnue",
   "spect": 3.0,
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "backfilled": "2026-12-16"
  },
  "rep-183976": {
   "ac": 183976,
@@ -2956,7 +3368,8 @@
   "dir": "Mehmet Muhtar",
   "cast": "Bülent Oran, Cahit Irgat, Annie Ball",
   "origin": "Turkey",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "backfilled": "2026-12-16"
  },
  "rep-187462": {
   "ac": 187462,
@@ -2988,7 +3401,8 @@
    "es"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/fe/c5/fec53243a38db3af9a0dd9574907b3b4.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-19191": {
   "ac": 19191,
@@ -3000,7 +3414,8 @@
   "origin": "USA",
   "spect": 3.2,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/74/15/30/19240938.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "backfilled": "2026-12-16"
  },
  "rep-192866": {
   "ac": 192866,
@@ -3041,7 +3456,8 @@
   "year": "1933",
   "dir": "Willi Forst",
   "origin": "Inconnue",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "backfilled": "2026-12-16"
  },
  "rep-1944": {
   "ac": 1944,
@@ -3157,7 +3573,8 @@
   "year": "1976",
   "dir": "Selma Baccar",
   "origin": "Tunisia",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "backfilled": "2026-12-16"
  },
  "rep-19854": {
   "ac": 19854,
@@ -3169,7 +3586,8 @@
   "cast": "Alice Terry, Rudolph Valentino, Ralph Lewis",
   "origin": "USA",
   "spect": 3.1,
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "backfilled": "2026-12-16"
  },
  "rep-198666": {
   "ac": 198666,
@@ -3231,7 +3649,8 @@
    "en"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/15/12/16/13/00/070361.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-201024": {
   "ac": 201024,
@@ -3243,7 +3662,11 @@
   "cast": "Ladya Cheryl, Nicholas Saputra, Dave Lumenta",
   "origin": "Indonesia, Germany, Hong-kong",
   "spect": 2.9,
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "id"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-20237": {
   "ac": 20237,
@@ -3256,7 +3679,11 @@
   "origin": "USA",
   "spect": 4.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/62/10/19209363.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-203607": {
   "ac": 203607,
@@ -3283,7 +3710,12 @@
   "origin": "Japan, UK, New Zealand",
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/02/12/10/41/591439.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en",
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-2043": {
   "ac": 2043,
@@ -3383,7 +3815,11 @@
   "origin": "France",
   "spect": 4.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/47/09/20483680.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-209600": {
   "ac": 209600,
@@ -3395,7 +3831,11 @@
   "cast": "Chang Kuo-Chu, Charlie Chin, Brigitte Lin Ching-hsia",
   "origin": "Hong-kong",
   "spect": 3.0,
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "yue"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-209653": {
   "ac": 209653,
@@ -3480,7 +3920,11 @@
   "cast": "Jean-Louis Trintignant, Ewa Aulin, Roberto Bisacco",
   "origin": "France, Italy",
   "spect": 3.4,
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-2140": {
   "ac": 2140,
@@ -3493,7 +3937,11 @@
   "origin": "France, Italy",
   "spect": 4.0,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/00/02/56/53/aff.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-214544": {
   "ac": 214544,
@@ -3506,7 +3954,12 @@
   "origin": "France",
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/01/24/16/14/1655970.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-2147": {
   "ac": 2147,
@@ -3519,7 +3972,11 @@
   "origin": "USA, UK",
   "spect": 4.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/08/25/10/29/306229.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-214860": {
   "ac": 214860,
@@ -3549,7 +4006,8 @@
    "en"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/91/48/30/20147702.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-217882": {
   "ac": 217882,
@@ -3604,7 +4062,8 @@
   "dir": "Delphine Seyrig, Carole Roussopoulos",
   "origin": "France",
   "spect": 2.9,
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "backfilled": "2026-12-16"
  },
  "rep-221387": {
   "ac": 221387,
@@ -3716,7 +4175,8 @@
    "ko"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/20/09/17/16/53/1753666.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-2252": {
   "ac": 2252,
@@ -3912,7 +4372,11 @@
   "origin": "Australia",
   "spect": 3.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/14/08/21/12/27/538544.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-231299": {
   "ac": 231299,
@@ -3955,7 +4419,11 @@
   "origin": "Germany",
   "spect": 4.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/22/10/24/08/53/3453519.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-234644": {
   "ac": 234644,
@@ -3999,7 +4467,11 @@
   "origin": "France",
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/51/29/18463778.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-239": {
   "ac": 239,
@@ -4012,7 +4484,13 @@
   "origin": "Italy, France",
   "spect": 3.4,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/05/11/10/31/0127773.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "en",
+   "fr",
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-239264": {
   "ac": 239264,
@@ -4028,7 +4506,8 @@
    "en"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/06/15/10/40/543501.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-239839": {
   "ac": 239839,
@@ -4055,7 +4534,11 @@
   "origin": "Argentina",
   "spect": 3.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/db/b7/dbb7ac167adad1f0d519ef42f3bbf033.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-243227": {
   "ac": 243227,
@@ -4141,7 +4624,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/20/02/28/09/16/1963135.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-2463": {
   "ac": 2463,
@@ -4202,7 +4689,15 @@
   "origin": "USA",
   "spect": 3.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/08/08/11/50/0944554.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "ar",
+   "en",
+   "fr",
+   "it",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-247348": {
   "ac": 247348,
@@ -4243,7 +4738,11 @@
   "origin": "Thailand, Netherlands, France, Qatar",
   "spect": 3.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/01/25/07/48/407893.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "th"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-24944": {
   "ac": 24944,
@@ -4501,7 +5000,8 @@
   "dir": "Yolande Zauberman",
   "origin": "France",
   "spect": 3.0,
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-26171": {
   "ac": 26171,
@@ -4545,7 +5045,11 @@
   "origin": "USSR",
   "spect": 4.0,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/10/05/11/20/160423.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "ru"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-262493": {
   "ac": 262493,
@@ -4572,7 +5076,11 @@
   "origin": "France, Germany, Grande-bretagne, USA, West Germany",
   "spect": 4.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/45/70/45701998fb5c9eb310e407762a8066bb.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-263062": {
   "ac": 263062,
@@ -4599,7 +5107,11 @@
   "origin": "USA",
   "spect": 3.3,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/18/09/07/14/34/0072709.jpg?coixp=43&amp;coiyp=33",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-263780": {
   "ac": 263780,
@@ -4662,7 +5174,11 @@
   "origin": "USA",
   "spect": 2.8,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/06/25/10/35/3409152.gif",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-264960": {
   "ac": 264960,
@@ -4689,7 +5205,11 @@
   "origin": "France",
   "spect": 3.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/04/14/09/40/5533712.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-265621": {
   "ac": 265621,
@@ -4744,7 +5264,8 @@
   "origin": "USA",
   "spect": 2.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/61/15/19209170.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-26802": {
   "ac": 26802,
@@ -4758,7 +5279,8 @@
   "lang": [
    "en"
   ],
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-26818": {
   "ac": 26818,
@@ -4785,7 +5307,15 @@
   "origin": "West Germany, France",
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/03/28/17/03/1557011.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en",
+   "fr",
+   "de",
+   "he",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-268384": {
   "ac": 268384,
@@ -4843,7 +5373,12 @@
   "origin": "France, Italy, USA",
   "spect": 3.5,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/34/71/18437874.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-270163": {
   "ac": 270163,
@@ -4854,7 +5389,11 @@
   "origin": "France",
   "spect": 3.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/07/2f/072f92f4bc457f273b61ef8b60e4714b.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-27061": {
   "ac": 27061,
@@ -4912,7 +5451,11 @@
   "origin": "USA",
   "spect": 3.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/78/71/85/19475575.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-27237": {
   "ac": 27237,
@@ -4928,7 +5471,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/84/71/18429376.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-27415": {
   "ac": 27415,
@@ -4986,7 +5530,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/66/95/93/18964711.jpg",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-27458": {
   "ac": 27458,
@@ -5027,7 +5572,11 @@
   "origin": "USA",
   "spect": 4.0,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/16/01/11/09/51/124812.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-27559": {
   "ac": 27559,
@@ -5072,7 +5621,12 @@
   "origin": "France, West Germany, Sweden",
   "spect": 4.2,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/14/02/10/10/13/072958.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en",
+   "sv"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-27624": {
   "ac": 27624,
@@ -5102,7 +5656,11 @@
   "origin": "UK",
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/09/22/10/42/495159.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-277071": {
   "ac": 277071,
@@ -5159,7 +5717,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/09/20/11/04/2458312.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-279214": {
   "ac": 279214,
@@ -5248,7 +5807,8 @@
    "vi"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/20/02/04/13/45/0520775.jpg",
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-280452": {
   "ac": 280452,
@@ -5317,7 +5877,8 @@
   "cast": "Bharat Jadhav, Deepak Shirke, Rasika Joshi",
   "origin": "India",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/20/05/20/21/27/3373215.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-28367": {
   "ac": 28367,
@@ -5359,7 +5920,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/20/06/20/21/21/3194272.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-28644": {
   "ac": 28644,
@@ -5403,7 +5965,8 @@
   "origin": "France, Japan, West Germany, Burkina Faso, Mali",
   "spect": 2.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/62/91/39/18659056.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-289056": {
   "ac": 289056,
@@ -5489,7 +6052,11 @@
   "origin": "France",
   "spect": 3.7,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/63/94/84/18741029.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-292560": {
   "ac": 292560,
@@ -5568,7 +6135,8 @@
    "id"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/21/08/09/10/52/1545727.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-29557": {
   "ac": 29557,
@@ -5581,7 +6149,11 @@
   "origin": "France",
   "spect": 2.6,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/06/06/12/05/307782.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-296674": {
   "ac": 296674,
@@ -5591,7 +6163,8 @@
   "year": "2026",
   "origin": "Inconnue",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/09/15/11/38/1205557.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "backfilled": "2026-12-16"
  },
  "rep-29697": {
   "ac": 29697,
@@ -5618,7 +6191,11 @@
   "origin": "USA",
   "spect": 4.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/06/14/16/01/2527940.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-29714": {
   "ac": 29714,
@@ -5645,7 +6222,11 @@
   "origin": "France",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/08/01/14/28/4730028.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-297231": {
   "ac": 297231,
@@ -5751,7 +6332,11 @@
   "dir": "Courtney Stephens",
   "origin": "USA",
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/9f/d5/9fd501ba6665c75bcd6e0b7304478361.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-30033": {
   "ac": 30033,
@@ -5817,7 +6402,12 @@
   "dir": "Brad Bird",
   "cast": "Sam Rockwell, Scarlett Johansson, Tom Waits",
   "origin": "USA",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/4c/58/4c583c0ffb41506efede2571a20e0b1a.jpg",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-30150": {
   "ac": 30150,
@@ -5833,7 +6423,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/03/03/16/58/191811.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-30153": {
   "ac": 30153,
@@ -5846,7 +6437,14 @@
   "origin": "France, Spain, Italy",
   "spect": 3.8,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/06/12/09/42/305078.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en",
+   "fr",
+   "de",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-302733": {
   "ac": 302733,
@@ -5855,7 +6453,11 @@
   "year": "1966",
   "dir": "Artavazd Pelechian",
   "origin": "USSR",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "hy"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-3034": {
   "ac": 3034,
@@ -5927,7 +6529,12 @@
   "origin": "West Germany, USA",
   "spect": 3.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/46/dc/46dcd9002ee146bb79d3482d3f2c8fb5.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en",
+   "hu"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-306616": {
   "ac": 306616,
@@ -5969,7 +6576,8 @@
    "ja"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/27/17/2717e3117686b0b6094f57df856444d0.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-309777": {
   "ac": 309777,
@@ -5995,7 +6603,11 @@
   "origin": "Italy",
   "spect": 2.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/53/ee/53ee775436f03db57b6120193960fff4.jpeg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-309996": {
   "ac": 309996,
@@ -6021,7 +6633,11 @@
   "origin": "Australia",
   "spect": 3.1,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/e0/8d/e08ddeba959706d065f2ddf02524b86d.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-311101": {
   "ac": 311101,
@@ -6048,7 +6664,11 @@
   "origin": "USA",
   "spect": 2.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/09/13/08/59/5466876.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-311442": {
   "ac": 311442,
@@ -6078,7 +6698,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/4a/7e/4a7e8a99924250896da063e5c7aa5ee3.jpg",
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-3119": {
   "ac": 3119,
@@ -6093,7 +6714,8 @@
   "lang": [
    "es"
   ],
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-312": {
   "ac": 312,
@@ -6106,7 +6728,11 @@
   "origin": "Italy",
   "spect": 3.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/05/12/12/33/3526441.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-313": {
   "ac": 313,
@@ -6119,7 +6745,11 @@
   "origin": "USA",
   "spect": 3.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/03/18/15/10/179712.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-31383": {
   "ac": 31383,
@@ -6132,7 +6762,11 @@
   "origin": "France, Italy",
   "spect": 3.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/18/03/19/10/00/2118177.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-31394": {
   "ac": 31394,
@@ -6148,7 +6782,8 @@
    "en"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/66/81/43/18957030.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-314009": {
   "ac": 314009,
@@ -6178,7 +6813,11 @@
   "origin": "USA",
   "spect": 3.0,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ba/78/ba78dba2735e87af18104f7e0e871fcd.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-314885": {
   "ac": 314885,
@@ -6205,7 +6844,11 @@
   "origin": "France, Italy",
   "spect": 3.6,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/64/66/15/19148767.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-315516": {
   "ac": 315516,
@@ -6230,7 +6873,11 @@
   "cast": "John Heard, Mary Beth Hurt, Peter Riegert",
   "origin": "USA",
   "spect": 2.7,
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-319701": {
   "ac": 319701,
@@ -6243,7 +6890,8 @@
   "origin": "USA",
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/d2/c0/d2c0dbc44cf590682488c49d61655faa.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "backfilled": "2026-12-16"
  },
  "rep-3235": {
   "ac": 3235,
@@ -6270,7 +6918,11 @@
   "origin": "Poland",
   "spect": 3.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/64/04/15/18747656.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "pl"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-324523": {
   "ac": 324523,
@@ -6281,7 +6933,11 @@
   "dir": "Ozan Açıktan",
   "cast": "Engin Günaydın, Demet Evgar, Erdal Özyağcılar",
   "origin": "Turkey",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "tr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-325263": {
   "ac": 325263,
@@ -6295,7 +6951,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/0b/e9/0be915867d13f510c87a86e7a44b8c75.jpg",
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-32544": {
   "ac": 32544,
@@ -6308,7 +6965,11 @@
   "origin": "France",
   "spect": 3.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/36/07/24/19683985.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-325961": {
   "ac": 325961,
@@ -6336,7 +6997,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/18/10/1810448073987febc43a4220704f8043.jpeg",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-32684": {
   "ac": 32684,
@@ -6349,7 +7011,12 @@
   "origin": "France",
   "spect": 2.5,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/62/90/91/18870334.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr",
+   "ru"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-32701": {
   "ac": 32701,
@@ -6381,7 +7048,8 @@
    "en",
    "zh"
   ],
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-327346": {
   "ac": 327346,
@@ -6408,7 +7076,11 @@
   "origin": "USA",
   "spect": 4.6,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/54/95/affiche2.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-327724": {
   "ac": 327724,
@@ -6421,7 +7093,11 @@
   "origin": "USA",
   "spect": 4.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/14/33/18366630.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-328095": {
   "ac": 328095,
@@ -6430,7 +7106,11 @@
   "year": "2025",
   "dir": "Mariana Otero",
   "origin": "France",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-328137": {
   "ac": 328137,
@@ -6443,7 +7123,11 @@
   "origin": "USA",
   "spect": 3.0,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/36/9a/369aeb980e78ccf91c1c728c18ce4aac.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-328267": {
   "ac": 328267,
@@ -6455,7 +7139,12 @@
   "cast": "Akari Takaishi, Taisei Kido, Keiko Toda",
   "origin": "Japan",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/d3/9f/d39f185fdfe196488c10138c69b30042.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "spect": 3.3,
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-328445": {
   "ac": 328445,
@@ -6484,7 +7173,8 @@
   "origin": "Canada",
   "spect": 2.2,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/99/63/19225586.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-33746": {
   "ac": 33746,
@@ -6493,7 +7183,8 @@
   "year": "2025",
   "dir": "René Vautier",
   "origin": "Inconnue",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-338": {
   "ac": 338,
@@ -6520,7 +7211,11 @@
   "origin": "USA",
   "spect": 4.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/21/08/18462089.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-33941": {
   "ac": 33941,
@@ -6531,7 +7226,8 @@
   "origin": "France",
   "spect": 4.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/01/23/15/01/416271.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-340": {
   "ac": 340,
@@ -6544,7 +7240,11 @@
   "origin": "USA",
   "spect": 4.2,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/10/19/18/01/043911.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-34193": {
   "ac": 34193,
@@ -6574,7 +7274,11 @@
   "origin": "USA",
   "spect": 3.6,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/76/37/64/19284707.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-34437": {
   "ac": 34437,
@@ -6604,7 +7308,8 @@
    "en"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/05/19/09/52/161362.jpg",
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-34531": {
   "ac": 34531,
@@ -6650,7 +7355,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-3618": {
   "ac": 3618,
@@ -6666,7 +7372,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/36/14/16/19197473.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-36725": {
   "ac": 36725,
@@ -6693,7 +7400,11 @@
   "origin": "France",
   "spect": 3.9,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/72/09/30/19153019.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-37178": {
   "ac": 37178,
@@ -6726,7 +7437,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/84/97/18429552.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-37485": {
   "ac": 37485,
@@ -6772,7 +7484,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/64/13/09/18758937.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-38291": {
   "ac": 38291,
@@ -6788,7 +7504,8 @@
    "it"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/18/06/12/16/22/4448071.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-38293": {
   "ac": 38293,
@@ -6816,7 +7533,8 @@
   "dir": "Naceur Ktari",
   "origin": "Tunisia",
   "spect": 2.9,
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-38610": {
   "ac": 38610,
@@ -6829,7 +7547,11 @@
   "origin": "Japan",
   "spect": 3.8,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/04/26/11/48/5024165.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-38731": {
   "ac": 38731,
@@ -6838,7 +7560,8 @@
   "year": "1967",
   "origin": "Italy",
   "spect": 2.9,
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "backfilled": "2026-12-16"
  },
  "rep-3883": {
   "ac": 3883,
@@ -6851,7 +7574,11 @@
   "origin": "France",
   "spect": 3.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/15/74/18456518.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-38840": {
   "ac": 38840,
@@ -6864,7 +7591,11 @@
   "origin": "Czechoslovakia",
   "spect": 3.7,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/16/07/05/22/02/582811.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "cs"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-39": {
   "ac": 39,
@@ -6964,7 +7695,12 @@
   "origin": "USA, Hong-kong",
   "spect": 2.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/09/16/17/24/027866.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4019": {
   "ac": 4019,
@@ -7005,7 +7741,11 @@
   "origin": "Hong-kong",
   "spect": 3.8,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/c4/01c4a88410acda50fb9b24afda38915a.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "yue"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4063": {
   "ac": 4063,
@@ -7032,7 +7772,11 @@
   "origin": "France",
   "spect": 3.8,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/15/34/18456180.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4082": {
   "ac": 4082,
@@ -7078,7 +7822,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/30/06/20305442.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4113": {
   "ac": 4113,
@@ -7136,7 +7884,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/52/16/mary.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-428": {
   "ac": 428,
@@ -7149,7 +7898,11 @@
   "origin": "UK, USA",
   "spect": 3.3,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/62/90/40/19087844.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-42928": {
   "ac": 42928,
@@ -7178,7 +7931,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-4320": {
   "ac": 4320,
@@ -7191,7 +7945,11 @@
   "origin": "Italy",
   "spect": 3.6,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/09/19/11/31/1167684.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4327": {
   "ac": 4327,
@@ -7221,7 +7979,8 @@
    "en"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/62/91/37/18659054.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-4397": {
   "ac": 4397,
@@ -7248,7 +8007,11 @@
   "origin": "France",
   "spect": 3.3,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/65/45/19798748.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4405": {
   "ac": 4405,
@@ -7264,7 +8027,8 @@
    "en"
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/18/05/23/16/03/1453609.jpg",
-  "checked": "2026-12-14"
+  "checked": "2026-12-14",
+  "backfilled": "2026-12-16"
  },
  "rep-44130": {
   "ac": 44130,
@@ -7276,7 +8040,11 @@
   "cast": "Shigeru Chiba, Hideyuki Tanaka, Machiko Washio",
   "origin": "Japan",
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/72/27/17/19158209.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4417": {
   "ac": 4417,
@@ -7292,7 +8060,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/62/22/19821130.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-44305": {
   "ac": 44305,
@@ -7325,7 +8094,8 @@
    "it"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/05/16/13/01/036315.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-4499": {
   "ac": 4499,
@@ -7355,7 +8125,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/210/568/21056830_20131112110857807.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-45255": {
   "ac": 45255,
@@ -7416,7 +8187,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/46/95/18895102.jpg",
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "backfilled": "2026-12-16"
  },
  "rep-46077": {
   "ac": 46077,
@@ -7446,7 +8218,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-4660": {
   "ac": 4660,
@@ -7462,7 +8235,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/12/06/16/22/1747079.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-4662": {
   "ac": 4662,
@@ -7475,7 +8249,11 @@
   "origin": "France",
   "spect": 4.2,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/72/08/11/19152798.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4700": {
   "ac": 4700,
@@ -7536,7 +8314,8 @@
   "origin": "USA",
   "spect": 3.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/76/60/31/19293093.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "backfilled": "2026-12-16"
  },
  "rep-479": {
   "ac": 479,
@@ -7549,7 +8328,11 @@
   "origin": "France",
   "spect": 3.8,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/210/359/21035999_20130904105618914.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-4805": {
   "ac": 4805,
@@ -7573,7 +8356,8 @@
   "dir": "Sandro Franchina",
   "cast": "Franco Angeli, Karen Blanguernon",
   "origin": "Italy",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "backfilled": "2026-12-16"
  },
  "rep-4884": {
   "ac": 4884,
@@ -7648,7 +8432,8 @@
   "lang": [
    "fr"
   ],
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-4963": {
   "ac": 4963,
@@ -7703,7 +8488,11 @@
   "origin": "France",
   "spect": 3.4,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/04/35/19145262.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-513": {
   "ac": 513,
@@ -7762,7 +8551,11 @@
   "origin": "USA, UK",
   "spect": 3.1,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/66/28/00/18923886.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-5280": {
   "ac": 5280,
@@ -7806,7 +8599,11 @@
   "origin": "Italy, France",
   "spect": 3.2,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/62/84/81/18655257.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-531": {
   "ac": 531,
@@ -7830,7 +8627,8 @@
   "dir": "Stan Brakhage",
   "origin": "USA",
   "spect": 2.5,
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-53535": {
   "ac": 53535,
@@ -7846,7 +8644,8 @@
    "en"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/02/00/18820743.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-53779": {
   "ac": 53779,
@@ -7946,7 +8745,13 @@
   "origin": "Japan",
   "spect": 4.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/63/07/11/19462959.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en",
+   "ja",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-5534": {
   "ac": 5534,
@@ -7959,7 +8764,13 @@
   "origin": "France, Italy",
   "spect": 3.6,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/07/06/14/21/552889.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr",
+   "mn",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-55483": {
   "ac": 55483,
@@ -7999,7 +8810,8 @@
   "cast": "Kati Outinen, Esko Nikkari, Elina Salo",
   "origin": "Sweden, Finland",
   "spect": 3.7,
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "backfilled": "2026-12-16"
  },
  "rep-57392": {
   "ac": 57392,
@@ -8043,7 +8855,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/79/07/31/19488965.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-57764": {
   "ac": 57764,
@@ -8056,7 +8869,11 @@
   "origin": "USA",
   "spect": 2.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/10/31/15/25/5234002.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-58309": {
   "ac": 58309,
@@ -8068,7 +8885,8 @@
   "origin": "France",
   "spect": 3.0,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/22/12/22/16/43/1225950.jpg",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-58394": {
   "ac": 58394,
@@ -8081,7 +8899,8 @@
   "origin": "France",
   "spect": 2.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/78/42/55/19460987.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "backfilled": "2026-12-16"
  },
  "rep-584": {
   "ac": 584,
@@ -8094,7 +8913,12 @@
   "origin": "USA",
   "spect": 4.0,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/01/12/11/43/553073.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-5862": {
   "ac": 5862,
@@ -8200,7 +9024,11 @@
   "origin": "USA",
   "spect": 4.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/01/16/16/45/514085.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-60": {
   "ac": 60,
@@ -8213,7 +9041,11 @@
   "origin": "West Germany",
   "spect": 4.0,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/09/27/16/15/3564960.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6000": {
   "ac": 6000,
@@ -8226,7 +9058,11 @@
   "origin": "Portugal, Spain, France",
   "spect": 3.5,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/09/18/14/53/301974.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "pt"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-60230": {
   "ac": 60230,
@@ -8239,7 +9075,11 @@
   "origin": "France, Italy",
   "spect": 3.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/66/20/29/18918693.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6038": {
   "ac": 6038,
@@ -8283,7 +9123,11 @@
   "origin": "Germany",
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/97/60/19161654.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-60593": {
   "ac": 60593,
@@ -8362,7 +9206,8 @@
    "en"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/20/05/15/17/15/1936943.jpg",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-62": {
   "ac": 62,
@@ -8389,7 +9234,11 @@
   "origin": "Burkina Faso",
   "spect": 3.0,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/49/18/4918f8d093610714a75c096b69d4f12e.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-62397": {
   "ac": 62397,
@@ -8433,7 +9282,8 @@
    "it"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/22/02/09/09/40/3508977.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-6386": {
   "ac": 6386,
@@ -8445,7 +9295,8 @@
   "origin": "USA",
   "spect": 3.1,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/21/05/03/18/36/4092128.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "backfilled": "2026-12-16"
  },
  "rep-6432": {
   "ac": 6432,
@@ -8458,7 +9309,11 @@
   "origin": "USA",
   "spect": 4.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/06/06/08/36/5009706.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6491": {
   "ac": 6491,
@@ -8471,7 +9326,8 @@
   "origin": "USA",
   "spect": 3.8,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/64/97/95/19143707.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "backfilled": "2026-12-16"
  },
  "rep-6509": {
   "ac": 6509,
@@ -8484,7 +9340,8 @@
   "origin": "USA",
   "spect": 2.5,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/03/13/16/30/402950.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "backfilled": "2026-12-16"
  },
  "rep-66160": {
   "ac": 66160,
@@ -8497,7 +9354,12 @@
   "origin": "France",
   "spect": 4.3,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/08/21/18/40/0858104.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "fr",
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6641": {
   "ac": 6641,
@@ -8524,7 +9386,11 @@
   "origin": "France",
   "spect": 3.8,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/23/10/12/11/05/1958069.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-66974": {
   "ac": 66974,
@@ -8536,7 +9402,11 @@
   "cast": "Robert Forster, Verna Bloom, Peter Bonerz",
   "origin": "USA",
   "spect": 2.7,
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6728": {
   "ac": 6728,
@@ -8549,7 +9419,11 @@
   "origin": "France",
   "spect": 3.8,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/19/52/18460622.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-675": {
   "ac": 675,
@@ -8562,7 +9436,11 @@
   "origin": "Italy, France",
   "spect": 4.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/67/39/17/19149132.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-67619": {
   "ac": 67619,
@@ -8578,7 +9456,8 @@
    "en"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/78/68/66/19474454.jpg",
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "backfilled": "2026-12-16"
  },
  "rep-6786": {
   "ac": 6786,
@@ -8591,7 +9470,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/60/17/82/18616463.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6787": {
   "ac": 6787,
@@ -8604,7 +9487,11 @@
   "origin": "USA",
   "spect": 4.2,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/18/07/30/10/17/5492139.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-679": {
   "ac": 679,
@@ -8648,7 +9535,11 @@
   "origin": "Italy, France",
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/06/08/18/02/2127319.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-6831": {
   "ac": 6831,
@@ -8661,7 +9552,11 @@
   "origin": "USA",
   "spect": 3.9,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/14/ce/14ce4fc25d85b27c3ae37d8da2b1feda.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-68389": {
   "ac": 68389,
@@ -8677,7 +9572,8 @@
    "hi"
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/d3/f0/d3f0d6dc3a4d7292efe61164391e7bd9.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-68681": {
   "ac": 68681,
@@ -8704,7 +9600,11 @@
   "origin": "USA",
   "spect": 3.8,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/49/59/18467401.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-709": {
   "ac": 709,
@@ -8717,7 +9617,11 @@
   "origin": "Japan",
   "press": 4.0,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/35/35/39/18466332.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "ja"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-710": {
   "ac": 710,
@@ -8758,7 +9662,11 @@
   "origin": "France",
   "spect": 3.5,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/21/10/07/17/50/2557885.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-72": {
   "ac": 72,
@@ -8771,7 +9679,12 @@
   "origin": "West Germany, France",
   "spect": 3.4,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/22/12/23/16/40/0403686.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en",
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-735": {
   "ac": 735,
@@ -8798,7 +9711,11 @@
   "origin": "Italy, France, Switzerland",
   "spect": 3.6,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/55/09/affiche.jpg",
-  "checked": "2026-12-10"
+  "checked": "2026-12-10",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-7401": {
   "ac": 7401,
@@ -8842,7 +9759,11 @@
   "origin": "Italy, France",
   "spect": 3.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/30/15/19197426.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-7663": {
   "ac": 7663,
@@ -8886,7 +9807,11 @@
   "origin": "France",
   "spect": 3.2,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/00/02/59/03/affiche.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-7835": {
   "ac": 7835,
@@ -8913,7 +9838,11 @@
   "origin": "France",
   "spect": 2.7,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/02/23/09/45/4457737.jpg",
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-804": {
   "ac": 804,
@@ -8923,7 +9852,11 @@
   "dir": "Artavazd Pelechian",
   "origin": "USSR",
   "spect": 3.2,
-  "checked": "2026-12-06"
+  "checked": "2026-12-06",
+  "lang": [
+   "hy"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-81258": {
   "ac": 81258,
@@ -8936,7 +9869,12 @@
   "origin": "Spain, France",
   "spect": 3.7,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/07/19/15/42/457101.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "fr",
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-81846": {
   "ac": 81846,
@@ -8949,7 +9887,11 @@
   "origin": "Spain",
   "spect": 3.4,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/19/05/28/10/42/3842471.jpg",
-  "checked": "2026-12-07"
+  "checked": "2026-12-07",
+  "lang": [
+   "es"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-82": {
   "ac": 82,
@@ -8962,7 +9904,11 @@
   "origin": "Germany",
   "spect": 3.8,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/14/03/03/17/15/278375.jpg",
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lang": [
+   "de"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-82376": {
   "ac": 82376,
@@ -9006,7 +9952,13 @@
   "origin": "Switzerland, Poland, France",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/21/09/27/13/05/3468389.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "fr",
+   "pl",
+   "ro"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-8299": {
   "ac": 8299,
@@ -9019,7 +9971,11 @@
   "origin": "France, Italy",
   "spect": 3.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/06/27/10/30/4967605.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "it"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-836": {
   "ac": 836,
@@ -9049,7 +10005,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/36/33/71/18473983.jpg",
-  "checked": "2026-12-11"
+  "checked": "2026-12-11",
+  "backfilled": "2026-12-16"
  },
  "rep-85307": {
   "ac": 85307,
@@ -9062,7 +10019,14 @@
   "origin": "Poland, France, Switzerland",
   "spect": 3.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/21/09/27/13/04/2577732.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "en",
+   "fr",
+   "pl",
+   "ru"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-856": {
   "ac": 856,
@@ -9120,7 +10084,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/40/85/18481829.jpg",
-  "checked": "2026-12-15"
+  "checked": "2026-12-15",
+  "backfilled": "2026-12-16"
  },
  "rep-863": {
   "ac": 863,
@@ -9161,7 +10126,11 @@
   "origin": "USA",
   "spect": 3.8,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/18/11/22/16/43/4675629.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-89485": {
   "ac": 89485,
@@ -9188,7 +10157,11 @@
   "origin": "France",
   "spect": 3.5,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/91/79/98/20164006.jpg",
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-900": {
   "ac": 900,
@@ -9215,7 +10188,11 @@
   "origin": "France",
   "spect": 3.5,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/05/29/19048906.jpg",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "lang": [
+   "fr"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-9078": {
   "ac": 9078,
@@ -9228,7 +10205,8 @@
   "origin": "USA",
   "spect": 2.9,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/37/02/18857224.jpg",
-  "checked": "2026-12-08"
+  "checked": "2026-12-08",
+  "backfilled": "2026-12-16"
  },
  "rep-9121": {
   "ac": 9121,
@@ -9244,7 +10222,8 @@
    "fa"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/21/05/26/17/34/4869880.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-9268": {
   "ac": 9268,
@@ -9260,7 +10239,8 @@
    "fr"
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/10/54/19254669.jpg",
-  "checked": "2026-12-13"
+  "checked": "2026-12-13",
+  "backfilled": "2026-12-16"
  },
  "rep-929": {
   "ac": 929,
@@ -9360,7 +10340,14 @@
   "origin": "Italy, France",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/02/13/16/56/2554893.jpg",
-  "checked": "2026-12-05"
+  "checked": "2026-12-05",
+  "lang": [
+   "en",
+   "fr",
+   "it",
+   "pl"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-980": {
   "ac": 980,
@@ -9401,7 +10388,11 @@
   "origin": "USA",
   "spect": 3.3,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/11/14/11/26/3948294.jpg",
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-99131": {
   "ac": 99131,
@@ -9414,7 +10405,11 @@
   "origin": "USA",
   "spect": 3.6,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/10/17/14/23/2462117.jpg",
-  "checked": "2026-11-26"
+  "checked": "2026-11-26",
+  "lang": [
+   "en"
+  ],
+  "backfilled": "2026-12-16"
  },
  "rep-9955": {
   "ac": 9955,
