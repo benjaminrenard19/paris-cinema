@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- One App Store screenshot (1206 × 2622, iPhone 6.3"): a Christmas night frame with a caption
+     and a real app screen from raw/. Rendered by docs/appstore/render.sh as
+     screenshot.html#<raw name>|<title>|<subtitle>. -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: 1206px; height: 2622px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+    background:
+      radial-gradient(ellipse 80% 30% at 50% 100%, rgba(255, 210, 63, .18), transparent 70%),
+      linear-gradient(180deg, #A3142F 0%, #6E0C22 38%, #1B1238 100%);
+  }
+  #snow { position: absolute; inset: 0; }
+  .lights { position: absolute; left: 0; top: 0; width: 1206px; height: 150px; }
+  .caption { position: absolute; left: 70px; right: 70px; top: 210px; text-align: center; color: #fff; }
+  .caption h1 { margin: 0; font-size: 104px; line-height: 1.04; font-weight: 800; letter-spacing: -2px;
+    text-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .caption p { margin: 26px 0 0; font-size: 50px; line-height: 1.2; font-weight: 600; color: #FFD23F; }
+  .phone { position: absolute; left: 50%; top: 690px; transform: translateX(-50%);
+    width: 860px; height: 1870px; padding: 22px; border-radius: 132px;
+    background: linear-gradient(145deg, #2c2c34, #0d0d12); box-shadow: 0 50px 120px rgba(0,0,0,.5),
+    inset 0 0 0 3px rgba(255,255,255,.14); }
+  .phone img { width: 860px; height: 1870px; border-radius: 112px; display: block; object-fit: cover; }
+</style></head><body>
+<svg id="snow" width="1206" height="2622"></svg>
+<svg class="lights" viewBox="0 0 1206 150">
+  <path d="M-10 30 Q 150 110 301 40 T 603 40 T 905 40 T 1216 30" fill="none" stroke="#1f3a22" stroke-width="5"/>
+  <g id="bulbs"></g>
+</svg>
+<div class="caption"><h1 id="t"></h1><p id="s"></p></div>
+<div class="phone"><img id="shot"></div>
+<script>
+  const [name, title, sub] = decodeURIComponent(location.hash.slice(1)).split("|");
+  document.getElementById("shot").src = "raw/" + name + ".png";
+  document.getElementById("t").innerHTML = title;
+  document.getElementById("s").textContent = sub;
+
+  // Snow: the same flakes on every screenshot, so they read as one scene side by side.
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const snow = document.getElementById("snow");
+  for (let i = 0; i < 140; i++) {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", rnd() * 1206); c.setAttribute("cy", rnd() * 2622);
+    c.setAttribute("r", 3 + rnd() * 7); c.setAttribute("fill", "#fff");
+    c.setAttribute("opacity", (.25 + rnd() * .5).toFixed(2)); snow.appendChild(c);
+  }
+  // Fairy lights along the garland.
+  const colours = ["#ff4d5e", "#FFD23F", "#4dd37a", "#4da3ff", "#ff9a3c"];
+  const path = document.querySelector(".lights path"), bulbs = document.getElementById("bulbs");
+  const len = path.getTotalLength();
+  for (let i = 0; i < 16; i++) {
+    const p = path.getPointAtLength(len * (i + .5) / 16), col = colours[i % colours.length];
+    bulbs.insertAdjacentHTML("beforeend",
+      `<circle cx="${p.x}" cy="${p.y + 22}" r="34" fill="${col}" opacity=".25"/>
+       <rect x="${p.x - 7}" y="${p.y + 2}" width="14" height="12" rx="3" fill="#2a2a2a"/>
+       <ellipse cx="${p.x}" cy="${p.y + 26}" rx="13" ry="17" fill="${col}"/>`);
+  }
+</script>
+</body></html>
