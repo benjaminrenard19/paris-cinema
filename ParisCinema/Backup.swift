@@ -104,7 +104,7 @@ extension Store {
         }
         // Three shapes: this backup {"app", "user", "settings"}, the older "Share my lists" user.json
         // {"favs", "seen", "plans", …}, or a page export with a "user" key.
-        let listKeys: Set<String> = ["favs", "seen", "plans", "myCinemas", "extraCinemas"]
+        let listKeys: Set<String> = ["favs", "seen", "plans", "myCinemas", "extraCinemas", "home"]
         var obj = parsed
         if obj["app"] as? String != "Sloth Cinema" {
             if let u = obj["user"] as? [String: Any] { obj = ["user": u] }
@@ -123,6 +123,8 @@ extension Store {
             for c in u.myCinemas ?? [] where !myCinemas.contains(c) { myCinemas.append(c) }
             let known = Set(extraCinemas.map { $0.name })
             extraCinemas += (u.extraCinemas ?? []).filter { !known.contains($0.name) }
+            let wished = Set(homeWishes.map(\.id))
+            homeWishes += (u.home ?? []).filter { !wished.contains($0.id) }
         }
         if let s = obj["settings"] as? [String: Any] {
             let people = companions

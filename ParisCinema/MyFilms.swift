@@ -26,17 +26,18 @@ struct FilmDay: Identifiable, Hashable {
 
 extension Store {
     /// Films seen and films planned (not yet seen) between two days, both included.
-    func filmDays(from: String, to: String) -> [FilmDay] {
-        let s = seen.filter { $0.value.d >= from && $0.value.d <= to }
+    /// `place`: all films, those seen at the cinema (and your plans), or those seen at home.
+    func filmDays(from: String, to: String, place: WatchPlace = .all) -> [FilmDay] {
+        let s = seen.filter { $0.value.d >= from && $0.value.d <= to && place.includes(atHome: atHome($0.key)) }
             .map { FilmDay(id: $0.key, day: $0.value.d, time: $0.value.tm, cinema: $0.value.cn, seen: $0.value, plan: nil) }
-        let p = plans.filter { $0.value.d >= from && $0.value.d <= to && seen[$0.key] == nil }
+        let p = place == .home ? [] : plans.filter { $0.value.d >= from && $0.value.d <= to && seen[$0.key] == nil }
             .map { FilmDay(id: $0.key, day: $0.value.d, time: $0.value.t, cinema: $0.value.cn, seen: nil, plan: $0.value) }
         return (s + p).sorted { ($0.day, $0.time ?? "99") < ($1.day, $1.time ?? "99") }
     }
 
     /// "3 seen · (2) OTW to see" for a period.
-    func periodCounts(from: String, to: String) -> String {
-        let list = filmDays(from: from, to: to)
+    func periodCounts(from: String, to: String, place: WatchPlace = .all) -> String {
+        let list = filmDays(from: from, to: to, place: place)
         let seenCount = list.filter { $0.seen != nil }.count
         let toSee = list.filter { $0.seen == nil && favs.contains($0.id) }.count
         return String(localized: "\(seenCount) seen · (\(toSee)) OTW to see")
@@ -84,6 +85,7 @@ struct FilmDayRow: View {
 struct MonthFilmsSections: View {
     @Environment(Store.self) private var store
     @Binding var month: String             // "yyyy-MM-01"
+    var place: WatchPlace = .all
     @AppStorage("monthStyle") private var style = "calendar"
     @State private var picked: String?
 
@@ -101,7 +103,7 @@ struct MonthFilmsSections: View {
     var body: some View {
         let list = days
         let first = list.first ?? month, last = list.last ?? month
-        let items = store.filmDays(from: first, to: last)
+        let items = store.filmDays(from: first, to: last, place: place)
         Section {
             HStack {
                 Button { shift(-1) } label: { Image(systemName: "chevron.left").font(.title3.weight(.semibold)) }
@@ -109,7 +111,7 @@ struct MonthFilmsSections: View {
                 Spacer()
                 VStack(spacing: 2) {
                     Text(D.fmtCap(month, "LLLL yyyy")).font(.headline)
-                    Text(store.periodCounts(from: first, to: last)).font(.caption).foregroundStyle(.secondary)
+                    Text(store.periodCounts(from: first, to: last, place: place)).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button { shift(1) } label: { Image(systemName: "chevron.right").font(.title3.weight(.semibold)) }
@@ -219,11 +221,12 @@ enum YearSort: String, CaseIterable, Identifiable {
 struct YearFilmsSections: View {
     @Environment(Store.self) private var store
     @Binding var year: Int
+    var place: WatchPlace = .all
     @AppStorage("yearSort") private var sortRaw = YearSort.lastSeen.rawValue
 
     var body: some View {
         let from = "\(year)-01-01", to = "\(year)-12-31"
-        let items = store.filmDays(from: from, to: to)
+        let items = store.filmDays(from: from, to: to, place: place)
         let sort = YearSort(rawValue: sortRaw) ?? .lastSeen
         let seenItems = sorted(items.filter { $0.seen != nil }, by: sort)
         let toSee = items.filter { $0.seen == nil }
@@ -234,7 +237,7 @@ struct YearFilmsSections: View {
                 Spacer()
                 VStack(spacing: 2) {
                     Text(verbatim: String(year)).font(.headline)
-                    Text(store.periodCounts(from: from, to: to)).font(.caption).foregroundStyle(.secondary)
+                    Text(store.periodCounts(from: from, to: to, place: place)).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button { year += 1 } label: { Image(systemName: "chevron.right").font(.title3.weight(.semibold)) }

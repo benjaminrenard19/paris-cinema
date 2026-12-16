@@ -2,6 +2,20 @@
   "format": 1,
   "items": [
     {
+      "id": "2026-12-home-films",
+      "date": "2026-12-16",
+      "emoji": "🛋️",
+      "en": {
+        "title": "Films at home, and where to watch them",
+        "text": "OTW now has a list for films that have left cinemas: tick them once watched. The 📺 button at the top left of My films, OTW and the Hall of Fame shows all films, cinema only or home only (or merge them in Settings). A film's page shows which French platforms have it: Netflix, Prime Video, Canal+ and more."
+      },
+      "fr": {
+        "title": "Les films à la maison, et où les voir",
+        "text": "OTW a maintenant une liste pour les films qui ne sont plus en salle : cochez-les une fois vus. Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame montre tous les films, le cinéma seulement ou la maison seulement (ou réunissez-les dans les Réglages). La page d’un film indique les plateformes françaises qui l’ont : Netflix, Prime Video, Canal+ et d’autres."
+      },
+      "image": "WhatsNew-home"
+    },
+    {
       "id": "2026-12-awards-season",
       "date": "2026-12-16",
       "emoji": "🏆",

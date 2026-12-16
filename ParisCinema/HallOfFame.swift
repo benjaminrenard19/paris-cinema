@@ -163,7 +163,14 @@ struct HallOfFameView: View {
     @State private var editing: String?
     @State private var reordering = false
 
-    private var items: [(String, SeenEntry)] { store.hallRanking(year: year) }
+    @AppStorage(PlaceLists.key) private var apart = true
+    @AppStorage("hallPlace") private var placeRaw = WatchPlace.all.rawValue
+    private var place: WatchPlace { apart ? WatchPlace(rawValue: placeRaw) ?? .all : .all }
+
+    private var items: [(String, SeenEntry)] {
+        let all = store.hallRanking(year: year)
+        return place == .all ? all : all.filter { place.includes(atHome: store.atHome($0.0)) }
+    }
 
     /// Some films share a rating, so their order is yours to choose.
     private var hasTies: Bool {
@@ -219,8 +226,9 @@ struct HallOfFameView: View {
             .navigationTitle("🏆 Hall of Fame")
             .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
             .toolbar {
-                if hasTies {
-                    ToolbarItem(placement: .topBarLeading) {
+                ToolbarItemGroup(placement: .topBarLeading) {
+                    if apart { PlaceButton(raw: $placeRaw) }
+                    if hasTies {
                         Button { reordering = true } label: { Image(systemName: "arrow.up.arrow.down") }
                             .accessibilityLabel("Order films with the same rating")
                     }

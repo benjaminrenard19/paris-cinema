@@ -19,6 +19,9 @@ struct WeekPlanView: View {
     @State private var target: PlanTarget?
     @State private var inviting: EditTarget?
     @AppStorage("filmsScope") private var scopeRaw = FilmsScope.week.rawValue
+    @AppStorage(PlaceLists.key) private var apart = true
+    @AppStorage("myFilmsPlace") private var placeRaw = WatchPlace.all.rawValue
+    private var place: WatchPlace { apart ? WatchPlace(rawValue: placeRaw) ?? .all : .all }
     @State private var month = String(D.today.prefix(8)) + "01"
     @State private var year = Int(D.today.prefix(4)) ?? 2026
     @State private var planningWeek = false
@@ -39,8 +42,8 @@ struct WeekPlanView: View {
                     .pickerStyle(.segmented)
                 }
                 switch scope {
-                case .month: MonthFilmsSections(month: $month)
-                case .year: YearFilmsSections(year: $year)
+                case .month: MonthFilmsSections(month: $month, place: place)
+                case .year: YearFilmsSections(year: $year, place: place)
                 case .week: weekSections
                 }
             }
@@ -51,6 +54,9 @@ struct WeekPlanView: View {
             .sheet(isPresented: $planningWeek) { PlanMyWeekView(week: week).environment(store) }
             .sheet(isPresented: $invitingWeek) { WeekInviteSheet(week: week).environment(store) }
             .toolbar {
+                if apart {
+                    ToolbarItem(placement: .topBarLeading) { PlaceButton(raw: $placeRaw) }
+                }
                 // On Year: replay that year's review, once its 31 December has passed
                 if scope == .year {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -207,11 +213,11 @@ struct WeekPlanView: View {
     }
 
     private func plans(on day: String) -> [(Film, Plan)] {
-        store.plannedFilms.filter { $0.1.d == day }
+        place == .home ? [] : store.plannedFilms.filter { $0.1.d == day }
     }
 
     private func seen(on day: String) -> [(id: String, entry: SeenEntry)] {
-        store.seen.filter { $0.value.d == day }
+        store.seen.filter { $0.value.d == day && place.includes(atHome: store.atHome($0.key)) }
             .map { (id: $0.key, entry: $0.value) }
             .sorted { ($0.entry.tm ?? "99") < ($1.entry.tm ?? "99") }
     }

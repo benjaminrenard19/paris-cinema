@@ -31,6 +31,8 @@ final class Store {
     var favs: Set<String> = []
     var seen: [String: SeenEntry] = [:]
     var plans: [String: Plan] = [:]
+    /// OTW at home: films you'd like to watch that aren't in cinemas any more, ticked once watched.
+    var homeWishes: [HomeWish] = []
     var myCinemas: [String] = []
     /// The people you usually go with, to tick when you mark a film as seen.
     var companions: [String] = UserDefaults.standard.stringArray(forKey: "companions") ?? [] {
@@ -260,6 +262,7 @@ final class Store {
         plans = u.plans ?? [:]
         myCinemas = u.myCinemas ?? []
         extraCinemas = u.extraCinemas ?? []
+        homeWishes = u.home ?? []
         // A film you've seen leaves One To Watch (also for lists saved before that rule)
         favs.subtract(seen.keys)
     }
@@ -277,7 +280,8 @@ final class Store {
         #if DEBUG
         if demoStory { return }  // sample films are never saved
         #endif
-        let u = UserData(favs: favs.sorted(), seen: seen, plans: plans, myCinemas: myCinemas, extraCinemas: extraCinemas)
+        let u = UserData(favs: favs.sorted(), seen: seen, plans: plans, myCinemas: myCinemas, extraCinemas: extraCinemas,
+                         home: homeWishes.isEmpty ? nil : homeWishes)
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
         if let data = try? enc.encode(u) { try? data.write(to: userURL, options: .atomic) }
@@ -575,7 +579,7 @@ final class Store {
         plans[f.id] = nil
         favs.remove(f.id)          // seen: it leaves One To Watch
         seen[f.id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: f.title, fd: f.date, c: f.cat, dir: f.dir, o: f.origin, orig: f.orig,
-                               cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w, k: old?.k, cr: old?.cr)
+                               cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w, k: old?.k, cr: old?.cr, hm: p != nil ? false : old?.hm)
         saveUser()
         if old == nil { checkMilestones() }
         updateDoneCinemas(notify: false)
@@ -585,6 +589,7 @@ final class Store {
     func setSeenCinema(_ id: String, _ name: String?) {
         guard var s = seen[id] else { return }
         s.cn = name?.nilIfEmpty
+        if s.cn != nil { s.hm = false }
         seen[id] = s
         saveUser()
     }

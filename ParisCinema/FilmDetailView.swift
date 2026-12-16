@@ -43,6 +43,9 @@ struct FilmDetailView: View {
                      : String(localized: "AlloCiné ratings out of 5: critics from press reviews, audience from spectators."))
             }
 
+            // Not in cinemas any more: the French platforms that have it, between the ratings and your film
+            if !store.inCinemasNow(f) { WhereToWatchSection(film: f) }
+
             // Not scheduled yet: where and when it's showing comes first, just below the ratings
             if store.plans[f.id]?.ok != true && store.seen[f.id] == nil { cinemasSection(f) }
 
@@ -51,6 +54,12 @@ struct FilmDetailView: View {
                     Label(store.isFav(f.id) ? String(localized: "In your OTW (One To Watch)") : String(localized: "Add to OTW (One To Watch)"),
                           systemImage: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
                 }
+                if !store.inCinemasNow(f) || store.isHomeWish(f.id) {
+                    Button { store.toggleHomeWish(f) } label: {
+                        Label(store.isHomeWish(f.id) ? String(localized: "In your OTW at home") : String(localized: "Add to OTW at home"),
+                              systemImage: store.isHomeWish(f.id) ? "sofa.fill" : "sofa")
+                    }
+                }
                 ratingRow(f)
                 // Once rated: a few words for it, which come back in your recaps
                 if (store.seen[f.id]?.value ?? 0) > 0 {
@@ -58,7 +67,11 @@ struct FilmDetailView: View {
                 }
                 if store.seen[f.id] != nil {
                     CompanionPicker(selected: Binding(get: { store.seen[f.id]?.w ?? [] }, set: { store.setCompanions(f.id, $0) }))
-                    SeenCinemaPicker(id: f.id)
+                    Picker("Watched", selection: Binding(get: { store.atHome(f.id) }, set: { store.setAtHome(f.id, $0) })) {
+                        Label("At the cinema", systemImage: "film").tag(false)
+                        Label("At home", systemImage: "sofa").tag(true)
+                    }
+                    if !store.atHome(f.id) { SeenCinemaPicker(id: f.id) }
                     DatePicker("Watched on", selection: seenDate(f), in: ...Date(), displayedComponents: .date)
                         .environment(\.timeZone, D.paris)
                     Button("Remove from watched", role: .destructive) { store.removeSeen(f.id) }

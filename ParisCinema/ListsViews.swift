@@ -11,7 +11,18 @@ struct MyListView: View {
     @State private var path: [String] = []
     /// One To Watch as a slideshow (like the week's releases) or as a list.
     @AppStorage("otwSlides") private var slides = true
+    /// Cinema and home lists: kept apart with the 📺 button, or merged (Settings).
+    @AppStorage(PlaceLists.key) private var apart = true
+    @AppStorage("otwPlace") private var placeRaw = WatchPlace.all.rawValue
+    @State private var addingHome = false
     private static let preview = 6
+
+    private var place: WatchPlace { apart ? WatchPlace(rawValue: placeRaw) ?? .all : .all }
+
+    /// OTW at home films the app knows, not watched yet (for the slideshow).
+    private var homeFilms: [Film] {
+        store.homeWishes.filter { store.seen[$0.id] == nil && !store.isFav($0.id) }.compactMap { store.index[$0.id] }
+    }
 
     /// Films still to see: planned ones first by date, then the others by release date.
     private var toWatch: [Film] {
@@ -27,8 +38,10 @@ struct MyListView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if slides {
-                    let films = toWatch
+                if place == .home {
+                    List { HomeWatchlistSections(adding: $addingHome) }
+                } else if slides {
+                    let films = place == .all ? toWatch + homeFilms : toWatch
                     ZStack {
                         Color.black.ignoresSafeArea()
                         if films.isEmpty {
@@ -45,15 +58,26 @@ struct MyListView: View {
                     listBody
                 }
             }
-            .navigationTitle("🍿 One To Watch")
-            .navigationBarTitleDisplayMode(slides ? .inline : .large)
+            .navigationTitle(place == .home ? "🛋️ " + String(localized: "OTW at home") : "🍿 One To Watch")
+            .navigationBarTitleDisplayMode(slides && place != .home ? .inline : .large)
             .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
+            .sheet(isPresented: $addingHome) { AddHomeWishView().environment(store) }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { withAnimation { slides.toggle() } } label: {
-                        Image(systemName: slides ? "list.bullet" : "play.rectangle.on.rectangle")
+                if apart {
+                    ToolbarItem(placement: .topBarLeading) { PlaceButton(raw: $placeRaw) }
+                }
+                if place == .home {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { addingHome = true } label: { Image(systemName: "plus") }
+                            .accessibilityLabel("Add a film to watch at home")
                     }
-                    .accessibilityLabel(slides ? String(localized: "Show as a list") : String(localized: "Show as a slideshow"))
+                } else {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { withAnimation { slides.toggle() } } label: {
+                            Image(systemName: slides ? "list.bullet" : "play.rectangle.on.rectangle")
+                        }
+                        .accessibilityLabel(slides ? String(localized: "Show as a list") : String(localized: "Show as a slideshow"))
+                    }
                 }
             }
         }
@@ -127,6 +151,7 @@ struct MyListView: View {
                              + (total == 1 ? String(localized: "1 in OTW.") : String(localized: "\(total) in OTW.")))
                     }
                 }
+                if place == .all { HomeWatchlistSections(adding: $addingHome) }
             }
     }
 
@@ -261,6 +286,7 @@ struct AddWatchedView: View {
     @State private var poster: String?
     @State private var hits: [ArtworkHit] = []
     @State private var searching = false
+    @State private var atHome = true
 
     private var byCategory: Bool { ratingMode == RatingMode.categories.rawValue }
     private var finalRating: Double { byCategory ? RatingPart.overall(parts) : rating }
@@ -308,6 +334,10 @@ struct AddWatchedView: View {
                     Text("Posters come from Apple's film catalogue. Tap one to use it.")
                 }
                 DatePicker("Watched on", selection: $day, in: ...Date(), displayedComponents: .date)
+                Picker("Watched", selection: $atHome) {
+                    Label("At the cinema", systemImage: "film").tag(false)
+                    Label("At home", systemImage: "sofa").tag(true)
+                }
                 Picker("Category", selection: $cat) {
                     ForEach(Cat.allCases) { c in Text(c.label).tag(c) }
                 }
@@ -339,11 +369,13 @@ struct AddWatchedView: View {
                             store.setRatingParts(id, byCategory ? parts : [:])
                             store.setCompanions(id, with)
                             store.setWords(id, rating > 0 ? words : [])
+                            store.setAtHome(id, atHome)
                         } else if let id = store.addCustomSeen(title: title, day: D.str(day), rating: Int(rating), category: cat, poster: poster,
                                                                half: rating - Double(Int(rating)) >= 0.5) {
                             store.setRatingParts(id, byCategory ? parts : [:])
                             store.setCompanions(id, with)
                             store.setWords(id, rating > 0 ? words : [])
+                            store.setAtHome(id, atHome)
                         }
                         dismiss()
                     }
@@ -362,6 +394,7 @@ struct AddWatchedView: View {
                     words = s.k ?? []
                     cat = Cat.from(s.c)
                     poster = s.p
+                    atHome = store.atHome(id)
                 }
             }
         }
@@ -392,6 +425,7 @@ struct DataView: View {
     @AppStorage("versionPref") private var versionPref = "any"
     @AppStorage("versionMust") private var versionMust = false
     @AppStorage("hideSeen") private var hideSeen = true
+    @AppStorage(PlaceLists.key) private var placesApart = true
     @State private var importingVideo = false
     @State private var calendarNote: String?
 
@@ -445,6 +479,18 @@ struct DataView: View {
                     Text("Watching")
                 } footer: {
                     Text("Seen films leave the Films list, the search and the cinema pages. Search still offers to show them.")
+                }
+
+                // Cinema and home films
+                Section {
+                    Picker("Cinema and home films", selection: $placesApart) {
+                        Text("Kept apart").tag(true)
+                        Text("Merged").tag(false)
+                    }
+                } footer: {
+                    Text(placesApart
+                         ? String(localized: "The 📺 button at the top left of My films, OTW and the Hall of Fame goes from all films to cinema only, then home only. OTW at home lists films to watch out of cinemas.")
+                         : String(localized: "Films watched at home and at the cinema are shown together, and OTW at home comes after your cinema OTW."))
                 }
 
                 Section {

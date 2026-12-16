@@ -409,12 +409,14 @@ struct SeenEntry: Codable, Hashable {
     var w: [String]?       // who you went with
     var k: [String]?       // the words you picked to describe it (Words.swift)
     var cr: [String: Double]? // stars per category, when you rate by category (Ratings.swift)
+    var hm: Bool?          // watched at home (true) or at the cinema (false); nil: guessed (WatchPlace.swift)
 
-    enum CodingKeys: String, CodingKey { case d, r, t, fd, c, dir, o, orig, p, cn, tm, h, w, k, cr }
+    enum CodingKeys: String, CodingKey { case d, r, t, fd, c, dir, o, orig, p, cn, tm, h, w, k, cr, hm }
 
     init(d: String, r: Int, t: String?, fd: String?, c: String?, dir: String?, o: String?, orig: String?,
          p: String? = nil, cn: String? = nil, tm: String? = nil, h: Bool? = nil, w: [String]? = nil, k: [String]? = nil,
-         cr: [String: Double]? = nil) {
+         cr: [String: Double]? = nil, hm: Bool? = nil) {
+        self.hm = hm
         self.d = d; self.r = r; self.t = t; self.fd = fd; self.c = c; self.dir = dir; self.o = o; self.orig = orig; self.p = p
         self.cn = cn; self.tm = tm; self.h = h; self.w = w; self.k = k; self.cr = cr
     }
@@ -434,6 +436,7 @@ struct SeenEntry: Codable, Hashable {
         w = try? c.decodeIfPresent([String].self, forKey: .w)
         k = try? c.decodeIfPresent([String].self, forKey: .k)
         cr = try? c.decodeIfPresent([String: Double].self, forKey: .cr)
+        hm = try? c.decodeIfPresent(Bool.self, forKey: .hm)
         t = try? c.decodeIfPresent(String.self, forKey: .t)
         fd = try? c.decodeIfPresent(String.self, forKey: .fd)
         self.c = try? c.decodeIfPresent(String.self, forKey: .c)
@@ -469,12 +472,14 @@ struct UserData: Codable {
     var plans: [String: Plan]?
     var myCinemas: [String]?
     var extraCinemas: [Cinema]?
+    var home: [HomeWish]?      // OTW at home: films to watch out of cinemas (WatchPlace.swift)
 
-    enum CodingKeys: String, CodingKey { case favs, seen, plans, myCinemas, extraCinemas }
+    enum CodingKeys: String, CodingKey { case favs, seen, plans, myCinemas, extraCinemas, home }
 
-    init(favs: [String]?, seen: [String: SeenEntry]?, plans: [String: Plan]?, myCinemas: [String]? = nil, extraCinemas: [Cinema]? = nil) {
+    init(favs: [String]?, seen: [String: SeenEntry]?, plans: [String: Plan]?, myCinemas: [String]? = nil, extraCinemas: [Cinema]? = nil,
+         home: [HomeWish]? = nil) {
         self.favs = favs; self.seen = seen; self.plans = plans
-        self.myCinemas = myCinemas; self.extraCinemas = extraCinemas
+        self.myCinemas = myCinemas; self.extraCinemas = extraCinemas; self.home = home
     }
 
     init(from decoder: Decoder) throws {
@@ -484,6 +489,7 @@ struct UserData: Codable {
         plans = (try? c.decodeIfPresent([String: Lossy<Plan>].self, forKey: .plans))?.compactMapValues { $0.value }
         myCinemas = (try? c.decodeIfPresent([Lossy<String>].self, forKey: .myCinemas))?.compactMap { $0.value }
         extraCinemas = (try? c.decodeIfPresent([Lossy<Cinema>].self, forKey: .extraCinemas))?.compactMap { $0.value }
+        home = (try? c.decodeIfPresent([Lossy<HomeWish>].self, forKey: .home))?.compactMap { $0.value }
     }
 }
 
