@@ -1,48 +1,48 @@
 {
- "format": 1,
- "items": [
-  {
-   "id": "2026-12-red-carpet",
-   "date": "2026-12-16",
-   "emoji": "🎬",
-   "en": {
-    "title": "The red carpet on nomination day",
-    "text": "When the César and Oscar nominations come out, the app opens on the red carpet: walk into the picture palace, see every nominated film, then make your guesses. The ballot now shows the nominees' faces, and the calendar's doors hold fun facts about the ceremonies and this year's nominees, different for each of your friends."
-   },
-   "fr": {
-    "title": "Le tapis rouge le jour des nominations",
-    "text": "Quand tombent les nominations des César et des Oscars, l’app s’ouvre sur le tapis rouge : entrez dans le cinéma, découvrez tous les films nommés, puis faites vos pronostics. Le bulletin montre maintenant les visages des nommés, et les cases du calendrier cachent des anecdotes sur les cérémonies et les nommés de l’année, différentes pour chacun de vos amis."
-   },
-   "image": "WhatsNew-redcarpet"
-  },
-  {
-   "id": "2026-12-home-films",
-   "date": "2026-12-16",
-   "emoji": "🛋️",
-   "en": {
-    "title": "Films at home, and where to watch them",
-    "text": "OTW now has a list for films that have left cinemas: tick them once watched. The 📺 button at the top left of My films, OTW and the Hall of Fame shows all films, cinema only or home only (or merge them in Settings). A film's page shows which French platforms have it: Netflix, Prime Video, Canal+ and more."
-   },
-   "fr": {
-    "title": "Les films à la maison, et où les voir",
-    "text": "OTW a maintenant une liste pour les films qui ne sont plus en salle : cochez-les une fois vus. Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame montre tous les films, le cinéma seulement ou la maison seulement (ou réunissez-les dans les Réglages). La page d’un film indique les plateformes françaises qui l’ont : Netflix, Prime Video, Canal+ et d’autres."
-   },
-   "image": "WhatsNew-home"
-  },
-  {
-   "id": "2026-12-awards-season",
-   "date": "2026-12-16",
-   "emoji": "🏆",
-   "en": {
-    "title": "Awards season",
-    "text": "From nomination day, the stage counts down to the César, then the Oscars, with a door a day. Pick who will win ● and who should ♥ for every prize, compare with your friends and see your score on the night."
-   },
-   "fr": {
-    "title": "La saison des prix",
-    "text": "Dès les nominations, la scène compte les jours jusqu’aux César, puis aux Oscars, avec une case par jour. Choisissez qui va gagner ● et qui devrait ♥ pour chaque prix, comparez avec vos amis et découvrez votre score le soir venu."
-   },
-   "image": "WhatsNew-awards",
-   "action": "awards"
-  }
- ]
+  "format": 1,
+  "items": [
+    {
+      "id": "2026-12-red-carpet",
+      "date": "2026-12-16",
+      "emoji": "🎬",
+      "en": {
+        "title": "The red carpet on nomination day",
+        "text": "When the César and Oscar nominations come out, the app opens on the red carpet: walk into the picture palace, see every nominated film, then make your guesses. The ballot now shows the nominees' faces, and the calendar's doors hold fun facts about the ceremonies and this year's nominees, different for each of your friends."
+      },
+      "fr": {
+        "title": "Le tapis rouge le jour des nominations",
+        "text": "Quand tombent les nominations des César et des Oscars, l’app s’ouvre sur le tapis rouge : entrez dans le cinéma, découvrez tous les films nommés, puis faites vos pronostics. Le bulletin montre maintenant les visages des nommés, et les cases du calendrier cachent des anecdotes sur les cérémonies et les nommés de l’année, différentes pour chacun de vos amis."
+      },
+      "image": "WhatsNew-redcarpet"
+    },
+    {
+      "id": "2026-12-home-films",
+      "date": "2026-12-16",
+      "emoji": "🛋️",
+      "en": {
+        "title": "Films at home, and where to watch them",
+        "text": "OTW now has a list for films that have left cinemas: tick them once watched. The 📺 button at the top left of My films, OTW and the Hall of Fame shows all films, cinema only or home only (or merge them in Settings). A film's page shows which French platforms have it: Netflix, Prime Video, Canal+ and more."
+      },
+      "fr": {
+        "title": "Les films à la maison, et où les voir",
+        "text": "OTW a maintenant une liste pour les films qui ne sont plus en salle : cochez-les une fois vus. Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame montre tous les films, le cinéma seulement ou la maison seulement (ou réunissez-les dans les Réglages). La page d’un film indique les plateformes françaises qui l’ont : Netflix, Prime Video, Canal+ et d’autres."
+      },
+      "image": "WhatsNew-home"
+    },
+    {
+      "id": "2026-12-awards-season",
+      "date": "2026-12-16",
+      "emoji": "🏆",
+      "en": {
+        "title": "Awards season",
+        "text": "From nomination day, the stage counts down to the César, then the Oscars, with a door a day. Pick who will win ● and who should ♥ for every prize, compare with your friends and see your score on the night."
+      },
+      "fr": {
+        "title": "La saison des prix",
+        "text": "Dès les nominations, la scène compte les jours jusqu’aux César, puis aux Oscars, avec une case par jour. Choisissez qui va gagner ● et qui devrait ♥ pour chaque prix, comparez avec vos amis et découvrez votre score le soir venu."
+      },
+      "image": "WhatsNew-awards",
+      "action": "awards"
+    }
+  ]
 }
