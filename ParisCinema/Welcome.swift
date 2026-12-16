@@ -10,11 +10,12 @@ struct WelcomeView: View {
     @AppStorage("weekSort") private var sortRaw = WeekSort.standard.rawValue
     @AppStorage("filmsShow") private var showRaw = FilmsShow.recent.rawValue
     @State private var step = 0
-    private let lastStep = 6
+    private let lastStep = 7
     @State private var name = ""
     @FocusState private var typing: Bool
     @State private var restoring = false
     @State private var restoreFailed: String?
+    @State private var shownIcon: EventIcon?
 
     var body: some View {
         NavigationStack {
@@ -33,6 +34,14 @@ struct WelcomeView: View {
                 case 3: List { VersionQuestions() }
                 case 4: ratingStep
                 case 5: SeenSoFarPicker()
+                case 6: List {
+                    Section {
+                        Text("The icon can change with the calendar. Tap an icon to see it larger, tick the groups you'd like. Leave them all unticked to keep the usual icon; you can change your mind in Settings › Colours › App icon.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    IconGroupPicker(shown: $shownIcon)
+                }
+                .iconPreview($shownIcon)
                 default: sortStep
                 }
                 Button {
@@ -72,6 +81,7 @@ struct WelcomeView: View {
         case 3: return String(localized: "VO or VF?")
         case 4: return String(localized: "Your ratings")
         case 5: return String(localized: "Films you've seen")
+        case 6: return String(localized: "Your app icon")
         default: return String(localized: "Your Films page")
         }
     }

@@ -590,10 +590,17 @@ struct DataView: View {
                     if Theme.shared.hex != Theme.slothRed {
                         Button("Back to Sloth red") { Theme.shared.hex = Theme.slothRed }
                     }
+                    NavigationLink { AppIconSettingsView() } label: {
+                        LabeledContent {
+                            Text(EventIcons.shared.groups.isEmpty ? String(localized: "Your colour") : String(localized: "Follows the calendar"))
+                        } label: {
+                            Label("App icon", systemImage: "app.badge")
+                        }
+                    }
                 } header: {
                     Text("Colours")
                 } footer: {
-                    Text("The colour of buttons, the stage curtains and your stats.")
+                    Text("The colour of buttons, the stage curtains, your stats and the app icon. The icon can also change with the seasons, Paris moments and awards season.")
                 }
 
                 // Awards season and the notes of each update

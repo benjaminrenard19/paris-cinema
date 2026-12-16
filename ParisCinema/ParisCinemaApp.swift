@@ -40,6 +40,7 @@ struct ParisCinemaApp: App {
             }
             guard phase == .active else { return }
             Theme.shared.apply()
+            Theme.shared.scheduleIcon()     // a new season or event since last time
             store.refreshFromLinkedFile()
             Guess.shared.scheduleReminders()
             Community.shared.rememberIdentity()
@@ -81,6 +82,8 @@ struct ContentView: View {
     @AppStorage("guessIntroShown") private var guessIntroShown = false
     /// What's new since the last update (WhatsNew.swift), shown once the first-launch screens are done.
     @State private var whatsNew: [WhatsNewItem] = []
+    /// Settings › App icon, opened from its What's new note.
+    @State private var showIcons = false
 
     /// First the welcome (name, cinemas, versions, sorting), then the tutorial.
     enum Cover: String, Identifiable {
@@ -170,8 +173,14 @@ struct ContentView: View {
         .sheet(item: $model.openAwards) { t in
             AwardsCalendarView(key: t.id.isEmpty ? nil : t.id).environment(store).tint(Color.themeInk)
         }
+        .sheet(isPresented: $showIcons) {
+            AppIconSheet().tint(Color.themeInk)
+        }
         .sheet(isPresented: Binding(get: { !whatsNew.isEmpty }, set: { if !$0 { whatsNew = [] } })) {
             WhatsNewView(items: whatsNew) { action in
+                if action == "icons" {
+                    Task { try? await Task.sleep(for: .milliseconds(500)); showIcons = true }
+                }
                 if action == "awards" {
                     Task { try? await Task.sleep(for: .milliseconds(500)); store.openAwards = EditTarget(id: Awards.shared.featured?.key ?? "") }
                 }

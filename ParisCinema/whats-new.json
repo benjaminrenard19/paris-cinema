@@ -2,6 +2,21 @@
   "format": 1,
   "items": [
     {
+      "id": "2026-12-calendar-icons",
+      "date": "2026-12-16",
+      "emoji": "🦥",
+      "en": {
+        "title": "An icon for every season",
+        "text": "The sloth on your home screen can now dress up for the calendar: a scarf in winter, sunglasses for the open-air summer, a Santa hat at Christmas, a bow tie on César and Oscars night. Tick the groups you like (seasons, Paris moments, awards season) or keep the usual icon: nothing changes until you choose."
+      },
+      "fr": {
+        "title": "Une icône pour chaque saison",
+        "text": "Le paresseux de votre écran d’accueil peut maintenant suivre le calendrier : une écharpe en hiver, des lunettes de soleil pour le cinéma en plein air, un bonnet de Noël, un nœud papillon les soirs des César et des Oscars. Cochez les groupes qui vous plaisent (saisons, moments parisiens, saison des prix) ou gardez l’icône habituelle : rien ne change tant que vous n’avez pas choisi."
+      },
+      "image": "WhatsNew-icons",
+      "action": "icons"
+    },
+    {
       "id": "2026-12-red-carpet",
       "date": "2026-12-16",
       "emoji": "🎬",

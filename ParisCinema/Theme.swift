@@ -24,13 +24,15 @@ final class Theme {
     @ObservationIgnored private var iconTask: Task<Void, Never>?
 
     /// The app icon follows the colour, a moment after the last change (the colour wheel sends many),
-    /// since iOS shows a short notice each time the icon changes.
+    /// since iOS shows a short notice each time the icon changes. A calendar icon you ticked in
+    /// Settings › App icon (EventIcons.swift) comes first while its dates last.
     func scheduleIcon() {
         iconTask?.cancel()
-        let name = Theme.iconName(for: hex)
+        let colourIcon = Theme.iconName(for: hex)
         iconTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             guard !Task.isCancelled else { return }
+            let name = EventIcons.shared.current()?.iconName ?? colourIcon
             let app = UIApplication.shared
             guard app.supportsAlternateIcons, app.alternateIconName != name else { return }
             app.setAlternateIconName(name) { _ in }
