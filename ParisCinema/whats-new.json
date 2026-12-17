@@ -2,6 +2,20 @@
   "format": 1,
   "items": [
     {
+      "id": "2026-12-ratings-in-list",
+      "date": "2026-12-17",
+      "emoji": "⭐",
+      "en": {
+        "title": "Ratings at a glance",
+        "text": "Every film in the list now shows its AlloCiné ratings, critics and audience, each with its score and stars, so you can pick without opening it. Films not out yet say so until their first ratings come in."
+      },
+      "fr": {
+        "title": "Les notes d’un coup d’œil",
+        "text": "Chaque film de la liste affiche maintenant ses notes AlloCiné, critiques et public, chacune avec sa note et ses étoiles : de quoi choisir sans l’ouvrir. Les films pas encore sortis l’indiquent jusqu’à leurs premières notes."
+      },
+      "image": "WhatsNew-ratings"
+    },
+    {
       "id": "2026-12-private-tournaments",
       "date": "2026-12-17",
       "emoji": "🏆",
