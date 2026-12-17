@@ -216,11 +216,21 @@ def producers(imdb_ids):
     return cache
 
 
+def key(f):
+    """A film's own key: its JustWatch id when it has one, else its TMDB id (scripts/tmdb.py)."""
+    return f"jw{f['jw']}" if f.get("jw") else f"tm{f['tm']}"
+
+
+def popularity(f):
+    """IMDb votes; TMDB's (about 40 times fewer) when IMDb has none."""
+    return f.get("v") or (f.get("tv") or 0) * 40
+
+
 def assemble():
     old = {}
     if OUT.exists():
         for f in json.loads(OUT.read_text(encoding="utf-8"))["films"]:
-            old[f["jw"]] = f
+            old[key(f)] = f
     known, packages, films, used = app_films(), {}, [], set()
     years = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(YEARS.glob("*.json"), reverse=True)]
     prods = producers([f.get("i") for y in years for f in y["films"]])
@@ -233,22 +243,25 @@ def assemble():
     arrived, left = [], []
     for year in years:
         packages.update(year["packages"])
-        part = sorted(year["films"], key=lambda f: -(f.get("v") or 0))
+        part = sorted(year["films"], key=lambda f: -popularity(f))
         for f in part:
-            if f["jw"] in used:
+            if key(f) in used:
                 continue
-            used.add(f["jw"])
+            used.add(key(f))
             fid = match(f, known)
-            f["id"] = fid if fid and fid not in used else f"jw{f['jw']}"
+            f["id"] = fid if fid and fid not in used else key(f)
             used.add(f["id"])
             if (f.get("v") or 0) >= BLOCKBUSTER_VOTES:
                 f["b"] = True
             if prods.get(f.get("i")):
                 f["pr"] = ", ".join(prods[f["i"]][:3])
+            elif f.get("pc"):  # TMDB's production companies when Wikidata has none
+                f["pr"] = f["pc"]
+            f.pop("pc", None)
             if f["id"] in synopses:
                 f["sy"], f["syf"] = synopses[f["id"]].get("en"), synopses[f["id"]].get("fr")
             # When it arrived on each subscription or free platform, and what came and went since the last run
-            before = old.get(f["jw"])
+            before = old.get(key(f))
             now = set(f.get("w", []) + f.get("f", []))
             if before is not None:
                 was = set(before.get("w", []) + before.get("f", []))
@@ -262,7 +275,7 @@ def assemble():
                     f["n"] = since
             films.append(f)
     # The next synopses to write: the best-known films first (blockbusters), whatever their year
-    todo = sorted((f for f in films if f["id"] not in written and (f.get("v") or 0) >= 5000), key=lambda f: -(f.get("v") or 0))
+    todo = sorted((f for f in films if f["id"] not in written and popularity(f) >= 5000), key=lambda f: -popularity(f))
     TODO.write_text(json.dumps([{"id": f["id"], "title": f["t"], "orig": f.get("o"), "year": f.get("y"), "dir": f.get("d"),
                                  "imdb": f.get("i")} for f in todo[:200]], ensure_ascii=False, indent=1), encoding="utf-8")
     OUT.write_text(json.dumps({"format": 1, "updatedAt": today, "packages": packages, "films": films},
@@ -270,9 +283,9 @@ def assemble():
     if old:
         CHANGES.write_text(json.dumps({"date": today, "arrived": arrived, "left": left},
                                       ensure_ascii=False, indent=0), encoding="utf-8")
-    matched = sum(1 for f in films if not f["id"].startswith("jw"))
+    matched = sum(1 for f in films if f["id"][:2] not in ("jw", "tm"))
     on = sum(1 for f in films if f.get("w") or f.get("f"))
-    print(f"{len(films)} films in {OUT.relative_to(ROOT)} ({matched} already in the app, {on} on a subscription "
+    print(f"{len(films)} films in data/{OUT.name} ({matched} already in the app, {on} on a subscription "
           f"or free platform){f', {len(arrived)} arrivals, {len(left)} departures' if old else ''}")
 
 

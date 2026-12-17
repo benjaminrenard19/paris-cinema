@@ -1718,7 +1718,8 @@
 "Most-watched first (IMDb votes). Platforms: subscription or free, in France." = "Les plus vus d’abord (votes IMDb). Plateformes : abonnement ou gratuit, en France.";
 "Nothing new spotted on the platforms this week. The list is checked every week." = "Rien de nouveau repéré sur les plateformes cette semaine. La liste est vérifiée chaque semaine.";
 "New on the platforms this week" = "Nouveau sur les plateformes cette semaine";
-"%lld films since 1980. Platforms checked on %@, from JustWatch." = "%1$lld films depuis 1980. Plateformes vérifiées le %2$@, d’après JustWatch.";
+"%lld films since 1980. Platforms checked on %@, from TMDB and JustWatch." = "%1$lld films depuis 1980. Plateformes vérifiées le %2$@, d’après TMDB et JustWatch.";
+"This app uses the TMDB API but is not endorsed or certified by TMDB." = "Cette app utilise l’API de TMDB, sans être approuvée ni certifiée par TMDB.";
 "Film, original title or director" = "Film, titre original ou réalisateur";
 "New" = "Nouveau";
 "Remove from OTW at home" = "Retirer de OTW à la maison";

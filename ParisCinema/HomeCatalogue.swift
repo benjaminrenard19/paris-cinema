@@ -2,8 +2,9 @@ import SwiftUI
 
 // MARK: - Films at home, since 1980
 // data/home-films.json (scripts/home.py): every film from 1980 to now known in France, with the platforms that
-// have it in a subscription or for free, from JustWatch, refreshed every week. Newest year first, blockbusters
-// (most IMDb votes) first inside a year. Films the app already knows keep their id; the others are "jw…".
+// have it in a subscription or for free, from TMDB (whose platforms come from JustWatch), refreshed every week.
+// Newest year first, blockbusters (most IMDb votes) first inside a year. Films the app already knows keep their
+// id; the others are "jw…" (from the first JustWatch catalogue) or "tm…" (TMDB).
 
 struct HomePackage: Decodable, Hashable {
     let name: String
@@ -17,15 +18,18 @@ struct HomePackage: Decodable, Hashable {
 
     var iconURL: URL? {
         icon.flatMap {
-            URL(string: "https://images.justwatch.com" + $0.replacingOccurrences(of: "{profile}", with: "s100")
-                .replacingOccurrences(of: "{format}", with: "png"))
+            $0.hasPrefix("http") ? URL(string: $0)   // TMDB's logos are whole addresses
+                : URL(string: "https://images.justwatch.com" + $0.replacingOccurrences(of: "{profile}", with: "s100")
+                    .replacingOccurrences(of: "{format}", with: "png"))
         }
     }
 }
 
 struct HomeFilm: Decodable, Identifiable, Hashable {
     let id: String
-    let jw: Int
+    let jw: Int?
+    let tm: Int?          // TMDB id
+    let pt: String?       // TMDB poster path
     let t: String
     let o: String?
     let y: Int?
@@ -51,12 +55,14 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     /// Title, original title and director, folded, for search.
     let searchText: String
 
-    enum CodingKeys: String, CodingKey { case id, jw, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, p, u, w, f, rb, n, b }
+    enum CodingKeys: String, CodingKey { case id, jw, tm, pt, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, p, u, w, f, rb, n, b }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
-        jw = try c.decode(Int.self, forKey: .jw)
+        jw = try c.decodeIfPresent(Int.self, forKey: .jw)
+        tm = try c.decodeIfPresent(Int.self, forKey: .tm)
+        pt = try c.decodeIfPresent(String.self, forKey: .pt)
         t = try c.decode(String.self, forKey: .t)
         o = try c.decodeIfPresent(String.self, forKey: .o)
         y = try c.decodeIfPresent(Int.self, forKey: .y)
@@ -79,7 +85,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         b = try c.decodeIfPresent(Bool.self, forKey: .b)
         searchText = [t, o ?? "", d ?? "", self.c ?? ""].joined(separator: " ").folded
         var film = Film(home: id, title: t, orig: o, year: y, minutes: r, genres: g ?? [], director: d, blockbuster: b == true,
-                    poster: p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" })
+                    poster: pt.map { "https://image.tmdb.org/t/p/w342\($0)" } ?? p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" })
         film.cast = self.c
         film.prod = pr
         film.syn = sy
@@ -89,7 +95,10 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
 
     var posterURL: String? { film.poster }
     var imdbURL: URL? { i.flatMap { URL(string: "https://www.imdb.com/title/\($0)/") } }
-    var page: URL? { u.flatMap { URL(string: "https://www.justwatch.com" + $0) } }
+    var page: URL? {
+        if let tm { return URL(string: "https://www.themoviedb.org/movie/\(tm)/watch?locale=FR") }
+        return u.flatMap { URL(string: "https://www.justwatch.com" + $0) }
+    }
     /// Platforms where it's in a subscription or free.
     var platforms: [String] { (w ?? []) + (f ?? []).filter { !(w ?? []).contains($0) } }
     func isOn(_ codes: Set<String>) -> Bool { platforms.contains(where: codes.contains) }
@@ -149,7 +158,7 @@ extension Film {
 
 extension Store {
     /// A film known only from the home catalogue (no AlloCiné page in the app).
-    func isCatalogueOnly(_ id: String) -> Bool { id.hasPrefix("jw") && homeById[id] != nil }
+    func isCatalogueOnly(_ id: String) -> Bool { (id.hasPrefix("jw") || id.hasPrefix("tm")) && homeById[id] != nil }
 
     static let homeRemote = URL(string: "https://raw.githubusercontent.com/benjaminrenard19/paris-cinema/main/data/home-films.json")!
 
@@ -267,7 +276,8 @@ struct HomeCatalogueView: View {
                 }
                 if let at = store.homeUpdatedAt {
                     Section {} footer: {
-                        Text(String(localized: "\(store.home.count) films since 1980. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from JustWatch."))
+                        Text(String(localized: "\(store.home.count) films since 1980. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from TMDB and JustWatch.")
+                             + "\n" + String(localized: "This app uses the TMDB API but is not endorsed or certified by TMDB."))
                     }
                 }
             }

@@ -7,6 +7,10 @@ __pycache__/
 data/history-weeks/
 data/home-years/
 data/home-wikidata.json
+data/home-years-tmdb/
+data/home-tmdb-details.json
+data/imdb-ratings.tsv.gz
+.tmdb-key
 
 # Firebase admin key: never commit
 SDK/

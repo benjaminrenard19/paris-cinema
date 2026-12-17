@@ -1,91 +1,105 @@
 {
-  "format": 1,
-  "items": [
-    {
-      "id": "2026-12-ratings-in-list",
-      "date": "2026-12-17",
-      "emoji": "⭐",
-      "en": {
-        "title": "Ratings at a glance",
-        "text": "Every film in the list now shows its AlloCiné ratings, critics and audience, each with its score and stars, so you can pick without opening it. Films not out yet say so until their first ratings come in."
-      },
-      "fr": {
-        "title": "Les notes d’un coup d’œil",
-        "text": "Chaque film de la liste affiche maintenant ses notes AlloCiné, critiques et public, chacune avec sa note et ses étoiles : de quoi choisir sans l’ouvrir. Les films pas encore sortis l’indiquent jusqu’à leurs premières notes."
-      },
-      "image": "WhatsNew-ratings"
-    },
-    {
-      "id": "2026-12-private-tournaments",
-      "date": "2026-12-17",
-      "emoji": "🏆",
-      "en": {
-        "title": "Private tournaments",
-        "text": "Make your own tournament on the film of the day (a month, a year or your own dates) or on a César or Oscars ballot. Keep the name offered or choose your own, then invite friends, other players or anyone with a link: only the people in it see the standings. When it ends, the podium goes into your monthly and yearly recaps, ready to share. In the leaderboard, and in the ballot's friends page."
-      },
-      "fr": {
-        "title": "Tournois privés",
-        "text": "Créez votre tournoi au film du jour (un mois, une année ou vos dates) ou aux pronostics des César et des Oscars. Gardez le nom proposé ou choisissez le vôtre, puis invitez des amis, d’autres joueurs ou n’importe qui avec un lien : seuls les membres voient le classement. À la fin, le podium rejoint vos bilans du mois et de l’année, prêt à partager. Dans le classement, et dans la page des amis des pronostics."
-      },
-      "action": "tournaments"
-    },
-    {
-      "id": "2026-12-calendar-icons",
-      "date": "2026-12-16",
-      "emoji": "🦥",
-      "en": {
-        "title": "An icon for every season",
-        "text": "The sloth on your home screen can now dress up for the calendar: a scarf in winter, sunglasses for the open-air summer, a Santa hat at Christmas, a bow tie on César and Oscars night. Tick the groups you like (seasons, Paris moments, awards season) or keep the usual icon: nothing changes until you choose."
-      },
-      "fr": {
-        "title": "Une icône pour chaque saison",
-        "text": "Le paresseux de votre écran d’accueil peut maintenant suivre le calendrier : une écharpe en hiver, des lunettes de soleil pour le cinéma en plein air, un bonnet de Noël, un nœud papillon les soirs des César et des Oscars. Cochez les groupes qui vous plaisent (saisons, moments parisiens, saison des prix) ou gardez l’icône habituelle : rien ne change tant que vous n’avez pas choisi."
-      },
-      "image": "WhatsNew-icons",
-      "action": "icons"
-    },
-    {
-      "id": "2026-12-red-carpet",
-      "date": "2026-12-16",
-      "emoji": "🎬",
-      "en": {
-        "title": "The red carpet on nomination day",
-        "text": "When the César and Oscar nominations come out, the app opens on the red carpet: walk into the picture palace, see every nominated film, then make your guesses. The ballot now shows the nominees' faces, and the calendar's doors hold fun facts about the ceremonies and this year's nominees, different for each of your friends."
-      },
-      "fr": {
-        "title": "Le tapis rouge le jour des nominations",
-        "text": "Quand tombent les nominations des César et des Oscars, l’app s’ouvre sur le tapis rouge : entrez dans le cinéma, découvrez tous les films nommés, puis faites vos pronostics. Le bulletin montre maintenant les visages des nommés, et les cases du calendrier cachent des anecdotes sur les cérémonies et les nommés de l’année, différentes pour chacun de vos amis."
-      },
-      "image": "WhatsNew-redcarpet"
-    },
-    {
-      "id": "2026-12-home-films",
-      "date": "2026-12-16",
-      "emoji": "🛋️",
-      "en": {
-        "title": "Films at home, and where to watch them",
-        "text": "OTW now has a list for films that have left cinemas: tick them once watched. The 📺 button at the top left of My films, OTW and the Hall of Fame shows all films, cinema only or home only (or merge them in Settings). A film's page shows which French platforms have it: Netflix, Prime Video, Canal+ and more."
-      },
-      "fr": {
-        "title": "Les films à la maison, et où les voir",
-        "text": "OTW a maintenant une liste pour les films qui ne sont plus en salle : cochez-les une fois vus. Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame montre tous les films, le cinéma seulement ou la maison seulement (ou réunissez-les dans les Réglages). La page d’un film indique les plateformes françaises qui l’ont : Netflix, Prime Video, Canal+ et d’autres."
-      },
-      "image": "WhatsNew-home"
-    },
-    {
-      "id": "2026-12-awards-season",
-      "date": "2026-12-16",
-      "emoji": "🏆",
-      "en": {
-        "title": "Awards season",
-        "text": "From nomination day, the stage counts down to the César, then the Oscars, with a door a day. Pick who will win ● and who should ♥ for every prize, compare with your friends and see your score on the night."
-      },
-      "fr": {
-        "title": "La saison des prix",
-        "text": "Dès les nominations, la scène compte les jours jusqu’aux César, puis aux Oscars, avec une case par jour. Choisissez qui va gagner ● et qui devrait ♥ pour chaque prix, comparez avec vos amis et découvrez votre score le soir venu."
-      },
-      "image": "WhatsNew-awards",
-      "action": "awards"
-    }
-  ]
+ "format": 1,
+ "items": [
+  {
+   "id": "2026-12-films-at-home",
+   "date": "2026-12-17",
+   "emoji": "🛋️",
+   "en": {
+    "title": "Films at home, since 1980",
+    "text": "OTW at home › Browse films since 1980: every film you can watch in France, year by year, blockbusters first, with the platforms that have it this week. Choose your platforms to see only what you can play tonight, and tap + to add a film to watch at home. Seen a film again? On its page, Watched it again adds that viewing, at the cinema or at home, without losing the first."
+   },
+   "fr": {
+    "title": "Films à la maison, depuis 1980",
+    "text": "OTW à la maison › Parcourir les films depuis 1980 : tous les films visibles en France, année par année, les plus vus d’abord, avec les plateformes qui les proposent cette semaine. Choisissez vos plateformes pour ne voir que ce que vous pouvez lancer ce soir, et touchez + pour l’ajouter à voir à la maison. Vous avez revu un film ? Sur sa page, Je l’ai revu ajoute ce visionnage, en salle ou à la maison, sans perdre le premier."
+   },
+   "image": "WhatsNew-catalogue"
+  },
+  {
+   "id": "2026-12-ratings-in-list",
+   "date": "2026-12-17",
+   "emoji": "⭐",
+   "en": {
+    "title": "Ratings at a glance",
+    "text": "Every film in the list now shows its AlloCiné ratings, critics and audience, each with its score and stars, so you can pick without opening it. Films not out yet say so until their first ratings come in."
+   },
+   "fr": {
+    "title": "Les notes d’un coup d’œil",
+    "text": "Chaque film de la liste affiche maintenant ses notes AlloCiné, critiques et public, chacune avec sa note et ses étoiles : de quoi choisir sans l’ouvrir. Les films pas encore sortis l’indiquent jusqu’à leurs premières notes."
+   },
+   "image": "WhatsNew-ratings"
+  },
+  {
+   "id": "2026-12-private-tournaments",
+   "date": "2026-12-17",
+   "emoji": "🏆",
+   "en": {
+    "title": "Private tournaments",
+    "text": "Make your own tournament on the film of the day (a month, a year or your own dates) or on a César or Oscars ballot. Keep the name offered or choose your own, then invite friends, other players or anyone with a link: only the people in it see the standings. When it ends, the podium goes into your monthly and yearly recaps, ready to share. In the leaderboard, and in the ballot's friends page."
+   },
+   "fr": {
+    "title": "Tournois privés",
+    "text": "Créez votre tournoi au film du jour (un mois, une année ou vos dates) ou aux pronostics des César et des Oscars. Gardez le nom proposé ou choisissez le vôtre, puis invitez des amis, d’autres joueurs ou n’importe qui avec un lien : seuls les membres voient le classement. À la fin, le podium rejoint vos bilans du mois et de l’année, prêt à partager. Dans le classement, et dans la page des amis des pronostics."
+   },
+   "action": "tournaments"
+  },
+  {
+   "id": "2026-12-calendar-icons",
+   "date": "2026-12-16",
+   "emoji": "🦥",
+   "en": {
+    "title": "An icon for every season",
+    "text": "The sloth on your home screen can now dress up for the calendar: a scarf in winter, sunglasses for the open-air summer, a Santa hat at Christmas, a bow tie on César and Oscars night. Tick the groups you like (seasons, Paris moments, awards season) or keep the usual icon: nothing changes until you choose."
+   },
+   "fr": {
+    "title": "Une icône pour chaque saison",
+    "text": "Le paresseux de votre écran d’accueil peut maintenant suivre le calendrier : une écharpe en hiver, des lunettes de soleil pour le cinéma en plein air, un bonnet de Noël, un nœud papillon les soirs des César et des Oscars. Cochez les groupes qui vous plaisent (saisons, moments parisiens, saison des prix) ou gardez l’icône habituelle : rien ne change tant que vous n’avez pas choisi."
+   },
+   "image": "WhatsNew-icons",
+   "action": "icons"
+  },
+  {
+   "id": "2026-12-red-carpet",
+   "date": "2026-12-16",
+   "emoji": "🎬",
+   "en": {
+    "title": "The red carpet on nomination day",
+    "text": "When the César and Oscar nominations come out, the app opens on the red carpet: walk into the picture palace, see every nominated film, then make your guesses. The ballot now shows the nominees' faces, and the calendar's doors hold fun facts about the ceremonies and this year's nominees, different for each of your friends."
+   },
+   "fr": {
+    "title": "Le tapis rouge le jour des nominations",
+    "text": "Quand tombent les nominations des César et des Oscars, l’app s’ouvre sur le tapis rouge : entrez dans le cinéma, découvrez tous les films nommés, puis faites vos pronostics. Le bulletin montre maintenant les visages des nommés, et les cases du calendrier cachent des anecdotes sur les cérémonies et les nommés de l’année, différentes pour chacun de vos amis."
+   },
+   "image": "WhatsNew-redcarpet"
+  },
+  {
+   "id": "2026-12-home-films",
+   "date": "2026-12-16",
+   "emoji": "🛋️",
+   "en": {
+    "title": "Films at home, and where to watch them",
+    "text": "OTW now has a list for films that have left cinemas: tick them once watched. The 📺 button at the top left of My films, OTW and the Hall of Fame shows all films, cinema only or home only (or merge them in Settings). A film's page shows which French platforms have it: Netflix, Prime Video, Canal+ and more."
+   },
+   "fr": {
+    "title": "Les films à la maison, et où les voir",
+    "text": "OTW a maintenant une liste pour les films qui ne sont plus en salle : cochez-les une fois vus. Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame montre tous les films, le cinéma seulement ou la maison seulement (ou réunissez-les dans les Réglages). La page d’un film indique les plateformes françaises qui l’ont : Netflix, Prime Video, Canal+ et d’autres."
+   },
+   "image": "WhatsNew-home"
+  },
+  {
+   "id": "2026-12-awards-season",
+   "date": "2026-12-16",
+   "emoji": "🏆",
+   "en": {
+    "title": "Awards season",
+    "text": "From nomination day, the stage counts down to the César, then the Oscars, with a door a day. Pick who will win ● and who should ♥ for every prize, compare with your friends and see your score on the night."
+   },
+   "fr": {
+    "title": "La saison des prix",
+    "text": "Dès les nominations, la scène compte les jours jusqu’aux César, puis aux Oscars, avec une case par jour. Choisissez qui va gagner ● et qui devrait ♥ pour chaque prix, comparez avec vos amis et découvrez votre score le soir venu."
+   },
+   "image": "WhatsNew-awards",
+   "action": "awards"
+  }
+ ]
 }
