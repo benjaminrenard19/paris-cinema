@@ -4,7 +4,8 @@
       {
         "appIDs": ["C8X93FV7HX.com.benjaminrenard.pariscinema", "SP4C6746L3.com.benjaminrenard.pariscinema"],
         "components": [
-          { "/": "/paris-cinema/f.html", "comment": "Friend links open Sloth Cinema" }
+          { "/": "/paris-cinema/f.html", "comment": "Friend links open Sloth Cinema" },
+          { "/": "/paris-cinema/t.html", "comment": "Tournament invites open Sloth Cinema" }
         ]
       }
     ]
