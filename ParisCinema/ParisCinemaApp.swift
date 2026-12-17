@@ -362,6 +362,41 @@ struct CatBadge: View {
     }
 }
 
+/// A film's AlloCiné ratings in a list row, like the preview on its slide: critics and audience,
+/// each with its score and stars. New films without any yet say so, dimmed.
+struct RowRatings: View {
+    let film: Film
+
+    var body: some View {
+        if film.press != nil || film.spect != nil {
+            // Side by side when there's room, otherwise one under the other
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { parts }
+                VStack(alignment: .leading, spacing: 2) { parts }
+            }
+            .accessibilityElement(children: .combine)
+        } else if !film.isRepertory {
+            Text("No ratings yet").font(.caption2).foregroundStyle(.tertiary)
+        }
+    }
+
+    @ViewBuilder private var parts: some View {
+        if let p = film.press { part("Critics", p) }
+        if let a = film.spect { part("Audience", a) }
+    }
+
+    private func part(_ title: String, _ value: Double) -> some View {
+        HStack(spacing: 3) {
+            Text(LocalizedStringKey(title)).font(.caption2).foregroundStyle(.secondary)
+            Text(String(format: "%.1f", value)).font(.caption2.weight(.bold)).monospacedDigit()
+            RatingStars(value: value, size: 8)
+        }
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", value)) out of 5"))
+    }
+}
+
 struct FilmRow: View {
     @Environment(Store.self) private var store
     let film: Film
@@ -392,6 +427,7 @@ struct FilmRow: View {
                 if let facts {
                     Text(facts).font(.caption2.weight(.medium)).foregroundStyle(.secondary)
                 }
+                RowRatings(film: film)
             }
             Spacer(minLength: 0)
             Button { store.toggleFav(film) } label: {
@@ -410,8 +446,6 @@ struct FilmRow: View {
     private var facts: String? {
         var parts: [String] = []
         if let d = film.durationText { parts.append(d) }
-        if let p = film.press { parts.append(String(localized: "Critics \(String(format: "%.1f", p))")) }
-        if let s = film.spect { parts.append(String(localized: "Audience \(String(format: "%.1f", s))")) }
         if let c = store.communityRating(film.id) { parts.append("🦥 " + String(format: "%.1f", c.average)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
