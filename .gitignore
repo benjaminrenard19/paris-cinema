@@ -7,3 +7,7 @@ __pycache__/
 data/history-weeks/
 data/home-years/
 data/home-wikidata.json
+
+# Firebase admin key: never commit
+SDK/
+*firebase-adminsdk*.json
