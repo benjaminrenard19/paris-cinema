@@ -29,6 +29,9 @@ final class Store {
     private(set) var homeByYear: [Int: [HomeFilm]] = [:]
     private(set) var homeYears: [Int] = []
     private(set) var homeNew: [HomeFilm] = []
+    /// Every film, most-watched first / A to Z (Films at home › All time).
+    private(set) var homeAllTime: [HomeFilm] = []
+    private(set) var homeAZ: [HomeFilm] = []
     @ObservationIgnored var currentIds: Set<String> = []
     private(set) var showtimes: [String: Showtimes] = [:]
     /// France admissions week by week, per film.
@@ -172,6 +175,8 @@ final class Store {
         homeByYear = Dictionary(grouping: home.filter { ($0.y ?? 0) >= 1980 }, by: { $0.y ?? 0 })
         homeYears = homeByYear.keys.sorted(by: >)
         homeNew = home.filter { $0.arrivedRecently(on: nil) }.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
+        homeAllTime = home.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
+        homeAZ = home.sorted { $0.azKey < $1.azKey }
         rebuildIndex()
     }
 

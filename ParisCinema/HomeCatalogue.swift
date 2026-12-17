@@ -54,6 +54,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     let film: Film
     /// Title, original title and director, folded, for search.
     let searchText: String
+    /// The title for A to Z (folded, no leading article or punctuation), computed once.
+    let azKey: String
 
     enum CodingKeys: String, CodingKey { case id, jw, tm, pt, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, p, u, w, f, rb, n, b }
 
@@ -84,6 +86,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         n = try c.decodeIfPresent([String: String].self, forKey: .n)
         b = try c.decodeIfPresent(Bool.self, forKey: .b)
         searchText = [t, o ?? "", d ?? "", self.c ?? ""].joined(separator: " ").folded
+        azKey = HomeCatalogueView.sortKey(t)
         var film = Film(home: id, title: t, orig: o, year: y, minutes: r, genres: g ?? [], director: d, blockbuster: b == true,
                     poster: pt.map { "https://image.tmdb.org/t/p/w342\($0)" } ?? p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" })
         film.cast = self.c
@@ -212,7 +215,9 @@ struct HomeCatalogueView: View {
     @Environment(Store.self) private var store
     @AppStorage(MyPlatforms.key) private var mineRaw = ""
     @AppStorage("homeOnlyMine") private var onlyMine = false
-    @State private var year: Int? = nil      // nil: new on platforms this week
+    @State private var period: Period = .all
+    @State private var shown = 200           // "All time" shows the films 200 at a time
+    @AppStorage("homeGenre") private var genre = ""      // a genre code ("cmy"), or "" for all
     @State private var query = ""
     @State private var choosing = false
     @AppStorage("homeSearchStreaming") private var streamingOnly = false
@@ -220,6 +225,19 @@ struct HomeCatalogueView: View {
 
     private var mine: Set<String> { MyPlatforms.codes(mineRaw) }
     private var years: [Int] { store.homeYears }
+
+    /// All time (the default), new on the platforms this week, or one year.
+    enum Period: Hashable { case all, new, year(Int) }
+
+    /// The genres you can filter on, A to Z in your language.
+    static let genres: [(code: String, name: String)] = [
+        ("act", String(localized: "Action")), ("ani", String(localized: "Animation")), ("cmy", String(localized: "Comedy")),
+        ("crm", String(localized: "Crime")), ("doc", String(localized: "Documentary")), ("drm", String(localized: "Drama")),
+        ("fml", String(localized: "Family")), ("fnt", String(localized: "Fantasy")), ("hst", String(localized: "History")),
+        ("hrr", String(localized: "Horror")), ("msc", String(localized: "Music")), ("rma", String(localized: "Romance")),
+        ("scf", String(localized: "Sci-fi")), ("trl", String(localized: "Thriller")), ("war", String(localized: "War")),
+        ("wsn", String(localized: "Western")),
+    ].sorted { $0.1.localizedCompare($1.1) == .orderedAscending }
 
     var body: some View {
         List {
@@ -272,7 +290,7 @@ struct HomeCatalogueView: View {
                         return (h, Self.rank(h, words))
                     }
                     .sorted { $0.1 != $1.1 ? $0.1 < $1.1
-                              : az ? Self.before($0.0, $1.0) : ($0.0.v ?? 0) > ($1.0.v ?? 0) }
+                              : az ? $0.0.azKey < $1.0.azKey : ($0.0.v ?? 0) > ($1.0.v ?? 0) }
                     .prefix(80).map(\.0)
                     Section(hits.isEmpty ? String(localized: "No film found") : String(localized: "\(hits.count) films")) {
                         ForEach(hits) { h in row(h) }
@@ -286,8 +304,30 @@ struct HomeCatalogueView: View {
                             Text("A to Z").tag(true)
                         }
                         .pickerStyle(.segmented)
+                        Picker(selection: $genre) {
+                            Text("All genres").tag("")
+                            ForEach(Self.genres, id: \.code) { g in Text(g.name).tag(g.code) }
+                        } label: {
+                            Label("Genre", systemImage: "theatermasks")
+                        }
+                        .pickerStyle(.menu)
                     }
-                    if let year {
+                    switch period {
+                    case .all:
+                        // Every film, most-watched first or A to Z, a page at a time
+                        let list = (az ? store.homeAZ : store.homeAllTime).filter(passes)
+                        Section {
+                            ForEach(list.prefix(shown)) { h in row(h) }
+                            if list.count > shown {
+                                Button(String(localized: "Show more (\(list.count - shown) left)")) { shown += 200 }
+                            }
+                        } header: {
+                            Text(String(localized: "All time · \(list.count) films"))
+                        } footer: {
+                            Text(az ? String(localized: "A to Z. Platforms: subscription or free, in France.")
+                                 : String(localized: "Most-watched first (IMDb votes). Platforms: subscription or free, in France."))
+                        }
+                    case .year(let year):
                         let list = sorted((store.homeByYear[year] ?? []).filter(passes))
                         Section {
                             ForEach(list) { h in row(h) }
@@ -297,9 +337,9 @@ struct HomeCatalogueView: View {
                             Text(az ? String(localized: "A to Z. Platforms: subscription or free, in France.")
                                  : String(localized: "Most-watched first (IMDb votes). Platforms: subscription or free, in France."))
                         }
-                    } else {
+                    case .new:
                         let codes: Set<String>? = onlyMine && !mine.isEmpty ? mine : nil
-                        let list = sorted(codes == nil ? store.homeNew : store.homeNew.filter { $0.arrivedRecently(on: codes) })
+                        let list = sorted((codes == nil ? store.homeNew : store.homeNew.filter { $0.arrivedRecently(on: codes) }).filter(inGenre))
                         Section {
                             if list.isEmpty {
                                 Text("Nothing new spotted on the platforms this week. The list is checked every week.")
@@ -328,10 +368,10 @@ struct HomeCatalogueView: View {
         .navigationTitle("Films at home")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $choosing) { PlatformChooser(raw: $mineRaw).environment(store) }
-        .task {
-            await store.loadHome()
-            if year == nil, store.homeNew.isEmpty { year = years.first }
-        }
+        .onChange(of: period) { shown = 200 }
+        .onChange(of: genre) { shown = 200 }
+        .onChange(of: onlyMine) { shown = 200 }
+        .task { await store.loadHome() }
     }
 
     /// 0: a word of the title (or original title) starts with each word typed; 1: the title has them;
@@ -344,33 +384,29 @@ struct HomeCatalogueView: View {
     }
 
     /// A to Z when chosen (accents and "Le", "The"… don't count), else as it comes (most-watched first).
-    private func sorted(_ list: [HomeFilm]) -> [HomeFilm] {
-        guard az else { return list }
-        return list.map { ($0, Self.sortKey($0.t)) }   // each title folded once
-            .sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }.map(\.0)
-    }
-
-    static func before(_ a: HomeFilm, _ b: HomeFilm) -> Bool {
-        sortKey(a.t).localizedStandardCompare(sortKey(b.t)) == .orderedAscending
-    }
+    private func sorted(_ list: [HomeFilm]) -> [HomeFilm] { az ? list.sorted { $0.azKey < $1.azKey } : list }
 
     static func sortKey(_ title: String) -> String {
         // Leading quotes, "#", "¡"… don't count
-        let t = String(title.folded.drop { !$0.isLetter && !$0.isNumber })
+        let trim = { (s: Substring) in String(s.drop { !$0.isLetter && !$0.isNumber }) }
+        let t = trim(Substring(title.folded))
         for article in ["the ", "le ", "la ", "les ", "l'", "l’", "un ", "une ", "a ", "an "] where t.hasPrefix(article) && t.count > article.count {
-            return String(t.dropFirst(article.count))
+            return trim(t.dropFirst(article.count))   // "La  Femme", "L’ Indomptable": no space left in front
         }
         return t
     }
 
-    private func passes(_ h: HomeFilm) -> Bool { !onlyMine || mine.isEmpty || h.isOn(mine) }
+    /// On your platforms (when asked) and in the chosen genre.
+    private func passes(_ h: HomeFilm) -> Bool { (!onlyMine || mine.isEmpty || h.isOn(mine)) && inGenre(h) }
+    private func inGenre(_ h: HomeFilm) -> Bool { genre.isEmpty || (h.g ?? []).contains(genre) }
 
     private var yearPicker: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(String(localized: "New"), selected: year == nil) { year = nil }
+                chip(String(localized: "All time"), selected: period == .all) { period = .all }
+                chip(String(localized: "New"), selected: period == .new) { period = .new }
                 ForEach(years, id: \.self) { y in
-                    chip(String(y), selected: year == y) { year = y }
+                    chip(String(y), selected: period == .year(y)) { period = .year(y) }
                 }
             }
             .padding(.horizontal, 16)
