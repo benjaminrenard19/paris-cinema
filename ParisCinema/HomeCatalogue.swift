@@ -216,6 +216,7 @@ struct HomeCatalogueView: View {
     @State private var query = ""
     @State private var choosing = false
     @AppStorage("homeSearchStreaming") private var streamingOnly = false
+    @AppStorage("homeSortAZ") private var az = false     // films A to Z instead of most-watched first
 
     private var mine: Set<String> { MyPlatforms.codes(mineRaw) }
     private var years: [Int] { store.homeYears }
@@ -270,7 +271,8 @@ struct HomeCatalogueView: View {
                         guard words.allSatisfy(h.searchText.contains), passes(h), !streamingOnly || !h.platforms.isEmpty else { return nil }
                         return (h, Self.rank(h, words))
                     }
-                    .sorted { $0.1 != $1.1 ? $0.1 < $1.1 : ($0.0.v ?? 0) > ($1.0.v ?? 0) }
+                    .sorted { $0.1 != $1.1 ? $0.1 < $1.1
+                              : az ? Self.before($0.0, $1.0) : ($0.0.v ?? 0) > ($1.0.v ?? 0) }
                     .prefix(80).map(\.0)
                     Section(hits.isEmpty ? String(localized: "No film found") : String(localized: "\(hits.count) films")) {
                         ForEach(hits) { h in row(h) }
@@ -279,19 +281,25 @@ struct HomeCatalogueView: View {
                     Section {
                         yearPicker
                             .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                        Picker("Sort", selection: $az) {
+                            Text("Most watched").tag(false)
+                            Text("A to Z").tag(true)
+                        }
+                        .pickerStyle(.segmented)
                     }
                     if let year {
-                        let list = (store.homeByYear[year] ?? []).filter(passes)
+                        let list = sorted((store.homeByYear[year] ?? []).filter(passes))
                         Section {
                             ForEach(list) { h in row(h) }
                         } header: {
                             Text(String(localized: "\(String(year)) · \(list.count) films"))
                         } footer: {
-                            Text("Most-watched first (IMDb votes). Platforms: subscription or free, in France.")
+                            Text(az ? String(localized: "A to Z. Platforms: subscription or free, in France.")
+                                 : String(localized: "Most-watched first (IMDb votes). Platforms: subscription or free, in France."))
                         }
                     } else {
                         let codes: Set<String>? = onlyMine && !mine.isEmpty ? mine : nil
-                        let list = codes == nil ? store.homeNew : store.homeNew.filter { $0.arrivedRecently(on: codes) }
+                        let list = sorted(codes == nil ? store.homeNew : store.homeNew.filter { $0.arrivedRecently(on: codes) })
                         Section {
                             if list.isEmpty {
                                 Text("Nothing new spotted on the platforms this week. The list is checked every week.")
@@ -333,6 +341,26 @@ struct HomeCatalogueView: View {
         let starts = title.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
         if words.allSatisfy({ w in starts.contains { $0.hasPrefix(w) } }) { return 0 }
         return words.allSatisfy(title.contains) ? 1 : 2
+    }
+
+    /// A to Z when chosen (accents and "Le", "The"… don't count), else as it comes (most-watched first).
+    private func sorted(_ list: [HomeFilm]) -> [HomeFilm] {
+        guard az else { return list }
+        return list.map { ($0, Self.sortKey($0.t)) }   // each title folded once
+            .sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }.map(\.0)
+    }
+
+    static func before(_ a: HomeFilm, _ b: HomeFilm) -> Bool {
+        sortKey(a.t).localizedStandardCompare(sortKey(b.t)) == .orderedAscending
+    }
+
+    static func sortKey(_ title: String) -> String {
+        // Leading quotes, "#", "¡"… don't count
+        let t = String(title.folded.drop { !$0.isLetter && !$0.isNumber })
+        for article in ["the ", "le ", "la ", "les ", "l'", "l’", "un ", "une ", "a ", "an "] where t.hasPrefix(article) && t.count > article.count {
+            return String(t.dropFirst(article.count))
+        }
+        return t
     }
 
     private func passes(_ h: HomeFilm) -> Bool { !onlyMine || mine.isEmpty || h.isOn(mine) }

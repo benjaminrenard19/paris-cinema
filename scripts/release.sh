@@ -28,6 +28,18 @@ DRY=0
 # 1. Next build number: one step above the latest build Apple has, whoever sent it (Xcode Cloud included)
 NEW=$(python3 scripts/next_build.py "$KEY_ID" "$ISSUER_ID" "$KEY_PATH" "$BUNDLE_ID") \
   || { echo "✗ Couldn't read the latest build number from App Store Connect"; exit 1; }
+# Apple lists a new build only after processing it (10–30 min): never go below the last number this Mac uploaded
+LAST_FILE="$(git rev-parse --git-common-dir)/sloth-last-build"
+NEW=$(python3 - "$NEW" "$(cat "$LAST_FILE" 2>/dev/null)" <<'PY'
+import sys
+new, last = sys.argv[1], sys.argv[2]
+t = lambda v: tuple(int(p) for p in v.split("."))
+if last and t(last) >= t(new):
+    top = t(last) + (0,)
+    new = f"{top[0]}.{top[1] + 1}"
+print(new)
+PY
+)
 VERSION=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' "$PBX" | grep -o '[0-9.]*$')
 echo "▶ Sloth Cinema $VERSION ($NEW)"
 
@@ -89,5 +101,6 @@ if (( DRY )); then
   exit 0
 fi
 
+echo "$NEW" > "$LAST_FILE"
 [[ "${NO_NEWS:-0}" != 1 ]] && echo "$NEWS" > "$NEWS_FILE"
 echo "✓ Uploaded $VERSION ($NEW). It shows in TestFlight once Apple has processed it (usually 10–30 min)."

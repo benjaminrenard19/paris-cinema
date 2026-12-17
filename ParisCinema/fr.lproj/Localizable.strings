@@ -1751,3 +1751,17 @@
 "You watched %@ again. Some films are worth a second look 🔁" = "Vous avez revu %@. Certains films méritent un second regard 🔁";
 "%lld films watched again, %lld rewatches in all. Your favourite comeback: %@ 🔁" = "%1$lld films revus, %2$lld revisionnages en tout. Votre grand retour préféré : %3$@ 🔁";
 "Streaming only" = "En streaming seulement";
+
+/* Films read for you from a screen recording (PendingImport.swift) */
+"Your films from the screen recording are in Watched. A few couldn't be read for sure: check them now, this is only asked once." = "Vos films de l’enregistrement d’écran sont dans Vus. Quelques-uns n’ont pas pu être lus avec certitude : vérifiez-les maintenant, la question ne sera posée qu’une fois.";
+"How many stars?" = "Combien d'étoiles ?";
+"These films are in Watched with the stars that could be read. Correct them if needed." = "Ces films sont dans Vus avec les étoiles qui ont pu être lues. Corrigez-les si besoin.";
+"Did you see these?" = "Les avez-vous vus ?";
+"They were only glimpsed while scrolling. Ticked ones are added to Watched." = "Ils n’ont été qu’aperçus pendant le défilement. Ceux qui sont cochés sont ajoutés à Vus.";
+"Choose the film, add it with the title as read, or leave it out." = "Choisissez le film, ajoutez-le avec le titre lu, ou laissez-le de côté.";
+"Your imported films" = "Vos films importés";
+"Film chosen" = "Film choisi";
+"Left out" = "Laissé de côté";
+"Most watched" = "Les plus vus";
+"A to Z" = "De A à Z";
+"A to Z. Platforms: subscription or free, in France." = "De A à Z. Plateformes : abonnement ou gratuit, en France.";
