@@ -4,8 +4,16 @@
   "title": "Avengers : Endgame",
   "orig": "Avengers: Endgame",
   "year": 2019,
-  "dir": "Anthony Russo, Joe Russo",
+  "dir": "Joe Russo, Anthony Russo",
   "imdb": "tt4154796"
+ },
+ {
+  "id": "jw140097",
+  "title": "Les Gardiens de la Galaxie",
+  "orig": "Guardians of the Galaxy",
+  "year": 2014,
+  "dir": "James Gunn",
+  "imdb": "tt2015381"
  },
  {
   "id": "jw63565",
@@ -22,14 +30,6 @@
   "year": 1999,
   "dir": "Sam Mendes",
   "imdb": "tt0169547"
- },
- {
-  "id": "jw140097",
-  "title": "Les Gardiens de la Galaxie",
-  "orig": "Guardians of the Galaxy",
-  "year": 2014,
-  "dir": "James Gunn",
-  "imdb": "tt2015381"
  },
  {
   "id": "jw113629",
@@ -104,6 +104,14 @@
   "imdb": "tt0081505"
  },
  {
+  "id": "jw135549",
+  "title": "Le Monde de Nemo",
+  "orig": "Finding Nemo",
+  "year": 2003,
+  "dir": "Andrew Stanton",
+  "imdb": "tt0266543"
+ },
+ {
   "id": "jw3",
   "title": "Le Retour du Jedi",
   "orig": "Return of the Jedi",
@@ -121,10 +129,10 @@
  },
  {
   "id": "2017-12-27_no-country-for-old-men-non-ce-pays-n-est-pas-pour-le-vieil-homme",
-  "title": "No Country for Old Men - Non, ce pays n'est pas pour le vieil homme",
-  "orig": "No Country for Old Men",
+  "title": "No Country for Old Men",
+  "orig": null,
   "year": 2007,
-  "dir": "Ethan Coen, Joel Coen",
+  "dir": "Joel Coen, Ethan Coen",
   "imdb": "tt0477348"
  },
  {
@@ -132,7 +140,7 @@
   "title": "Parasite",
   "orig": "기생충",
   "year": 2019,
-  "dir": "Bong Joon Ho",
+  "dir": "Bong Joon-ho",
   "imdb": "tt6751668"
  },
  {
@@ -200,14 +208,6 @@
   "imdb": "tt0112573"
  },
  {
-  "id": "jw135549",
-  "title": "Le Monde de Nemo",
-  "orig": "Finding Nemo",
-  "year": 2003,
-  "dir": "Andrew Stanton",
-  "imdb": "tt0266543"
- },
- {
   "id": "jw128131",
   "title": "Les Aventuriers de l'arche perdue",
   "orig": "Raiders of the Lost Ark",
@@ -233,8 +233,8 @@
  },
  {
   "id": "2021-09-15_dune",
-  "title": "Dune - Première partie",
-  "orig": "Dune",
+  "title": "Dune",
+  "orig": null,
   "year": 2021,
   "dir": "Denis Villeneuve",
   "imdb": "tt1160419"
@@ -265,7 +265,7 @@
  },
  {
   "id": "jw46003",
-  "title": "Un Homme D’Exception",
+  "title": "Un homme d'exception",
   "orig": "A Beautiful Mind",
   "year": 2001,
   "dir": "Ron Howard",
@@ -289,8 +289,8 @@
  },
  {
   "id": "jw59031",
-  "title": "Scarface - Le balafré",
-  "orig": "Scarface",
+  "title": "Scarface",
+  "orig": null,
   "year": 1983,
   "dir": "Brian De Palma",
   "imdb": "tt0086250"
@@ -301,7 +301,7 @@
   "orig": "Star Wars: The Force Awakens",
   "year": 2015,
   "dir": "J.J. Abrams",
-  "imdb": "tt29895037"
+  "imdb": "tt2488496"
  },
  {
   "id": "2015-10-21_seul-sur-mars",
@@ -348,13 +348,13 @@
   "title": "Captain America : Le Soldat de l'hiver",
   "orig": "Captain America: The Winter Soldier",
   "year": 2014,
-  "dir": "Anthony Russo, Joe Russo",
+  "dir": "Joe Russo, Anthony Russo",
   "imdb": "tt1843866"
  },
  {
   "id": "jw101226",
-  "title": "Toy Story 3 ",
-  "orig": "Toy Story 3",
+  "title": "Toy Story 3",
+  "orig": null,
   "year": 2010,
   "dir": "Lee Unkrich",
   "imdb": "tt0435761"
@@ -476,7 +476,7 @@
   "title": "Captain America : Civil War",
   "orig": "Captain America: Civil War",
   "year": 2016,
-  "dir": "Anthony Russo, Joe Russo",
+  "dir": "Joe Russo, Anthony Russo",
   "imdb": "tt3498820"
  },
  {
@@ -528,11 +528,19 @@
   "imdb": "tt0121766"
  },
  {
+  "id": "2018-02-14_black-panther",
+  "title": "Black Panther",
+  "orig": null,
+  "year": 2018,
+  "dir": "Ryan Coogler",
+  "imdb": "tt1825683"
+ },
+ {
   "id": "2015-04-29_the-big-lebowski",
   "title": "The Big Lebowski",
   "orig": null,
   "year": 1998,
-  "dir": "Ethan Coen, Joel Coen",
+  "dir": "Joel Coen, Ethan Coen",
   "imdb": "tt0118715"
  },
  {
@@ -582,6 +590,14 @@
   "year": 2010,
   "dir": "Dean DeBlois, Chris Sanders",
   "imdb": "tt0892769"
+ },
+ {
+  "id": "2022-05-25_top-gun-maverick",
+  "title": "Top Gun : Maverick",
+  "orig": "Top Gun: Maverick",
+  "year": 2022,
+  "dir": "Joseph Kosinski",
+  "imdb": "tt1745960"
  },
  {
   "id": "jw179029",
@@ -728,12 +744,12 @@
   "imdb": "tt0211915"
  },
  {
-  "id": "2018-02-14_black-panther",
-  "title": "Black Panther",
-  "orig": null,
-  "year": 2018,
-  "dir": "Ryan Coogler",
-  "imdb": "tt1825683"
+  "id": "2017-07-12_spider-man-homecoming",
+  "title": "Spider-Man : Homecoming",
+  "orig": "Spider-Man: Homecoming",
+  "year": 2017,
+  "dir": "Jon Watts",
+  "imdb": "tt2250912"
  },
  {
   "id": "2017-05-03_get-out",
@@ -776,6 +792,22 @@
   "imdb": "tt1285016"
  },
  {
+  "id": "2017-07-19_dunkerque",
+  "title": "Dunkerque",
+  "orig": "Dunkirk",
+  "year": 2017,
+  "dir": "Christopher Nolan",
+  "imdb": "tt5013056"
+ },
+ {
+  "id": "jw191045",
+  "title": "La vie est belle",
+  "orig": "La vita è bella",
+  "year": 1997,
+  "dir": "Roberto Benigni",
+  "imdb": "tt0118799"
+ },
+ {
   "id": "jw50314",
   "title": "Shrek",
   "orig": null,
@@ -788,7 +820,7 @@
   "title": "Spider-Man : New Generation",
   "orig": "Spider-Man: Into the Spider-Verse",
   "year": 2018,
-  "dir": "Rodney Rothman, Peter Ramsey",
+  "dir": "Bob Persichetti, Peter Ramsey",
   "imdb": "tt4633694"
  },
  {
@@ -804,7 +836,7 @@
   "title": "Sin City",
   "orig": null,
   "year": 2005,
-  "dir": "Frank Miller, Robert Rodriguez",
+  "dir": "Robert Rodriguez, Frank Miller",
   "imdb": "tt0401792"
  },
  {
@@ -848,6 +880,14 @@
   "imdb": "tt1877832"
  },
  {
+  "id": "2016-03-23_batman-v-superman-l-aube-de-la-justice",
+  "title": "Batman v Superman : L'Aube de la Justice",
+  "orig": "Batman v Superman: Dawn of Justice",
+  "year": 2016,
+  "dir": "Zack Snyder",
+  "imdb": "tt2975590"
+ },
+ {
   "id": "2015-07-08_ant-man",
   "title": "Ant-Man",
   "orig": null,
@@ -880,6 +920,14 @@
   "imdb": "tt1951264"
  },
  {
+  "id": "jw188852",
+  "title": "12 Years a Slave",
+  "orig": null,
+  "year": 2013,
+  "dir": "Steve McQueen",
+  "imdb": "tt2024544"
+ },
+ {
   "id": "jw44730",
   "title": "The Amazing Spider-Man",
   "orig": null,
@@ -899,7 +947,7 @@
   "id": "2015-02-18_kingsman-services-secrets",
   "title": "Kingsman : Services secrets",
   "orig": "Kingsman: The Secret Service",
-  "year": 2014,
+  "year": 2015,
   "dir": "Matthew Vaughn",
   "imdb": "tt2802144"
  },
@@ -1064,14 +1112,6 @@
   "imdb": "tt0421715"
  },
  {
-  "id": "2016-03-23_batman-v-superman-l-aube-de-la-justice",
-  "title": "Batman v Superman : L'Aube de la Justice",
-  "orig": "Batman v Superman: Dawn of Justice",
-  "year": 2016,
-  "dir": "Zack Snyder",
-  "imdb": "tt2975590"
- },
- {
   "id": "jw30521",
   "title": "Le Labyrinthe de Pan",
   "orig": "El laberinto del fauno",
@@ -1086,30 +1126,6 @@
   "year": 2007,
   "dir": "Gore Verbinski",
   "imdb": "tt0449088"
- },
- {
-  "id": "jw191045",
-  "title": "La vie est belle",
-  "orig": "La vita è bella",
-  "year": 1997,
-  "dir": "Roberto Benigni",
-  "imdb": "tt0118799"
- },
- {
-  "id": "2017-07-19_dunkerque",
-  "title": "Dunkerque",
-  "orig": "Dunkirk",
-  "year": 2017,
-  "dir": "Christopher Nolan",
-  "imdb": "tt5013056"
- },
- {
-  "id": "jw188852",
-  "title": "12 Years a Slave",
-  "orig": null,
-  "year": 2013,
-  "dir": "Steve McQueen",
-  "imdb": "tt2024544"
  },
  {
   "id": "2017-06-07_wonder-woman",
@@ -1128,11 +1144,19 @@
   "imdb": "tt0107048"
  },
  {
+  "id": "2015-06-10_jurassic-world",
+  "title": "Jurassic World",
+  "orig": null,
+  "year": 2015,
+  "dir": "Colin Trevorrow",
+  "imdb": "tt0369610"
+ },
+ {
   "id": "2024-03-06_old-boy",
   "title": "Old Boy",
   "orig": "올드보이",
   "year": 2003,
-  "dir": "Park Chan-wook",
+  "dir": "Park Chan-Wook",
   "imdb": "tt0364569"
  },
  {
@@ -1160,12 +1184,12 @@
   "imdb": "tt2380307"
  },
  {
-  "id": "2017-07-12_spider-man-homecoming",
-  "title": "Spider-Man : Homecoming",
-  "orig": "Spider-Man: Homecoming",
-  "year": 2017,
-  "dir": "Jon Watts",
-  "imdb": "tt2250912"
+  "id": "2016-01-06_les-huit-salopards",
+  "title": "Les Huit Salopards",
+  "orig": "The Hateful Eight",
+  "year": 2015,
+  "dir": "Quentin Tarantino",
+  "imdb": "tt3460252"
  },
  {
   "id": "2017-12-13_star-wars-les-derniers-jedi",
@@ -1182,14 +1206,6 @@
   "year": 2007,
   "dir": "Michael Bay",
   "imdb": "tt0418279"
- },
- {
-  "id": "2022-05-25_top-gun-maverick",
-  "title": "Top Gun : Maverick",
-  "orig": "Top Gun: Maverick",
-  "year": 2022,
-  "dir": "Joseph Kosinski",
-  "imdb": "tt1745960"
  },
  {
   "id": "jw83839",
@@ -1224,6 +1240,14 @@
   "imdb": "tt1637725"
  },
  {
+  "id": "2020-08-26_tenet",
+  "title": "Tenet",
+  "orig": null,
+  "year": 2020,
+  "dir": "Christopher Nolan",
+  "imdb": "tt6723592"
+ },
+ {
   "id": "jw85382",
   "title": "Harry Potter et l'Ordre du Phénix",
   "orig": "Harry Potter and the Order of the Phoenix",
@@ -1238,6 +1262,14 @@
   "year": 2017,
   "dir": "Andy Muschietti",
   "imdb": "tt1396484"
+ },
+ {
+  "id": "jw18191",
+  "title": "X-Men",
+  "orig": null,
+  "year": 2000,
+  "dir": "Bryan Singer",
+  "imdb": "tt0120903"
  },
  {
   "id": "2019-01-23_green-book-sur-les-routes-du-sud",
@@ -1296,7 +1328,7 @@
   "imdb": "tt0454876"
  },
  {
-  "id": "2015-02-25_birdman",
+  "id": "jw151077",
   "title": "Birdman",
   "orig": "Birdman or (The Unexpected Virtue of Ignorance)",
   "year": 2014,
@@ -1326,6 +1358,14 @@
   "year": 2017,
   "dir": "Edgar Wright",
   "imdb": "tt3890160"
+ },
+ {
+  "id": "jw21856",
+  "title": "Seul au monde",
+  "orig": "Cast Away",
+  "year": 2000,
+  "dir": "Robert Zemeckis",
+  "imdb": "tt0162222"
  },
  {
   "id": "jw76351",
@@ -1369,19 +1409,11 @@
  },
  {
   "id": "2019-07-03_spider-man-far-from-home",
-  "title": "Spider-Man: Far from Home",
-  "orig": null,
+  "title": "Spider-Man : Far From Home",
+  "orig": "Spider-Man: Far From Home",
   "year": 2019,
   "dir": "Jon Watts",
   "imdb": "tt6320628"
- },
- {
-  "id": "2015-06-10_jurassic-world",
-  "title": "Jurassic World",
-  "orig": null,
-  "year": 2015,
-  "dir": "Colin Trevorrow",
-  "imdb": "tt0369610"
  },
  {
   "id": "2023-11-08_l-armee-des-12-singes",
@@ -1424,20 +1456,20 @@
   "imdb": "tt0234215"
  },
  {
+  "id": "2019-03-06_captain-marvel",
+  "title": "Captain Marvel",
+  "orig": null,
+  "year": 2019,
+  "dir": "Ryan Fleck, Anna Boden",
+  "imdb": "tt4154664"
+ },
+ {
   "id": "jw134674",
   "title": "Le Cercle des poètes disparus",
   "orig": "Dead Poets Society",
   "year": 1989,
   "dir": "Peter Weir",
   "imdb": "tt0097165"
- },
- {
-  "id": "jw145203",
-  "title": "Bienvenue à Zombieland",
-  "orig": "Zombieland",
-  "year": 2009,
-  "dir": "Ruben Fleischer",
-  "imdb": "tt1156398"
  },
  {
   "id": "jw144798",
@@ -1448,6 +1480,14 @@
   "imdb": "tt0417741"
  },
  {
+  "id": "jw145203",
+  "title": "Bienvenue à Zombieland",
+  "orig": "Zombieland",
+  "year": 2009,
+  "dir": "Ruben Fleischer",
+  "imdb": "tt1156398"
+ },
+ {
   "id": "jw191808",
   "title": "Men in Black",
   "orig": null,
@@ -1456,20 +1496,20 @@
   "imdb": "tt0119654"
  },
  {
+  "id": "jw60292",
+  "title": "Argo",
+  "orig": null,
+  "year": 2012,
+  "dir": "Ben Affleck",
+  "imdb": "tt1024648"
+ },
+ {
   "id": "2018-06-20_sans-un-bruit",
   "title": "Sans un bruit",
   "orig": "A Quiet Place",
   "year": 2018,
   "dir": "John Krasinski",
   "imdb": "tt6644200"
- },
- {
-  "id": "2016-01-06_les-huit-salopards",
-  "title": "Les Huit Salopards",
-  "orig": "The Hateful Eight",
-  "year": 2015,
-  "dir": "Quentin Tarantino",
-  "imdb": "tt3460252"
  },
  {
   "id": "2022-08-31_everything-everywhere-all-at-once",
@@ -1486,14 +1526,6 @@
   "year": 1997,
   "dir": "Curtis Hanson",
   "imdb": "tt0119488"
- },
- {
-  "id": "jw18191",
-  "title": "X-Men",
-  "orig": null,
-  "year": 2000,
-  "dir": "Bryan Singer",
-  "imdb": "tt0120903"
  },
  {
   "id": "jw46613",
@@ -1521,8 +1553,8 @@
  },
  {
   "id": "jw111989",
-  "title": "Independence Day : Le Jour de la riposte",
-  "orig": "Independence Day",
+  "title": "Independence Day",
+  "orig": null,
   "year": 1996,
   "dir": "Roland Emmerich",
   "imdb": "tt0116629"
@@ -1544,6 +1576,14 @@
   "imdb": "tt0332452"
  },
  {
+  "id": "2016-02-17_zootopie",
+  "title": "Zootopie",
+  "orig": "Zootopia",
+  "year": 2016,
+  "dir": "Byron Howard, Rich Moore",
+  "imdb": "tt2948356"
+ },
+ {
   "id": "2022-12-14_avatar-la-voie-de-l-eau",
   "title": "Avatar : La Voie de l'eau",
   "orig": "Avatar: The Way of Water",
@@ -1552,51 +1592,11 @@
   "imdb": "tt1630029"
  },
  {
-  "id": "2015-06-03_ex-machina",
-  "title": "Ex_Machina",
-  "orig": "Ex Machina",
-  "year": 2015,
-  "dir": "Alex Garland",
-  "imdb": "tt0470752"
- },
- {
-  "id": "2024-10-30_shaun-of-the-dead",
-  "title": "Shaun of the Dead",
-  "orig": null,
-  "year": 2004,
-  "dir": "Edgar Wright",
-  "imdb": "tt0365748"
- },
- {
-  "id": "jw21856",
-  "title": "Seul au monde",
-  "orig": "Cast Away",
-  "year": 2000,
-  "dir": "Robert Zemeckis",
-  "imdb": "tt0162222"
- },
- {
-  "id": "jw90485",
-  "title": "Moi, moche et méchant",
-  "orig": "Despicable Me",
-  "year": 2010,
-  "dir": "Pierre Coffin, Chris Renaud",
-  "imdb": "tt1323594"
- },
- {
-  "id": "jw60292",
-  "title": "Argo",
-  "orig": null,
-  "year": 2012,
-  "dir": "Ben Affleck",
-  "imdb": "tt1024648"
- },
- {
-  "id": "jw132448",
-  "title": "Star Trek",
-  "orig": null,
-  "year": 2009,
-  "dir": "J.J. Abrams",
-  "imdb": "tt0796366"
+  "id": "jw177242",
+  "title": "Gatsby le Magnifique",
+  "orig": "The Great Gatsby",
+  "year": 2013,
+  "dir": "Baz Luhrmann",
+  "imdb": "tt1343092"
  }
 ]
