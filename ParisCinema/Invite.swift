@@ -97,7 +97,14 @@ extension Store {
 
     /// Any link that opens the app: an invitation, or a friend's Film of the day challenge
     /// (slothcinema://guess?d=… or the guess.html page), which opens the game on that day.
+    /// Whatever screen is up is closed first, so the link's prompt or screen isn't stuck behind it.
     func openLink(_ url: URL) {
+        let ours = url.scheme?.lowercased() == Store.inviteScheme || url.absoluteString.hasPrefix(FriendsHub.web)
+        guard ours else { route(url); return }
+        closeScreens { self.route(url) }
+    }
+
+    private func route(_ url: URL) {
         if openFriendLink(url) { return }
         if let show = Tournaments.shared.open(url) {
             if !show.isEmpty { openTournaments = EditTarget(id: show) }

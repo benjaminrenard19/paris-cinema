@@ -171,13 +171,19 @@ extension Store {
     /// first: SwiftUI can't show a new one on top of it, so the tap would otherwise do nothing.
     func handle(_ tap: NotificationTap) {
         if tap.action == "MARK_SEEN" { open(tap); return }   // a button, nothing to show
+        closeScreens { self.open(tap) }
+    }
+
+    /// Closes whatever is shown over the main screen (sheets, covers, alerts), then runs `then`.
+    /// Used before showing something from outside the app: a notification tap or a link.
+    func closeScreens(then: @escaping @MainActor () -> Void) {
         let root = UIApplication.shared.connectedScenes
             .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }.first
-        guard let root, root.presentedViewController != nil else { open(tap); return }
+        guard let root, root.presentedViewController != nil else { then(); return }
         root.dismiss(animated: true) {
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(150))   // let SwiftUI clear the closed sheet's state
-                self.open(tap)
+                then()
             }
         }
     }
