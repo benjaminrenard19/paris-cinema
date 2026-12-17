@@ -2154,6 +2154,20 @@
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
  },
+ "rep-1262": {
+  "ac": 1262,
+  "title": "Pour la suite du monde",
+  "duration": 105,
+  "genre": "Documentary",
+  "year": "1963",
+  "dir": "Pierre Perrault, Michel Brault",
+  "cast": "Alexis Tremblay, Louis Harvey, Abel Harvey",
+  "origin": "Canada",
+  "spect": 3.3,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/73/43/04/19202105.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
+ },
  "rep-12630": {
   "ac": 12630,
   "title": "Raccrochez, c'est une erreur!",
@@ -2272,6 +2286,23 @@
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ae/f1/aef18dac92aed9b90807339fd498484f.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-12906": {
+  "ac": 12906,
+  "title": "The Skin Game",
+  "duration": 82,
+  "genre": "Comedy-drama",
+  "year": "1931",
+  "dir": "Alfred Hitchcock",
+  "cast": "Edmund Gwenn, John Longden, Jill Edmond",
+  "origin": "UK",
+  "spect": 2.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/87/fe/87fe7215d0036fef431f38eb13fe8187.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
  },
  "rep-12907": {
   "ac": 12907,
@@ -2724,6 +2755,23 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-14764": {
+  "ac": 14764,
+  "title": "La Promesse",
+  "duration": 93,
+  "genre": "Comedy-drama",
+  "year": "1995",
+  "dir": "Jean-Pierre Dardenne, Luc Dardenne",
+  "cast": "Jean-Michel Balthazar, Sophie Leboutte, Jérémie Renier",
+  "origin": "Belgium, Luxembourg, France",
+  "spect": 3.7,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/60/03/54/18867643.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
  },
  "rep-14790": {
   "ac": 14790,
@@ -3200,6 +3248,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/81/06/19431307.jpg",
   "checked": "2026-12-10",
   "backfilled": "2026-12-16"
+ },
+ "rep-1814": {
+  "ac": 1814,
+  "title": "Freddy - Chapitre 1 : Les Griffes de la Nuit",
+  "duration": 91,
+  "genre": "Horror, fantasy, thriller",
+  "year": "1984",
+  "dir": "Wes Craven",
+  "cast": "Robert Englund, Heather Langenkamp, Johnny Depp",
+  "origin": "USA",
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/11/05/11/44/080245.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
  },
  "rep-181976": {
   "ac": 181976,
@@ -4026,6 +4091,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/09/11/17/05/508784.jpg",
   "checked": "2026-12-16"
  },
+ "rep-2183": {
+  "ac": 2183,
+  "title": "Lilith",
+  "duration": 114,
+  "genre": "Drama",
+  "year": "1964",
+  "dir": "Robert Rossen",
+  "cast": "Jean Seberg, Warren Beatty, Peter Fonda",
+  "origin": "USA",
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/76/36/68/19284611.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
+ },
  "rep-2191": {
   "ac": 2191,
   "title": "Le Charme discret de la bourgeoisie",
@@ -4302,6 +4384,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/14/08/12/15/01/079944.jpg",
   "checked": "2026-12-07"
  },
+ "rep-228421": {
+  "ac": 228421,
+  "title": "Jauja",
+  "duration": 110,
+  "genre": "Western",
+  "year": "2014",
+  "dir": "Lisandro Alonso",
+  "cast": "Viggo Mortensen, Ghita Norby, Viilbjørk Malling Agger",
+  "origin": "Argentina, Denmark, France, Mexico, USA, Germany, Netherlands, Brazil",
+  "press": 3.8,
+  "spect": 2.6,
+  "lang": [
+   "es"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/02/27/17/04/427776.jpg",
+  "checked": "2026-12-17"
+ },
  "rep-228463": {
   "ac": 228463,
   "title": "It Follows",
@@ -4407,6 +4506,23 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/10/24/10/16/128500.jpg",
   "checked": "2026-12-16"
+ },
+ "rep-234143": {
+  "ac": 234143,
+  "title": "Tangerine",
+  "duration": 88,
+  "genre": "Comedy, drama",
+  "year": "2015",
+  "dir": "Sean Baker",
+  "cast": "Kitana Kiki Rodriguez, Mya Taylor, Mickey O'Hagan",
+  "origin": "USA",
+  "press": 3.6,
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/12/11/15/41/573869.jpg",
+  "checked": "2026-12-17"
  },
  "rep-2342": {
   "ac": 2342,
@@ -4629,6 +4745,23 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-246281": {
+  "ac": 246281,
+  "title": "90's",
+  "duration": 84,
+  "genre": "Comedy, drama",
+  "year": "2018",
+  "dir": "Jonah Hill",
+  "cast": "Sunny Suljic, Katherine Waterston, Lucas Hedges",
+  "origin": "USA",
+  "press": 3.9,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/04/03/12/10/0043823.jpg",
+  "checked": "2026-12-17"
  },
  "rep-2463": {
   "ac": 2463,
@@ -5064,6 +5197,23 @@
   "spect": 3.5,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/19/10/24/12/33/4915869.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-262933": {
+  "ac": 262933,
+  "title": "Climax",
+  "duration": 93,
+  "genre": "Drama, thriller",
+  "year": "2018",
+  "dir": "Gaspar Noé",
+  "cast": "Sofia Boutella, Romain Guillermic, Souheila Yacoub",
+  "origin": "France",
+  "press": 3.6,
+  "spect": 3.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/18/08/07/14/18/1934766.jpg",
+  "checked": "2026-12-17"
  },
  "rep-263": {
   "ac": 263,
@@ -5750,6 +5900,20 @@
   "spect": 3.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/7d/72/7d722e2515fe85d2469c0508ab3c8342.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-279377": {
+  "ac": 279377,
+  "title": "L'école du bout du monde",
+  "duration": 109,
+  "genre": "Adventure, drama, family",
+  "year": "2020",
+  "dir": "Pawo Choyning Dorji",
+  "cast": "Sherab Dorji, Ugyen Norbu Lhendup, Kelden Lhamo Gurung",
+  "origin": "Bhoutan",
+  "press": 3.5,
+  "spect": 4.2,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/22/02/09/15/55/2712297.jpg",
+  "checked": "2026-12-17"
  },
  "rep-279640": {
   "ac": 279640,
@@ -6833,6 +6997,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/10/19/17/23/3002976.jpg",
   "checked": "2026-11-26"
  },
+ "rep-314908": {
+  "ac": 314908,
+  "title": "Diamant brut",
+  "duration": 103,
+  "genre": "Drama",
+  "year": "2024",
+  "dir": "Agathe Riedinger",
+  "cast": "Malou Khebizi, Idir Azougli, Andréa Bescond",
+  "origin": "France",
+  "press": 3.3,
+  "spect": 3.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/13/6a/136a83527c596c81fdb74c8b81ec057a.jpg",
+  "checked": "2026-12-17"
+ },
  "rep-3155": {
   "ac": 3155,
   "title": "Tout le monde il est beau, tout le monde il est gentil",
@@ -6953,6 +7134,21 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/0b/e9/0be915867d13f510c87a86e7a44b8c75.jpg",
   "checked": "2026-12-16",
   "backfilled": "2026-12-16"
+ },
+ "rep-325371": {
+  "ac": 325371,
+  "title": "Dans la gueule de l’ogre",
+  "duration": 86,
+  "genre": "Documentary",
+  "year": "2026",
+  "dir": "Mahsa Karampour",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/37/b7/37b7811004029c604336c7eaf82929ed.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
  },
  "rep-32544": {
   "ac": 32544,
@@ -7163,6 +7359,22 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/e1/27/e127793a25dba0596913ac4ff9acd26c.jpg",
   "checked": "2026-12-14"
  },
+ "rep-3306": {
+  "ac": 3306,
+  "title": "Le Crime De Monsieur Lange",
+  "duration": 84,
+  "genre": "Comedy-drama",
+  "year": "1936",
+  "dir": "Jean Renoir",
+  "cast": "René Lefèvre, Jules Berry, Florelle",
+  "origin": "France",
+  "spect": 3.7,
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
+ },
  "rep-3309": {
   "ac": 3309,
   "title": "Le Chat colla...",
@@ -7262,6 +7474,23 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/19/06/06/16/05/0717425.jpg",
   "checked": "2026-12-12"
+ },
+ "rep-3439": {
+  "ac": 3439,
+  "title": "Les Grandes espérances",
+  "duration": 118,
+  "genre": "Drama, romance",
+  "year": "1946",
+  "dir": "David Lean",
+  "cast": "John Mills, Anthony Wager, Valerie Hobson",
+  "origin": "UK",
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/84/74/63/19756484.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
  },
  "rep-34422": {
   "ac": 34422,
@@ -7964,6 +8193,23 @@
   "spect": 4.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/00/02/29/95/aff.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-438": {
+  "ac": 438,
+  "title": "L'Amour vient en dansant",
+  "duration": 88,
+  "genre": "Comedy, musical, romance",
+  "year": "1941",
+  "dir": "Sidney Lanfield",
+  "cast": "Robert Benchley, Fred Astaire, Rita Hayworth",
+  "origin": "USA",
+  "spect": 3.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/77/18/41/19370386.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
  },
  "rep-439": {
   "ac": 439,
@@ -9765,6 +10011,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-7576": {
+  "ac": 7576,
+  "title": "Reminiscences of a Journey to Lithuania",
+  "duration": 82,
+  "genre": "Documentary",
+  "year": "1971",
+  "dir": "Jonas Mekas",
+  "cast": "Peter Kubelka, Jonas Mekas",
+  "origin": "West Germany",
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/16/12/07/14/26/294703.jpg",
+  "checked": "2026-12-17",
+  "backfilled": "2026-12-17"
+ },
  "rep-7663": {
   "ac": 7663,
   "title": "Impitoyable",
@@ -10207,6 +10470,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/37/02/18857224.jpg",
   "checked": "2026-12-08",
   "backfilled": "2026-12-16"
+ },
+ "rep-90812": {
+  "ac": 90812,
+  "title": "Bigamie",
+  "duration": 83,
+  "genre": "Drama, crime",
+  "year": "1953",
+  "dir": "Ida Lupino",
+  "cast": "Joan Fontaine, Ida Lupino, Edmund Gwenn",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 3.8,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/20/09/10/17/34/3267831.jpg",
+  "checked": "2026-12-17"
  },
  "rep-9121": {
   "ac": 9121,
