@@ -167,8 +167,22 @@ extension Store {
         try? BGTaskScheduler.shared.submit(req)
     }
 
-    /// What a tap on a notification opens.
+    /// What a tap on a notification opens. Whatever screen is up (a sheet, a story, a film) is closed
+    /// first: SwiftUI can't show a new one on top of it, so the tap would otherwise do nothing.
     func handle(_ tap: NotificationTap) {
+        if tap.action == "MARK_SEEN" { open(tap); return }   // a button, nothing to show
+        let root = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }.first
+        guard let root, root.presentedViewController != nil else { open(tap); return }
+        root.dismiss(animated: true) {
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(150))   // let SwiftUI clear the closed sheet's state
+                self.open(tap)
+            }
+        }
+    }
+
+    private func open(_ tap: NotificationTap) {
         switch tap.type {
         case "releases":
             releasesWeek = EditTarget(id: tap.value.isEmpty ? releaseWeek(for: Date()) : tap.value)
