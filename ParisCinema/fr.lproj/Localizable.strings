@@ -1750,3 +1750,4 @@
 "%lld rewatches" = "%lld revisionnages";
 "You watched %@ again. Some films are worth a second look 🔁" = "Vous avez revu %@. Certains films méritent un second regard 🔁";
 "%lld films watched again, %lld rewatches in all. Your favourite comeback: %@ 🔁" = "%1$lld films revus, %2$lld revisionnages en tout. Votre grand retour préféré : %3$@ 🔁";
+"Streaming only" = "En streaming seulement";

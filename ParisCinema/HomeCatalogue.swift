@@ -215,6 +215,7 @@ struct HomeCatalogueView: View {
     @State private var year: Int? = nil      // nil: new on platforms this week
     @State private var query = ""
     @State private var choosing = false
+    @AppStorage("homeSearchStreaming") private var streamingOnly = false
 
     private var mine: Set<String> { MyPlatforms.codes(mineRaw) }
     private var years: [Int] { store.homeYears }
@@ -264,7 +265,13 @@ struct HomeCatalogueView: View {
                 let q = query.trimmingCharacters(in: .whitespaces)
                 if q.count >= 2 {
                     let words = q.folded.split(separator: " ").map(String.init)
-                    let hits = Array(store.home.lazy.filter { h in words.allSatisfy(h.searchText.contains) && passes(h) }.prefix(80))
+                    // Each film ranked once, then the 80 best: title matches first, the most-watched first
+                    let hits = store.home.compactMap { h -> (HomeFilm, Int)? in
+                        guard words.allSatisfy(h.searchText.contains), passes(h), !streamingOnly || !h.platforms.isEmpty else { return nil }
+                        return (h, Self.rank(h, words))
+                    }
+                    .sorted { $0.1 != $1.1 ? $0.1 < $1.1 : ($0.0.v ?? 0) > ($1.0.v ?? 0) }
+                    .prefix(80).map(\.0)
                     Section(hits.isEmpty ? String(localized: "No film found") : String(localized: "\(hits.count) films")) {
                         ForEach(hits) { h in row(h) }
                     }
@@ -304,7 +311,12 @@ struct HomeCatalogueView: View {
                 }
             }
         }
-        .searchable(text: $query, prompt: Text("Film, original title or director"))
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Film, original title or director"))
+        // Search all films, or only those streaming in France (subscription or free)
+        .searchScopes($streamingOnly, activation: .onSearchPresentation) {
+            Text("All films").tag(false)
+            Text("Streaming only").tag(true)
+        }
         .navigationTitle("Films at home")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $choosing) { PlatformChooser(raw: $mineRaw).environment(store) }
@@ -312,6 +324,15 @@ struct HomeCatalogueView: View {
             await store.loadHome()
             if year == nil, store.homeNew.isEmpty { year = years.first }
         }
+    }
+
+    /// 0: a word of the title (or original title) starts with each word typed; 1: the title has them;
+    /// 2: only the director or the cast. Inside a rank, the most-watched first.
+    static func rank(_ h: HomeFilm, _ words: [String]) -> Int {
+        let title = (h.t + " " + (h.o ?? "")).folded
+        let starts = title.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
+        if words.allSatisfy({ w in starts.contains { $0.hasPrefix(w) } }) { return 0 }
+        return words.allSatisfy(title.contains) ? 1 : 2
     }
 
     private func passes(_ h: HomeFilm) -> Bool { !onlyMine || mine.isEmpty || h.isOn(mine) }
@@ -401,7 +422,10 @@ struct PlatformChooser: View {
 
     var body: some View {
         let counts = Dictionary(store.home.flatMap(\.platforms).map { ($0, 1) }, uniquingKeysWith: +)
-        let codes = store.homePackages.keys.filter { (counts[$0] ?? 0) > 0 }.sorted { (counts[$0] ?? 0) > (counts[$1] ?? 0) }
+        // Alphabetical, the way you look for a name
+        let name = { (code: String) in store.homePackages[code]?.name ?? code }
+        let codes = store.homePackages.keys.filter { (counts[$0] ?? 0) > 0 }
+            .sorted { name($0).localizedCaseInsensitiveCompare(name($1)) == .orderedAscending }
         let mine = MyPlatforms.codes(raw)
         NavigationStack {
             List(codes, id: \.self) { code in
