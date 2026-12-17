@@ -234,8 +234,30 @@ struct HomeCatalogueView: View {
                     }
                     .disabled(mine.isEmpty)
                     Button { choosing = true } label: {
-                        LabeledContent(String(localized: "My platforms"), value: mine.isEmpty ? String(localized: "Choose") :
-                            mine.compactMap { store.homePackages[$0]?.name }.sorted().joined(separator: ", "))
+                        // Your platforms as their logos, in name order
+                        HStack {
+                          VStack(alignment: .leading, spacing: 8) {
+                            Text("My platforms")
+                            if mine.isEmpty {
+                                Text("Choose").foregroundStyle(.secondary)
+                            } else {
+                                let codes = mine.sorted { (store.homePackages[$0]?.name ?? $0) < (store.homePackages[$1]?.name ?? $1) }
+                                LazyVGrid(columns: [GridItem(.adaptive(minimum: 30, maximum: 30), spacing: 8, alignment: .leading)],
+                                          alignment: .leading, spacing: 8) {
+                                  ForEach(codes, id: \.self) { code in
+                                    AsyncImage(url: store.homePackages[code]?.iconURL) { img in img.resizable().scaledToFit() } placeholder: {
+                                        Text(store.homePackages[code]?.name.prefix(2) ?? "").font(.caption2)
+                                    }
+                                    .frame(width: 30, height: 30)
+                                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                                    .accessibilityLabel(store.homePackages[code]?.name ?? code)
+                                  }
+                                }
+                            }
+                          }
+                          Spacer()
+                          Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        }
                     }
                     .foregroundStyle(.primary)
                 }
