@@ -20,6 +20,15 @@ final class Store {
     /// Films since 2015 (History.swift): in `index` for pages, search and imports, never on the Films page.
     private(set) var history: [Film] = []
     @ObservationIgnored var historyIds: Set<String> = []
+    /// Films to watch at home since 1980 (HomeCatalogue.swift): also in `index`, so their pages open.
+    private(set) var home: [HomeFilm] = []
+    private(set) var homePackages: [String: HomePackage] = [:]
+    private(set) var homeUpdatedAt: String?
+    @ObservationIgnored var homeById: [String: HomeFilm] = [:]
+    /// The same films by year (newest first), and the ones that arrived on a platform in the last 8 days.
+    private(set) var homeByYear: [Int: [HomeFilm]] = [:]
+    private(set) var homeYears: [Int] = []
+    private(set) var homeNew: [HomeFilm] = []
     @ObservationIgnored var currentIds: Set<String> = []
     private(set) var showtimes: [String: Showtimes] = [:]
     /// France admissions week by week, per film.
@@ -143,8 +152,24 @@ final class Store {
     private func rebuildIndex() {
         var idx = Dictionary(films.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         currentIds = Set(idx.keys)
-        for f in history where idx[f.id] == nil { idx[f.id] = f }
+        for f in history where idx[f.id] == nil {
+            var f = f
+            homeById[f.id]?.fill(&f)
+            idx[f.id] = f
+        }
+        for h in home where idx[h.id] == nil { idx[h.id] = h.film }
         index = idx
+    }
+
+    func setHome(_ file: HomeFile?) {
+        home = file?.films ?? []
+        homePackages = file?.packages ?? [:]
+        homeUpdatedAt = file?.updatedAt
+        homeById = Dictionary(home.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        homeByYear = Dictionary(grouping: home.filter { ($0.y ?? 0) >= 1980 }, by: { $0.y ?? 0 })
+        homeYears = homeByYear.keys.sorted(by: >)
+        homeNew = home.filter { $0.arrivedRecently(on: nil) }.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
+        rebuildIndex()
     }
 
     func setHistory(_ list: [Film]) {
@@ -582,10 +607,16 @@ final class Store {
         // Where and when you went (from your plan) teaches the app your habits.
         let p = plans[f.id]
         let old = seen[f.id]
+        // Already seen, and back from a plan on another day: a rewatch, the first viewing stays as it was
+        if let old, let p, day != old.d {
+            recordRewatch(f, plan: p, day: day, rating: rating > 0 ? Double(rating) : nil)
+            return
+        }
         plans[f.id] = nil
         favs.remove(f.id)          // seen: it leaves One To Watch
         seen[f.id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: f.title, fd: f.date, c: f.cat, dir: f.dir, o: f.origin, orig: f.orig,
                                cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w, k: old?.k, cr: old?.cr, hm: p != nil ? false : old?.hm)
+        seen[f.id]?.ag = old?.ag
         saveUser()
         if old == nil { checkMilestones() }
         updateDoneCinemas(notify: false)
@@ -615,6 +646,10 @@ final class Store {
     /// Marks a film as seen with a rating in half stars (3.5 = three and a half).
     func setSeen(_ f: Film, value: Double, on day: String) {
         let v = max(0, min(5, value))
+        if let old = seen[f.id], let p = plans[f.id], day != old.d {
+            recordRewatch(f, plan: p, day: day, rating: v > 0 ? v : nil)
+            return
+        }
         setSeen(f, rating: Int(v), on: day)
         let half = v - Double(Int(v)) >= 0.5
         if seen[f.id]?.h != (half ? true : nil) {
@@ -642,6 +677,20 @@ final class Store {
         guard seen[id] != nil else { return }
         seen[id]?.w = people.isEmpty ? nil : people
         saveUser()
+    }
+
+    /// A planned session of a film you'd already seen: one more viewing, and your new rating if you gave one.
+    private func recordRewatch(_ f: Film, plan p: Plan, day: String, rating: Double?) {
+        plans[f.id] = nil
+        favs.remove(f.id)
+        addViewing(f.id, Viewing(d: day, hm: false, cn: p.cn, tm: p.t, w: p.w))
+        if let rating {
+            seen[f.id]?.r = Int(rating)
+            seen[f.id]?.h = rating - Double(Int(rating)) >= 0.5 ? true : nil
+            seen[f.id]?.cr = nil
+        }
+        saveUser()
+        updateDoneCinemas(notify: false)
     }
 
     func removeSeen(_ id: String) {

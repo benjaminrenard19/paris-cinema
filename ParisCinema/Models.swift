@@ -410,8 +410,9 @@ struct SeenEntry: Codable, Hashable {
     var k: [String]?       // the words you picked to describe it (Words.swift)
     var cr: [String: Double]? // stars per category, when you rate by category (Ratings.swift)
     var hm: Bool?          // watched at home (true) or at the cinema (false); nil: guessed (WatchPlace.swift)
+    var ag: [Viewing]?     // watched again: every viewing after the first (Rewatch.swift)
 
-    enum CodingKeys: String, CodingKey { case d, r, t, fd, c, dir, o, orig, p, cn, tm, h, w, k, cr, hm }
+    enum CodingKeys: String, CodingKey { case d, r, t, fd, c, dir, o, orig, p, cn, tm, h, w, k, cr, hm, ag }
 
     init(d: String, r: Int, t: String?, fd: String?, c: String?, dir: String?, o: String?, orig: String?,
          p: String? = nil, cn: String? = nil, tm: String? = nil, h: Bool? = nil, w: [String]? = nil, k: [String]? = nil,
@@ -446,6 +447,7 @@ struct SeenEntry: Codable, Hashable {
         p = try? c.decodeIfPresent(String.self, forKey: .p)
         cn = try? c.decodeIfPresent(String.self, forKey: .cn)
         tm = try? c.decodeIfPresent(String.self, forKey: .tm)
+        ag = try? c.decodeIfPresent([Viewing].self, forKey: .ag)
     }
 }
 

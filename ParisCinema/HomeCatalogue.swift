@@ -1,0 +1,402 @@
+import SwiftUI
+
+// MARK: - Films at home, since 1980
+// data/home-films.json (scripts/home.py): every film from 1980 to now known in France, with the platforms that
+// have it in a subscription or for free, from JustWatch, refreshed every week. Newest year first, blockbusters
+// (most IMDb votes) first inside a year. Films the app already knows keep their id; the others are "jw…".
+
+struct HomePackage: Decodable, Hashable {
+    let name: String
+    let icon: String?
+
+    init(from decoder: Decoder) throws {
+        var c = try decoder.unkeyedContainer()
+        name = try c.decode(String.self)
+        icon = try c.decodeIfPresent(String.self)
+    }
+
+    var iconURL: URL? {
+        icon.flatMap {
+            URL(string: "https://images.justwatch.com" + $0.replacingOccurrences(of: "{profile}", with: "s100")
+                .replacingOccurrences(of: "{format}", with: "png"))
+        }
+    }
+}
+
+struct HomeFilm: Decodable, Identifiable, Hashable {
+    let id: String
+    let jw: Int
+    let t: String
+    let o: String?
+    let y: Int?
+    let r: Int?
+    let g: [String]?
+    let d: String?
+    let i: String?        // IMDb id
+    let c: String?        // cast
+    let pr: String?       // producers
+    let sy: String?       // synopsis, English
+    let syf: String?      // synopsis, French
+    let v: Int?
+    let s: Double?
+    let p: Int?
+    let u: String?
+    let w: [String]?      // in a subscription
+    let f: [String]?      // free
+    let rb: Int?          // can be rented or bought
+    let n: [String: String]?
+    let b: Bool?
+    /// The same film as the app's other films, for its page and your lists.
+    let film: Film
+    /// Title, original title and director, folded, for search.
+    let searchText: String
+
+    enum CodingKeys: String, CodingKey { case id, jw, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, p, u, w, f, rb, n, b }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        jw = try c.decode(Int.self, forKey: .jw)
+        t = try c.decode(String.self, forKey: .t)
+        o = try c.decodeIfPresent(String.self, forKey: .o)
+        y = try c.decodeIfPresent(Int.self, forKey: .y)
+        r = try c.decodeIfPresent(Int.self, forKey: .r)
+        g = try c.decodeIfPresent([String].self, forKey: .g)
+        d = try c.decodeIfPresent(String.self, forKey: .d)
+        i = try c.decodeIfPresent(String.self, forKey: .i)
+        self.c = try c.decodeIfPresent(String.self, forKey: .c)
+        pr = try c.decodeIfPresent(String.self, forKey: .pr)
+        sy = try c.decodeIfPresent(String.self, forKey: .sy)
+        syf = try c.decodeIfPresent(String.self, forKey: .syf)
+        v = try c.decodeIfPresent(Int.self, forKey: .v)
+        s = try c.decodeIfPresent(Double.self, forKey: .s)
+        p = try c.decodeIfPresent(Int.self, forKey: .p)
+        u = try c.decodeIfPresent(String.self, forKey: .u)
+        w = try c.decodeIfPresent([String].self, forKey: .w)
+        f = try c.decodeIfPresent([String].self, forKey: .f)
+        rb = try c.decodeIfPresent(Int.self, forKey: .rb)
+        n = try c.decodeIfPresent([String: String].self, forKey: .n)
+        b = try c.decodeIfPresent(Bool.self, forKey: .b)
+        searchText = [t, o ?? "", d ?? "", self.c ?? ""].joined(separator: " ").folded
+        var film = Film(home: id, title: t, orig: o, year: y, minutes: r, genres: g ?? [], director: d, blockbuster: b == true,
+                    poster: p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" })
+        film.cast = self.c
+        film.prod = pr
+        film.syn = sy
+        film.synFr = syf
+        self.film = film
+    }
+
+    var posterURL: String? { film.poster }
+    var imdbURL: URL? { i.flatMap { URL(string: "https://www.imdb.com/title/\($0)/") } }
+    var page: URL? { u.flatMap { URL(string: "https://www.justwatch.com" + $0) } }
+    /// Platforms where it's in a subscription or free.
+    var platforms: [String] { (w ?? []) + (f ?? []).filter { !(w ?? []).contains($0) } }
+    func isOn(_ codes: Set<String>) -> Bool { platforms.contains(where: codes.contains) }
+    /// What an older film from the app's list lacks (cast, producers, synopsis, running time), from this one.
+    func fill(_ f: inout Film) {
+        if f.cast == nil { f.cast = c }
+        if f.prod == nil { f.prod = pr }
+        if f.syn == nil { f.syn = sy }
+        if f.synFr == nil { f.synFr = syf }
+        if f.duration == nil { f.duration = r }
+    }
+
+    /// Arrived on one of these platforms in the last 8 days.
+    func arrivedRecently(on codes: Set<String>?) -> Bool {
+        let since = D.str(Date().addingTimeInterval(-8 * 86_400))
+        return (n ?? [:]).contains { code, day in day >= since && (codes == nil || codes!.contains(code)) }
+    }
+}
+
+struct HomeFile: Decodable {
+    let updatedAt: String?
+    let packages: [String: HomePackage]
+    let films: [HomeFilm]
+}
+
+extension Film {
+    /// A film known only from the home catalogue.
+    init(home id: String, title: String, orig: String?, year: Int?, minutes: Int?, genres: [String], director: String?,
+         blockbuster: Bool, poster: String?) {
+        self.id = id
+        let day = "\(year ?? 1900)-01-01"
+        date = day
+        week = D.weekOf(day)
+        self.title = title
+        self.orig = orig
+        size = "L"
+        dir = director
+        duration = minutes
+        self.poster = poster
+        aka = orig.map { [$0] }
+        let names = ["act": "Action", "ani": "Animation", "cmy": "Comedy", "crm": "Crime", "doc": "Documentary", "drm": "Drama",
+                     "fml": "Family", "fnt": "Fantasy", "hst": "History", "hrr": "Horror", "msc": "Music", "rma": "Romance",
+                     "scf": "Sci-fi", "spt": "Sport", "trl": "Thriller", "war": "War", "wsn": "Western", "rly": "Reality TV"]
+        let labels = genres.compactMap { names[$0] }
+        genre = labels.isEmpty ? nil : labels.prefix(3).joined(separator: ", ")
+        let g = Set(genres)
+        if blockbuster { cat = "B" }
+        else if !g.isDisjoint(with: ["ani", "fml"]) { cat = "A" }
+        else if g.contains("doc") { cat = "V" }
+        else if g.contains("msc") { cat = "M" }
+        else if !g.isDisjoint(with: ["act", "scf", "trl", "hrr", "crm", "war", "wsn", "fnt"]) { cat = "T" }
+        else if g.contains("cmy") { cat = "C" }
+        else if !g.isDisjoint(with: ["drm", "rma", "hst"]) { cat = "D" }
+        else { cat = "O" }
+    }
+}
+
+extension Store {
+    /// A film known only from the home catalogue (no AlloCiné page in the app).
+    func isCatalogueOnly(_ id: String) -> Bool { id.hasPrefix("jw") && homeById[id] != nil }
+
+    static let homeRemote = URL(string: "https://raw.githubusercontent.com/benjaminrenard19/paris-cinema/main/data/home-films.json")!
+
+    private var homeURL: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("home-films.json")
+    }
+
+    /// The copy on this iPhone, then a fresh one from GitHub every 3 days (platforms change every week).
+    func loadHome(force: Bool = false) async {
+        let url = homeURL
+        if home.isEmpty, let data = try? Data(contentsOf: url),
+           let file = await Task.detached(priority: .utility, operation: { try? JSONDecoder().decode(HomeFile.self, from: data) }).value {
+            setHome(file)
+        }
+        let last = UserDefaults.standard.double(forKey: "homeCheckedAt")
+        guard force || home.isEmpty || Date().timeIntervalSince1970 - last > 3 * 86_400 else { return }
+        guard let (data, response) = try? await URLSession.shared.data(from: Store.homeRemote),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let file = await Task.detached(priority: .utility, operation: { try? JSONDecoder().decode(HomeFile.self, from: data) }).value,
+              !file.films.isEmpty else { return }
+        try? data.write(to: url, options: .atomic)
+        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "homeCheckedAt")
+        setHome(file)
+    }
+
+    /// Home films matching a search that aren't this year's or the older films' (searched separately).
+    func searchHome(_ q: String, limit: Int = 40) -> [Film] {
+        let words = q.folded.split(separator: " ").map(String.init)
+        guard !words.isEmpty else { return [] }
+        var out: [Film] = []
+        for h in home where !currentIds.contains(h.id) && !historyIds.contains(h.id) {
+            if words.allSatisfy(h.searchText.contains) {
+                out.append(h.film)
+                if out.count >= limit { break }
+            }
+        }
+        return out
+    }
+}
+
+/// Your platforms, as JustWatch codes ("nfx,amp,cpd").
+enum MyPlatforms {
+    static let key = "homePlatforms"
+    static func codes(_ raw: String) -> Set<String> { Set(raw.split(separator: ",").map(String.init)) }
+}
+
+/// Browse every film since 1980 to watch at home: year by year, blockbusters first, on your platforms or all.
+struct HomeCatalogueView: View {
+    /// The navigation value that opens it (OTW at home's stacks).
+    static let route = "route:home-catalogue"
+    @Environment(Store.self) private var store
+    @AppStorage(MyPlatforms.key) private var mineRaw = ""
+    @AppStorage("homeOnlyMine") private var onlyMine = false
+    @State private var year: Int? = nil      // nil: new on platforms this week
+    @State private var query = ""
+    @State private var choosing = false
+
+    private var mine: Set<String> { MyPlatforms.codes(mineRaw) }
+    private var years: [Int] { store.homeYears }
+
+    var body: some View {
+        List {
+            if store.home.isEmpty {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Downloading films since 1980…").foregroundStyle(.secondary)
+                }
+            } else {
+                Section {
+                    Toggle(isOn: $onlyMine) {
+                        Label(mine.isEmpty ? String(localized: "Only on my platforms (none chosen)") : String(localized: "Only on my platforms"),
+                              systemImage: "play.tv")
+                    }
+                    .disabled(mine.isEmpty)
+                    Button { choosing = true } label: {
+                        LabeledContent(String(localized: "My platforms"), value: mine.isEmpty ? String(localized: "Choose") :
+                            mine.compactMap { store.homePackages[$0]?.name }.sorted().joined(separator: ", "))
+                    }
+                    .foregroundStyle(.primary)
+                }
+                let q = query.trimmingCharacters(in: .whitespaces)
+                if q.count >= 2 {
+                    let words = q.folded.split(separator: " ").map(String.init)
+                    let hits = Array(store.home.lazy.filter { h in words.allSatisfy(h.searchText.contains) && passes(h) }.prefix(80))
+                    Section(hits.isEmpty ? String(localized: "No film found") : String(localized: "\(hits.count) films")) {
+                        ForEach(hits) { h in row(h) }
+                    }
+                } else {
+                    Section {
+                        yearPicker
+                            .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                    }
+                    if let year {
+                        let list = (store.homeByYear[year] ?? []).filter(passes)
+                        Section {
+                            ForEach(list) { h in row(h) }
+                        } header: {
+                            Text(String(localized: "\(String(year)) · \(list.count) films"))
+                        } footer: {
+                            Text("Most-watched first (IMDb votes). Platforms: subscription or free, in France.")
+                        }
+                    } else {
+                        let codes: Set<String>? = onlyMine && !mine.isEmpty ? mine : nil
+                        let list = codes == nil ? store.homeNew : store.homeNew.filter { $0.arrivedRecently(on: codes) }
+                        Section {
+                            if list.isEmpty {
+                                Text("Nothing new spotted on the platforms this week. The list is checked every week.")
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            ForEach(list.prefix(300)) { h in row(h, new: true) }
+                        } header: {
+                            Text("New on the platforms this week")
+                        }
+                    }
+                }
+                if let at = store.homeUpdatedAt {
+                    Section {} footer: {
+                        Text(String(localized: "\(store.home.count) films since 1980. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from JustWatch."))
+                    }
+                }
+            }
+        }
+        .searchable(text: $query, prompt: Text("Film, original title or director"))
+        .navigationTitle("Films at home")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $choosing) { PlatformChooser(raw: $mineRaw).environment(store) }
+        .task {
+            await store.loadHome()
+            if year == nil, store.homeNew.isEmpty { year = years.first }
+        }
+    }
+
+    private func passes(_ h: HomeFilm) -> Bool { !onlyMine || mine.isEmpty || h.isOn(mine) }
+
+    private var yearPicker: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                chip(String(localized: "New"), selected: year == nil) { year = nil }
+                ForEach(years, id: \.self) { y in
+                    chip(String(y), selected: year == y) { year = y }
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    private func chip(_ text: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(text).font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(selected ? Color.themeInk : Color.secondary.opacity(0.14), in: Capsule())
+                .foregroundStyle(selected ? Color.white : Color.primary)
+        }
+        .buttonStyle(.borderless)
+    }
+
+    private func row(_ h: HomeFilm, new: Bool = false) -> some View {
+        HStack(spacing: 12) {
+            NavigationLink(value: h.id) {
+                HStack(spacing: 12) {
+                    PosterTile(title: h.t, cat: h.film.category, width: 44, url: h.posterURL, year: h.y.map(String.init), orig: h.o)
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 5) {
+                            Text(h.t).font(.headline).lineLimit(2)
+                            if h.b == true { Image(systemName: "flame.fill").font(.caption).foregroundStyle(.orange).accessibilityLabel("Blockbuster") }
+                        }
+                        Text([h.y.map(String.init), h.d, h.s.map { String(format: "IMDb %.1f", $0) }].compactMap { $0 }.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        platformIcons(h, new: new)
+                    }
+                }
+            }
+            Button { store.toggleHomeWish(h.film) } label: {
+                // Seen already: + becomes "watch again"
+                Image(systemName: store.isHomeWish(h.id) ? "sofa.fill" : store.seen[h.id] != nil ? "arrow.counterclockwise.circle" : "plus.circle")
+                    .font(.title3)
+                    .foregroundStyle(store.seen[h.id] != nil && !store.isHomeWish(h.id) ? Color.green : Color.themeInk)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(store.isHomeWish(h.id) ? String(localized: "Remove from OTW at home") : String(localized: "Add to OTW at home"))
+        }
+    }
+
+    @ViewBuilder
+    private func platformIcons(_ h: HomeFilm, new: Bool) -> some View {
+        let all = h.platforms
+        let shown = (all.filter(mine.contains) + all.filter { !mine.contains($0) }).prefix(5)
+        if shown.isEmpty {
+            Text(h.rb == 1 ? String(localized: "To rent or buy") : String(localized: "Not on a platform right now"))
+                .font(.caption2).foregroundStyle(.secondary)
+        } else {
+            HStack(spacing: 4) {
+                ForEach(Array(shown), id: \.self) { code in
+                    let isNew = new && h.arrivedRecently(on: [code])
+                    AsyncImage(url: store.homePackages[code]?.iconURL) { img in img.resizable().scaledToFit() } placeholder: {
+                        Text(store.homePackages[code]?.name.prefix(2) ?? "").font(.caption2)
+                    }
+                    .frame(width: 20, height: 20)
+                    .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                    .overlay(alignment: .topTrailing) {
+                        if isNew { Circle().fill(Color.green).frame(width: 7, height: 7).offset(x: 2, y: -2) }
+                    }
+                    .opacity(mine.isEmpty || mine.contains(code) ? 1 : 0.45)
+                    .accessibilityLabel(store.homePackages[code]?.name ?? code)
+                }
+                if all.count > shown.count { Text("+\(all.count - shown.count)").font(.caption2).foregroundStyle(.secondary) }
+            }
+        }
+    }
+}
+
+/// Pick the platforms you have: Netflix, Prime Video, Canal+…
+struct PlatformChooser: View {
+    @Environment(Store.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @Binding var raw: String
+
+    var body: some View {
+        let counts = Dictionary(store.home.flatMap(\.platforms).map { ($0, 1) }, uniquingKeysWith: +)
+        let codes = store.homePackages.keys.filter { (counts[$0] ?? 0) > 0 }.sorted { (counts[$0] ?? 0) > (counts[$1] ?? 0) }
+        let mine = MyPlatforms.codes(raw)
+        NavigationStack {
+            List(codes, id: \.self) { code in
+                Button {
+                    var m = mine
+                    if m.contains(code) { m.remove(code) } else { m.insert(code) }
+                    raw = m.sorted().joined(separator: ",")
+                } label: {
+                    HStack(spacing: 12) {
+                        AsyncImage(url: store.homePackages[code]?.iconURL) { img in img.resizable().scaledToFit() } placeholder: {
+                            Image(systemName: "play.tv").foregroundStyle(.secondary)
+                        }
+                        .frame(width: 30, height: 30)
+                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(store.homePackages[code]?.name ?? code).foregroundStyle(Color.primary)
+                            Text(String(localized: "\(counts[code] ?? 0) films")).font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: mine.contains(code) ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(mine.contains(code) ? Color.green : Color.secondary)
+                    }
+                }
+            }
+            .navigationTitle("My platforms")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+}

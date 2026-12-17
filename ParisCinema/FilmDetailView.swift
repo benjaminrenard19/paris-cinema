@@ -32,15 +32,26 @@ struct FilmDetailView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
 
+            let imdb = store.homeById[f.id].flatMap { h in h.s.map { ($0, h.v ?? 0) } }
+            let noAllocine = f.press == nil && f.spect == nil
             Section {
-                ratingsCard(f)
+                if noAllocine, let imdb {
+                    imdbCard(imdb.0, votes: imdb.1)
+                } else {
+                    ratingsCard(f)
+                    if let imdb { imdbLine(imdb.0, votes: imdb.1) }
+                }
                 CommunityLine(filmId: f.id)
             } header: {
                 Text("Ratings")
             } footer: {
-                Text(f.press == nil && f.spect == nil
-                     ? String(localized: "No ratings on AlloCiné yet. They usually appear in the first days of release.")
-                     : String(localized: "AlloCiné ratings out of 5: critics from press reviews, audience from spectators."))
+                if noAllocine, imdb != nil {
+                    Text("IMDb rating out of 10, from its viewers' votes (stars out of 5).")
+                } else {
+                    Text(noAllocine
+                         ? String(localized: "No ratings on AlloCiné yet. They usually appear in the first days of release.")
+                         : String(localized: "AlloCiné ratings out of 5: critics from press reviews, audience from spectators."))
+                }
             }
 
             // Not in cinemas any more: the French platforms that have it, between the ratings and your film
@@ -50,13 +61,17 @@ struct FilmDetailView: View {
             if store.plans[f.id]?.ok != true && store.seen[f.id] == nil { cinemasSection(f) }
 
             Section("Your film") {
-                Button { store.toggleFav(f) } label: {
-                    Label(store.isFav(f.id) ? String(localized: "In your OTW (One To Watch)") : String(localized: "Add to OTW (One To Watch)"),
-                          systemImage: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
+                // Out of cinemas, it can only go to OTW at home (a film already in OTW can still be taken out)
+                if store.inCinemasNow(f) || store.isFav(f.id) {
+                    Button { store.toggleFav(f) } label: {
+                        Label(store.isFav(f.id) ? String(localized: "In your OTW (One To Watch)") : String(localized: "Add to OTW (One To Watch)"),
+                              systemImage: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
+                    }
                 }
                 if !store.inCinemasNow(f) || store.isHomeWish(f.id) {
                     Button { store.toggleHomeWish(f) } label: {
-                        Label(store.isHomeWish(f.id) ? String(localized: "In your OTW at home") : String(localized: "Add to OTW at home"),
+                        Label(store.isHomeWish(f.id) ? String(localized: "In your OTW at home")
+                              : store.seen[f.id] != nil ? String(localized: "Add to OTW at home, to watch again") : String(localized: "Add to OTW at home"),
                               systemImage: store.isHomeWish(f.id) ? "sofa.fill" : "sofa")
                     }
                 }
@@ -72,8 +87,9 @@ struct FilmDetailView: View {
                         Label("At home", systemImage: "sofa").tag(true)
                     }
                     if !store.atHome(f.id) { SeenCinemaPicker(id: f.id) }
-                    DatePicker("Watched on", selection: seenDate(f), in: ...Date(), displayedComponents: .date)
+                    DatePicker((store.seen[f.id]?.ag ?? []).isEmpty ? "Watched on" : "First watched on", selection: seenDate(f), in: ...Date(), displayedComponents: .date)
                         .environment(\.timeZone, D.paris)
+                    RewatchRows(film: f)
                     Button("Remove from watched", role: .destructive) { store.removeSeen(f.id) }
                 } else {
                     DatePicker("Watched on", selection: $watchedOn, in: ...Date(), displayedComponents: .date)
@@ -98,7 +114,7 @@ struct FilmDetailView: View {
             Section("Credits") {
                 PeopleLinks(label: "Director", names: f.dir, role: .director, limit: 2)
                 PeopleLinks(label: "Cast", names: f.cast, role: .actor)
-                if !f.isRepertory && !store.isOld(f.id) { row("Producers", f.prod ?? String(localized: "Not listed on AlloCiné yet. They appear here as soon as it lists them.")) }
+                if f.prod != nil || (!f.isRepertory && !store.isOld(f.id) && !store.isCatalogueOnly(f.id)) { row("Producers", f.prod ?? String(localized: "Not listed on AlloCiné yet. They appear here as soon as it lists them.")) }
                 row("Genres", f.genreText)
                 row("Origin", f.originText)
                 row("Languages", f.languagesText)
@@ -112,11 +128,14 @@ struct FilmDetailView: View {
                     }
                 }
                 if let u = f.allocineURL { Link(destination: u) { Label("Poster and reviews on AlloCiné", systemImage: "photo.on.rectangle") } }
-                if let u = f.showtimesSearchURL { Link(destination: u) { Label("All showtimes in Paris", systemImage: "clock") } }
+                if let u = store.homeById[f.id]?.imdbURL { Link(destination: u) { Label("Ratings and reviews on IMDb", systemImage: "star.bubble") } }
+                if store.inCinemasNow(f), let u = f.showtimesSearchURL { Link(destination: u) { Label("All showtimes in Paris", systemImage: "clock") } }
             } header: {
                 Text("Watch")
             } footer: {
-                Text(String(localized: "Usually shown in \(NSLocalizedString(f.venueType, comment: "Cinema type").lowercased()) cinemas."))
+                if store.inCinemasNow(f) {
+                    Text(String(localized: "Usually shown in \(NSLocalizedString(f.venueType, comment: "Cinema type").lowercased()) cinemas."))
+                }
             }
         }
         .navigationTitle(f.title)
@@ -124,10 +143,17 @@ struct FilmDetailView: View {
         .clashQuestion($clashAsk)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { store.toggleFav(f) } label: {
-                    Image(systemName: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
+                if store.inCinemasNow(f) || store.isFav(f.id) {
+                    Button { store.toggleFav(f) } label: {
+                        Image(systemName: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
+                    }
+                    .accessibilityLabel(store.isFav(f.id) ? String(localized: "Remove from OTW") : String(localized: "Add to OTW (One To Watch)"))
+                } else {
+                    Button { store.toggleHomeWish(f) } label: {
+                        Image(systemName: store.isHomeWish(f.id) ? "sofa.fill" : "sofa")
+                    }
+                    .accessibilityLabel(store.isHomeWish(f.id) ? String(localized: "Remove from OTW at home") : String(localized: "Add to OTW at home"))
                 }
-                .accessibilityLabel(store.isFav(f.id) ? String(localized: "Remove from OTW") : String(localized: "Add to OTW (One To Watch)"))
             }
         }
         .fullScreenCover(item: $viewer) { film in
@@ -148,9 +174,11 @@ struct FilmDetailView: View {
     /// The cinemas showing the film, with their sessions (or a note when it has left cinemas).
     @ViewBuilder
     private func cinemasSection(_ f: Film) -> some View {
-        if store.isOld(f.id) {
+        if store.isOld(f.id) || !store.inCinemasNow(f) {
             Section {
-                Label("Not in cinemas now. Released \(D.fmt(f.date, "EEEE d MMMM yyyy")).", systemImage: "film.stack")
+                Label((store.isCatalogueOnly(f.id)
+                      ? String(localized: "Not in cinemas now. Released in \(f.year).")
+                      : String(localized: "Not in cinemas now. Released \(D.fmt(f.date, "EEEE d MMMM yyyy")).")), systemImage: "film.stack")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
         } else if store.seen[f.id] == nil {
@@ -179,27 +207,33 @@ struct FilmDetailView: View {
                 .accessibilityAddTraits(.isButton)
                 .accessibilityLabel("Show the poster full screen")
                 .overlay(alignment: .topTrailing) {
-                    Button { store.toggleFav(f) } label: {
-                        Image(systemName: store.isFav(f.id) ? "popcorn.fill" : "popcorn")
+                    let cinema = store.inCinemasNow(f) || store.isFav(f.id)
+                    let on = cinema ? store.isFav(f.id) : store.isHomeWish(f.id)
+                    Button { if cinema { store.toggleFav(f) } else { store.toggleHomeWish(f) } } label: {
+                        Image(systemName: cinema ? (on ? "popcorn.fill" : "popcorn") : (on ? "sofa.fill" : "sofa"))
                             .font(.title3.weight(.semibold))
-                            .foregroundStyle(store.isFav(f.id) ? Color(hex: 0xFFD23F) : Color.white)
+                            .foregroundStyle(on ? Color(hex: 0xFFD23F) : Color.white)
                             .padding(7)
                             .background(.black.opacity(0.45), in: Circle())
                     }
                     .buttonStyle(.borderless)
                     .padding(5)
-                    .accessibilityLabel(store.isFav(f.id) ? String(localized: "Remove from OTW") : String(localized: "Add to OTW (One To Watch)"))
+                    .accessibilityLabel(cinema
+                        ? (on ? String(localized: "Remove from OTW") : String(localized: "Add to OTW (One To Watch)"))
+                        : (on ? String(localized: "Remove from OTW at home") : String(localized: "Add to OTW at home")))
                 }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
                     CatBadge(cat: f.category)
-                    if !f.isRepertory { Text(f.releaseSize.label).font(.caption).foregroundStyle(.secondary) }
+                    if !f.isRepertory && !store.isCatalogueOnly(f.id) { Text(f.releaseSize.label).font(.caption).foregroundStyle(.secondary) }
                 }
                 Text(f.title).font(.title2.weight(.bold)).fixedSize(horizontal: false, vertical: true)
                 if let o = f.orig, !o.isEmpty {
                     Text(f.category == .R ? o : String(localized: "Original: \(o)")).font(.subheadline).foregroundStyle(.secondary)
                 }
-                Text(f.isRepertory ? String(localized: "Showing again in Paris") : String(localized: "In cinemas from \(D.fmt(f.date, "EEEE d MMMM yyyy"))"))
+                Text(f.isRepertory ? String(localized: "Showing again in Paris")
+                     : store.isCatalogueOnly(f.id) ? String(localized: "Released in \(f.year)")
+                     : String(localized: "In cinemas from \(D.fmt(f.date, "EEEE d MMMM yyyy"))"))
                     .font(.subheadline)
                 if let line = facts(f) {
                     Text(line).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
@@ -220,6 +254,41 @@ struct FilmDetailView: View {
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
+    }
+
+    /// A film AlloCiné hasn't rated: its IMDb rating, out of 10, with stars out of 5.
+    private func imdbCard(_ score: Double, votes: Int) -> some View {
+        VStack(spacing: 4) {
+            Text("IMDb").font(.subheadline.weight(.semibold))
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(String(format: "%.1f", score)).font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+                Text("/10").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            RatingStars(value: score / 2, size: 11)
+            Text(String(localized: "\(Self.votes(votes)) votes")).font(.caption2).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "IMDb: \(String(format: "%.1f", score)) out of 10, \(Self.votes(votes)) votes"))
+    }
+
+    private func imdbLine(_ score: Double, votes: Int) -> some View {
+        HStack(spacing: 8) {
+            Text("IMDb").font(.subheadline.weight(.semibold))
+            RatingStars(value: score / 2, size: 10)
+            Text(String(format: "%.1f/10", score)).font(.subheadline.weight(.semibold)).monospacedDigit()
+            Spacer()
+            Text(String(localized: "\(Self.votes(votes)) votes")).font(.caption).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// 565 799 → "566k", 1 257 809 → "1.3M"
+    static func votes(_ n: Int) -> String {
+        if n >= 1_000_000 { return String(format: "%.1fM", Double(n) / 1_000_000) }
+        if n >= 1_000 { return "\(Int((Double(n) / 1_000).rounded()))k" }
+        return "\(n)"
     }
 
     private func ratingTile(_ title: String, _ subtitle: String, _ value: Double?) -> some View {

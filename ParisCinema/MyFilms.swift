@@ -22,6 +22,7 @@ struct FilmDay: Identifiable, Hashable {
     let cinema: String?
     let seen: SeenEntry?
     let plan: Plan?
+    var again = false       // a later viewing of a film already seen (Rewatch.swift)
 }
 
 extension Store {
@@ -30,17 +31,28 @@ extension Store {
     func filmDays(from: String, to: String, place: WatchPlace = .all) -> [FilmDay] {
         let s = seen.filter { $0.value.d >= from && $0.value.d <= to && place.includes(atHome: atHome($0.key)) }
             .map { FilmDay(id: $0.key, day: $0.value.d, time: $0.value.tm, cinema: $0.value.cn, seen: $0.value, plan: nil) }
+        // Watched again: each later viewing on its own day
+        var again: [FilmDay] = []
+        for (id, e) in seen {
+            for v in e.ag ?? [] where v.d >= from && v.d <= to && place.includes(atHome: v.hm ?? false) {
+                var copy = e
+                copy.d = v.d; copy.cn = v.cn; copy.tm = v.tm; copy.hm = v.hm; copy.w = v.w
+                again.append(FilmDay(id: id, day: v.d, time: v.tm, cinema: v.cn, seen: copy, plan: nil, again: true))
+            }
+        }
         let p = place == .home ? [] : plans.filter { $0.value.d >= from && $0.value.d <= to && seen[$0.key] == nil }
             .map { FilmDay(id: $0.key, day: $0.value.d, time: $0.value.t, cinema: $0.value.cn, seen: nil, plan: $0.value) }
-        return (s + p).sorted { ($0.day, $0.time ?? "99") < ($1.day, $1.time ?? "99") }
+        return (s + again + p).sorted { ($0.day, $0.time ?? "99") < ($1.day, $1.time ?? "99") }
     }
 
     /// "3 seen · (2) OTW to see" for a period.
     func periodCounts(from: String, to: String, place: WatchPlace = .all) -> String {
         let list = filmDays(from: from, to: to, place: place)
-        let seenCount = list.filter { $0.seen != nil }.count
+        let seenCount = Set(list.filter { $0.seen != nil }.map(\.id)).count
+        let again = list.filter(\.again).count
         let toSee = list.filter { $0.seen == nil && favs.contains($0.id) }.count
-        return String(localized: "\(seenCount) seen · (\(toSee)) OTW to see")
+        let base = String(localized: "\(seenCount) seen · (\(toSee)) OTW to see")
+        return again == 0 ? base : base + " · " + (again == 1 ? String(localized: "1 rewatch") : String(localized: "\(again) rewatches"))
     }
 
     func filmTitle(_ id: String) -> String { index[id]?.title ?? seen[id]?.t ?? "" }
@@ -67,7 +79,9 @@ struct FilmDayRow: View {
                 Text(title).font(.headline).lineLimit(2)
                 if let s = item.seen {
                     HStack(spacing: 6) {
-                        Label("Seen", systemImage: "checkmark.circle.fill").font(.caption.weight(.semibold)).foregroundStyle(.green)
+                        Label(item.again ? String(localized: "Seen again") : String(localized: "Seen"),
+                              systemImage: item.again ? "arrow.counterclockwise.circle.fill" : "checkmark.circle.fill")
+                            .font(.caption.weight(.semibold)).foregroundStyle(.green)
                         if s.r > 0 { Stars(rating: s.r, size: 10) }
                     }
                 } else if item.plan?.ok != true {
@@ -132,13 +146,13 @@ struct MonthFilmsSections: View {
             if let p = picked {
                 Section(D.fmtCap(p, "EEEE d MMMM")) {
                     if shown.isEmpty { Text("Nothing that day.").foregroundStyle(.secondary) }
-                    ForEach(shown) { item in link(item) }
+                    ForEach(shown, id: \.self) { item in link(item) }
                 }
             }
         } else {
             Section {
                 if items.isEmpty { Text("No film this month yet.").foregroundStyle(.secondary) }
-                ForEach(items) { item in link(item, showDate: true) }
+                ForEach(items, id: \.self) { item in link(item, showDate: true) }
             }
         }
     }
@@ -248,9 +262,9 @@ struct YearFilmsSections: View {
                 ForEach(YearSort.visibleCases) { s in Text(s.label).tag(s.rawValue) }
             }
         }
-        Section(String(localized: "Seen (\(seenItems.count))")) {
+        Section(String(localized: "Seen (\(Set(seenItems.map(\.id)).count))")) {
             if seenItems.isEmpty { Text("No film seen this year yet.").foregroundStyle(.secondary) }
-            ForEach(seenItems) { item in row(item) }
+            ForEach(seenItems, id: \.self) { item in row(item) }
         }
         if !toSee.isEmpty {
             Section(String(localized: "Planned, still to see (\(toSee.count))")) {

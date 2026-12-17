@@ -1706,3 +1706,46 @@
 "%@ cup" = "La coupe %@";
 "The nominations come out %@: make your picks from then on." = "Les nominations sortent le %@ : faites vos pronostics à partir de là.";
 "No ratings yet" = "Pas encore de notes";
+
+/* Films at home, since 1980 (HomeCatalogue.swift) */
+"Browse films since 1980, by platform" = "Parcourir les films depuis 1980, par plateforme";
+"Films at home" = "Films à la maison";
+"Downloading films since 1980…" = "Téléchargement des films depuis 1980…";
+"Only on my platforms (none chosen)" = "Seulement sur mes plateformes (aucune choisie)";
+"Only on my platforms" = "Seulement sur mes plateformes";
+"My platforms" = "Mes plateformes";
+"No film found" = "Aucun film trouvé";
+"Most-watched first (IMDb votes). Platforms: subscription or free, in France." = "Les plus vus d’abord (votes IMDb). Plateformes : abonnement ou gratuit, en France.";
+"Nothing new spotted on the platforms this week. The list is checked every week." = "Rien de nouveau repéré sur les plateformes cette semaine. La liste est vérifiée chaque semaine.";
+"New on the platforms this week" = "Nouveau sur les plateformes cette semaine";
+"%lld films since 1980. Platforms checked on %@, from JustWatch." = "%1$lld films depuis 1980. Plateformes vérifiées le %2$@, d’après JustWatch.";
+"Film, original title or director" = "Film, titre original ou réalisateur";
+"New" = "Nouveau";
+"Remove from OTW at home" = "Retirer de OTW à la maison";
+"To rent or buy" = "À louer ou acheter";
+"Not on a platform right now" = "Sur aucune plateforme en ce moment";
+"Films released in France since 2015, and every film since 1980 on a French platform, are in the list. Any other title can be added as it's written." = "Les films sortis en France depuis 2015, et tous les films depuis 1980 sur une plateforme française, sont dans la liste. Tout autre titre peut être ajouté tel quel.";
+"Subscription or free, this week" = "Abonnement ou gratuit, cette semaine";
+"IMDb rating out of 10, from its viewers' votes (stars out of 5)." = "Note IMDb sur 10, d’après les votes de ses spectateurs (étoiles sur 5).";
+"%@ votes" = "%@ votes";
+"IMDb: %@ out of 10, %@ votes" = "IMDb : %1$@ sur 10, %2$@ votes";
+"Not in cinemas now. Released in %@." = "Plus en salles. Sorti en %@.";
+"Released in %@" = "Sorti en %@";
+"Ratings and reviews on IMDb" = "Notes et critiques sur IMDb";
+
+/* Watched again (Rewatch.swift) */
+"Watched again" = "Revu";
+"Watched it again" = "Je l’ai revu";
+"Watched it again (seen %lld times)" = "Je l’ai revu (vu %lld fois)";
+"Watched again, %@" = "Revu le %@";
+"Seen once so far" = "Vu une fois jusqu’ici";
+"Seen %lld times so far" = "Vu %lld fois jusqu’ici";
+"Where" = "Où";
+"Your first viewing stays as it was. Change your rating on the film's page: it's the film's, the latest you gave." = "Votre premier visionnage reste tel quel. Changez votre note sur la page du film : c’est celle du film, la dernière que vous avez donnée.";
+"First watched on" = "Vu la première fois le";
+"Add to OTW at home, to watch again" = "Ajouter à OTW à la maison, pour le revoir";
+"Seen again" = "Revu";
+"1 rewatch" = "1 revisionnage";
+"%lld rewatches" = "%lld revisionnages";
+"You watched %@ again. Some films are worth a second look 🔁" = "Vous avez revu %@. Certains films méritent un second regard 🔁";
+"%lld films watched again, %lld rewatches in all. Your favourite comeback: %@ 🔁" = "%1$lld films revus, %2$lld revisionnages en tout. Votre grand retour préféré : %3$@ 🔁";

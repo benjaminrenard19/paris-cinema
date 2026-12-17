@@ -5,3 +5,5 @@ DerivedData/
 build/
 __pycache__/
 data/history-weeks/
+data/home-years/
+data/home-wikidata.json

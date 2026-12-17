@@ -200,6 +200,14 @@ extension Store {
         if let first = s.films.first(where: { $0.daysAfterRelease == 0 && $0.film != nil }) {
             out.append(String(localized: "First day out for \(StoryText.quoted(first.title)): you saw it on opening day! 🎟️ Most people wait weeks, nicely done 😉"))
         }
+        // Watched again in this period
+        let again = seen.values.filter { ($0.ag ?? []).contains { s.period.contains($0.d) } }
+        if let fav = again.max(by: { ($0.ag ?? []).count < ($1.ag ?? []).count }), let t = fav.t {
+            let times = again.reduce(0) { $0 + ($1.ag ?? []).filter { s.period.contains($0.d) }.count }
+            out.append(again.count == 1
+                ? String(localized: "You watched \(StoryText.quoted(t)) again. Some films are worth a second look 🔁")
+                : String(localized: "\(again.count) films watched again, \(times) rewatches in all. Your favourite comeback: \(StoryText.quoted(t)) 🔁"))
+        }
         let early = s.films.filter { ($0.daysAfterRelease ?? 99) >= 0 && ($0.daysAfterRelease ?? 99) <= 6 }
         if early.count >= 2 {
             out.append(String(localized: "\(early.count) films seen in their first week in cinemas. You don't hang around 🏃"))

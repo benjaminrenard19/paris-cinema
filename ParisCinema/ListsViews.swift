@@ -60,7 +60,9 @@ struct MyListView: View {
             }
             .navigationTitle(place == .home ? "🛋️ " + String(localized: "OTW at home") : "🍿 One To Watch")
             .navigationBarTitleDisplayMode(slides && place != .home ? .inline : .large)
-            .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
+            .navigationDestination(for: String.self) { id in
+                if id == HomeCatalogueView.route { HomeCatalogueView() } else { FilmDetailView(id: id) }
+            }
             .sheet(isPresented: $addingHome) { AddHomeWishView().environment(store) }
             .toolbar {
                 if apart {
@@ -234,7 +236,9 @@ struct WatchedView: View {
                 }
             }
             .navigationTitle("Watched")
-            .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
+            .navigationDestination(for: String.self) { id in
+                if id == HomeCatalogueView.route { HomeCatalogueView() } else { FilmDetailView(id: id) }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {

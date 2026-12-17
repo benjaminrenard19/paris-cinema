@@ -88,6 +88,7 @@ struct HomeWish: Codable, Hashable, Identifiable {
     var p: String?         // poster
     var y: String?         // year
     var a: String          // day added
+    var re: Bool? = nil    // already seen when added: to watch again
 }
 
 extension Store {
@@ -119,11 +120,24 @@ extension Store {
 
     func isHomeWish(_ id: String) -> Bool { homeWishes.contains { $0.id == id } }
 
+    /// Ticked: seen, or for a film you'd already seen when you added it, watched again since.
+    func watchedSince(_ w: HomeWish) -> Bool {
+        guard seen[w.id] != nil else { return false }
+        guard w.re == true else { return true }
+        return (seen[w.id]?.ag ?? []).contains { $0.d >= w.a }
+    }
+
+    /// Unticks a film added to watch again: takes back the viewing since it was added.
+    func untickRewatch(_ w: HomeWish) {
+        guard let v = (seen[w.id]?.ag ?? []).last(where: { $0.d >= w.a }) else { return }
+        removeViewing(w.id, v)
+    }
+
     func toggleHomeWish(_ f: Film) {
         if isHomeWish(f.id) {
             homeWishes.removeAll { $0.id == f.id }
         } else {
-            homeWishes.insert(HomeWish(id: f.id, t: f.title, p: f.poster, y: f.year, a: D.today), at: 0)
+            homeWishes.insert(HomeWish(id: f.id, t: f.title, p: f.poster, y: f.year, a: D.today, re: seen[f.id] != nil ? true : nil), at: 0)
         }
         saveUser()
     }
@@ -145,7 +159,12 @@ extension Store {
 
     /// Ticked: watched at home today (or kept as it was if you'd already marked it).
     func tickHomeWish(_ w: HomeWish) {
-        guard seen[w.id] == nil else { return }
+        // Already seen before you put it on the list: one more viewing, at home, today
+        if seen[w.id] != nil {
+            guard w.re == true else { return }
+            addViewing(w.id, Viewing(d: D.today, hm: true))
+            return
+        }
         if let f = index[w.id] {
             setSeen(f, rating: 0, on: D.today)
             seen[w.id]?.hm = true
@@ -180,9 +199,10 @@ struct HomeWatchlistSections: View {
     @State private var unticking: HomeWish?
 
     var body: some View {
-        let todo = store.homeWishes.filter { store.seen[$0.id] == nil }
-        let done = store.homeWishes.filter { store.seen[$0.id] != nil }
-            .sorted { (store.seen[$0.id]?.d ?? "") > (store.seen[$1.id]?.d ?? "") }
+        // Done once watched since you added it (a film seen before can be on the list to watch again)
+        let todo = store.homeWishes.filter { !store.watchedSince($0) }
+        let done = store.homeWishes.filter { store.watchedSince($0) }
+            .sorted { (store.lastViewed($0.id) ?? "") > (store.lastViewed($1.id) ?? "") }
         Section {
             if todo.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
@@ -194,6 +214,9 @@ struct HomeWatchlistSections: View {
             }
             ForEach(todo) { w in row(w) }
             Button { adding = true } label: { Label("Add a film to watch at home", systemImage: "plus.circle") }
+            NavigationLink(value: HomeCatalogueView.route) {
+                Label("Browse films since 1980, by platform", systemImage: "play.tv")
+            }
         } header: {
             Label(String(localized: "To watch at home (\(todo.count))"), systemImage: "sofa")
         } footer: {
@@ -216,23 +239,25 @@ struct HomeWatchlistSections: View {
 
     @ViewBuilder
     private func row(_ w: HomeWish) -> some View {
-        let s = store.seen[w.id]
+        let ticked = store.watchedSince(w)
+        let s = ticked ? store.seen[w.id] : nil
         let f = store.index[w.id]
         HStack(spacing: 12) {
             Button {
-                if let s {
-                    if s.r > 0 || s.h == true || !(s.w ?? []).isEmpty { unticking = w } else { store.removeSeen(w.id) }
+                if ticked {
+                    if w.re == true { store.untickRewatch(w) }
+                    else if let s, s.r > 0 || s.h == true || !(s.w ?? []).isEmpty { unticking = w } else { store.removeSeen(w.id) }
                 } else {
                     store.tickHomeWish(w)
-                    rating = EditTarget(id: w.id)
+                    if w.re != true { rating = EditTarget(id: w.id) }
                 }
             } label: {
-                Image(systemName: s != nil ? "checkmark.circle.fill" : "circle")
+                Image(systemName: ticked ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(s != nil ? Color.green : Color.secondary)
+                    .foregroundStyle(ticked ? Color.green : Color.secondary)
             }
             .buttonStyle(.borderless)
-            .accessibilityLabel(s != nil ? String(localized: "Watched. Tap to untick") : String(localized: "Tick as watched"))
+            .accessibilityLabel(ticked ? String(localized: "Watched. Tap to untick") : String(localized: "Tick as watched"))
 
             Group {
                 if f != nil {
@@ -257,7 +282,8 @@ struct HomeWatchlistSections: View {
                 if let y = f?.year ?? w.y { Text(y).font(.caption).foregroundStyle(.secondary) }
                 if let s {
                     HStack(spacing: 6) {
-                        Text(D.fmt(s.d, "d MMM yyyy")).font(.caption).foregroundStyle(.secondary)
+                        if w.re == true { Image(systemName: "arrow.counterclockwise").font(.caption2).foregroundStyle(.secondary) }
+                        Text(D.fmt(store.lastViewed(w.id) ?? s.d, "d MMM yyyy")).font(.caption).foregroundStyle(.secondary)
                         if s.value > 0 { RatingStars(value: s.value, size: 9) } else { Text("Rate it").font(.caption.weight(.semibold)).foregroundStyle(Color.themeInk) }
                     }
                 }
@@ -321,7 +347,7 @@ struct AddHomeWishView: View {
             List {
                 let q = query.trimmingCharacters(in: .whitespaces)
                 if q.count >= 2 {
-                    let hits = Array((store.search(q) + store.searchHistory(q)).prefix(40))
+                    let hits = Array((store.search(q) + store.searchHistory(q) + store.searchHome(q)).prefix(60))
                     Section {
                         ForEach(hits) { f in
                             Button { store.toggleHomeWish(f) } label: {
@@ -352,7 +378,7 @@ struct AddHomeWishView: View {
                         }
                         .disabled(adding)
                     } footer: {
-                        Text("Films released in France since 2015 are in the list. Any other title can be added as it's written.")
+                        Text("Films released in France since 2015, and every film since 1980 on a French platform, are in the list. Any other title can be added as it's written.")
                     }
                 } else {
                     Text("Type a title: a film you'd like to watch on a platform, on TV or on DVD.")
@@ -487,6 +513,7 @@ final class WatchProviders {
 
 /// On a film's page, between the ratings and your film: the French platforms that have it.
 struct WhereToWatchSection: View {
+    @Environment(Store.self) private var store
     let film: Film
     private var providers: WatchProviders { WatchProviders.shared }
 
@@ -518,6 +545,22 @@ struct WhereToWatchSection: View {
                         .font(.subheadline)
                 }
             } else if providers.failed.contains(film.id) {
+                // No answer from JustWatch now: the platforms from this week's list, when the film is in it
+                if let h = store.homeById[film.id], !h.platforms.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Subscription or free, this week").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 10) {
+                                ForEach(h.platforms, id: \.self) { code in
+                                    let p = store.homePackages[code]
+                                    chip(StreamOffer(name: p?.name ?? code, type: (h.w ?? []).contains(code) ? "sub" : "free",
+                                                     url: h.page?.absoluteString, icon: p?.iconURL?.absoluteString))
+                                }
+                            }
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
                 Button { Task { await providers.load(film) } } label: {
                     Label("Couldn't reach JustWatch. Try again", systemImage: "arrow.clockwise")
                 }
