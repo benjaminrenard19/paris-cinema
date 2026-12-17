@@ -81,6 +81,16 @@
       }
     },
 
+    "imports": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+        "j": { ".validate": "newData.isString() && newData.val().length < 2000000" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+
     "backups": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

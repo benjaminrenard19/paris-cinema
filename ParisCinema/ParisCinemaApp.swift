@@ -48,6 +48,7 @@ struct ParisCinemaApp: App {
                 await store.cloudBackupIfDue()
                 await store.refreshFromFeed()
                 await store.loadHistory()
+                await store.receiveImport()
                 await store.loadHome()
                 await Guess.shared.refresh()
                 // Joined: send your points, name and animal (they may have changed), then read everyone
@@ -163,6 +164,10 @@ struct ContentView: View {
         }
         .sheet(item: $model.receivedInvite) { i in
             InvitationReceivedView(invite: i).environment(store).tint(Color.themeInk)
+        }
+        .sheet(isPresented: $model.showImportQuestions) {
+            ImportQuestionsView().environment(store).tint(Color.themeInk)
+                .onAppear { store.askedImportThisLaunch = true }
         }
         .sheet(isPresented: $model.showFriends) {
             FriendsView().environment(store).tint(Color.themeInk)

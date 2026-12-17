@@ -58,6 +58,9 @@ final class Store {
     }
 
     var checkIn: CheckIn?
+    /// Films read for you from a screen recording (PendingImport.swift): the questions about the doubtful ones.
+    var showImportQuestions = false
+    @ObservationIgnored var askedImportThisLaunch = false
     /// The week's releases slideshow, and a cinema, opened from a notification.
     var releasesWeek: EditTarget?
     var openCinema: EditTarget?

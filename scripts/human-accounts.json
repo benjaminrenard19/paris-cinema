@@ -1,8 +1,13 @@
 {
   "about": "Firebase ids of real people. scripts/clean_test_accounts.py never deletes these, even if a simulator holds one.",
   "accounts": [
-    {"uid": "2o0uANguXVd8l1TjsoMD6kvOro92", "who": "Ben"},
-    {"uid": "vE6ZbNSC3Xdl3i6X0zZeCJxaZ7H2", "who": "Cam"},
-    {"uid": "IwJt6q5hN3PHy5b73B653E2uukt1", "who": "David"}
+    {
+      "uid": "2o0uANguXVd8l1TjsoMD6kvOro92",
+      "who": "Ben"
+    },
+    {
+      "uid": "vE6ZbNSC3Xdl3i6X0zZeCJxaZ7H2",
+      "who": "Cam"
+    }
   ]
 }
