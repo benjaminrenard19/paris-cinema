@@ -195,6 +195,8 @@ final class FriendsHub {
                     Notifier.shared.notifyNow(id: "quiz-" + key, title: String(localized: "🎯 \(who) took your quiz"),
                                               body: "\(s)/\(c) — " + Self.verdict(item.ratio), info: ["type": "friends"])
                 }
+            case "t":
+                Tournaments.shared.received(m, key: key)
             default: break
             }
             await Community.shared.deleteMail(key)

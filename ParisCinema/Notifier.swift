@@ -202,7 +202,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         tap.film = info["film"] as? String ?? ""
         tap.action = response.actionIdentifier
         tap.type = info["type"] as? String ?? ""
-        tap.value = (info["week"] as? String) ?? (info["cinema"] as? String) ?? (info["day"] as? String) ?? ""
+        tap.value = (info["week"] as? String) ?? (info["cinema"] as? String) ?? (info["day"] as? String) ?? (info["value"] as? String) ?? ""
         DispatchQueue.main.async {
             if let h = self.onOpen { h(tap) } else { self.pending = tap }
             completionHandler()

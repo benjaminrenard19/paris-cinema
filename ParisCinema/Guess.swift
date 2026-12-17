@@ -462,6 +462,7 @@ final class Guess {
 
     private func finished(_ day: String) {
         Task { await Leaderboard.shared.upload() }
+        Tournaments.shared.pushSoon(game: "guess")
         checkBadges()
         scheduleReminders()
         Task { await refreshRank(day, post: true) }

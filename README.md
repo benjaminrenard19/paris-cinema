@@ -97,6 +97,8 @@ Fetches the nominees and winners of the coming César and Oscars from French and
 
 Friends' ballots are stored in the shared database under `ballots/`: deploy `database.rules.json` before releasing.
 
+Private tournaments live under `tournaments/` (readable only by those invited and the members) and `tournamentNames/` (one name per tournament): deploy `database.rules.json` before releasing. Invite links go through `docs/t.html`.
+
 ### What's new after an update
 
 Add an entry at the top of `ParisCinema/whats-new.json` (a new `id`, English and French text, an `image` from `Assets.xcassets`, and an optional `action`: `awards`). `scripts/release.sh` refuses to upload a build whose newest entry was already released, or whose picture is missing; `NO_NEWS=1 scripts/release.sh` skips the check for a fix-only build.

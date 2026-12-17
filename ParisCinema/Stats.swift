@@ -255,7 +255,7 @@ extension Store {
 // MARK: - Story (Instagram story format, 9:16)
 
 enum StoryPage: Hashable {
-    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, words, fact(Int), months, guess, awards, community, recap
+    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, words, fact(Int), months, guess, awards, tournaments, community, recap
 }
 
 extension Int {
@@ -648,6 +648,8 @@ struct StoryCard: View {
             GuessStoryPage(period: stats.period)
         case .awards:
             AwardsStoryPage(period: stats.period)
+        case .tournaments:
+            TournamentsStoryPage(period: stats.period)
         case .recap:
             VStack(spacing: scene != nil ? 10 : 14) {
                 Spacer(minLength: 0)
@@ -747,6 +749,10 @@ struct StoryView: View {
         // The César (February) or the Oscars (March), and both in the year: your picks and your score
         if !period.prefix.isEmpty, !Awards.shared.played(in: period.prefix).isEmpty {
             out.insert(.awards, at: out.last == .recap ? out.count - 1 : out.count)
+        }
+        // Private tournaments that ended in the month or the year: how you finished, and the podium
+        if !period.prefix.isEmpty, !Tournaments.shared.results(in: period.prefix).isEmpty {
+            out.insert(.tournaments, at: out.last == .recap ? out.count - 1 : out.count)
         }
         return out
     }
@@ -1098,6 +1104,9 @@ struct StoryBackground: View {
                 case .awards:
                     LinearGradient(colors: [Color(hex: 0x6E0E1C), Color(hex: 0x2B1A08), .black], startPoint: .top, endPoint: .bottom)
                     AwardsLights(cesar: false, still: true)
+                case .tournaments:
+                    LinearGradient(colors: [Color(hex: 0x3B2A6E), Color(hex: 0x16102E), .black], startPoint: .top, endPoint: .bottom)
+                    AwardsLights(cesar: true, still: true)
                 case .community:
                     LinearGradient(colors: [Color(hex: 0x2E8A4E), Color(hex: 0x0E3A1E), Color(hex: 0x041209)], startPoint: .top, endPoint: .bottom)
                     PosterBackdrop(poster: poster, tint: Color(hex: 0x0E3A1E)).opacity(poster == nil ? 0 : 0.6)
@@ -1476,7 +1485,7 @@ enum StoryScenery {
             switch p {
             case .cinemas:
                 if let c = s.cinemas.first { return .cinema(c.name) }
-            case .community, .awards:
+            case .community, .awards, .tournaments:
                 return .oscars
             case .intro:
                 // March opens on the Oscars, May on Cannes

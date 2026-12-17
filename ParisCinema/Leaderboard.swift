@@ -334,6 +334,13 @@ struct LeaderboardView: View {
                     if let p = lb.problem { Text(p) }
                 }
                 Section {
+                    NavigationLink { TournamentsView(embedded: true) } label: {
+                        Label("Private tournaments", systemImage: "trophy")
+                    }
+                } footer: {
+                    Text("Your own ranking between two dates, for the people you invite.")
+                }
+                Section {
                     DisclosureGroup("How points work", isExpanded: $showHow) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Found on the 1st try: 100 points, then 10 fewer for each extra try (20 at least).")

@@ -99,6 +99,10 @@ extension Store {
     /// (slothcinema://guess?d=… or the guess.html page), which opens the game on that day.
     func openLink(_ url: URL) {
         if openFriendLink(url) { return }
+        if let show = Tournaments.shared.open(url) {
+            if !show.isEmpty { openTournaments = EditTarget(id: show) }
+            return
+        }
         let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "guess"
         if fromApp || url.absoluteString.hasPrefix(Guess.shareWeb) {
             let d = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "d" }?.value ?? ""

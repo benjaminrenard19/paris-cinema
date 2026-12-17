@@ -56,6 +56,7 @@ struct ParisCinemaApp: App {
                 await FriendsHub.shared.sync()
                 await Awards.shared.refresh()
                 await AwardsFriends.shared.publishAll()
+                await Tournaments.shared.sync()
                 store.keepPostersOffline()
             }
         }
@@ -89,6 +90,11 @@ struct ContentView: View {
     enum Cover: String, Identifiable {
         case welcome, tutorial, versions
         var id: String { rawValue }
+    }
+
+    private var tournamentTitle: String {
+        guard let i = Tournaments.shared.linkInvite else { return "" }
+        return String(localized: "Join the tournament “\(i.name.isEmpty ? String(localized: "A private tournament") : i.name)”?")
     }
 
     private var friendTitle: String {
@@ -160,6 +166,9 @@ struct ContentView: View {
         .sheet(isPresented: $model.showFriends) {
             FriendsView().environment(store).tint(Color.themeInk)
         }
+        .sheet(item: $model.openTournaments) { t in
+            TournamentsView(open: t.id).environment(store).tint(Color.themeInk)
+        }
         .fullScreenCover(item: $model.openPremiere) { t in
             AwardsPremiereView(key: t.id) {
                 // Once the cover has gone, straight to the ballot
@@ -181,6 +190,9 @@ struct ContentView: View {
                 if action == "icons" {
                     Task { try? await Task.sleep(for: .milliseconds(500)); showIcons = true }
                 }
+                if action == "tournaments" {
+                    Task { try? await Task.sleep(for: .milliseconds(500)); store.openTournaments = EditTarget(id: "") }
+                }
                 if action == "awards" {
                     Task { try? await Task.sleep(for: .milliseconds(500)); store.openAwards = EditTarget(id: Awards.shared.featured?.key ?? "") }
                 }
@@ -198,6 +210,19 @@ struct ContentView: View {
             Button("Not now", role: .cancel) {}
         } message: { _ in
             Text("You'll each be able to try the other's quiz about the year at the cinema.")
+        }
+        .alert(tournamentTitle, isPresented: Binding(get: { Tournaments.shared.linkInvite != nil },
+                                                     set: { if !$0 { Tournaments.shared.linkInvite = nil } }),
+               presenting: Tournaments.shared.linkInvite) { inv in
+            Button("Join") {
+                Task {
+                    if await Tournaments.shared.accept(inv) { store.openTournaments = EditTarget(id: inv.id) }
+                    else { store.openTournaments = EditTarget(id: "") }
+                }
+            }
+            Button("Not now", role: .cancel) {}
+        } message: { _ in
+            Text("Only the people in it see the standings. Your points or your picks count from now on.")
         }
         .onOpenURL { store.openLink($0) }
         .onChange(of: cover == nil, initial: true) { _, ready in

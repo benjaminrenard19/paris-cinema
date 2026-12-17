@@ -2,6 +2,20 @@
   "format": 1,
   "items": [
     {
+      "id": "2026-12-private-tournaments",
+      "date": "2026-12-17",
+      "emoji": "🏆",
+      "en": {
+        "title": "Private tournaments",
+        "text": "Make your own tournament on the film of the day (a month, a year or your own dates) or on a César or Oscars ballot. Keep the name offered or choose your own, then invite friends, other players or anyone with a link: only the people in it see the standings. When it ends, the podium goes into your monthly and yearly recaps, ready to share. In the leaderboard, and in the ballot's friends page."
+      },
+      "fr": {
+        "title": "Tournois privés",
+        "text": "Créez votre tournoi au film du jour (un mois, une année ou vos dates) ou aux pronostics des César et des Oscars. Gardez le nom proposé ou choisissez le vôtre, puis invitez des amis, d’autres joueurs ou n’importe qui avec un lien : seuls les membres voient le classement. À la fin, le podium rejoint vos bilans du mois et de l’année, prêt à partager. Dans le classement, et dans la page des amis des pronostics."
+      },
+      "action": "tournaments"
+    },
+    {
       "id": "2026-12-calendar-icons",
       "date": "2026-12-16",
       "emoji": "🦥",

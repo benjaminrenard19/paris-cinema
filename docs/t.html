@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournoi privé · Sloth Cinema</title>
+<meta property="og:title" content="Rejoins mon tournoi · Sloth Cinema">
+<meta property="og:description" content="Un tournoi privé sur Sloth Cinema : seuls les invités voient le classement.">
+<meta property="og:image" content="https://benjaminrenard19.github.io/paris-cinema/icon.png">
+<meta name="theme-color" content="#3b2a6e">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#3b2a6e, #16102e 55%, #000) fixed; color: #fff;
+         font-family: -apple-system, system-ui, sans-serif; display: flex; justify-content: center; }
+  main { width: min(400px, 92vw); text-align: center; display: flex; flex-direction: column; gap: 14px; padding: 36px 0 48px; }
+  img.icon { width: 72px; height: 72px; border-radius: 17px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .animal { font-size: 64px; line-height: 1; margin-top: 8px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+  .lead { color: rgba(255,255,255,.8); font-size: 16px; line-height: 1.45; margin: 0; }
+  a.main { display: block; background: #ffd27a; color: #16102e; font-weight: 700; font-size: 17px; text-decoration: none;
+           border-radius: 28px; padding: 15px; }
+  .small { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; margin: 0; }
+  .small a { color: #fff; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <div class="animal" id="animal">🏆</div>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <a class="main" id="open"></a>
+  <p class="small" id="get"></p>
+  <p class="small">Sloth Cinema 🦥</p>
+</main>
+<script>
+  // t.html#t=<tournament id>&k=<invite code>&n=<name>&a=<animal>: a private tournament's invite link (Tournaments).
+  // The page only hands it to the app: the standings are readable by the tournament's members alone.
+  const fr = (navigator.language || 'fr').toLowerCase().startsWith('fr');
+  const h = new URLSearchParams(location.hash.slice(1));
+  const id = h.get('t') || '', code = h.get('k') || '';
+  const valid = /^[A-Za-z0-9]{12,24}$/.test(id) && /^[A-Za-z0-9]{10,24}$/.test(code);
+  const name = (h.get('n') || '').trim().slice(0, 40);
+  const animal = (h.get('a') || '').slice(0, 8);
+  const T = fr ? {
+    title: n => n ? `Rejoins le tournoi « ${n} »` : 'Rejoins mon tournoi',
+    lead: 'Un tournoi privé sur Sloth Cinema, au film du jour ou au pronostic des César et des Oscars. Seuls les invités voient le classement.',
+    open: 'Rejoindre dans Sloth Cinema',
+    get: 'Pas encore l’app ? <a href="https://testflight.apple.com/join/W7fcYN5N">Installe Sloth Cinema sur iPhone</a>, puis rouvre ce lien.',
+    broken: 'Ce lien est incomplet. Demande qu’on te le renvoie.'
+  } : {
+    title: n => n ? `Join the tournament “${n}”` : 'Join my tournament',
+    lead: 'A private tournament on Sloth Cinema, on the film of the day or a César or Oscars ballot. Only the people in it see the standings.',
+    open: 'Join in Sloth Cinema',
+    get: 'No app yet? <a href="https://testflight.apple.com/join/W7fcYN5N">Get Sloth Cinema for iPhone</a>, then open this link again.',
+    broken: 'This link is incomplete. Ask for it to be sent again.'
+  };
+  const $ = x => document.getElementById(x);
+  if (animal) $('animal').textContent = animal;
+  if (!valid) {
+    $('title').textContent = T.title('');
+    $('lead').textContent = T.broken;
+    $('open').classList.add('hidden');
+  } else {
+    $('title').textContent = T.title(name);
+    $('lead').textContent = T.lead;
+    $('open').textContent = T.open;
+    $('open').href = `slothcinema://tournament?t=${id}&k=${code}&n=${encodeURIComponent(name)}&a=${encodeURIComponent(animal)}`;
+    $('get').innerHTML = T.get;
+  }
+</script>
+</body>
+</html>

@@ -222,6 +222,13 @@ struct AwardsFriendsView: View {
                         }
                         if let p = friends.problem { Section { Text(p).font(.footnote).foregroundStyle(.secondary) } }
                         if mode == 0 { tournament(c, rows) } else { compare(c) }
+                        Section {
+                            NavigationLink { TournamentsView(embedded: true) } label: {
+                                Label("Private tournaments", systemImage: "trophy")
+                            }
+                        } footer: {
+                            Text("Play this ballot against just the people you invite, friends or not.")
+                        }
                     }
                     .refreshable { await friends.refresh(c, force: true) }
                     .task { await friends.refresh(c) }

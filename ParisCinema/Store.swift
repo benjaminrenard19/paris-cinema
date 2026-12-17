@@ -66,6 +66,8 @@ final class Store {
     var openPremiere: EditTarget?
     var openBallot: EditTarget?
     var friendRequest: FriendRequest?
+    /// Private tournaments (Tournaments.swift): the screen, with a tournament to open ("" for the list).
+    var openTournaments: EditTarget?
     /// A milestone just reached (the 10th, 50th, 100th… film), shown full screen.
     var milestone: Milestone?
     var linkedFileName: String? = UserDefaults.standard.string(forKey: "linkedName")

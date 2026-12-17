@@ -503,3 +503,35 @@ extension Community {
         return try? await json(URLRequest(url: u))
     }
 }
+
+// MARK: - Private tournaments: tournaments/<id> = {o: owner, n: name, g: game, f, t: first and last day, k: invite code,
+// i: {invited id: true or the code}, m: {member id: {n, a, ts}}, s: {member id: {day: points}}, b: {member id: ballot}, ts}.
+// Only the invited and the members can read one. tournamentNames/<folded name> = id keeps names unique.
+
+extension Community {
+    enum Write { case put, patch, delete }
+
+    enum ReadResult { case data([String: Any]), refused, failed }
+
+    /// Reads a path: refused when the rules say no (not invited, taken out, or deleted), [:] when it's empty.
+    func read(_ path: String) async -> ReadResult {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let u = url(path, token: token),
+              let (data, resp) = try? await URLSession.shared.data(for: URLRequest(url: u)),
+              let http = resp as? HTTPURLResponse else { return .failed }
+        if http.statusCode == 401 || http.statusCode == 403 { return .refused }
+        guard (200..<300).contains(http.statusCode) else { return .failed }
+        return .data((try? JSONSerialization.jsonObject(with: data, options: .fragmentsAllowed)) as? [String: Any] ?? [:])
+    }
+
+    /// Writes a path ("" for a multi-path update from the top). True when the server took it.
+    func write(_ path: String, _ how: Write, _ value: Any? = nil) async -> Bool {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let u = url(path, token: token) else { return false }
+        var req = URLRequest(url: u)
+        req.httpMethod = how == .put ? "PUT" : how == .patch ? "PATCH" : "DELETE"
+        if let value {
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try? JSONSerialization.data(withJSONObject: value, options: .fragmentsAllowed)
+        }
+        return (try? await json(req)) != nil
+    }
+}

@@ -180,6 +180,8 @@ extension Store {
             showFriends = true
         case "awards":
             openAwards = EditTarget(id: tap.value)
+        case "tournaments":
+            openTournaments = EditTarget(id: tap.value)
         default:
             if tap.action == "MARK_SEEN" { markSeenFromInbox(tap.film); return }
             if !tap.film.isEmpty { openCheckIn(tap.film, action: tap.action) }
@@ -404,12 +406,8 @@ struct FilmSlides: View {
                     }
                     Text([D.fmtCap(f.date, "EEEE d MMMM"), f.durationText, f.dir].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.subheadline).foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.center)
-                    HStack(spacing: 8) {
-                        CatBadge(cat: f.category)
-                        if let p = f.press { Text(String(localized: "Critics \(String(format: "%.1f", p))")).font(.caption.weight(.semibold)) }
-                        if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", a))")).font(.caption.weight(.semibold)) }
-                    }
-                    .foregroundStyle(.white.opacity(0.85))
+                    CatBadge(cat: f.category)
+                    SlideRatings(film: f).padding(.top, 4)
                     Text(playing ? String(localized: "Tap the right of the screen for the next film, the left for the one before · hold to stay")
                                  : String(localized: "Paused · ▶ at the top to play again"))
                         .font(.caption2).foregroundStyle(.white.opacity(0.5)).padding(.top, 2)
@@ -491,6 +489,51 @@ struct FilmSlides: View {
         .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { v in
             if abs(v.translation.height) > abs(v.translation.width) { pause() }
         })
+    }
+}
+
+/// A film's ratings at a glance on its slide: critics, audience and their average, with stars,
+/// like the film's page. Before AlloCiné has any, a dimmed preview says so.
+private struct SlideRatings: View {
+    let film: Film
+
+    var body: some View {
+        let none = film.press == nil && film.spect == nil
+        VStack(spacing: 6) {
+            HStack(alignment: .top, spacing: 0) {
+                tile("Critics", film.press)
+                divider
+                tile("Audience", film.spect)
+                divider
+                tile("Average", film.average)
+            }
+            if none {
+                Text("No ratings on AlloCiné yet. They usually appear in the first days of release.")
+                    .font(.caption2).foregroundStyle(.white.opacity(0.55)).multilineTextAlignment(.center)
+            }
+        }
+        .padding(.vertical, 10).padding(.horizontal, 8)
+        .frame(maxWidth: 320)
+        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var divider: some View {
+        Rectangle().fill(.white.opacity(0.15)).frame(width: 1, height: 44).padding(.top, 4)
+    }
+
+    private func tile(_ title: String, _ value: Double?) -> some View {
+        VStack(spacing: 3) {
+            Text(LocalizedStringKey(title)).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.7))
+            Text(value.map { String(format: "%.1f", $0) } ?? "–")
+                .font(.system(size: 22, weight: .bold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(value == nil ? .white.opacity(0.4) : .white)
+            RatingStars(value: value ?? 0, size: 9).opacity(value == nil ? 0.35 : 1)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(value.map { String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", $0)) out of 5") }
+                            ?? String(localized: "\(NSLocalizedString(title, comment: "")): no rating yet"))
     }
 }
 

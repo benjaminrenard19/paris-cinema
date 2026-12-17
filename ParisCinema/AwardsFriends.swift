@@ -47,6 +47,7 @@ final class AwardsFriends {
         let b = Awards.shared.ballot(c)
         guard let data = try? JSONEncoder().encode(b), let text = String(data: data, encoding: .utf8) else { return }
         let hub = FriendsHub.shared
+        Tournaments.shared.pushSoon(game: c.key)
         _ = await Community.shared.putBallot(c.key, ["n": hub.myName, "a": hub.myAnimal, "b": text,
                                                      "ts": Int(Date().timeIntervalSince1970 * 1000)])
     }

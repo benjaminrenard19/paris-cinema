@@ -45,7 +45,9 @@
         "$key": {
           ".write": "auth != null && (auth.uid === $owner || !data.exists())",
           ".validate": "newData.hasChildren(['k', 'u', 'ts']) && newData.child('u').val() === auth.uid",
-          "k": { ".validate": "newData.isString() && (newData.val() === 's' || newData.val() === 'f')" },
+          "k": { ".validate": "newData.isString() && (newData.val() === 's' || newData.val() === 'f' || newData.val() === 't')" },
+          "t": { ".validate": "newData.isString() && newData.val().length <= 24 && root.child('tournaments').child(newData.val()).child('o').val() === auth.uid" },
+          "m": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
           "a": { ".validate": "newData.isString() && newData.val().length <= 16" },
           "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
@@ -115,6 +117,59 @@
           "ts": { ".validate": "newData.isNumber()" },
           "$other": { ".validate": false }
         }
+      }
+    },
+
+    "tournaments": {
+      "$tid": {
+        ".read": "auth != null && (data.child('m').child(auth.uid).exists() || data.child('i').child(auth.uid).exists())",
+        ".write": "auth != null && ((!data.exists() && newData.child('o').val() === auth.uid) || (data.child('o').val() === auth.uid && !newData.exists()))",
+        ".validate": "$tid.matches(/^[A-Za-z0-9]{12,24}$/) && newData.hasChildren(['o', 'n', 'g', 'f', 't', 'k', 'ts'])",
+        "o": { ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())" },
+        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40 && (!data.exists() || data.val() === newData.val())" },
+        "g": { ".validate": "newData.isString() && (newData.val() === 'guess' || newData.val().matches(/^(cesar|oscars)-20[0-9][0-9]$/)) && (!data.exists() || data.val() === newData.val())" },
+        "f": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && (!data.exists() || data.val() === newData.val())" },
+        "t": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && newData.val() >= newData.parent().child('f').val() && (!data.exists() || data.val() === newData.val())" },
+        "k": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 24 && (!data.exists() || data.val() === newData.val())" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "i": {
+          "$uid": {
+            ".write": "auth != null && (root.child('tournaments').child($tid).child('o').val() === auth.uid || (auth.uid === $uid && (!newData.exists() || newData.val() === root.child('tournaments').child($tid).child('k').val())))",
+            ".validate": "newData.isBoolean() || newData.isString()"
+          }
+        },
+        "m": {
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || newData.parent().parent().child('i').child($uid).exists() || root.child('tournaments').child($tid).child('o').val() === auth.uid)) || (!newData.exists() && root.child('tournaments').child($tid).child('o').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['n', 'a', 'ts'])",
+            "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
+            "a": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "ts": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "s": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('tournaments').child($tid).child('m').child($uid).exists()",
+            "$day": {
+              ".validate": "$day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && $day >= root.child('tournaments').child($tid).child('f').val() && $day <= root.child('tournaments').child($tid).child('t').val() && newData.isNumber() && newData.val() >= 0 && newData.val() <= 110"
+            }
+          }
+        },
+        "b": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('tournaments').child($tid).child('m').child($uid).exists()",
+            ".validate": "newData.isString() && newData.val().length < 20000"
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "tournamentNames": {
+      "$name": {
+        ".write": "auth != null && ((!data.exists() && newData.parent().parent().child('tournaments').child(newData.val()).child('o').val() === auth.uid) || (data.exists() && !newData.exists() && root.child('tournaments').child(data.val()).child('o').val() === auth.uid))",
+        ".validate": "newData.isString() && $name.length <= 60"
       }
     },
 
