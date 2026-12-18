@@ -271,6 +271,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/b7/88/b7888486b381b718b42c07423e3be8d1.jpg",
   "checked": "2026-11-26"
  },
+ "rep-1000018562": {
+  "ac": 1000018562,
+  "title": "Ce que cette nature te dit",
+  "duration": 108,
+  "genre": "Drama",
+  "year": "2025",
+  "dir": "Hong Sang-soo",
+  "cast": "Seong-guk Ha, Yoon So-yi, Hae-hyo Kwon",
+  "origin": "South Korea",
+  "press": 3.8,
+  "spect": 3.0,
+  "lang": [
+   "ko"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/83/02/83027b208fe5baaf3606330744396920.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-1000020211": {
   "ac": 1000020211,
   "title": "Villa Falconieri",
@@ -1733,6 +1750,24 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/13/25/18900741.jpg",
   "checked": "2026-12-03"
  },
+ "rep-110711": {
+  "ac": 110711,
+  "title": "Frontière(s)",
+  "duration": 108,
+  "genre": "Horror, thriller",
+  "year": "2007",
+  "dir": "Xavier Gens",
+  "cast": "Karina Testa, Samuel Le Bihan, Estelle Lefebure",
+  "origin": "France, Switzerland",
+  "press": 2.1,
+  "spect": 2.3,
+  "lang": [
+   "fr",
+   "de"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/63/18/05/18879749.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-11091": {
   "ac": 11091,
   "title": "Scream",
@@ -1926,6 +1961,23 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-11603": {
+  "ac": 11603,
+  "title": "À l'américaine",
+  "duration": 105,
+  "genre": "Comedy",
+  "year": "1928",
+  "dir": "Alfred Hitchcock",
+  "cast": "Gordon Harker, Jean Bradin, Theodore von Alten",
+  "origin": "UK",
+  "spect": 2.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/59/25/5925e6f3649e3f7ac66cde1204538e94.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
  },
  "rep-1165": {
   "ac": 1165,
@@ -2185,6 +2237,24 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-126540": {
+  "ac": 126540,
+  "title": "L'Homme d'Istanbul",
+  "duration": 115,
+  "genre": "Action, adventure, crime, thriller",
+  "year": "1965",
+  "dir": "Antonio Isasi-Isasmendi",
+  "cast": "Horst Buchholz, Sylva Koscina, Mario Adorf",
+  "origin": "France, Spain, Italy",
+  "spect": 2.6,
+  "lang": [
+   "it",
+   "es"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/10/18/10/40/544274.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
+ },
  "rep-12695": {
   "ac": 12695,
   "title": "Mort ou vif",
@@ -2246,6 +2316,51 @@
   "spect": 2.4,
   "checked": "2026-12-08",
   "backfilled": "2026-12-16"
+ },
+ "rep-127711": {
+  "ac": 127711,
+  "title": "Baraka à Beyrouth",
+  "duration": 90,
+  "genre": "Miscellaneous",
+  "year": "1972",
+  "dir": "Gordon Hessler",
+  "cast": "Richard Roundtree",
+  "origin": "Inconnue",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
+ },
+ "rep-127913": {
+  "ac": 127913,
+  "title": "Martyrs",
+  "duration": 99,
+  "genre": "Horror, thriller",
+  "year": "2008",
+  "dir": "Pascal Laugier",
+  "origin": "France, Canada",
+  "press": 2.6,
+  "spect": 3.0,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/65/17/46/18945570.jpg",
+  "checked": "2026-12-18"
+ },
+ "rep-128295": {
+  "ac": 128295,
+  "title": "Les Funérailles des roses",
+  "duration": 108,
+  "genre": "Drama",
+  "year": "1969",
+  "dir": "Toshio Matsumoto",
+  "cast": "Pîtâ, Osamu Ogasawara, Yoshio Tsuchiya",
+  "origin": "Japan",
+  "press": 4.8,
+  "spect": 3.8,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/19/01/24/15/29/4494203.jpg",
+  "checked": "2026-12-18"
  },
  "rep-128368": {
   "ac": 128368,
@@ -2756,6 +2871,24 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-145724": {
+  "ac": 145724,
+  "title": "Somewhere",
+  "duration": 98,
+  "genre": "Comedy-drama",
+  "year": "2010",
+  "dir": "Sofia Coppola",
+  "cast": "Stephen Dorff, Elle Fanning, Chris Pontius",
+  "origin": "USA",
+  "press": 3.0,
+  "spect": 2.4,
+  "lang": [
+   "en",
+   "it"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/79/57/28/19584769.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-14764": {
   "ac": 14764,
   "title": "La Promesse",
@@ -2852,6 +2985,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/04/23/14/28/2411353.jpg",
   "checked": "2026-12-13",
   "backfilled": "2026-12-16"
+ },
+ "rep-15676": {
+  "ac": 15676,
+  "title": "Xiao Wu",
+  "duration": 108,
+  "genre": "Drama",
+  "year": "1997",
+  "dir": "Jia Zhangke",
+  "cast": "Hongwei Wang",
+  "origin": "Hong-kong, China",
+  "press": 4.4,
+  "spect": 3.5,
+  "lang": [
+   "zh"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/images/affiches/038876.jpg",
+  "checked": "2026-12-18"
  },
  "rep-15682": {
   "ac": 15682,
@@ -3733,6 +3883,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-20172": {
+  "ac": 20172,
+  "title": "Ghost Dog: la voie du samourai",
+  "duration": 116,
+  "genre": "Drama, crime, thriller",
+  "year": "1999",
+  "dir": "Jim Jarmusch",
+  "cast": "Forest Whitaker, John Tormey, Cliff Gorman",
+  "origin": "France, Japan, Germany, USA",
+  "press": 4.1,
+  "spect": 3.8,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/11/17/17/26/4130630.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-20237": {
   "ac": 20237,
   "title": "Point limite",
@@ -4216,6 +4383,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/210/207/21020774_20130718115351596.jpg",
   "checked": "2026-12-06"
  },
+ "rep-22345": {
+  "ac": 22345,
+  "title": "Sleepy Hollow, la légende du cavalier sans tête",
+  "duration": 105,
+  "genre": "Horror, fantasy, thriller",
+  "year": "1999",
+  "dir": "Tim Burton",
+  "cast": "Johnny Depp, Christina Ricci, Christopher Walken",
+  "origin": "Germany, USA",
+  "press": 4.4,
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/74/38/21/19255611.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-22355": {
   "ac": 22355,
   "title": "Beau travail",
@@ -4429,6 +4613,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/04/66/25/046625_af.jpg",
   "checked": "2026-12-04"
  },
+ "rep-229182": {
+  "ac": 229182,
+  "title": "Green Room",
+  "duration": 95,
+  "genre": "Action, thriller",
+  "year": "2015",
+  "dir": "Jeremy Saulnier",
+  "cast": "Anton Yelchin, Joe Cole, Alia Shawkat",
+  "origin": "USA",
+  "press": 3.7,
+  "spect": 3.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/03/23/14/33/310812.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-2303": {
   "ac": 2303,
   "title": "Umberto D.",
@@ -4506,6 +4707,23 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/10/24/10/16/128500.jpg",
   "checked": "2026-12-16"
+ },
+ "rep-2331": {
+  "ac": 2331,
+  "title": "Lifeboat",
+  "duration": 96,
+  "genre": "Drama",
+  "year": "1944",
+  "dir": "Alfred Hitchcock",
+  "cast": "Tallulah Bankhead, William Bendix, Walter Slezak",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/62/57/49/19354831.jpg",
+  "checked": "2026-12-18"
  },
  "rep-234143": {
   "ac": 234143,
@@ -5746,6 +5964,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/09/06/12/11/0116460.jpg",
   "checked": "2026-12-12"
  },
+ "rep-27585": {
+  "ac": 27585,
+  "title": "Conte d'hiver",
+  "duration": 114,
+  "genre": "Drama",
+  "year": "1991",
+  "dir": "Eric Rohmer",
+  "cast": "Charlotte Véry, Herve Furic, Michel Voletti",
+  "origin": "France",
+  "spect": 3.6,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/47/03/18456560.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
+ },
  "rep-2760": {
   "ac": 2760,
   "title": "La Mort en direct",
@@ -6015,6 +6250,26 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/09/11/17/50/0782808.jpg",
   "checked": "2026-12-02"
  },
+ "rep-28201": {
+  "ac": 28201,
+  "title": "Le Parrain, 2e partie",
+  "duration": 200,
+  "genre": "Drama, crime",
+  "year": "1974",
+  "dir": "Francis Ford Coppola",
+  "cast": "Al Pacino, Robert De Niro, Diane Keaton",
+  "origin": "USA",
+  "press": 4.7,
+  "spect": 4.5,
+  "lang": [
+   "en",
+   "it",
+   "la",
+   "es"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/35/24/16/18861226.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-282220": {
   "ac": 282220,
   "title": "A demain mon amour",
@@ -6117,6 +6372,24 @@
   "spect": 4.0,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/21/12/08/16/03/5133751.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-287116": {
+  "ac": 287116,
+  "title": "Decision To Leave",
+  "duration": 138,
+  "genre": "Drama, crime, romance, thriller",
+  "year": "2022",
+  "dir": "Park Chan-Wook",
+  "cast": "Tang Wei, Park Hae-il, Jung-hyun Lee",
+  "origin": "South Korea",
+  "press": 4.0,
+  "spect": 3.8,
+  "lang": [
+   "zh",
+   "ko"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/06/08/15/12/5104708.jpg",
+  "checked": "2026-12-18"
  },
  "rep-2883": {
   "ac": 2883,
@@ -7604,6 +7877,24 @@
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
  },
+ "rep-36572": {
+  "ac": 36572,
+  "title": "Ange",
+  "duration": 91,
+  "genre": "Comedy-drama, romance",
+  "year": "1937",
+  "dir": "Ernst Lubitsch",
+  "cast": "Marlene Dietrich, Herbert Marshall, Melvyn Douglas",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/19/02/06/10/48/2771292.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-36725": {
   "ac": 36725,
   "title": "Bully",
@@ -7868,6 +8159,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/14/33/18366630.jpg",
   "checked": "2026-12-05"
  },
+ "rep-39223": {
+  "ac": 39223,
+  "title": "Un Ticket pour deux",
+  "duration": 93,
+  "genre": "Comedy",
+  "year": "1987",
+  "dir": "John Hughes",
+  "cast": "Steve Martin, John Candy, Laila Robins",
+  "origin": "USA",
+  "spect": 3.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/42/94/19074312.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
+ },
  "rep-3942": {
   "ac": 3942,
   "title": "Virgin suicides",
@@ -7881,6 +8189,23 @@
   "spect": 3.9,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/23/05/15/09/18/0979865.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-39836": {
+  "ac": 39836,
+  "title": "Noël blanc",
+  "duration": 120,
+  "genre": "Comedy, musical, romance",
+  "year": "1954",
+  "dir": "Michael Curtiz",
+  "cast": "Bing Crosby, Danny Kaye, Rosemary Clooney",
+  "origin": "USA",
+  "spect": 3.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/76/76/96/19306127.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
  },
  "rep-3984": {
   "ac": 3984,
@@ -8323,6 +8648,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/21/dc/21dcf80d9412be190207f2968e4e004f.jpg",
   "checked": "2026-12-07"
  },
+ "rep-44445": {
+  "ac": 44445,
+  "title": "Love Actually",
+  "duration": 130,
+  "genre": "Comedy",
+  "year": "2003",
+  "dir": "Richard Curtis",
+  "cast": "Bill Nighy, Hugh Grant, Liam Neeson",
+  "origin": "UK, France, USA, Ireland",
+  "press": 3.0,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/23/11/03/09/24/1961436.jpg",
+  "checked": "2026-12-18"
+ },
  "rep-4459": {
   "ac": 4459,
   "title": "La Dolce Vita",
@@ -8342,6 +8684,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/05/16/13/01/036315.jpg",
   "checked": "2026-12-13",
   "backfilled": "2026-12-16"
+ },
+ "rep-44880": {
+  "ac": 44880,
+  "title": "Calvaire",
+  "duration": 90,
+  "genre": "Horror",
+  "year": "2004",
+  "dir": "Fabrice Du Welz",
+  "cast": "Laurent Lucas, Jackie Berroyer, Philippe Nahon",
+  "origin": "France, Belgium, Luxembourg",
+  "press": 3.7,
+  "spect": 2.5,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/41/48/18409144.jpg",
+  "checked": "2026-12-18"
  },
  "rep-4499": {
   "ac": 4499,
@@ -8605,6 +8964,23 @@
   "checked": "2026-12-03",
   "backfilled": "2026-12-16"
  },
+ "rep-48398": {
+  "ac": 48398,
+  "title": "La Reine de Broadway",
+  "duration": 107,
+  "genre": "Comedy, musical, romance",
+  "year": "1944",
+  "dir": "Charles Vidor",
+  "cast": "Rita Hayworth, Gene Kelly, Lee Bowman",
+  "origin": "USA",
+  "spect": 3.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/73/82/61/19217893.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
+ },
  "rep-4884": {
   "ac": 4884,
   "title": "Témoin à charge",
@@ -8650,6 +9026,22 @@
   "spect": 3.9,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/03/21/14/47/5791881.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-49368": {
+  "ac": 49368,
+  "title": "L'Heure de la libération a sonné",
+  "duration": 106,
+  "genre": "Documentary",
+  "year": "1974",
+  "dir": "Heiny Srour",
+  "origin": "UK, Lebanon, France",
+  "press": 4.0,
+  "spect": 3.0,
+  "lang": [
+   "ar"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/07/8e/078e90e0527fdc0e1487451bfa9fbf68.jpg",
+  "checked": "2026-12-18"
  },
  "rep-4954": {
   "ac": 4954,
@@ -8785,6 +9177,23 @@
   "spect": 3.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/ed/e3/ede39263b6fe59202ae5f5116ab9c168.jpg",
   "checked": "2026-12-07"
+ },
+ "rep-52631": {
+  "ac": 52631,
+  "title": "Interstella 5555 : The 5tory of the 5ecret 5tar 5ystem",
+  "duration": 67,
+  "genre": "Animation, musical",
+  "year": "2003",
+  "dir": "Leiji Matsumoto, Kazuhisa Takenouchi, Daisuke Nishio",
+  "origin": "France, Japan",
+  "press": 3.5,
+  "spect": 4.0,
+  "lang": [
+   "en",
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/74/36/86/19254587.jpg",
+  "checked": "2026-12-18"
  },
  "rep-5264": {
   "ac": 5264,
@@ -10488,6 +10897,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/20/09/10/17/34/3267831.jpg",
   "checked": "2026-12-17"
  },
+ "rep-9118": {
+  "ac": 9118,
+  "title": "On connaît la chanson",
+  "duration": 120,
+  "genre": "Comedy-drama, musical, romance",
+  "year": "1997",
+  "dir": "Alain Resnais",
+  "cast": "Sabine Azéma, Pierre Arditi, André Dussollier",
+  "origin": "UK, France, Switzerland, Italy",
+  "spect": 3.5,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/18/07/02/17/20/5949793.jpg",
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
+ },
  "rep-9121": {
   "ac": 9121,
   "title": "Le Goût de la cerise",
@@ -10628,6 +11054,23 @@
    "pl"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-9683": {
+  "ac": 9683,
+  "title": "La Cité des enfants perdus",
+  "duration": 112,
+  "genre": "Adventure, fantasy, sci-fi",
+  "year": "1993",
+  "dir": "Jean-Pierre Jeunet, Marc Caro",
+  "cast": "Ron Perlman, Daniel Emilfork, Dominique Pinon",
+  "origin": "Spain, Germany, France",
+  "spect": 3.8,
+  "lang": [
+   "yue",
+   "fr"
+  ],
+  "checked": "2026-12-18",
+  "backfilled": "2026-12-18"
  },
  "rep-980": {
   "ac": 980,

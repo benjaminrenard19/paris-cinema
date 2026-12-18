@@ -1,24 +1,185 @@
 [
  {
-  "id": "rep-183286",
-  "title": "The Married Virgin",
-  "date": "2026-12-08",
-  "orig": "1918",
-  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=183286.html"
+  "id": "rep-1000018562",
+  "title": "Ce que cette nature te dit",
+  "date": "2026-12-18",
+  "orig": "2025",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000018562.html"
  },
  {
-  "id": "rep-1000007200",
-  "title": "Sauvez le cinéma !",
-  "date": "2026-11-26",
-  "orig": "2021",
-  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000007200.html"
+  "id": "rep-110711",
+  "title": "Frontière(s)",
+  "date": "2026-12-18",
+  "orig": "2007",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=110711.html"
  },
  {
-  "id": "rep-33941",
-  "title": "Rex Studios",
-  "date": "2026-11-26",
+  "id": "rep-11603",
+  "title": "À l'américaine",
+  "date": "2026-12-18",
+  "orig": "1928",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=11603.html"
+ },
+ {
+  "id": "rep-126540",
+  "title": "L'Homme d'Istanbul",
+  "date": "2026-12-18",
+  "orig": "1965",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=126540.html"
+ },
+ {
+  "id": "rep-127711",
+  "title": "Baraka à Beyrouth",
+  "date": "2026-12-18",
+  "orig": "1972",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=127711.html"
+ },
+ {
+  "id": "rep-127913",
+  "title": "Martyrs",
+  "date": "2026-12-18",
   "orig": "2008",
-  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=33941.html"
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=127913.html"
+ },
+ {
+  "id": "rep-128295",
+  "title": "Les Funérailles des roses",
+  "date": "2026-12-18",
+  "orig": "1969",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=128295.html"
+ },
+ {
+  "id": "rep-145724",
+  "title": "Somewhere",
+  "date": "2026-12-18",
+  "orig": "2010",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=145724.html"
+ },
+ {
+  "id": "rep-15676",
+  "title": "Xiao Wu",
+  "date": "2026-12-18",
+  "orig": "1997",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=15676.html"
+ },
+ {
+  "id": "rep-20172",
+  "title": "Ghost Dog: la voie du samourai",
+  "date": "2026-12-18",
+  "orig": "1999",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=20172.html"
+ },
+ {
+  "id": "rep-22345",
+  "title": "Sleepy Hollow, la légende du cavalier sans tête",
+  "date": "2026-12-18",
+  "orig": "1999",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=22345.html"
+ },
+ {
+  "id": "rep-229182",
+  "title": "Green Room",
+  "date": "2026-12-18",
+  "orig": "2015",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=229182.html"
+ },
+ {
+  "id": "rep-2331",
+  "title": "Lifeboat",
+  "date": "2026-12-18",
+  "orig": "1944",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=2331.html"
+ },
+ {
+  "id": "rep-27585",
+  "title": "Conte d'hiver",
+  "date": "2026-12-18",
+  "orig": "1991",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=27585.html"
+ },
+ {
+  "id": "rep-28201",
+  "title": "Le Parrain, 2e partie",
+  "date": "2026-12-18",
+  "orig": "1974",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=28201.html"
+ },
+ {
+  "id": "rep-287116",
+  "title": "Decision To Leave",
+  "date": "2026-12-18",
+  "orig": "2022",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=287116.html"
+ },
+ {
+  "id": "rep-36572",
+  "title": "Ange",
+  "date": "2026-12-18",
+  "orig": "1937",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=36572.html"
+ },
+ {
+  "id": "rep-39223",
+  "title": "Un Ticket pour deux",
+  "date": "2026-12-18",
+  "orig": "1987",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=39223.html"
+ },
+ {
+  "id": "rep-39836",
+  "title": "Noël blanc",
+  "date": "2026-12-18",
+  "orig": "1954",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=39836.html"
+ },
+ {
+  "id": "rep-44445",
+  "title": "Love Actually",
+  "date": "2026-12-18",
+  "orig": "2003",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=44445.html"
+ },
+ {
+  "id": "rep-44880",
+  "title": "Calvaire",
+  "date": "2026-12-18",
+  "orig": "2004",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=44880.html"
+ },
+ {
+  "id": "rep-48398",
+  "title": "La Reine de Broadway",
+  "date": "2026-12-18",
+  "orig": "1944",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=48398.html"
+ },
+ {
+  "id": "rep-49368",
+  "title": "L'Heure de la libération a sonné",
+  "date": "2026-12-18",
+  "orig": "1974",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=49368.html"
+ },
+ {
+  "id": "rep-52631",
+  "title": "Interstella 5555 : The 5tory of the 5ecret 5tar 5ystem",
+  "date": "2026-12-18",
+  "orig": "2003",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=52631.html"
+ },
+ {
+  "id": "rep-9118",
+  "title": "On connaît la chanson",
+  "date": "2026-12-18",
+  "orig": "1997",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=9118.html"
+ },
+ {
+  "id": "rep-9683",
+  "title": "La Cité des enfants perdus",
+  "date": "2026-12-18",
+  "orig": "1993",
+  "allocine": "https://www.allocine.fr/film/fichefilm_gen_cfilm=9683.html"
  },
  {
   "id": "2026-10-21_le-printemps-vint-en-riant",
