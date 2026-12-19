@@ -26,6 +26,8 @@ struct ParisCinemaApp: App {
                 }
                 .inviteDemo(store)
                 #endif
+                // Invitations to play the film of the day with friends only give 30 seconds to answer
+                .task { await FilmDuos.shared.listen() }
                 .onAppear {
                     Notifier.shared.attach { tap in
                         Task { @MainActor in store.handle(tap) }
@@ -161,7 +163,10 @@ struct ContentView: View {
         }
         .fullScreenCover(item: $model.openDuo) { t in
             if let ref = FilmDuos.shared.duos.first(where: { $0.id == t.id }) {
-                FilmDuoTeamView(ref: ref).environment(store).tint(Color.themeInk)
+                FilmDuoScreen(ref: ref) { day in
+                    Task { try? await Task.sleep(for: .milliseconds(700)); store.openGuess = EditTarget(id: day) }
+                }
+                .environment(store).tint(Color.themeInk)
             }
         }
         .sheet(item: $model.openCinema) { t in

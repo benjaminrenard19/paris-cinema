@@ -199,9 +199,10 @@ extension Store {
         case "friends":
             showFriends = true
         case "duo":
-            // Together: its shared board. A race: that day's film, where the race shows live.
+            // A race you're in that's on: that day's film, where it shows live. Otherwise the game's own screen
+            // (who's in while it's being decided, the shared board of a game together).
             if let ref = FilmDuos.shared.duos.first(where: { $0.id == tap.value }) {
-                if ref.isTeam { openDuo = EditTarget(id: ref.id) } else { openGuess = EditTarget(id: ref.day) }
+                if !ref.isTeam && FilmDuos.shared.playing(ref) { openGuess = EditTarget(id: ref.day) } else { openDuo = EditTarget(id: ref.id) }
             } else {
                 openGuess = EditTarget(id: D.today)
             }

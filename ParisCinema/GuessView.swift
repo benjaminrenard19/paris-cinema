@@ -48,6 +48,12 @@ struct GuessView: View {
                         header(g)
                         if g.finished {
                             GuessResultCard(day: day, game: g, answer: answer) { showArchive = true }
+                        } else if FilmDuos.shared.waitingRace(day) {
+                            Label("Your race starts once everyone has answered. Hold on!", systemImage: "hourglass")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(14)
+                                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
                         } else {
                             searchBox(g)
                         }
@@ -129,10 +135,10 @@ struct GuessView: View {
             .sheet(isPresented: $showStats) { GuessStatsView() }
             .sheet(isPresented: $showDuoStart) {
                 FilmDuoStartView(day: day) { ref in
-                    if ref.isTeam { Task { try? await Task.sleep(for: .milliseconds(500)); openTeam = ref } }
+                    Task { try? await Task.sleep(for: .milliseconds(500)); openTeam = ref }
                 }
             }
-            .fullScreenCover(item: $openTeam) { ref in FilmDuoTeamView(ref: ref).tint(Color.themeInk) }
+            .fullScreenCover(item: $openTeam) { ref in FilmDuoScreen(ref: ref).tint(Color.themeInk) }
             .task(id: day) {
                 if g.finished { await guess.refreshRank(day) }
             }

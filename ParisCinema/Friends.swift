@@ -59,6 +59,8 @@ final class FriendsHub {
     var mine: [String: [Int]] = [:] { didSet { d.set(mine, forKey: "friendsMine") } }
     var cards: [String: FriendCard] = [:]
     var problem: String?
+    /// The mailbox is being read (the app opening and the 5-second check for invitations can overlap).
+    @ObservationIgnored private var checking = false
 
     init() {
         friends = load("friendsList") ?? []
@@ -170,6 +172,9 @@ final class FriendsHub {
 
     /// Reads your mailbox: a notification for each note, then the note goes.
     func checkMail() async {
+        guard !checking else { return }
+        checking = true
+        defer { checking = false }
         guard FirebaseConfig.isSet, let box = await Community.shared.mail(), !box.isEmpty else { return }
         let notes = box.sorted { ($0.value["ts"] as? NSNumber)?.doubleValue ?? 0 < ($1.value["ts"] as? NSNumber)?.doubleValue ?? 0 }
         for (key, m) in notes {

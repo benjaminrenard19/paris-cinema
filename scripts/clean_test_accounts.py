@@ -155,7 +155,7 @@ def clean(uid, tok, prefs, keep, tests):
                 a.gone.append(f"tournaments/{tid} kept: someone else plays in it")
     # Film of the day with a friend: the duos it started (only the one who started a duo can delete it)
     try:
-        duos = json.loads(prefs.get("filmDuos") or "[]")
+        duos = json.loads(prefs.get("filmDuos2") or prefs.get("filmDuos") or "[]")
     except ValueError:
         duos = []
     for d in duos:
