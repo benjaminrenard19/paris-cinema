@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "about": "The tour of every feature (FeatureTour.swift): shown at first launch and in Settings › Every feature. Each What's new note (whats-new.json) must be listed in the notes of a feature here: scripts/release.sh checks it. `added` puts a New badge on the feature for 30 days.",
+  "chapters": [
+    {
+      "id": "find",
+      "emoji": "🎬",
+      "en": { "title": "Find a film", "text": "The Films tab: every film released in Paris cinemas, week by week." },
+      "fr": { "title": "Trouver un film", "text": "L’onglet Films : tous les films qui sortent dans les cinémas de Paris, semaine après semaine." },
+      "features": [
+        {
+          "id": "weeks",
+          "emoji": "🗓️",
+          "en": { "title": "Every week's releases", "text": "New films, posters and showtimes arrive by themselves. Move from week to week with the arrows, or play the week's posters as a slideshow." },
+          "fr": { "title": "Les sorties de chaque semaine", "text": "Les nouveaux films, leurs affiches et leurs séances arrivent tout seuls. Passez d’une semaine à l’autre avec les flèches, ou faites défiler les affiches de la semaine." }
+        },
+        {
+          "id": "ratings-in-list",
+          "emoji": "⭐",
+          "notes": ["2026-12-ratings-in-list"],
+          "added": "2026-12-17",
+          "en": { "title": "Ratings at a glance", "text": "Each film shows its AlloCiné critics and audience ratings with stars, so you can pick without opening it." },
+          "fr": { "title": "Les notes d’un coup d’œil", "text": "Chaque film affiche ses notes AlloCiné, critiques et public, avec des étoiles : de quoi choisir sans l’ouvrir." }
+        },
+        {
+          "id": "sort-filter",
+          "emoji": "🔎",
+          "en": { "title": "Sort, filter, search", "text": "Sort by name, ratings or running time, keep only some genres, and search a title, a director or an actor." },
+          "fr": { "title": "Trier, filtrer, chercher", "text": "Triez par titre, par note ou par durée, gardez certains genres, et cherchez un titre, un réalisateur ou un acteur." }
+        },
+        {
+          "id": "film-page",
+          "emoji": "🎞️",
+          "en": { "title": "Everything about a film", "text": "Tap a film for its poster full screen, ratings, story, cast and the cinemas showing it. Swipe a row for its cinemas, trailer or details." },
+          "fr": { "title": "Tout sur un film", "text": "Touchez un film pour son affiche en grand, ses notes, son histoire, sa distribution et les cinémas qui le passent. Balayez une ligne pour ses cinémas, sa bande-annonce ou ses infos." }
+        },
+        {
+          "id": "versions",
+          "emoji": "🗣️",
+          "en": { "title": "Original version or VF", "text": "Tell the app if you like films in their original language or dubbed: sessions follow your choice." },
+          "fr": { "title": "VO ou VF", "text": "Dites si vous préférez les films en version originale ou en VF : les séances suivent votre choix." }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "emoji": "🍿",
+      "en": { "title": "Plan and go", "text": "From a film you'd like to see to a seat in the cinema." },
+      "fr": { "title": "Prévoir et y aller", "text": "D’un film qui vous tente à un fauteuil dans la salle." },
+      "features": [
+        {
+          "id": "otw",
+          "emoji": "🍿",
+          "en": { "title": "One To Watch", "text": "Tap the popcorn on any film to add it to OTW. It gets a provisional day to go, which you can change." },
+          "fr": { "title": "OTW, à voir", "text": "Touchez le pop-corn d’un film pour l’ajouter à OTW. Il reçoit un jour provisoire, que vous pouvez changer." }
+        },
+        {
+          "id": "plan-film",
+          "emoji": "🎟️",
+          "en": { "title": "Plan a session", "text": "Choose a day and a cinema: the app shows the sessions, your starred cinemas first. Nothing that day? It offers the next session, there or elsewhere." },
+          "fr": { "title": "Prévoir une séance", "text": "Choisissez un jour et un cinéma : l’app montre les séances, vos cinémas favoris d’abord. Rien ce jour-là ? Elle propose la séance suivante, là ou ailleurs." }
+        },
+        {
+          "id": "plan-week",
+          "emoji": "🪄",
+          "en": { "title": "Plan my week", "text": "In My films, Plan my week fits your OTW films into the week. It learns when and where you like to go, and suggests sessions to match." },
+          "fr": { "title": "Planifier ma semaine", "text": "Dans Mes films, Planifier ma semaine place vos films OTW dans la semaine. L’app apprend quand et où vous aimez aller, et propose des séances qui vous ressemblent." }
+        },
+        {
+          "id": "calendar",
+          "emoji": "📅",
+          "en": { "title": "In your calendar", "text": "Confirmed plans can go into your calendar by themselves, with a reminder two hours before." },
+          "fr": { "title": "Dans votre calendrier", "text": "Les séances confirmées peuvent s’ajouter toutes seules à votre calendrier, avec un rappel deux heures avant." }
+        },
+        {
+          "id": "invites",
+          "emoji": "💌",
+          "en": { "title": "Invite someone", "text": "Send an invitation for one film or your whole week: a picture and a short link that opens in the app, with them as your companion." },
+          "fr": { "title": "Inviter quelqu’un", "text": "Envoyez une invitation pour un film ou toute votre semaine : une image et un lien court qui s’ouvre dans l’app, avec la personne comme accompagnant." }
+        },
+        {
+          "id": "cinemas",
+          "emoji": "🗺️",
+          "en": { "title": "Your cinemas", "text": "The Cinemas tab: star your cinemas so they come first and show today's screenings. Sort by distance from you or from any place, and get directions." },
+          "fr": { "title": "Vos cinémas", "text": "L’onglet Cinémas : mettez vos cinémas en favoris pour qu’ils passent en premier avec les séances du jour. Triez par distance de vous ou d’un lieu, et obtenez l’itinéraire." }
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "emoji": "🏆",
+      "en": { "title": "After the film", "text": "Keep every film you've seen, and the ones you loved most." },
+      "fr": { "title": "Après le film", "text": "Gardez tous les films vus, et ceux que vous avez le plus aimés." },
+      "features": [
+        {
+          "id": "check-in",
+          "emoji": "🔔",
+          "en": { "title": "How was it?", "text": "When the film should be over, the app asks how it was. Rate it, or pick another day if you didn't go." },
+          "fr": { "title": "C’était comment ?", "text": "Quand le film devrait être fini, l’app vous demande comment c’était. Notez-le, ou choisissez un autre jour si vous n’y êtes pas allé." }
+        },
+        {
+          "id": "rating",
+          "emoji": "✨",
+          "en": { "title": "Rate it your way", "text": "One overall rating with half stars, or stars per category that average into it. Then pick a few words for the film, and who you went with." },
+          "fr": { "title": "Notez à votre façon", "text": "Une note globale avec des demi-étoiles, ou des étoiles par catégorie qui en font la moyenne. Puis choisissez quelques mots pour le film, et avec qui vous y étiez." }
+        },
+        {
+          "id": "rewatch",
+          "emoji": "🔁",
+          "en": { "title": "Watched it again", "text": "On a film's page, Watched it again adds another viewing, at the cinema or at home, without losing the first." },
+          "fr": { "title": "Je l’ai revu", "text": "Sur la page d’un film, Je l’ai revu ajoute un visionnage, en salle ou à la maison, sans perdre le premier." }
+        },
+        {
+          "id": "hall-of-fame",
+          "emoji": "🏆",
+          "en": { "title": "Hall of Fame", "text": "Your podium and top 10, per year or of all time. Order films with the same rating from the button at the top left." },
+          "fr": { "title": "Hall of Fame", "text": "Votre podium et votre top 10, par année ou de tous les temps. Départagez les films de même note avec le bouton en haut à gauche." }
+        },
+        {
+          "id": "import",
+          "emoji": "📹",
+          "en": { "title": "Bring your past films", "text": "Hall of Fame › + adds a film you watched, or reads a whole list from a screen recording of another app." },
+          "fr": { "title": "Vos films d’avant", "text": "Hall of Fame › + ajoute un film déjà vu, ou lit toute une liste depuis un enregistrement d’écran d’une autre app." }
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "emoji": "🛋️",
+      "en": { "title": "Films at home", "text": "For films that have left cinemas, or never came." },
+      "fr": { "title": "Films à la maison", "text": "Pour les films qui ont quitté les salles, ou n’y sont jamais passés." },
+      "features": [
+        {
+          "id": "otw-home",
+          "emoji": "📺",
+          "notes": ["2026-12-home-films"],
+          "added": "2026-12-16",
+          "en": { "title": "OTW at home", "text": "OTW has a list for films to watch at home: tick them once watched. The 📺 button shows all films, cinema only or home only." },
+          "fr": { "title": "OTW à la maison", "text": "OTW a une liste pour les films à voir chez vous : cochez-les une fois vus. Le bouton 📺 montre tous les films, seulement en salle ou seulement à la maison." }
+        },
+        {
+          "id": "catalogue",
+          "emoji": "🛋️",
+          "notes": ["2026-12-films-at-home"],
+          "added": "2026-12-18",
+          "en": { "title": "Every film you can stream", "text": "Browse every film you can watch in France since 1980, with the platforms that have it this week. Choose your platforms, a genre or a year, and add a film with +." },
+          "fr": { "title": "Tous les films à la demande", "text": "Parcourez tous les films visibles en France depuis 1980, avec les plateformes qui les proposent cette semaine. Choisissez vos plateformes, un genre ou une année, et ajoutez un film avec +." }
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "emoji": "🕵️",
+      "en": { "title": "Play", "text": "Games and challenges, alone or with friends." },
+      "fr": { "title": "Jouer", "text": "Des jeux et des défis, seul ou entre amis." },
+      "features": [
+        {
+          "id": "guess",
+          "emoji": "🕵️",
+          "action": "guess",
+          "en": { "title": "Film of the day", "text": "Guess a famous film every day: each try shows how close you are. Play past days, earn badges and climb the ranking. It's the film button at the top left of Films." },
+          "fr": { "title": "Film du jour", "text": "Devinez un film célèbre chaque jour : chaque essai montre si vous êtes proche. Rejouez les jours passés, gagnez des badges et grimpez au classement. C’est le bouton film en haut à gauche de Films." }
+        },
+        {
+          "id": "guess-duo",
+          "emoji": "🤝",
+          "added": "2026-12-19",
+          "en": { "title": "Film of the day with a friend", "text": "In the film of the day, play with a friend: race each other to find it first, or play together on the same game." },
+          "fr": { "title": "Film du jour avec un ami", "text": "Dans le film du jour, jouez avec un ami : faites la course pour le trouver le premier, ou jouez ensemble sur la même partie." }
+        },
+        {
+          "id": "friends",
+          "emoji": "👥",
+          "action": "friends",
+          "en": { "title": "Cinema friends", "text": "Add each other with a link (the people button at the top of Films), try each other's quiz about the year at the cinema, and share your score." },
+          "fr": { "title": "Amis de cinéma", "text": "Ajoutez-vous avec un lien (le bouton personnes en haut de Films), faites le quiz de l’autre sur son année au cinéma, et partagez votre score." }
+        },
+        {
+          "id": "tournaments",
+          "emoji": "🏅",
+          "action": "tournaments",
+          "notes": ["2026-12-private-tournaments"],
+          "added": "2026-12-17",
+          "en": { "title": "Private tournaments", "text": "Make your own cup on the film of the day or on an awards ballot, for a month, a year or your own dates, and invite who you like." },
+          "fr": { "title": "Tournois privés", "text": "Créez votre coupe sur le film du jour ou sur un pronostic de cérémonie, pour un mois, une année ou vos propres dates, et invitez qui vous voulez." }
+        },
+        {
+          "id": "awards",
+          "emoji": "🎭",
+          "action": "awards",
+          "notes": ["2026-12-awards-season", "2026-12-red-carpet"],
+          "added": "2026-12-16",
+          "en": { "title": "César and Oscars", "text": "On nomination day, walk the red carpet. Then pick who will win and who should for every prize, compare with friends and see your score on the night." },
+          "fr": { "title": "César et Oscars", "text": "Le jour des nominations, montez les marches. Puis pronostiquez qui va gagner et qui le mérite pour chaque prix, comparez avec vos amis et voyez votre score le soir venu." }
+        }
+      ]
+    },
+    {
+      "id": "year",
+      "emoji": "📊",
+      "en": { "title": "Your year at the cinema", "text": "What you watched, told as a story." },
+      "fr": { "title": "Votre année au cinéma", "text": "Ce que vous avez vu, raconté comme une histoire." },
+      "features": [
+        {
+          "id": "my-films",
+          "emoji": "📆",
+          "en": { "title": "My films", "text": "Your week, month and year: films watched and planned. My list counts them: 25 (28) means 25 watched, 28 with your plans." },
+          "fr": { "title": "Mes films", "text": "Votre semaine, votre mois, votre année : films vus et prévus. Le compte 25 (28) veut dire 25 vus, 28 avec vos projets." }
+        },
+        {
+          "id": "stats",
+          "emoji": "📊",
+          "en": { "title": "Stats as a story", "text": "The button at the top of Films tells your month in fun facts and charts, ready to share. Swipe back through past months and years." },
+          "fr": { "title": "Vos stats en histoire", "text": "Le bouton en haut de Films raconte votre mois en anecdotes et en graphiques, prêts à partager. Remontez les mois et les années passés." }
+        },
+        {
+          "id": "year-review",
+          "emoji": "🎁",
+          "en": { "title": "Year in review", "text": "At the end of the year, your review comes out of a present. Replay it any time from My films." },
+          "fr": { "title": "Le bilan de l’année", "text": "En fin d’année, votre bilan sort d’un cadeau. Revoyez-le quand vous voulez depuis Mes films." }
+        },
+        {
+          "id": "stage",
+          "emoji": "🎪",
+          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. It changes with the seasons, Halloween, Christmas and its advent calendar, your birthday and your milestones." },
+          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Elle change avec les saisons, Halloween, Noël et son calendrier de l’Avent, votre anniversaire et vos étapes." }
+        }
+      ]
+    },
+    {
+      "id": "yours",
+      "emoji": "🎨",
+      "en": { "title": "Make it yours", "text": "Everything else, in the camera and the gear at the top right of Films." },
+      "fr": { "title": "À votre goût", "text": "Tout le reste, dans la caméra et l’engrenage en haut à droite de Films." },
+      "features": [
+        {
+          "id": "inbox",
+          "emoji": "🎥",
+          "en": { "title": "Your to-do", "text": "The camera gathers films to rate, today's plans and your OTW films showing today." },
+          "fr": { "title": "Vos rappels", "text": "La caméra rassemble les films à noter, les séances du jour et vos films OTW à l’affiche aujourd’hui." }
+        },
+        {
+          "id": "colours",
+          "emoji": "🎨",
+          "action": "icons",
+          "notes": ["2026-12-calendar-icons"],
+          "added": "2026-12-17",
+          "en": { "title": "Colours and icon", "text": "Pick your colour, light or dark. The sloth on your home screen can dress up for the seasons, Paris moments and awards nights." },
+          "fr": { "title": "Couleurs et icône", "text": "Choisissez votre couleur, clair ou sombre. Le paresseux de votre écran d’accueil peut se déguiser selon les saisons, les moments parisiens et les soirées de cérémonie." }
+        },
+        {
+          "id": "backup",
+          "emoji": "☁️",
+          "en": { "title": "Safe and shareable", "text": "Your lists and settings are backed up every week. Share your lists, or the app itself, from Settings." },
+          "fr": { "title": "À l’abri, et à partager", "text": "Vos listes et réglages sont sauvegardés chaque semaine. Partagez vos listes, ou l’app elle-même, depuis les Réglages." }
+        },
+        {
+          "id": "report",
+          "emoji": "🚩",
+          "en": { "title": "Something wrong?", "text": "A wrong time, a missing session, a bug or an idea? Settings › Report an issue: pick a category, add a few words if you like, and send." },
+          "fr": { "title": "Un souci ?", "text": "Un horaire faux, une séance manquante, un bug ou une idée ? Réglages › Signaler un problème : choisissez une catégorie, ajoutez quelques mots si vous voulez, et envoyez." }
+        },
+        {
+          "id": "whats-new",
+          "emoji": "🎁",
+          "en": { "title": "Always more", "text": "After each update, What's new shows what changed. This tour stays up to date too: find it in Settings › Every feature." },
+          "fr": { "title": "Toujours plus", "text": "Après chaque mise à jour, Quoi de neuf montre ce qui a changé. Cette visite reste à jour aussi : retrouvez-la dans Réglages › Toutes les fonctions." }
+        }
+      ]
+    }
+  ]
+}

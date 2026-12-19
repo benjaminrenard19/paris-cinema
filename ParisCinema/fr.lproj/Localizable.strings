@@ -1835,3 +1835,9 @@
 "Found together with %@" = "Trouvé ensemble avec %@";
 "Played together with %@" = "Joué ensemble avec %@";
 "Play it" = "Jouer";
+
+/* Feature tour (TutorialView.swift) */
+"Every film in Paris cinemas, your plans, your ratings, games with friends and films at home. Here is everything it does, in %lld pages." = "Tous les films des cinémas de Paris, vos séances, vos notes, des jeux entre amis et des films à la maison. Voici tout ce qu’elle sait faire, en %lld pages.";
+"Every feature" = "Toutes les fonctions";
+"Show the tour again" = "Revoir la visite";
+"Page %lld of %lld" = "Page %1$lld sur %2$lld";

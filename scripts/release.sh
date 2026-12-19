@@ -61,6 +61,21 @@ if [[ "${NO_NEWS:-0}" != 1 ]]; then
   echo "  What's new: $NEWS"
 fi
 
+# 1c. The tour of every feature (ParisCinema/features.json) keeps up: each What's new note belongs to a feature there.
+MISSING=$(python3 - <<'PY'
+import json
+notes = [i["id"] for i in json.load(open("ParisCinema/whats-new.json"))["items"]]
+tour = json.load(open("ParisCinema/features.json"))
+covered = {n for c in tour["chapters"] for f in c["features"] for n in f.get("notes", [])}
+print(" ".join(n for n in notes if n not in covered))
+PY
+) || { echo "✗ ParisCinema/features.json is missing or broken"; exit 1; }
+if [[ -n "$MISSING" ]]; then
+  echo "✗ The feature tour doesn't cover: $MISSING"
+  echo "  Add or update a feature in ParisCinema/features.json (English and French) and list the note in its \"notes\"."
+  exit 1
+fi
+
 AUTH=(-allowProvisioningUpdates
       -authenticationKeyPath "$KEY_PATH"
       -authenticationKeyID "$KEY_ID"

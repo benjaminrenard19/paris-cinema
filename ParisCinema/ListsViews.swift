@@ -624,8 +624,11 @@ struct DataView: View {
 
                 // Tutorial
                 Section {
+                    NavigationLink { FeatureListView { dismiss() }.environment(store) } label: {
+                        Label("Every feature", systemImage: "list.star")
+                    }
                     Button { tutorialSeen = false; dismiss() } label: {
-                        Label("Show the tutorial again", systemImage: "questionmark.circle")
+                        Label("Show the tour again", systemImage: "questionmark.circle")
                     }
                     Button { welcomeDone = false; dismiss() } label: {
                         Label("Set up again (name, cinemas, sorting)", systemImage: "sparkles")

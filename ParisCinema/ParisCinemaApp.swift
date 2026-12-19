@@ -200,12 +200,8 @@ struct ContentView: View {
             WhatsNewView(items: whatsNew) { action in
                 if action == "icons" {
                     Task { try? await Task.sleep(for: .milliseconds(500)); showIcons = true }
-                }
-                if action == "tournaments" {
-                    Task { try? await Task.sleep(for: .milliseconds(500)); store.openTournaments = EditTarget(id: "") }
-                }
-                if action == "awards" {
-                    Task { try? await Task.sleep(for: .milliseconds(500)); store.openAwards = EditTarget(id: Awards.shared.featured?.key ?? "") }
+                } else {
+                    store.openFeature(action)
                 }
             }
             .presentationDetents([.large])
