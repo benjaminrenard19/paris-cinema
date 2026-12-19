@@ -164,9 +164,10 @@
         {
           "id": "guess-duo",
           "emoji": "🤝",
+          "notes": ["2026-12-film-of-the-day-friends"],
           "added": "2026-12-19",
-          "en": { "title": "Film of the day with a friend", "text": "In the film of the day, play with a friend: race each other to find it first, or play together on the same game." },
-          "fr": { "title": "Film du jour avec un ami", "text": "Dans le film du jour, jouez avec un ami : faites la course pour le trouver le premier, ou jouez ensemble sur la même partie." }
+          "en": { "title": "Film of the day with friends", "text": "In the film of the day, tap 👥 and pick up to 8 friends: race each other (fewest tries wins) or find it together on one shared board. They have 30 seconds to join; if someone doesn't answer, the others vote." },
+          "fr": { "title": "Le film du jour entre amis", "text": "Dans le film du jour, touchez 👥 et choisissez jusqu’à 8 amis : faites la course (le moins d’essais gagne) ou trouvez-le ensemble sur un seul tableau. Ils ont 30 secondes pour rejoindre ; si quelqu’un ne répond pas, les autres votent." }
         },
         {
           "id": "friends",

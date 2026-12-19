@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-film-of-the-day-friends",
+   "date": "2026-12-19",
+   "emoji": "🤝",
+   "en": {
+    "title": "Film of the day with friends",
+    "text": "In the film of the day, tap 👥 and pick up to 8 friends. Race: everyone plays their own game and sees the others' tries live, the fewest tries wins. Together: one shared board, and once the film is found the day is done for all of you. Friends have 30 seconds to join; if someone doesn't answer, the others vote to play without them or cancel."
+   },
+   "fr": {
+    "title": "Le film du jour entre amis",
+    "text": "Dans le film du jour, touchez 👥 et choisissez jusqu’à 8 amis. Course : chacun joue sa partie et voit les essais des autres en direct, le moins d’essais gagne. Ensemble : un seul tableau, et une fois le film trouvé la journée est faite pour tout le monde. Vos amis ont 30 secondes pour rejoindre ; si quelqu’un ne répond pas, les autres votent pour jouer sans lui ou annuler."
+   },
+   "image": "WhatsNew-duo"
+  },
+  {
    "id": "2026-12-films-at-home",
    "date": "2026-12-17",
    "emoji": "🛋️",
