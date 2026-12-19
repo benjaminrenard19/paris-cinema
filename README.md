@@ -102,6 +102,8 @@ Friends' ballots are stored in the shared database under `ballots/`: deploy `dat
 
 Private tournaments live under `tournaments/` (readable only by those invited and the members) and `tournamentNames/` (one name per tournament): deploy `database.rules.json` before releasing. Invite links go through `docs/t.html`.
 
+Film of the day with a friend (`FilmDuo.swift`) lives under `duos/`, readable only by the two players: a race (each plays their own game, tries shown live) or a game together (one shared board; finding it marks the day done for both, with no leaderboard points). The friend is told through a `d` note in their mailbox: deploy `database.rules.json` before releasing. `SLOTH_DEMO_DUO=1` (debug builds) plays both modes against a made-up friend without the server.
+
 ### What's new after an update
 
 Add an entry at the top of `ParisCinema/whats-new.json` (a new `id`, English and French text, an `image` from `Assets.xcassets`, and an optional `action`: `awards`). `scripts/release.sh` refuses to upload a build whose newest entry was already released, or whose picture is missing; `NO_NEWS=1 scripts/release.sh` skips the check for a fix-only build.

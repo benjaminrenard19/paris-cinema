@@ -386,7 +386,7 @@ final class Tournaments {
         guard !t.over || D.today <= D.addDays(t.to, 2), let uid = myId else { return }
         if t.isGuess {
             var s: [String: Int] = [:]
-            for (day, g) in Guess.shared.games where g.finished && day >= t.from && day <= t.to {
+            for (day, g) in Guess.shared.games where g.finished && g.with == nil && day >= t.from && day <= t.to {
                 s[day] = GuessPoints.of(g, day: day)
             }
             guard s != t.scores[uid] ?? [:] else { return }

@@ -45,7 +45,8 @@
         "$key": {
           ".write": "auth != null && (auth.uid === $owner || !data.exists())",
           ".validate": "newData.hasChildren(['k', 'u', 'ts']) && newData.child('u').val() === auth.uid",
-          "k": { ".validate": "newData.isString() && (newData.val() === 's' || newData.val() === 'f' || newData.val() === 't')" },
+          "k": { ".validate": "newData.isString() && (newData.val() === 's' || newData.val() === 'f' || newData.val() === 't' || newData.val() === 'd')" },
+          "d": { ".validate": "newData.isString() && newData.val().length <= 24 && (root.child('duos').child(newData.val()).child('o').val() === auth.uid || root.child('duos').child(newData.val()).child('p').val() === auth.uid)" },
           "t": { ".validate": "newData.isString() && newData.val().length <= 24 && root.child('tournaments').child(newData.val()).child('o').val() === auth.uid" },
           "m": { ".validate": "newData.isString() && newData.val().length <= 40" },
           "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
@@ -180,6 +181,61 @@
       "$name": {
         ".write": "auth != null && ((!data.exists() && newData.parent().parent().child('tournaments').child(newData.val()).child('o').val() === auth.uid) || (data.exists() && !newData.exists() && root.child('tournaments').child(data.val()).child('o').val() === auth.uid))",
         ".validate": "newData.isString() && $name.length <= 60"
+      }
+    },
+
+    "duos": {
+      "$id": {
+        ".read": "auth != null && (data.child('o').val() === auth.uid || data.child('p').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.child('o').val() === auth.uid) || (data.child('o').val() === auth.uid && !newData.exists()))",
+        ".validate": "$id.matches(/^[A-Za-z0-9]{12,24}$/) && newData.hasChildren(['o', 'p', 'd', 'm', 'ts'])",
+        "o": { ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())" },
+        "p": { ".validate": "newData.isString() && newData.val() !== newData.parent().child('o').val() && (!data.exists() || data.val() === newData.val())" },
+        "d": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && (!data.exists() || data.val() === newData.val())" },
+        "m": { ".validate": "newData.isString() && (newData.val() === 'team' || newData.val() === 'race') && (!data.exists() || data.val() === newData.val())" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "n": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('p').val() === auth.uid)",
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          }
+        },
+        "a": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('p').val() === auth.uid)",
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          }
+        },
+        "g": {
+          "$key": {
+            ".write": "auth != null && !data.exists() && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('p').val() === auth.uid) && root.child('duos').child($id).child('m').val() === 'team' && !root.child('duos').child($id).child('e').exists()",
+            ".validate": "newData.hasChildren(['u', 'f', 'ts'])",
+            "u": { ".validate": "newData.val() === auth.uid" },
+            "f": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "ts": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
+        "e": {
+          ".write": "auth != null && !data.exists() && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('p').val() === auth.uid) && root.child('duos').child($id).child('m').val() === 'team'",
+          ".validate": "newData.hasChildren(['w', 'u', 'ts'])",
+          "w": { ".validate": "newData.isBoolean()" },
+          "u": { ".validate": "newData.val() === auth.uid" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+        "r": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('p').val() === auth.uid) && root.child('duos').child($id).child('m').val() === 'race'",
+            ".validate": "newData.hasChildren(['t'])",
+            "t": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
+            "h": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2" },
+            "w": { ".validate": "newData.isBoolean()" },
+            "at": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
       }
     },
 

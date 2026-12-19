@@ -69,6 +69,8 @@ final class Store {
     var openCinema: EditTarget?
     /// The film of the day to open (from its notification or the Films page): a day, "2026-12-10".
     var openGuess: EditTarget?
+    /// A game of the film of the day together with a friend (FilmDuo.swift), from its notification: the duo's id.
+    var openDuo: EditTarget?
     /// Bumped when What's new items are hidden, so the list and the badge refresh.
     var inboxVersion = 0
     /// An invitation opened from a slothcinema://invite link, shown as a sheet.

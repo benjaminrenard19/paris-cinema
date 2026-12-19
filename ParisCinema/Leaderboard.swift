@@ -9,7 +9,7 @@ import SwiftUI
 ///   gave up: 0
 enum GuessPoints {
     static func of(_ g: GuessGame, day: String) -> Int {
-        guard g.won == true else { return 0 }
+        guard g.won == true, g.with == nil else { return 0 }
         var p = max(20, 100 - 10 * (g.tries - 1))
         p = max(10, p - 20 * (g.help ?? 0))
         if g.ended == day { p += 10 }
@@ -91,7 +91,7 @@ final class Leaderboard {
         guard FirebaseConfig.isSet, UserDefaults.standard.bool(forKey: Self.joinedKey) else { await refresh(); return }
         let g = Guess.shared
         var s: [String: Int] = [:]
-        for (day, game) in g.games where game.finished { s[day] = GuessPoints.of(game, day: day) }
+        for (day, game) in g.games where game.finished && game.with == nil { s[day] = GuessPoints.of(game, day: day) }
         let d = UserDefaults.standard
         let name = String((d.string(forKey: Self.nameKey) ?? d.string(forKey: "userName") ?? "").prefix(24))
         let doc: [String: Any] = ["n": name, "a": d.string(forKey: "animal") ?? Animal.sloth, "s": s,

@@ -99,6 +99,8 @@ struct GuessGame: Codable, Equatable {
     var clue: String?
     /// What the clue gave away, so "What you know" counts it: "g:drama", "d:Name", "c:Name", "k:Q30", "l:en", "y".
     var clueKey: String?
+    /// Played together with a friend (FilmDuo.swift): their name. No points, no ranking.
+    var with: String?
 
     var tries: Int { guesses.count }
     var finished: Bool { won != nil }
@@ -458,6 +460,15 @@ final class Guess {
         if let d = try? JSONEncoder().encode(games), let s = String(data: d, encoding: .utf8) {
             UserDefaults.standard.set(s, forKey: gamesKey)
         }
+        FilmDuos.shared.gameChanged(day)
+    }
+
+    /// A game together with a friend is over: the day is done for you too, unless you had already finished it.
+    func finishTogether(_ day: String, guesses: [String], won: Bool, with name: String) {
+        guard !game(day).finished else { return }
+        save(day, GuessGame(guesses: guesses, won: won, ended: D.today, with: name))
+        checkBadges()
+        scheduleReminders()
     }
 
     private func finished(_ day: String) {
@@ -473,7 +484,7 @@ final class Guess {
     /// Shares your result (tries, or 0 when you gave up) and reads everyone's to place you.
     func refreshRank(_ day: String, post: Bool = false) async {
         let g = game(day)
-        guard g.finished else { return }
+        guard g.finished, g.with == nil else { return }
         let foundOnTheDay = g.won == true && g.ended == day
         if post {
             await Community.shared.postGuess(day: day, tries: g.won == true ? g.tries : 0)

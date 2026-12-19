@@ -29,6 +29,8 @@ struct GuessView: View {
     @State private var showStats = false
     @State private var confirmGiveUp = false
     @State private var wrongShake = 0
+    @State private var showDuoStart = false
+    @State private var openTeam: DuoRef?
     @FocusState private var typing: Bool
 
     init(day: String) { _day = State(initialValue: day) }
@@ -42,6 +44,7 @@ struct GuessView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if let answer {
+                        FilmDuoStrip(day: day) { openTeam = $0 }
                         header(g)
                         if g.finished {
                             GuessResultCard(day: day, game: g, answer: answer) { showArchive = true }
@@ -101,6 +104,7 @@ struct GuessView: View {
                         .accessibilityLabel("Close")
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    DuoButton { showDuoStart = true }
                     LeaderboardButton()
                     Button { showArchive = true } label: { Image(systemName: "calendar") }
                         .accessibilityLabel("Past days")
@@ -123,9 +127,16 @@ struct GuessView: View {
                 }
             }
             .sheet(isPresented: $showStats) { GuessStatsView() }
+            .sheet(isPresented: $showDuoStart) {
+                FilmDuoStartView(day: day) { ref in
+                    if ref.isTeam { Task { try? await Task.sleep(for: .milliseconds(500)); openTeam = ref } }
+                }
+            }
+            .fullScreenCover(item: $openTeam) { ref in FilmDuoTeamView(ref: ref).tint(Color.themeInk) }
             .task(id: day) {
                 if g.finished { await guess.refreshRank(day) }
             }
+            .task(id: "duo " + day + "\(FilmDuos.shared.duos(day).count)") { await FilmDuos.shared.watch(day) }
         }
         .overlay { GuessBadgePopup() }
     }
@@ -143,33 +154,59 @@ struct GuessView: View {
     }
 
     private func searchBox(_ g: GuessGame) -> some View {
-        let hits = guess.suggestions(text, excluding: g.guesses)
+        GuessSearchBox(text: $text, excluding: g.guesses, nextTry: g.tries + 1, shake: wrongShake, typing: $typing) { submit($0) }
+    }
+
+    private func submit(_ f: GuessFilm) {
+        let found = guess.play(f, day: day)
+        text = ""
+        if found {
+            typing = false
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        } else {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            withAnimation(.default) { wrongShake += 1 }
+        }
+    }
+}
+
+/// The film search of the game: suggestions as you type, the try number, a shake on a wrong guess.
+struct GuessSearchBox: View {
+    @Binding var text: String
+    let excluding: [String]
+    let nextTry: Int
+    let shake: Int
+    var typing: FocusState<Bool>.Binding
+    let pick: (GuessFilm) -> Void
+
+    var body: some View {
+        let hits = Guess.shared.suggestions(text, excluding: excluding)
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                 TextField("Type a film title", text: $text)
-                    .focused($typing)
+                    .focused(typing)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .submitLabel(.go)
-                    .onSubmit { if let f = hits.first { submit(f) } }
+                    .onSubmit { if let f = hits.first { pick(f) } }
                 if !text.isEmpty {
                     Button { text = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary) }
                         .accessibilityLabel("Clear")
                 }
-                Text("\(g.tries + 1)").font(.caption.weight(.bold)).monospacedDigit()
+                Text("\(nextTry)").font(.caption.weight(.bold)).monospacedDigit()
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(Color.theme.opacity(0.15), in: Capsule())
                     .foregroundStyle(Color.themeInk)
-                    .accessibilityLabel(String(localized: "Try \(g.tries + 1)"))
+                    .accessibilityLabel(String(localized: "Try \(nextTry)"))
             }
             .padding(12)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-            .modifier(Shake(amount: CGFloat(wrongShake)))
+            .modifier(Shake(amount: CGFloat(shake)))
             if !hits.isEmpty {
                 VStack(spacing: 0) {
                     ForEach(hits) { f in
-                        Button { submit(f) } label: {
+                        Button { pick(f) } label: {
                             HStack(spacing: 10) {
                                 PosterTile(title: f.title, cat: .O, width: 30, url: f.i, year: String(f.y), orig: f.e)
                                 VStack(alignment: .leading, spacing: 1) {
@@ -199,17 +236,6 @@ struct GuessView: View {
         }
     }
 
-    private func submit(_ f: GuessFilm) {
-        let found = guess.play(f, day: day)
-        text = ""
-        if found {
-            typing = false
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
-        } else {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            withAnimation(.default) { wrongShake += 1 }
-        }
-    }
 }
 
 private struct Shake: GeometryEffect {
@@ -538,8 +564,14 @@ struct GuessResultCard: View {
                     .multilineTextAlignment(.center)
             }
             GuessFacts(film: answer)
-            pointsLine
-            rank
+            if let with = game.with {
+                Label(game.won == true ? String(localized: "Found together with \(with)") : String(localized: "Played together with \(with)"),
+                      systemImage: "person.2.fill")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Color.themeInk)
+            } else {
+                pointsLine
+                rank
+            }
             HStack {
                 Button { sharing = true } label: {
                     Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)

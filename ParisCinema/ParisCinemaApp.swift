@@ -159,6 +159,11 @@ struct ContentView: View {
         .fullScreenCover(item: $model.openGuess) { t in
             GuessView(day: t.id).environment(store).tint(Color.themeInk)
         }
+        .fullScreenCover(item: $model.openDuo) { t in
+            if let ref = FilmDuos.shared.duos.first(where: { $0.id == t.id }) {
+                FilmDuoTeamView(ref: ref).environment(store).tint(Color.themeInk)
+            }
+        }
         .sheet(item: $model.openCinema) { t in
             CinemaSheet(name: t.id).environment(store).tint(Color.themeInk)
         }

@@ -198,6 +198,13 @@ extension Store {
             openGuess = EditTarget(id: tap.value.isEmpty ? D.today : tap.value)
         case "friends":
             showFriends = true
+        case "duo":
+            // Together: its shared board. A race: that day's film, where the race shows live.
+            if let ref = FilmDuos.shared.duos.first(where: { $0.id == tap.value }) {
+                if ref.isTeam { openDuo = EditTarget(id: ref.id) } else { openGuess = EditTarget(id: ref.day) }
+            } else {
+                openGuess = EditTarget(id: D.today)
+            }
         case "awards":
             openAwards = EditTarget(id: tap.value)
         case "tournaments":

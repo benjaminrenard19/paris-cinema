@@ -197,6 +197,8 @@ final class FriendsHub {
                 }
             case "t":
                 Tournaments.shared.received(m, key: key)
+            case "d":
+                await FilmDuos.shared.received(m, key: key)
             default: break
             }
             await Community.shared.deleteMail(key)

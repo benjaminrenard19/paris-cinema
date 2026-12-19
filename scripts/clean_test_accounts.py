@@ -4,7 +4,7 @@
 Every install of the app in a simulator signs in anonymously and keeps its id and refresh token in its
 preferences. This script finds those installs on this Mac, signs in as each one and deletes what that
 account wrote (shared ratings, leaderboard entry, friend card, cloud backup, ballots, mail, Film of the day
-results, tournaments it alone plays in), then deletes the anonymous account itself.
+results, tournaments it alone plays in, Film of the day duos it started), then deletes the anonymous account itself.
 
 Accounts on real iPhones are never touched: the script only knows the tokens of simulator installs, and
 any id listed in scripts/human-accounts.json is skipped even if a simulator holds it. A tournament that
@@ -153,6 +153,16 @@ def clean(uid, tok, prefs, keep, tests):
                 a.delete(f"tournaments/{tid}/{part}/{uid}")
             if doc.get("o") == uid:
                 a.gone.append(f"tournaments/{tid} kept: someone else plays in it")
+    # Film of the day with a friend: the duos it started (only the one who started a duo can delete it)
+    try:
+        duos = json.loads(prefs.get("filmDuos") or "[]")
+    except ValueError:
+        duos = []
+    for d in duos:
+        did = d.get("id")
+        doc = a.get(f"duos/{did}") if did else None
+        if doc and doc.get("o") == uid:
+            a.delete(f"duos/{did}")
     if not DRY:
         try:
             call(f"https://identitytoolkit.googleapis.com/v1/accounts:delete?key={KEY}", {"idToken": tok})
