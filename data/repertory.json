@@ -30,6 +30,22 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-1000001705": {
+  "ac": 1000001705,
+  "title": "Il faut sauver Noël",
+  "duration": 42,
+  "genre": "Animation, family",
+  "year": "2024",
+  "dir": "Ignas Meilūnas, Piotr Ficner",
+  "origin": "France",
+  "press": 3.3,
+  "spect": 3.1,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/1a/20/1a2042353c206fca9cbbf764f0966b08.jpg",
+  "checked": "2026-12-20"
+ },
  "rep-1000002055": {
   "ac": 1000002055,
   "title": "Les Ours gloutons au Pôle Nord",
@@ -2546,6 +2562,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ae/f1/aef18dac92aed9b90807339fd498484f.jpg",
   "checked": "2026-12-06"
  },
+ "rep-128961": {
+  "ac": 128961,
+  "title": "Eagle vs Shark",
+  "duration": 93,
+  "genre": "Comedy",
+  "year": "2007",
+  "dir": "Taika Waititi",
+  "cast": "Jemaine Clement, Loren Horsley, Taika Waititi",
+  "origin": "New Zealand",
+  "spect": 3.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/bzp/03/128961.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
+ },
  "rep-12906": {
   "ac": 12906,
   "title": "The Skin Game",
@@ -2843,6 +2876,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-1389": {
+  "ac": 1389,
+  "title": "Sérénade à trois",
+  "duration": 91,
+  "genre": "Comedy, romance",
+  "year": "1933",
+  "dir": "Ernst Lubitsch",
+  "cast": "Miriam Hopkins, Gary Cooper, Fredric March",
+  "origin": "USA",
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/18/01/24/14/41/0231092.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
+ },
  "rep-13892": {
   "ac": 13892,
   "title": "Seven",
@@ -2982,6 +3032,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/76/72/29/19303972.jpg",
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
+ },
+ "rep-14312": {
+  "ac": 14312,
+  "title": "Le Plus Grand Cirque du monde",
+  "duration": 135,
+  "genre": "Western",
+  "year": "1964",
+  "dir": "Henry Hathaway",
+  "cast": "John Wayne, Claudia Cardinale, Rita Hayworth",
+  "origin": "Spain, USA",
+  "spect": 3.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/23/04/11/17/35/1482729.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
  },
  "rep-14388": {
   "ac": 14388,
@@ -3242,6 +3309,25 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/22/11/04/11/18/4513492.jpg",
   "checked": "2026-12-19"
  },
+ "rep-1602": {
+  "ac": 1602,
+  "title": "Le Pont de la rivière Kwaï",
+  "duration": 161,
+  "genre": "Drama, war",
+  "year": "1957",
+  "dir": "David Lean",
+  "cast": "Alec Guinness, William Holden, Jack Hawkins",
+  "origin": "UK, USA",
+  "press": 3.8,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "ja",
+   "th"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/64/34/22/18770978.jpg",
+  "checked": "2026-12-20"
+ },
  "rep-1603": {
   "ac": 1603,
   "title": "Psychose",
@@ -3343,6 +3429,20 @@
   "origin": "France",
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
+ },
+ "rep-16731": {
+  "ac": 16731,
+  "title": "Le Dîner de cons",
+  "duration": 80,
+  "genre": "Comedy",
+  "year": "1998",
+  "dir": "Francis Veber",
+  "cast": "Thierry Lhermitte, Jacques Villeret, Francis Huster",
+  "origin": "France",
+  "spect": 4.3,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/36/10/96/19649758.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
  },
  "rep-1681": {
   "ac": 1681,
@@ -3470,6 +3570,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/73/30/48/19197520.jpg",
   "checked": "2026-12-19",
   "backfilled": "2026-12-19"
+ },
+ "rep-174893": {
+  "ac": 174893,
+  "title": "L'Etoile des Etoiles",
+  "duration": 101,
+  "genre": "Comedy, musical, fantasy",
+  "year": "1947",
+  "dir": "Alexander Hall (II)",
+  "cast": "Rita Hayworth, Larry Parks, Roland Culver",
+  "origin": "USA",
+  "spect": 2.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/73/18/06/19193387.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
  },
  "rep-1763": {
   "ac": 1763,
@@ -3862,6 +3979,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/05/07/15/58/238222.jpg",
   "checked": "2026-12-05"
  },
+ "rep-1884": {
+  "ac": 1884,
+  "title": "Soudain l'été dernier",
+  "duration": 114,
+  "genre": "Drama, thriller",
+  "year": "1959",
+  "dir": "Joseph L. Mankiewicz",
+  "cast": "Elizabeth Taylor, Montgomery Clift, Katharine Hepburn",
+  "origin": "USA",
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/65/17/50/18835174.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
+ },
  "rep-1906": {
   "ac": 1906,
   "title": "Gilda",
@@ -3924,6 +4058,20 @@
   "spect": 2.8,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/84/17/49/20017639.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-193136": {
+  "ac": 193136,
+  "title": "Visite guidée",
+  "genre": "Miscellaneous",
+  "year": "2002",
+  "dir": "Caroline Roucoux, Hervé Thébault",
+  "cast": "Thomas Jouannet, Alexandra Lamy, Kad Merad",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
  },
  "rep-193225": {
   "ac": 193225,
@@ -4537,6 +4685,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/53/86/19271340.jpg",
   "checked": "2026-12-19"
  },
+ "rep-216427": {
+  "ac": 216427,
+  "title": "Crimson Peak",
+  "duration": 119,
+  "genre": "Drama, horror, romance",
+  "year": "2015",
+  "dir": "Guillermo del Toro",
+  "cast": "Mia Wasikowska, Tom Hiddleston, Jessica Chastain",
+  "origin": "USA",
+  "press": 3.4,
+  "spect": 3.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/15/08/10/09/02/444339.jpg",
+  "checked": "2026-12-20"
+ },
  "rep-2165": {
   "ac": 2165,
   "title": "La Blonde framboise",
@@ -4588,6 +4753,23 @@
   "checked": "2026-12-17",
   "backfilled": "2026-12-17"
  },
+ "rep-2187": {
+  "ac": 2187,
+  "title": "Moi, Pierre Rivière, ayant égorgé ma mère, ma soeur et mon frère",
+  "duration": 125,
+  "genre": "Drama",
+  "year": "1976",
+  "dir": "René Allio",
+  "cast": "Claude Hébert, Jacqueline Milliere, Joseph Leportier",
+  "origin": "France",
+  "press": 4.5,
+  "spect": 3.7,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/64/73/23/18827481.jpg",
+  "checked": "2026-12-20"
+ },
  "rep-2191": {
   "ac": 2191,
   "title": "Le Charme discret de la bourgeoisie",
@@ -4601,6 +4783,22 @@
   "spect": 3.7,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/22/05/11/17/24/3936797.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-219524": {
+  "ac": 219524,
+  "title": "Le Petit roi et autres contes",
+  "duration": 41,
+  "genre": "Animation",
+  "year": "2013",
+  "dir": "Lajos Nagy, Mária Horváth",
+  "origin": "Hungary",
+  "press": 3.3,
+  "spect": 3.0,
+  "lang": [
+   "hu"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/96/93/68/20512395.jpg",
+  "checked": "2026-12-20"
  },
  "rep-22015": {
   "ac": 22015,
@@ -4866,6 +5064,24 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/16/10/24/15/52/414639.jpg",
   "checked": "2026-12-15"
+ },
+ "rep-228114": {
+  "ac": 228114,
+  "title": "Sicario",
+  "duration": 122,
+  "genre": "Spy, crime, thriller",
+  "year": "2015",
+  "dir": "Denis Villeneuve",
+  "cast": "Emily Blunt, Benicio Del Toro, Josh Brolin",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 4.0,
+  "lang": [
+   "en",
+   "es"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/07/29/17/08/261485.jpg",
+  "checked": "2026-12-20"
  },
  "rep-228247": {
   "ac": 228247,
@@ -5155,6 +5371,24 @@
    "fr"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-2379": {
+  "ac": 2379,
+  "title": "La Main au collet",
+  "duration": 106,
+  "genre": "Crime",
+  "year": "1955",
+  "dir": "Alfred Hitchcock",
+  "cast": "Cary Grant, Grace Kelly, Jessie Royce Landis",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 3.9,
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/60/06/37/19719754.jpg",
+  "checked": "2026-12-20"
  },
  "rep-239": {
   "ac": 239,
@@ -6261,6 +6495,21 @@
   "checked": "2026-12-12",
   "backfilled": "2026-12-16"
  },
+ "rep-272976": {
+  "ac": 272976,
+  "title": "Pirouette et le sapin de Noël",
+  "duration": 44,
+  "genre": "Animation",
+  "year": "2018",
+  "origin": "France",
+  "spect": 2.9,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/10/25/11/40/5807398.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
+ },
  "rep-27415": {
   "ac": 27415,
   "title": "Shrek",
@@ -6717,6 +6966,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/20/05/20/21/27/3373215.jpg",
   "checked": "2026-12-12",
   "backfilled": "2026-12-16"
+ },
+ "rep-28359": {
+  "ac": 28359,
+  "title": "Le Pianiste",
+  "duration": 148,
+  "genre": "Drama, historical",
+  "year": "2002",
+  "dir": "Roman Polanski",
+  "cast": "Adrien Brody, Thomas Kretschmann, Emilia Fox",
+  "origin": "France, UK, Germany, Poland",
+  "press": 4.1,
+  "spect": 4.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/46/23/affiche.jpg",
+  "checked": "2026-12-20"
  },
  "rep-28367": {
   "ac": 28367,
@@ -7557,6 +7823,23 @@
   "checked": "2026-12-16",
   "backfilled": "2026-12-16"
  },
+ "rep-311895": {
+  "ac": 311895,
+  "title": "Vermines",
+  "duration": 106,
+  "genre": "Horror",
+  "year": "2023",
+  "dir": "Sébastien Vaniček",
+  "cast": "Théo Christine, Sofia Lesaffre, Jérôme Niel",
+  "origin": "France",
+  "press": 3.6,
+  "spect": 3.5,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/11/30/11/13/5779947.jpg",
+  "checked": "2026-12-20"
+ },
  "rep-3119": {
   "ac": 3119,
   "title": "El extraño viaje",
@@ -8345,6 +8628,19 @@
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
  },
+ "rep-3540": {
+  "ac": 3540,
+  "title": "Nahla",
+  "duration": 150,
+  "genre": "Miscellaneous",
+  "year": "1979",
+  "dir": "Farouk Belloufa",
+  "cast": "Yasmine Khlat, Nabila Zitouni, Lina Tabbara",
+  "origin": "Algeria",
+  "spect": 3.0,
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
+ },
  "rep-3618": {
   "ac": 3618,
   "title": "La Chinoise",
@@ -8528,6 +8824,23 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/21/10/26/18/00/1321110.jpg",
   "checked": "2026-12-12"
+ },
+ "rep-38383": {
+  "ac": 38383,
+  "title": "Borsalino",
+  "duration": 126,
+  "genre": "Crime",
+  "year": "1970",
+  "dir": "Jacques Deray",
+  "cast": "Jean-Paul Belmondo, Alain Delon, André Bollet",
+  "origin": "France, Italy",
+  "spect": 3.8,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/18/07/27/15/07/0428910.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
  },
  "rep-3846": {
   "ac": 3846,
@@ -8943,6 +9256,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-4291": {
+  "ac": 4291,
+  "title": "Brève Rencontre",
+  "duration": 86,
+  "genre": "Drama, romance",
+  "year": "1945",
+  "dir": "David Lean",
+  "cast": "Celia Johnson, Trevor Howard, Cyril Raymond",
+  "origin": "UK",
+  "spect": 4.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/72/28/34/19756462.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
+ },
  "rep-42928": {
   "ac": 42928,
   "title": "La Famille indienne",
@@ -9231,6 +9561,23 @@
   "spect": 2.6,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/00/02/45/56/k.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-45271": {
+  "ac": 45271,
+  "title": "Ten",
+  "duration": 94,
+  "genre": "Drama",
+  "year": "2002",
+  "dir": "Abbas Kiarostami",
+  "cast": "Mania Akbari, Amina Maher, Roya Akbari",
+  "origin": "France, Iran, USA",
+  "press": 4.1,
+  "spect": 3.7,
+  "lang": [
+   "fa"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/21/05/26/17/34/4869880.jpg",
+  "checked": "2026-12-20"
  },
  "rep-4534": {
   "ac": 4534,
@@ -10958,6 +11305,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-7570": {
+  "ac": 7570,
+  "title": "Batman, le défi",
+  "duration": 126,
+  "genre": "Action, adventure, fantasy, thriller",
+  "year": "1992",
+  "dir": "Tim Burton",
+  "cast": "Michael Keaton, Michelle Pfeiffer, Danny DeVito",
+  "origin": "UK, USA",
+  "press": 4.6,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/17/11/03/14/52/0823987.jpg",
+  "checked": "2026-12-20"
+ },
  "rep-7576": {
   "ac": 7576,
   "title": "Reminiscences of a Journey to Lithuania",
@@ -11688,5 +12052,22 @@
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/06/b1/06b11504fe86b460ca43da6b1072bbba.jpg",
   "checked": "2026-12-14"
+ },
+ "rep-99637": {
+  "ac": 99637,
+  "title": "La Planète sauvage",
+  "duration": 72,
+  "genre": "Animation, drama, sci-fi",
+  "year": "1973",
+  "dir": "René Laloux",
+  "cast": "Jean Valmont, Jennifer Drake, Sylvie Lenoir",
+  "origin": "Czechoslovakia, France",
+  "spect": 3.9,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ae/b0/aeb0b49dc5956610efe75d910b53580c.jpg",
+  "checked": "2026-12-20",
+  "backfilled": "2026-12-20"
  }
 }
