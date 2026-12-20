@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Builds the film-of-the-day catalogue, ParisCinema/guess-films.json, from Wikidata (and AlloCiné posters).
 
-  python3 scripts/guess_films.py ids          # well-known films from 1975 on (QLever's Wikidata mirror)
+  python3 scripts/guess_films.py ids          # well-known films from 1975 on, and animated films from 1930 on (QLever's Wikidata mirror)
+  python3 scripts/guess_films.py animation    # adds the animated films (Disney, Pixar, Ghibli…) to an existing catalogue:
+                                              # their ids, details, box office and awards, through Wikidata's query service
   python3 scripts/guess_films.py details      # year, length, genres, directors, cast, countries, AlloCiné id
-  python3 scripts/guess_films.py facts        # worldwide box office and big awards (QLever)
+  python3 scripts/guess_films.py facts        # worldwide box office, big awards and languages (QLever, or Wikidata's query service)
   python3 scripts/guess_films.py posters 800  # AlloCiné posters and ratings for the 800 best-known films still missing one
   python3 scripts/guess_films.py synopses     # Wikipedia plot summaries of the planned answers (a hint before giving up)
   python3 scripts/guess_films.py build        # writes ParisCinema/guess-films.json
+  python3 scripts/guess_films.py build --animation  # same, giving one ordinary day in 4 from now on to an animated film (once)
 
-"Well known" means at least 30 Wikipedias have a page on the film. The films of the day are drawn at
+"Well known" means at least 30 Wikipedias have a page on the film (20 for an animated film, which Wikidata
+files as "animated film" rather than "film"; animated films count from 1930, for the Disney classics, and list
+their voice cast). The films of the day are drawn at
 random from the best-known ones (documentaries left out), film #1 on 2026-11-01, with seasons:
   - Feb 7-14 Valentine's week: romance        - Mar 1-15 Oscars: Best Picture winners
   - Apr 1: a comedy                            - May 12-25 Cannes: Palme d'Or winners
@@ -49,6 +54,17 @@ OUT = ROOT / "ParisCinema" / "guess-films.json"
 START = "2026-11-01"
 DAILY_COUNT = 730
 MIN_LINKS = 30
+ANIM_MIN_LINKS = 20
+ANIM_FROM = 1930
+# The app's year clue starts at 1975, so older films (the Disney classics) can be guessed but aren't answers yet
+ANSWER_FROM = 1975
+ANIM_EVERY = 4  # `build --animation`: one ordinary day in 4 from now on goes to an animated film
+# Wikidata's "animated film" and its feature-length kinds (animated feature, anime film, computer-animated,
+# traditionally animated, stop-motion, clay animation…); shorts, TV films and music videos left out
+ANIM_CLASSES = ["Q202866", "Q29168811", "Q20650540", "Q108179271", "Q116771444", "Q117717390", "Q118189123",
+                "Q124242658", "Q124745294", "Q13377551", "Q136465905", "Q136466138", "Q137927469", "Q138831212",
+                "Q18089587", "Q18089617", "Q20089346", "Q25405194", "Q28968258", "Q28968511", "Q6017399",
+                "Q85632254"]
 HDR = {"User-Agent": "FilmQuizBuilder/1.0 (offline data build; python-urllib)"}
 
 QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
@@ -96,16 +112,61 @@ def fetch_json(url, tries=8):
     raise RuntimeError("gave up on " + url[:80])
 
 
+ANIM_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?f (MAX(?l) AS ?links) WHERE {
+  VALUES ?c { %s }
+  { ?f wdt:P31 ?c } UNION { ?f wdt:P31 wd:Q11424 ; wdt:P136 ?c }
+  ?f wikibase:sitelinks ?l .
+  ?f wdt:P577 ?d .
+  FILTER(?l >= %d && ?d >= "%d-01-01T00:00:00Z"^^xsd:dateTime)
+} GROUP BY ?f"""
+
+
+QLEVER_DOWN = []
+
+
+def sparql(query):
+    """Rows of a SPARQL query: QLever's Wikidata mirror, or Wikidata's own query service when QLever
+    refuses (it rate-limits; the query service allows about one query a minute when busy)."""
+    if not QLEVER_DOWN:
+        try:
+            return fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": query}),
+                              tries=2)["results"]["bindings"]
+        except Exception as ex:
+            print("  QLever unavailable, using query.wikidata.org for this run:", ex, file=sys.stderr)
+            QLEVER_DOWN.append(True)
+    data = urllib.parse.urlencode({"query": query, "format": "json"}).encode()
+    for attempt in range(8):
+        try:
+            req = urllib.request.Request("https://query.wikidata.org/sparql", data=data,
+                                         headers={**HDR, "Accept": "application/sparql-results+json"})
+            return json.load(urllib.request.urlopen(req, timeout=120))["results"]["bindings"]
+        except Exception as ex:
+            print("  retry:", ex, file=sys.stderr)
+            time.sleep(65)
+    raise RuntimeError("gave up on a SPARQL query")
+
+
+def anim_ids():
+    """Animated films with at least ANIM_MIN_LINKS Wikipedias, from 1930 on."""
+    vals = " ".join("wd:" + c for c in ANIM_CLASSES)
+    rows = sparql(ANIM_QUERY % (vals, ANIM_MIN_LINKS, ANIM_FROM))
+    return {r["f"]["value"].rsplit("/", 1)[1]: int(float(r["links"]["value"])) for r in rows}
+
+
 def ids():
-    url = "https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": QUERY % MIN_LINKS})
-    rows = fetch_json(url)["results"]["bindings"]
-    out = {r["f"]["value"].rsplit("/", 1)[1]: int(r["links"]["value"]) for r in rows}
+    rows = sparql(QUERY % MIN_LINKS)
+    out = {r["f"]["value"].rsplit("/", 1)[1]: int(float(r["links"]["value"])) for r in rows}
+    for q, n in anim_ids().items():
+        out[q] = max(n, out.get(q, 0))
     save(IDS, out)
     print(len(out), "films")
 
 
-FACTS_FILTER = """  ?f wdt:P31 wd:Q11424 . ?f wikibase:sitelinks ?l . ?f wdt:P577 ?d .
-  FILTER(?l >= %d && ?d >= "1975-01-01T00:00:00Z"^^xsd:dateTime)"""
+FACTS_FILTER = """  VALUES ?f { %s }"""
 BOX_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX p: <http://www.wikidata.org/prop/>
@@ -138,29 +199,32 @@ SELECT DISTINCT ?f ?a WHERE {
 }"""
 
 
-def facts():
-    """Worldwide box office in US dollars and the big awards (Palme d'Or, Best Picture, César, Golden Bear)."""
-    flt = FACTS_FILTER % MIN_LINKS
-    out = {}
-    rows = fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": BOX_QUERY % flt}))
-    for r in rows["results"]["bindings"]:
-        box = float(r["box"]["value"])
-        if box >= 100_000:
-            out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {})["box"] = round(box)
+def facts(qids=None):
+    """Worldwide box office in US dollars, the big awards (Palme d'Or, Best Picture, César, Golden Bear) and
+    the original languages: of every film in data/guess-ids.json, or only of `qids` (merged into what's kept)."""
+    out = {} if qids is None else load(FACTS, {})
+    todo = sorted(load(IDS, {})) if qids is None else sorted(qids)
+    for q in todo:
+        out.pop(q, None)
     vals = " ".join("wd:" + q for q in AWARDS)
-    rows = fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": AWARD_QUERY % (flt, vals)}))
-    for r in rows["results"]["bindings"]:
-        f = out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {})
-        f.setdefault("aw", []).append(AWARDS[r["a"]["value"].rsplit("/", 1)[1]])
-    # Original languages, as ISO codes ("en", "fr"; three letters when there's no two-letter code)
-    rows = fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": LANG_QUERY % flt}))
-    for r in rows["results"]["bindings"]:
-        code = (r.get("c1") or r.get("c3") or {}).get("value")
-        if code:
-            langs = out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {}).setdefault("l", [])
-            if code not in langs:
-                langs.append(code)
-    save(FACTS, out)
+    for i in range(0, len(todo), 400):
+        flt = FACTS_FILTER % " ".join("wd:" + q for q in todo[i:i + 400])
+        for r in sparql(BOX_QUERY % flt):
+            box = float(r["box"]["value"])
+            if box >= 100_000:
+                out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {})["box"] = round(box)
+        for r in sparql(AWARD_QUERY % (flt, vals)):
+            f = out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {})
+            f.setdefault("aw", []).append(AWARDS[r["a"]["value"].rsplit("/", 1)[1]])
+        # Original languages, as ISO codes ("en", "fr"; three letters when there's no two-letter code)
+        for r in sparql(LANG_QUERY % flt):
+            code = (r.get("c1") or r.get("c3") or {}).get("value")
+            if code:
+                langs = out.setdefault(r["f"]["value"].rsplit("/", 1)[1], {}).setdefault("l", [])
+                if code not in langs:
+                    langs.append(code)
+        save(FACTS, out)
+        print(min(i + 400, len(todo)), "/", len(todo), file=sys.stderr)
     print(sum(1 for v in out.values() if "box" in v), "box offices,", sum(1 for v in out.values() if "aw" in v), "award winners,",
           sum(1 for v in out.values() if "l" in v), "with languages")
 
@@ -209,9 +273,13 @@ def details():
                     mins = round(float(v["amount"]))
                     break
             ac = next((c["mainsnak"].get("datavalue", {}).get("value") for c in cl.get("P1265", [])), None)
+            # Animated films list their voice cast (P725) rather than cast members (P161)
+            cast = claim_ids(cl, "P161") + [x for x in claim_ids(cl, "P725") if x not in claim_ids(cl, "P161")]
             f = {"q": q, "fr": label(e, "fr"), "en": label(e, "en"), "y": min(years) if years else None,
-                 "m": mins, "dir": claim_ids(cl, "P57")[:3], "cast": claim_ids(cl, "P161")[:15],
+                 "m": mins, "dir": claim_ids(cl, "P57")[:3], "cast": cast[:15],
                  "gen": claim_ids(cl, "P136"), "ctry": claim_ids(cl, "P495")[:3], "ac": ac, "links": links[q]}
+            if set(claim_ids(cl, "P31") + claim_ids(cl, "P136")) & set(ANIM_CLASSES):
+                f["anim"] = True
             films[q] = f
             refs.update(f["dir"] + f["cast"] + f["gen"] + f["ctry"])
         save(PARTIAL, films)
@@ -228,6 +296,85 @@ def details():
     PARTIAL.unlink(missing_ok=True)
     NAMES_PARTIAL.unlink(missing_ok=True)
     print(len(films), "films,", len(names), "names")
+
+
+DETAIL_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?f ?fr ?en ?mul ?y ?m ?ac ?dir ?cast ?gen ?ctry WHERE {
+  VALUES ?f { %s }
+  OPTIONAL { ?f rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
+  OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?f rdfs:label ?mul FILTER(LANG(?mul) = "mul") }
+  OPTIONAL { SELECT ?f (MIN(YEAR(?d)) AS ?y) WHERE { VALUES ?f { %s } ?f wdt:P577 ?d } GROUP BY ?f }
+  OPTIONAL { SELECT ?f (MIN(?a) AS ?m) WHERE { VALUES ?f { %s }
+    ?f p:P2047/psv:P2047 ?v . ?v wikibase:quantityAmount ?a ; wikibase:quantityUnit wd:Q7727 . FILTER(?a >= 40 && ?a <= 400) } GROUP BY ?f }
+  OPTIONAL { SELECT ?f (SAMPLE(?x) AS ?ac) WHERE { VALUES ?f { %s } ?f wdt:P1265 ?x } GROUP BY ?f }
+  OPTIONAL { SELECT ?f (GROUP_CONCAT(DISTINCT STRAFTER(STR(?x), "entity/")) AS ?dir) WHERE { VALUES ?f { %s } ?f wdt:P57 ?x } GROUP BY ?f }
+  OPTIONAL { SELECT ?f (GROUP_CONCAT(DISTINCT STRAFTER(STR(?x), "entity/")) AS ?cast) WHERE { VALUES ?f { %s } ?f wdt:P161|wdt:P725 ?x } GROUP BY ?f }
+  OPTIONAL { SELECT ?f (GROUP_CONCAT(DISTINCT STRAFTER(STR(?x), "entity/")) AS ?gen) WHERE { VALUES ?f { %s } ?f wdt:P136 ?x } GROUP BY ?f }
+  OPTIONAL { SELECT ?f (GROUP_CONCAT(DISTINCT STRAFTER(STR(?x), "entity/")) AS ?ctry) WHERE { VALUES ?f { %s } ?f wdt:P495 ?x } GROUP BY ?f }
+}"""
+NAME_QUERY = """PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT ?x ?fr ?en ?mul ?n WHERE {
+  VALUES ?x { %s }
+  OPTIONAL { ?x rdfs:label ?fr FILTER(LANG(?fr) = "fr") }
+  OPTIONAL { ?x rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?x rdfs:label ?mul FILTER(LANG(?mul) = "mul") }
+  OPTIONAL { ?x wikibase:sitelinks ?n }
+}"""
+
+
+def details_sparql(qids, links, names):
+    """Same as details(), for a few hundred films, through SPARQL (when Wikidata's API rate-limits).
+    The cast is kept whole here and cut to the 15 best-known once their names are known."""
+    films = {}
+    for i in range(0, len(qids), 150):
+        vals = " ".join("wd:" + q for q in qids[i:i + 150])
+        for r in sparql(DETAIL_QUERY % ((vals,) * 8)):
+            v = {k: x["value"] for k, x in r.items()}
+            q = v["f"].rsplit("/", 1)[1]
+            split = lambda k: (v.get(k) or "").split()
+            films[q] = {"q": q, "fr": v.get("fr") or v.get("mul"), "en": v.get("en") or v.get("mul"),
+                        "y": int(float(v["y"])) if v.get("y") else None,
+                        "m": round(float(v["m"])) if v.get("m") else None,
+                        "dir": split("dir")[:3], "cast": split("cast"), "gen": split("gen"),
+                        "ctry": split("ctry")[:3], "ac": v.get("ac"), "links": links[q], "anim": True}
+        print(len(films), "films", file=sys.stderr)
+    refs = sorted({r for f in films.values() for r in f["dir"] + f["cast"] + f["gen"] + f["ctry"]} - set(names))
+    for i in range(0, len(refs), 1500):
+        for r in sparql(NAME_QUERY % " ".join("wd:" + q for q in refs[i:i + 1500])):
+            v = {k: x["value"] for k, x in r.items()}
+            names[v["x"].rsplit("/", 1)[1]] = {"fr": v.get("fr") or v.get("mul"), "en": v.get("en") or v.get("mul"),
+                                               "n": int(float(v.get("n") or 0))}
+        print(len(names), "names", file=sys.stderr)
+    for f in films.values():
+        f["cast"] = sorted(f["cast"], key=lambda q: -(names.get(q) or {}).get("n", 0))[:15]
+    return films
+
+
+def animation():
+    """Adds the animated films to the catalogue: ids, details (voice cast included), box office and awards.
+    Animated films already in the catalogue without their voice cast are fetched again."""
+    found = anim_ids()
+    links = load(IDS, {})
+    for q, n in found.items():
+        links[q] = max(n, links.get(q, 0))
+    save(IDS, links)
+    raw = load(RAW, {"films": {}, "names": {}})
+    todo = sorted(q for q in found if q not in raw["films"] or len(raw["films"][q]["cast"]) < 2)
+    print(len(found), "animated films,", len(todo), "to fetch", flush=True)
+    raw["films"].update(details_sparql(todo, links, raw["names"]))
+    for q in found:
+        if q in raw["films"]:
+            raw["films"][q]["anim"] = True
+    save(RAW, raw)
+    facts(todo)
 
 
 def posters(limit):
@@ -305,18 +452,18 @@ def synopses():
     titles = {}
     for i in range(0, len(todo), 200):
         vals = " ".join("wd:" + q for q in todo[i:i + 200])
-        rows = fetch_json("https://qlever.dev/api/wikidata?" + urllib.parse.urlencode({"query": SITELINK_QUERY % vals}),
-                          )["results"]["bindings"]
+        rows = sparql(SITELINK_QUERY % vals)
         for r in rows:
             q = r["f"]["value"].rsplit("/", 1)[1]
             lang = "fr" if "fr.wikipedia" in r["site"]["value"] else "en"
             titles.setdefault(q, {})[lang] = r["t"]["value"]
+    blocked_in_a_row = 0
     for n, q in enumerate(todo, 1):
-        entry = {}
+        entry, blocked = {}, False
         for lang, title in (titles.get(q) or {}).items():
             url = f"https://{lang}.wikipedia.org/api/rest_v1/page/html/" + urllib.parse.quote(title.replace(" ", "_"), safe="")
             page = None
-            for wait in (60, 180, 600):  # Wikipedia answers 429 when asked too often: wait and ask again
+            for wait in (60, 180, 0):  # Wikipedia answers 429 when asked too often: wait and ask again
                 try:
                     page = urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=60).read().decode()
                     break
@@ -324,6 +471,7 @@ def synopses():
                     print(q, lang, ex, file=sys.stderr, flush=True)
                     if "429" not in str(ex):
                         break
+                    blocked = True
                     time.sleep(wait)
             if page is None:
                 continue
@@ -331,9 +479,17 @@ def synopses():
             if plot:
                 entry[lang] = plot
             time.sleep(1.5)
+        # A film Wikipedia refused (429) is left out, so the next run asks again
+        if blocked and not entry:
+            blocked_in_a_row += 1
+            if blocked_in_a_row >= 3:
+                print("Wikipedia keeps refusing: stopping here, run again later", flush=True)
+                break
+            continue
+        blocked_in_a_row = 0
         cache[q] = entry
+        save(SYNOPSES, cache)  # kept film by film: a run stopped by Wikipedia's limits loses nothing
         if n % 25 == 0:
-            save(SYNOPSES, cache)
             print(" ", n, "done", flush=True)
     save(SYNOPSES, cache)
     print(sum(1 for v in cache.values() if v), "films with a synopsis")
@@ -390,12 +546,20 @@ def day_index(d):
     return (d - datetime.date.fromisoformat(START)).days
 
 
+def released(x):
+    """An animated film that came out in cinemas (French press ratings or a big box office), not a
+    direct-to-video sequel: only those are answers."""
+    return "animation" not in x["g"] or bool(x.get("r")) or x.get("b", 0) >= 50_000_000
+
+
 def plan_days(films, xmas, daily, horizon):
     """One film per day from START up to `horizon` days: random among the best-known films, with
     seasons (see theme). Days that already have a film keep it; empty days (None) are filled."""
     daily = list(daily) + [None] * max(0, horizon - len(daily))
     rng = random.Random(1975 + sum(1 for q in daily if q))
-    ranked = [x for x in films if "documentary" not in x["g"] and "_" not in x["id"]]  # Wikidata films, best-known first
+    # Wikidata films, best-known first (not the classics before ANSWER_FROM: the app's year clue starts there)
+    ranked = [x for x in films if "documentary" not in x["g"] and "_" not in x["id"] and x["y"] >= ANSWER_FROM
+              and len(x["c"]) >= 2 and released(x)]
     used = {q for q in daily if q}
 
     def pick(pool, among=150):
@@ -457,6 +621,32 @@ def plan_days(films, xmas, daily, horizon):
     return daily
 
 
+def animation_days(daily, films, xmas, first_free):
+    """One ordinary day in ANIM_EVERY from `first_free` on goes to an animated film (themed days and days
+    of recent films keep theirs): used once, when the animated films joined the catalogue."""
+    start = datetime.date.fromisoformat(START)
+    anim = {x["id"] for x in films if "animation" in x["g"]}
+    pool = [x["id"] for x in films if x["id"] in anim and x["id"] not in xmas and "_" not in x["id"]
+            and "documentary" not in x["g"] and x["y"] >= ANSWER_FROM and len(x["c"]) >= 2 and released(x)]
+    used = set(daily)
+    rng = random.Random(2026 + first_free)
+    days, count = [], 0
+    for n in range(first_free, len(daily)):
+        if theme(start + datetime.timedelta(days=n)) or "_" in (daily[n] or ""):
+            continue
+        count += 1
+        if count % ANIM_EVERY == 0 and daily[n] not in anim:
+            days.append(n)
+    # The best-known animated films not planned yet (Toy Story, Chihiro, Totoro…), in random order
+    chosen = [q for q in pool if q not in used][:len(days)]
+    rng.shuffle(chosen)
+    for n, q in zip(days, chosen):
+        daily[n] = q
+    changed = len(chosen)
+    print(changed, "days given to animated films")
+    return daily
+
+
 # Films from the app's own listings join the game once they've left cinemas for a while
 RECENT_CATS = {"B", "A", "C", "D", "T"}          # not documentaries, concerts, events or re-releases
 RECENT_DELAY = 75                                 # days after the last screening (2 to 3 months)
@@ -514,7 +704,7 @@ def genres_from_text(text):
     return out[:3]
 
 
-def build():
+def build(animation=False):
     raw = load(RAW, {})
     names, allo, facts_ = raw["names"], load(POSTERS, {}), load(FACTS, {})
     today = datetime.date.today()
@@ -526,14 +716,17 @@ def build():
     films, countries, xmas, acs = [], {}, set(), set()
     for f in raw["films"].values():
         fr, en = f.get("fr") or f.get("en"), f.get("en") or f.get("fr")
-        if not fr or not en or re.match(r"^Q\d+$", en) or not f["y"] or not 1975 <= f["y"] <= 2025:
+        if not fr or not en or re.match(r"^Q\d+$", en) or not f["y"] or not (ANIM_FROM if f.get("anim") else 1975) <= f["y"] <= 2025:
             continue
         g = genres(f["gen"], names)
+        if f.get("anim") and "animation" not in g:
+            g = ["animation"] + g[:2]
         d = [x for x in (name(q) for q in f["dir"]) if x]
         # Wikidata doesn't keep billing order: the best-known actors first (stable for ties)
         cast = sorted(f["cast"], key=lambda q: -(names.get(q) or {}).get("n", 0))
         c = [x for x in (name(q) for q in cast) if x]
-        if not f["m"] or not d or len(c) < 2 or not g:
+        # Wordless animated films (Flow, The Red Turtle) have no cast: they can be guessed, not answers
+        if not f["m"] or not d or (len(c) < 2 and not f.get("anim")) or not g:
             continue
         k = []
         for q in f["ctry"]:
@@ -577,6 +770,11 @@ def build():
             daily[n] = None  # a film that left the list: re-picked below
     horizon = max(DAILY_COUNT, day_index(today) + 400)
     filled = plan_days(films, xmas, daily, horizon)
+    if animation:
+        filled = animation_days(filled, films, xmas, first_free)
+    lost = [q for q in filled[:first_free] if q not in known]
+    if lost:
+        print("WARNING: days already played whose film left the list:", lost)
 
     # Each recent film takes an ordinary day once its time has come, at least 4 days from another one
     start = datetime.date.fromisoformat(START)
@@ -632,7 +830,9 @@ if __name__ == "__main__":
         posters(int(sys.argv[2]) if len(sys.argv) > 2 else 800)
     elif cmd == "synopses":
         synopses()
+    elif cmd == "animation":
+        animation()
     elif cmd == "build":
-        build()
+        build(animation="--animation" in sys.argv)
     else:
         print(__doc__)
