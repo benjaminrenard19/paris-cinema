@@ -29,6 +29,10 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     private var onOpen: ((NotificationTap) -> Void)?
     private var pending: NotificationTap?
+    /// Mailbox notes a push already showed (invitations to play the film of the day with friends, Push.swift):
+    /// the app doesn't show them a second time when it reads its mailbox.
+    private var pushedMail = Set<String>()
+    private let pushedLock = NSLock()
 
     /// Called once at launch, so taps on a notification reach the app even when it was closed.
     func setUp() {
@@ -189,15 +193,39 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 
+    private func markPushed(_ key: String) {
+        _ = pushedLock.withLock { pushedMail.insert(key) }
+    }
+
+    /// A push already showed this mailbox note (it's still in Notification Centre, or was tapped or shown in the app).
+    func wasPushed(_ key: String) async -> Bool {
+        if pushedLock.withLock({ pushedMail.contains(key) }) { return true }
+        let delivered = await UNUserNotificationCenter.current().deliveredNotifications()
+        return delivered.contains { ($0.request.content.userInfo["mail"] as? String) == key }
+    }
+
     // Show the banner even when the app is open.
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // A pushed invitation the app has already announced itself (it read its mailbox first): keep quiet
+        if let mail = notification.request.content.userInfo["mail"] as? String {
+            markPushed(mail)
+            let id = "duo-" + mail
+            center.getDeliveredNotifications { delivered in
+                center.getPendingNotificationRequests { pending in
+                    let shown = delivered.contains { $0.request.identifier == id } || pending.contains { $0.identifier == id }
+                    completionHandler(shown ? [] : [.banner, .list, .sound])
+                }
+            }
+            return
+        }
         completionHandler([.banner, .list, .sound])
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         let info = response.notification.request.content.userInfo
+        if let mail = info["mail"] as? String { markPushed(mail) }
         var tap = NotificationTap()
         tap.film = info["film"] as? String ?? ""
         tap.action = response.actionIdentifier

@@ -22,7 +22,7 @@ import SwiftUI
 //                r: {uid: {t: tries, w: found, h: clues, at: when it ended}} (race)}
 //   Only the people in it can read it. Each friend hears of it through a "d" note in their mailbox,
 //   and every player through another one when someone finishes. While the app is open the mailbox
-//   is read every 5 seconds, so an invitation arrives in time to answer it.
+//   is read every 5 seconds; when it's closed, the server pushes the invitation (Push.swift, functions/index.js).
 
 struct DuoRef: Codable, Identifiable, Hashable {
     let id: String
@@ -454,8 +454,8 @@ final class FilmDuos {
         states[id] = s
         clock = Date()
         FriendsHub.shared.add(from, name: n, animal: a, tell: false)
-        // Too late to answer: it's on the day's page, without a ping
-        guard Date() < ref.created.addingTimeInterval(Self.joinWindow) else { return }
+        // Too late to answer: it's on the day's page, without a ping. Already pushed (Push.swift): once is enough.
+        guard Date() < ref.created.addingTimeInterval(Self.joinWindow), !(await Notifier.shared.wasPushed(key)) else { return }
         notifyInvite(ref, key: key)
     }
 

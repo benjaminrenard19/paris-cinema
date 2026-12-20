@@ -201,9 +201,17 @@ extension Store {
         case "duo":
             // A race you're in that's on: that day's film, where it shows live. Otherwise the game's own screen
             // (who's in while it's being decided, the shared board of a game together).
-            if let ref = FilmDuos.shared.duos.first(where: { $0.id == tap.value }) {
-                if !ref.isTeam && FilmDuos.shared.playing(ref) { openGuess = EditTarget(id: ref.day) } else { openDuo = EditTarget(id: ref.id) }
-            } else {
+            // A pushed invitation can arrive before the app has read its mailbox: read it, then open.
+            let id = tap.value
+            Task { @MainActor [self] in
+                for attempt in 0..<12 {
+                    if let ref = FilmDuos.shared.duos.first(where: { $0.id == id }) {
+                        if !ref.isTeam && FilmDuos.shared.playing(ref) { openGuess = EditTarget(id: ref.day) } else { openDuo = EditTarget(id: ref.id) }
+                        return
+                    }
+                    if attempt % 2 == 0 { await FriendsHub.shared.checkMail() }
+                    try? await Task.sleep(for: .milliseconds(500))
+                }
                 openGuess = EditTarget(id: D.today)
             }
         case "awards":

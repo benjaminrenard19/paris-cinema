@@ -4,6 +4,8 @@ import SwiftUI
 struct ParisCinemaApp: App {
     @State private var store = Store()
     @Environment(\.scenePhase) private var scenePhase
+    /// Receives the phone's push address (Push.swift).
+    @UIApplicationDelegateAdaptor(PushDelegate.self) private var pushDelegate
 
     init() {
         // Posters stay on disk; only a little is kept in memory, so iOS doesn't close the app in the background.
@@ -58,6 +60,7 @@ struct ParisCinemaApp: App {
                 Guess.shared.scheduleReminders()
                 FriendsHub.shared.store = store
                 await FriendsHub.shared.sync()
+                await Push.shared.registerIfUseful()
                 await Awards.shared.refresh()
                 await AwardsFriends.shared.publishAll()
                 await Tournaments.shared.sync()

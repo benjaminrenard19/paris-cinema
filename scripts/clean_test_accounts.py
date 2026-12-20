@@ -123,7 +123,7 @@ class Account:
 
 def clean(uid, tok, prefs, keep, tests):
     a = Account(uid, tok)
-    for node in ("ratings", "players", "friends", "backups"):
+    for node in ("ratings", "players", "friends", "backups", "push"):
         a.delete(f"{node}/{uid}")
     for ceremony in (a.get(f"ballots/{uid}") or {}):
         a.delete(f"ballots/{uid}/{ceremony}")

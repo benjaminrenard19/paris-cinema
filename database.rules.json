@@ -76,7 +76,7 @@
         ".read": "auth != null",
         ".validate": "$day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid && !data.exists()",
+          ".write": "auth != null && auth.uid === $uid && (!data.exists() || !newData.exists())",
           ".validate": "newData.isNumber() && newData.val() === now"
         }
       }
@@ -250,6 +250,17 @@
             "$other": { ".validate": false }
           }
         },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "push": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['t', 'e', 'l'])",
+        "t": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{64,200}$/)" },
+        "e": { ".validate": "newData.val() === 'prod' || newData.val() === 'sandbox'" },
+        "l": { ".validate": "newData.val() === 'fr' || newData.val() === 'en'" },
         "$other": { ".validate": false }
       }
     },
