@@ -10,6 +10,7 @@
   python3 scripts/guess_films.py synopses     # Wikipedia plot summaries of the planned answers (a hint before giving up)
   python3 scripts/guess_films.py build        # writes ParisCinema/guess-films.json
   python3 scripts/guess_films.py build --animation  # same, giving one ordinary day in 4 from now on to an animated film (once)
+  python3 scripts/guess_films.py build --classics   # same, spreading the animated classics before 1975 over a year (once)
 
 "Well known" means at least 30 Wikipedias have a page on the film (20 for an animated film, which Wikidata
 files as "animated film" rather than "film"; animated films count from 1930, for the Disney classics, and list
@@ -56,8 +57,11 @@ DAILY_COUNT = 730
 MIN_LINKS = 30
 ANIM_MIN_LINKS = 20
 ANIM_FROM = 1930
-# The app's year clue starts at 1975, so older films (the Disney classics) can be guessed but aren't answers yet
+# Films before 1975 (the Disney classics) are answers only from CLASSICS_FROM: older app versions start
+# their year clue at 1975, the version out in late December 2026 starts it at 1937
 ANSWER_FROM = 1975
+CLASSICS_FROM = "2027-01-15"
+CLASSIC_MIN_LINKS = 70  # `build --classics`: the best-known classics (Snow White, Bambi, The Jungle Book…)
 ANIM_EVERY = 4  # `build --animation`: one ordinary day in 4 from now on goes to an animated film
 # Wikidata's "animated film" and its feature-length kinds (animated feature, anime film, computer-animated,
 # traditionally animated, stop-motion, clay animation…); shorts, TV films and music videos left out
@@ -557,13 +561,16 @@ def plan_days(films, xmas, daily, horizon):
     seasons (see theme). Days that already have a film keep it; empty days (None) are filled."""
     daily = list(daily) + [None] * max(0, horizon - len(daily))
     rng = random.Random(1975 + sum(1 for q in daily if q))
-    # Wikidata films, best-known first (not the classics before ANSWER_FROM: the app's year clue starts there)
-    ranked = [x for x in films if "documentary" not in x["g"] and "_" not in x["id"] and x["y"] >= ANSWER_FROM
+    # Wikidata films, best-known first (films before ANSWER_FROM only on days from CLASSICS_FROM)
+    ranked = [x for x in films if "documentary" not in x["g"] and "_" not in x["id"]
               and len(x["c"]) >= 2 and released(x)]
     used = {q for q in daily if q}
 
+    day = [None]
+    classics_from = datetime.date.fromisoformat(CLASSICS_FROM)
+
     def pick(pool, among=150):
-        free = [x["id"] for x in pool if x["id"] not in used]
+        free = [x["id"] for x in pool if x["id"] not in used and (x["y"] >= ANSWER_FROM or day[0] >= classics_from)]
         if not free:
             return None
         q = rng.choice(free[:among])  # stay among the better-known ones left
@@ -591,6 +598,7 @@ def plan_days(films, xmas, daily, horizon):
         if planned:
             continue  # an existing day keeps its film
         d = start + datetime.timedelta(days=n)
+        day[0] = d
         t, roll, q = theme(d), rng.random(), None
         if t == "halloween":
             if d.day >= 25 or roll < 0.6:
@@ -644,6 +652,28 @@ def animation_days(daily, films, xmas, first_free):
         daily[n] = q
     changed = len(chosen)
     print(changed, "days given to animated films")
+    return daily
+
+
+def classic_days(daily, films, xmas, first_free):
+    """The best-known animated classics before ANSWER_FROM (Snow White, Bambi, The Jungle Book…), spread over
+    the year from CLASSICS_FROM on, on ordinary days that don't already have an animated film: used once."""
+    start = datetime.date.fromisoformat(START)
+    first = max(first_free, day_index(datetime.date.fromisoformat(CLASSICS_FROM)))
+    used = set(daily)
+    anim = {x["id"] for x in films if "animation" in x["g"]}
+    classics = [x["id"] for x in films if x["id"] in anim and x["y"] < ANSWER_FROM and x["p"] >= CLASSIC_MIN_LINKS
+                and len(x["c"]) >= 2 and x["id"] not in used and x["id"] not in xmas]
+    days = [n for n in range(first, min(first + 365, len(daily)))
+            if not theme(start + datetime.timedelta(days=n)) and "_" not in (daily[n] or "") and daily[n] not in anim]
+    if not classics or not days:
+        return daily
+    rng = random.Random(1937 + first)
+    rng.shuffle(classics)
+    step = len(days) / len(classics)
+    for i, q in enumerate(classics):
+        daily[days[int(i * step + step / 2)]] = q
+    print(len(classics), "days given to animated classics")
     return daily
 
 
@@ -704,7 +734,7 @@ def genres_from_text(text):
     return out[:3]
 
 
-def build(animation=False):
+def build(animation=False, classics=False):
     raw = load(RAW, {})
     names, allo, facts_ = raw["names"], load(POSTERS, {}), load(FACTS, {})
     today = datetime.date.today()
@@ -772,6 +802,8 @@ def build(animation=False):
     filled = plan_days(films, xmas, daily, horizon)
     if animation:
         filled = animation_days(filled, films, xmas, first_free)
+    if classics:
+        filled = classic_days(filled, films, xmas, first_free)
     lost = [q for q in filled[:first_free] if q not in known]
     if lost:
         print("WARNING: days already played whose film left the list:", lost)
@@ -833,6 +865,6 @@ if __name__ == "__main__":
     elif cmd == "animation":
         animation()
     elif cmd == "build":
-        build(animation="--animation" in sys.argv)
+        build(animation="--animation" in sys.argv, classics="--classics" in sys.argv)
     else:
         print(__doc__)

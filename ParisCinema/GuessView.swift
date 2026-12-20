@@ -153,7 +153,7 @@ struct GuessView: View {
                 .font(.caption.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
             Text("Which film is hiding?").font(.title2.weight(.bold))
             if !g.finished {
-                Text("A well-known film from 1975 on. Type any film: each guess shows what it shares with the mystery film. Narrow it down in as few tries as you can.")
+                Text("A well-known film from 1975 on, or an animated film from 1937 on. Type any film: each guess shows what it shares with the mystery film. Narrow it down in as few tries as you can.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
         }

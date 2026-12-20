@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - Film of the day: find a well-known film (1975 on) from what your guesses share with it.
+// MARK: - Film of the day: find a well-known film (1975 on, animated films 1937 on) from what your guesses share with it.
 // You propose any film; each guess tells you whether the mystery film is older or newer, longer or
 // shorter, and which genres, director, actors and countries the two have in common.
 
@@ -175,7 +175,9 @@ struct GuessClue {
 
 /// What all your guesses so far tell you about the mystery film: everything a guess row shows, put together.
 struct GuessKnowledge {
-    var yearMin = 1975, yearMax: Int
+    /// The oldest year a film of the day can have: Snow White (1937), as animated films count from then.
+    static let firstYear = 1937
+    var yearMin = GuessKnowledge.firstYear, yearMax: Int
     var yearExact: Int?
     var minMin: Int?, minMax: Int?
     var minExact: Int?
@@ -254,7 +256,7 @@ struct GuessKnowledge {
     }
 
     var isEmpty: Bool {
-        yearExact == nil && yearMin == 1975 && minMin == nil && minMax == nil && minExact == nil
+        yearExact == nil && yearMin == GuessKnowledge.firstYear && minMin == nil && minMax == nil && minExact == nil
             && genres.isEmpty && notGenres.isEmpty && directors.isEmpty && cast.isEmpty && countries.isEmpty
     }
 }

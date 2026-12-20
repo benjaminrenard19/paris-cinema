@@ -960,7 +960,7 @@
 "The game counts as not found." = "La partie compte comme non trouvée.";
 "Today's film" = "Le film du jour";
 "Which film is hiding?" = "Quel film se cache ?";
-"A well-known film from 1975 on. Type any film: each guess shows what it shares with the mystery film. Narrow it down in as few tries as you can." = "Un film connu, sorti depuis 1975. Proposez n’importe quel film : chaque essai montre ce qu’il a en commun avec le film mystère. Trouvez-le en un minimum d’essais.";
+"A well-known film from 1975 on, or an animated film from 1937 on. Type any film: each guess shows what it shares with the mystery film. Narrow it down in as few tries as you can." = "Un film connu, sorti depuis 1975, ou un film d’animation depuis 1937. Proposez n’importe quel film : chaque essai montre ce qu’il a en commun avec le film mystère. Trouvez-le en un minimum d’essais.";
 "Type a film title" = "Tapez le titre d’un film";
 "Clear" = "Effacer";
 "Try %lld" = "Essai %lld";

@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-animated-films",
+   "date": "2026-12-20",
+   "emoji": "🧸",
+   "en": {
+    "title": "Animated films in the film of the day",
+    "text": "Disney, Pixar, Miyazaki and Studio Ghibli, DreamWorks, Aardman, anime and more: 600 animated films join the film of the day, from Snow White (1937) on. You can guess any of them, and about one day in four the mystery film is an animated one."
+   },
+   "fr": {
+    "title": "Les films d’animation dans le film du jour",
+    "text": "Disney, Pixar, Miyazaki et le studio Ghibli, DreamWorks, Aardman, l’animation japonaise et bien d’autres : 600 films d’animation rejoignent le film du jour, depuis Blanche-Neige (1937). Vous pouvez tous les proposer, et environ un jour sur quatre, le film mystère est un film d’animation."
+   }
+  },
+  {
    "id": "2026-12-every-clue-in-full",
    "date": "2026-12-20",
    "emoji": "🔎",
