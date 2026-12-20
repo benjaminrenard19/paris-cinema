@@ -219,6 +219,17 @@ final class Community {
         _ = try? await json(req)
     }
 
+    /// Takes your result for a day back (its film was replaced): guess/<day>/<id> and guessAt/<day>/<id>.
+    func deleteGuess(day: String) async {
+        guard FirebaseConfig.isSet, let token = try? await signIn(), let uid else { return }
+        for path in ["guess/\(day)/\(uid)", "guessAt/\(day)/\(uid)"] {
+            guard let u = url(path, token: token) else { continue }
+            var req = URLRequest(url: u)
+            req.httpMethod = "DELETE"
+            _ = try? await json(req)
+        }
+    }
+
     /// When each player found a day's film (anonymous id → milliseconds), to place you in the order of finders.
     func foundTimes(day: String) async -> (mine: Double?, all: [Double])? {
         guard FirebaseConfig.isSet, let token = try? await signIn(), let u = url("guessAt/" + day, token: token),

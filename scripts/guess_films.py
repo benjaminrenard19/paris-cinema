@@ -16,7 +16,8 @@ random from the best-known ones (documentaries left out), film #1 on 2026-11-01,
   - Dec 1-25 Christmas: cheerful films, Christmas films from Dec 15 (and only in December)
 Well-rated or very popular films from the app's own listings (data/paris-cinema.json) join about
 2.5 months after their last screening, on ordinary days. The plan is kept in data/guess-daily.json:
-days already past never change. The list is also written to data/guess-films.json, which the app
+days already past never change (unless replaced by hand: then list the day in data/guess-resets.json
+so that every phone drops the game and the points already won that day). The list is also written to data/guess-films.json, which the app
 downloads, so new films arrive without an app update.
 """
 import datetime
@@ -42,6 +43,7 @@ NAMES_PARTIAL = DATA / "guess-names.partial.json"
 POSTERS = DATA / "guess-posters.json"
 FACTS = DATA / "guess-facts.json"  # worldwide box office (USD) and big awards
 DAILY = DATA / "guess-daily.json"
+RESETS = DATA / "guess-resets.json"  # day -> when its film was replaced: phones drop the games already played that day
 SYNOPSES = DATA / "guess-synopses.json"  # plot summaries of the planned films, from Wikipedia (CC BY-SA)
 OUT = ROOT / "ParisCinema" / "guess-films.json"
 START = "2026-11-01"
@@ -609,6 +611,9 @@ def build():
             it["sf"] = hide_title(fr, it["t"], it["e"])
     out = {"start": START, "built": datetime.datetime.now().isoformat(timespec="minutes"),
            "daily": filled, "films": films, "countries": countries}
+    resets = load(RESETS, {})
+    if resets:
+        out["resets"] = resets
     save(OUT, out)
     save(DATA / "guess-films.json", out)  # what the app downloads, so new films arrive without an update
     print(len(films), "films,", len(filled), "days planned,", len(xmas), "Christmas films,",

@@ -50,6 +50,9 @@ struct GuessCatalog: Decodable {
     let built: String?
     /// Country id: [French name, English name].
     let countries: [String: [String]]
+    /// Days whose film was replaced after people had played them → when ("2026-12-20T12:00"): the games
+    /// already played those days (and their points) are dropped, so everyone plays the new film.
+    let resets: [String: String]?
 }
 
 enum GuessGenre {
@@ -269,6 +272,7 @@ final class Guess {
     var newBadges: [GuessBadge] = []
 
     private let gamesKey = "guessGames"
+    private let resetsKey = "guessResetsDone"
     private let seenBadgesKey = "guessBadgesSeen"
     static let reminderKey = "guessReminder"
     static let reminderTimeKey = "guessReminderTime"   // minutes after midnight
@@ -280,6 +284,7 @@ final class Guess {
         for url in [Bundle.main.url(forResource: "guess-films", withExtension: "json"), Self.cacheURL].compactMap({ $0 }) {
             if let data = try? Data(contentsOf: url) { use(data) }
         }
+        applyResets()
     }
 
     #if DEBUG
@@ -324,6 +329,30 @@ final class Guess {
         return true
     }
 
+    /// A day whose film was replaced: the game you had played that day goes, with its points (leaderboard,
+    /// tournaments) and your shared result, so you can play the new film. Done once per replacement.
+    private func applyResets() {
+        guard let resets = catalog?.resets, !resets.isEmpty else { return }
+        var done = Set(UserDefaults.standard.stringArray(forKey: resetsKey) ?? [])
+        var dropped: [String] = []
+        for (day, when) in resets where !done.contains("\(day)@\(when)") {
+            done.insert("\(day)@\(when)")
+            if games.removeValue(forKey: day) != nil { dropped.append(day) }
+        }
+        UserDefaults.standard.set(done.sorted(), forKey: resetsKey)
+        guard !dropped.isEmpty else { return }
+        if let d = try? JSONEncoder().encode(games), let s = String(data: d, encoding: .utf8) {
+            UserDefaults.standard.set(s, forKey: gamesKey)
+        }
+        Task {
+            for day in dropped { await Community.shared.deleteGuess(day: day) }
+            await Leaderboard.shared.upload()
+            Tournaments.shared.pushSoon(game: "guess")
+        }
+        checkBadges()
+        scheduleReminders()
+    }
+
     /// Downloads the latest list (new films join it every week), at most every 6 hours.
     func refresh() async {
         if let last = lastRefresh, Date().timeIntervalSince(last) < 6 * 3600 { return }
@@ -331,6 +360,7 @@ final class Guess {
         guard let (data, resp) = try? await URLSession.shared.data(from: Self.remoteURL),
               (resp as? HTTPURLResponse)?.statusCode == 200, use(data) else { return }
         try? data.write(to: Self.cacheURL, options: .atomic)
+        applyResets()
     }
 
     /// Every poster of the game, kept on the phone: each day's film first (today's, then the next and
