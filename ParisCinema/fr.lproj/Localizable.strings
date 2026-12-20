@@ -1900,3 +1900,23 @@
 "🤝 Find it together" = "🤝 Trouvez-le ensemble";
 "🤝 It's on!" = "🤝 C’est parti !";
 "%@ %@" = "%1$@ %2$@";
+
+/* Film of the day: each line of What you know opens in full; year clues that say something new */
+"📅 Released between %@ and %@" = "📅 Sorti entre %1$@ et %2$@";
+"Tap a line for more" = "Touchez une ligne pour le détail";
+"Shows everything your guesses told you" = "Montre tout ce que vos essais vous ont appris";
+"None found yet" = "Rien de trouvé pour l’instant";
+"Nothing ruled out yet" = "Rien d’écarté pour l’instant";
+"In the film" = "Dans le film";
+"Not in the film" = "Pas dans le film";
+"Everything your guesses showed, put together." = "Tout ce que vos essais ont montré, réuni.";
+"None of your guesses tells you this yet" = "Aucun de vos essais ne vous l’indique encore";
+"Yellow: close." = "En jaune : proche.";
+"more recent" = "plus récent";
+"older" = "plus ancien";
+"longer" = "plus long";
+"shorter" = "plus court";
+"made more" = "a fait plus";
+"made less" = "a fait moins";
+"rated higher" = "mieux noté";
+"rated lower" = "moins bien noté";

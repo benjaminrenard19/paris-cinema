@@ -288,14 +288,14 @@ struct WrapLayout: Layout {
 
 /// A clue: green when it matches, yellow when close, grey otherwise.
 struct GuessChip: View {
-    enum Tone { case match, close, none }
+    enum Tone { case match, close, none, miss }
     let text: String
     var icon: String? = nil
     var tone: Tone = .none
 
     var body: some View {
         HStack(spacing: 3) {
-            Text(text)
+            Text(text).strikethrough(tone == .miss)
             if let icon { Image(systemName: icon).font(.caption2.weight(.bold)) }
         }
         .font(.caption.weight(.semibold))
@@ -309,6 +309,7 @@ struct GuessChip: View {
         case .match: return Color.green.opacity(0.35)
         case .close: return Color.yellow.opacity(0.45)
         case .none: return Color(.tertiarySystemFill)
+        case .miss: return Color.red.opacity(0.12)
         }
     }
 }
@@ -457,83 +458,87 @@ struct GuessHelpCard: View {
     }
 }
 
-/// "What you know": every clue so far, put together.
+/// One line of "What you know", which opens in full.
+enum GuessCriterion: String, Identifiable {
+    case year, length, box, audience, genres, directors, cast, countries, languages
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .year: return "Year"
+        case .length: return "Length"
+        case .box: return "Box office"
+        case .audience: return "Audience"
+        case .genres: return "Genres"
+        case .directors: return "Director"
+        case .cast: return "Cast"
+        case .countries: return "Country"
+        case .languages: return "Languages"
+        }
+    }
+}
+
+/// "What you know": every clue so far, put together. Each line opens in full.
 struct GuessKnowledgeCard: View {
     let knowledge: GuessKnowledge
+    @State private var open: GuessCriterion?
 
     var body: some View {
         let k = knowledge
         VStack(alignment: .leading, spacing: 10) {
-            Label("What you know", systemImage: "lightbulb").font(.headline)
-            line("Year", value: k.yearExact.map { String($0) } ?? (k.yearMin == k.yearMax ? String(k.yearMin) : "\(k.yearMin) – \(k.yearMax)"),
-                 sure: k.yearExact != nil)
-            if let lengthText {
-                line("Length", value: lengthText, sure: k.minExact != nil)
+            HStack {
+                Label("What you know", systemImage: "lightbulb").font(.headline)
+                Spacer()
+                Text("Tap a line for more").font(.caption2).foregroundStyle(.tertiary)
             }
-            if let box = boxText { line("Box office", value: box, sure: k.boxExact != nil) }
-            if let aud = audienceText { line("Audience", value: aud, sure: k.audExact != nil) }
+            row(.year) { line("Year", value: k.yearText, sure: k.yearExact != nil) }
+            if let lengthText = k.lengthText {
+                row(.length) { line("Length", value: lengthText, sure: k.minExact != nil) }
+            }
+            if let box = k.boxText { row(.box) { line("Box office", value: box, sure: k.boxExact != nil) } }
+            if let aud = k.audienceText { row(.audience) { line("Audience", value: aud, sure: k.audExact != nil) } }
             let a = k.answer
-            chips("Genres", k.genres.map(GuessGenre.label), of: a.g.count)
-            chips("Director", k.directors.map { "🎬 " + $0 }, of: a.d.count)
-            chips("Cast", k.cast.map { "⭐️ " + $0 }, of: a.c.count)
-            chips("Country", k.countries.map(Guess.shared.country), of: a.k.count)
-            chips("Languages", k.languages.map(answerLanguage), of: min((a.l ?? []).count, 4))
+            chips(.genres, k.genres.map(GuessGenre.label), of: a.g.count)
+            chips(.directors, k.directors.map { "🎬 " + $0 }, of: a.d.count)
+            chips(.cast, k.cast.map { "⭐️ " + $0 }, of: a.c.count)
+            chips(.countries, k.countries.map(Guess.shared.country), of: a.k.count)
+            chips(.languages, k.languages.map(a.language), of: min((a.l ?? []).count, 4))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .background(Color.theme.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.theme.opacity(0.25)))
+        .sheet(item: $open) { GuessCriterionView(criterion: $0, knowledge: knowledge) }
+    }
+
+    private func row(_ c: GuessCriterion, @ViewBuilder _ content: () -> some View) -> some View {
+        Button { open = c } label: {
+            HStack(alignment: .center) {
+                content()
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(Text("Shows everything your guesses told you"))
     }
 
     /// What you found, in green, then how many are still to find: "🇺🇸 English  +2 to find".
-    @ViewBuilder private func chips(_ label: LocalizedStringKey, _ found: [String], of total: Int) -> some View {
+    @ViewBuilder private func chips(_ c: GuessCriterion, _ found: [String], of total: Int) -> some View {
         if total > 0 {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(label).font(.caption).foregroundStyle(.secondary)
-                WrapLayout {
-                    ForEach(found, id: \.self) { GuessChip(text: $0, tone: .match) }
-                    if total > found.count {
-                        GuessChip(text: found.isEmpty ? String(localized: "\(total) to find") : String(localized: "+\(total - found.count) to find"),
-                                  icon: "questionmark")
+            row(c) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(c.title).font(.caption).foregroundStyle(.secondary)
+                    WrapLayout {
+                        ForEach(found, id: \.self) { GuessChip(text: $0, tone: .match) }
+                        if total > found.count {
+                            GuessChip(text: found.isEmpty ? String(localized: "\(total) to find") : String(localized: "+\(total - found.count) to find"),
+                                      icon: "questionmark")
+                        }
                     }
                 }
             }
-        }
-    }
-
-    /// A found language gets the mystery film's flag (English in an American film is 🇺🇸).
-    private func answerLanguage(_ code: String) -> String { knowledge.answer.language(code) }
-
-    private var boxText: String? {
-        let k = knowledge
-        if let b = k.boxExact { return "≈ " + GuessText.money(b) }
-        switch (k.boxMin, k.boxMax) {
-        case let (lo?, hi?): return "\(GuessText.money(lo)) – \(GuessText.money(hi))"
-        case let (lo?, nil): return String(localized: "more than \(GuessText.money(lo))")
-        case let (nil, hi?): return String(localized: "less than \(GuessText.money(hi))")
-        default: return nil
-        }
-    }
-
-    private var audienceText: String? {
-        let k = knowledge
-        if let a = k.audExact { return GuessText.stars(a) }
-        switch (k.audMin, k.audMax) {
-        case let (lo?, hi?): return "\(GuessText.stars(lo)) – \(GuessText.stars(hi))"
-        case let (lo?, nil): return String(localized: "more than \(GuessText.stars(lo))")
-        case let (nil, hi?): return String(localized: "less than \(GuessText.stars(hi))")
-        default: return nil
-        }
-    }
-
-    private var lengthText: String? {
-        let k = knowledge
-        if let m = k.minExact { return GuessText.minutes(m) }
-        switch (k.minMin, k.minMax) {
-        case let (lo?, hi?): return "\(GuessText.minutes(lo)) – \(GuessText.minutes(hi))"
-        case let (lo?, nil): return String(localized: "more than \(GuessText.minutes(lo - 1))")
-        case let (nil, hi?): return String(localized: "less than \(GuessText.minutes(hi + 1))")
-        default: return nil
         }
     }
 
@@ -543,6 +548,204 @@ struct GuessKnowledgeCard: View {
             Text(value).font(.subheadline.weight(.semibold))
             if sure { Image(systemName: "checkmark.circle.fill").font(.caption).foregroundStyle(.green) }
         }
+    }
+}
+
+extension GuessKnowledge {
+    var yearText: String {
+        yearExact.map { String($0) } ?? (yearMin == yearMax ? String(yearMin) : "\(yearMin) – \(yearMax)")
+    }
+
+    var boxText: String? {
+        if let b = boxExact { return "≈ " + GuessText.money(b) }
+        switch (boxMin, boxMax) {
+        case let (lo?, hi?): return "\(GuessText.money(lo)) – \(GuessText.money(hi))"
+        case let (lo?, nil): return String(localized: "more than \(GuessText.money(lo))")
+        case let (nil, hi?): return String(localized: "less than \(GuessText.money(hi))")
+        default: return nil
+        }
+    }
+
+    var audienceText: String? {
+        if let a = audExact { return GuessText.stars(a) }
+        switch (audMin, audMax) {
+        case let (lo?, hi?): return "\(GuessText.stars(lo)) – \(GuessText.stars(hi))"
+        case let (lo?, nil): return String(localized: "more than \(GuessText.stars(lo))")
+        case let (nil, hi?): return String(localized: "less than \(GuessText.stars(hi))")
+        default: return nil
+        }
+    }
+
+    var lengthText: String? {
+        if let m = minExact { return GuessText.minutes(m) }
+        switch (minMin, minMax) {
+        case let (lo?, hi?): return "\(GuessText.minutes(lo)) – \(GuessText.minutes(hi))"
+        case let (lo?, nil): return String(localized: "more than \(GuessText.minutes(lo - 1))")
+        case let (nil, hi?): return String(localized: "less than \(GuessText.minutes(hi + 1))")
+        default: return nil
+        }
+    }
+}
+
+/// One criterion in full: everything your guesses gave, what is in the film and what is not.
+struct GuessCriterionView: View {
+    let criterion: GuessCriterion
+    let knowledge: GuessKnowledge
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                switch criterion {
+                case .year, .length, .box, .audience: numbers
+                case .genres:
+                    lists(found: k.genres.map(GuessGenre.label), notIn: k.notGenres.map(GuessGenre.label), total: a.g.count)
+                case .directors:
+                    lists(found: k.directors.map { "🎬 " + $0 }, notIn: k.notDirectors.map { "🎬 " + $0 }, total: a.d.count)
+                case .cast:
+                    lists(found: k.cast.map { "⭐️ " + $0 }, notIn: k.notCast.map { "⭐️ " + $0 }, total: a.c.count)
+                case .countries:
+                    lists(found: k.countries.map(Guess.shared.country), notIn: k.notCountries.map(Guess.shared.country), total: a.k.count)
+                case .languages:
+                    lists(found: k.languages.map(a.language), notIn: k.notLanguages.map { "\(Languages.flag($0)) \(Languages.name($0))" }, total: min((a.l ?? []).count, 4))
+                }
+            }
+            .navigationTitle(Text(criterion.title))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private var k: GuessKnowledge { knowledge }
+    private var a: GuessFilm { knowledge.answer }
+
+    // MARK: Genres, people, countries, languages
+
+    @ViewBuilder private func lists(found: [String], notIn: [String], total: Int) -> some View {
+        Section {
+            if found.isEmpty {
+                Text("None found yet").foregroundStyle(.secondary)
+            } else {
+                WrapLayout { ForEach(found, id: \.self) { GuessChip(text: $0, tone: .match) } }
+            }
+            if total > found.count {
+                Label(found.isEmpty ? String(localized: "\(total) to find") : String(localized: "+\(total - found.count) to find"),
+                      systemImage: "questionmark.circle").foregroundStyle(.secondary).font(.subheadline)
+            }
+        } header: {
+            Text("In the film")
+        }
+        Section {
+            if notIn.isEmpty {
+                Text("Nothing ruled out yet").foregroundStyle(.secondary)
+            } else {
+                WrapLayout { ForEach(notIn, id: \.self) { GuessChip(text: $0, icon: "xmark", tone: .miss) } }
+            }
+        } header: {
+            Text("Not in the film")
+        } footer: {
+            Text("Everything your guesses showed, put together.")
+        }
+    }
+
+    // MARK: Year, length, box office, audience
+
+    @ViewBuilder private var numbers: some View {
+        Section {
+            HStack {
+                Text(summary ?? "–").font(.title3.weight(.bold))
+                Spacer()
+                if sure { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+            }
+        } header: {
+            Text("What you know")
+        }
+        Section {
+            let rows = numberRows
+            if rows.isEmpty {
+                Text("None of your guesses tells you this yet").foregroundStyle(.secondary)
+            }
+            ForEach(rows, id: \.film.id) { r in
+                HStack(spacing: 10) {
+                    Text(r.value).font(.subheadline.weight(.bold).monospacedDigit()).frame(minWidth: 64, alignment: .leading)
+                    Text(r.film.title).font(.subheadline).lineLimit(1)
+                    Spacer(minLength: 4)
+                    switch r.n {
+                    case .same: Image(systemName: "checkmark").foregroundStyle(.green)
+                    case .up: Label(upText, systemImage: "arrow.up").labelStyle(.titleAndIcon).font(.caption).foregroundStyle(.secondary)
+                    case .down: Label(downText, systemImage: "arrow.down").labelStyle(.titleAndIcon).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.vertical, 2)
+                .listRowBackground(r.n == .same ? Color.green.opacity(0.15) : (r.close ? Color.yellow.opacity(0.15) : nil))
+            }
+        } header: {
+            Text("Your guesses")
+        } footer: {
+            if numberRows.contains(where: { $0.close && $0.n != .same }) { Text("Yellow: close.") }
+        }
+    }
+
+    private var summary: String? {
+        switch criterion {
+        case .year: return k.yearText
+        case .length: return k.lengthText
+        case .box: return k.boxText
+        case .audience: return k.audienceText
+        default: return nil
+        }
+    }
+
+    private var sure: Bool {
+        switch criterion {
+        case .year: return k.yearExact != nil
+        case .length: return k.minExact != nil
+        case .box: return k.boxExact != nil
+        case .audience: return k.audExact != nil
+        default: return false
+        }
+    }
+
+    private var upText: String {
+        switch criterion {
+        case .year: return String(localized: "more recent")
+        case .length: return String(localized: "longer")
+        case .box: return String(localized: "made more")
+        default: return String(localized: "rated higher")
+        }
+    }
+
+    private var downText: String {
+        switch criterion {
+        case .year: return String(localized: "older")
+        case .length: return String(localized: "shorter")
+        case .box: return String(localized: "made less")
+        default: return String(localized: "rated lower")
+        }
+    }
+
+    /// Each guess's value, smallest first, with which way the mystery film lies.
+    private var numberRows: [(film: GuessFilm, value: String, sort: Double, n: GuessClue.Number, close: Bool)] {
+        k.guesses.filter { $0.id != a.id }.compactMap { f in
+            let c = GuessClue(f, answer: a)
+            switch criterion {
+            case .year: return (f, String(f.y), Double(f.y), c.year, c.yearClose)
+            case .length:
+                guard let m = f.m, let n = c.minutes else { return nil }
+                return (f, GuessText.minutes(m), Double(m), n, c.minutesClose)
+            case .box:
+                guard let b = f.b, let n = c.boxOffice else { return nil }
+                return (f, GuessText.money(b), Double(b), n, c.boxOfficeClose)
+            case .audience:
+                guard let r = f.a, let n = c.audience else { return nil }
+                return (f, GuessText.stars(r), r, n, c.audienceClose)
+            default: return nil
+            }
+        }
+        .sorted { $0.sort < $1.sort }
     }
 }
 

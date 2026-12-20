@@ -189,9 +189,12 @@ struct GuessKnowledge {
     var boxMin: Int?, boxMax: Int?, boxExact: Int?
     var audMin: Double?, audMax: Double?, audExact: Double?
     let answer: GuessFilm
+    /// The guesses it was worked out from, in the order they were played.
+    let guesses: [GuessFilm]
 
     init(guesses: [GuessFilm], answer a: GuessFilm, lastYear: Int, clueKey: String? = nil) {
         answer = a
+        self.guesses = guesses
         yearMax = lastYear
         var gIn = Set<String>(), gOut = Set<String>()
         func sort(_ x: String, in answer: [String], _ yes: inout [String], _ no: inout [String]) {
@@ -236,6 +239,10 @@ struct GuessKnowledge {
             case "c:": if !cast.contains(v) { cast.append(v) }
             case "k:": if !countries.contains(v) { countries.append(v) }
             case "l:": if !languages.contains(v) { languages.append(v) }
+            case "y:":
+                // A span of years inside the decade you already knew: "2021-2023"
+                let ends = v.split(separator: "-").compactMap { Int($0) }
+                if ends.count == 2 { yearMin = max(yearMin, ends[0]); yearMax = min(yearMax, ends[1]) }
             default:
                 // The decade
                 yearMin = max(yearMin, a.y / 10 * 10)
@@ -448,8 +455,23 @@ final class Guess {
         options += a.g.filter { !k.genres.contains($0) }.map { ("g:" + $0, String(localized: "🎭 One of its genres: \(GuessGenre.label($0))")) }
         options += a.k.filter { !k.countries.contains($0) }.map { ("k:" + $0, String(localized: "🌍 Made in \(country($0))")) }
         options += (a.l ?? []).prefix(2).filter { !k.languages.contains($0) }.map { ("l:" + $0, String(localized: "🗣️ Spoken in \(a.language($0))")) }
-        if k.yearExact == nil { options.append(("y", String(localized: "📅 Released in the \(String(a.y / 10 * 10))s"))) }
+        if let year = yearClue(a, k) { options.append(year) }
         return options.randomElement().map { (key: $0.0, text: $0.1) }
+    }
+
+    /// A year clue that tells you something new: the decade while your guesses still span more than one,
+    /// then half of the years left once you know the decade (never "the 2020s" when you already know 2025 – 2026).
+    private func yearClue(_ a: GuessFilm, _ k: GuessKnowledge) -> (String, String)? {
+        guard k.yearExact == nil, k.yearMax > k.yearMin else { return nil }
+        let decade = a.y / 10 * 10
+        if k.yearMin < decade || k.yearMax > decade + 9 {
+            return ("y", String(localized: "📅 Released in the \(String(decade))s"))
+        }
+        // Three years or fewer left: saying which half would give the year away
+        guard k.yearMax - k.yearMin >= 3 else { return nil }
+        let mid = (k.yearMin + k.yearMax) / 2
+        let (lo, hi) = a.y <= mid ? (k.yearMin, mid) : (mid + 1, k.yearMax)
+        return ("y:\(lo)-\(hi)", String(localized: "📅 Released between \(String(lo)) and \(String(hi))"))
     }
 
     /// Everything your guesses (and the clue you asked for) tell you so far.

@@ -170,6 +170,14 @@
           "fr": { "title": "Le film du jour entre amis", "text": "Dans le film du jour, touchez 👥 et choisissez jusqu’à 8 amis : faites la course (le moins d’essais gagne) ou trouvez-le ensemble sur un seul tableau. Ils ont 30 secondes pour rejoindre ; si quelqu’un ne répond pas, les autres votent." }
         },
         {
+          "id": "guess-criteria",
+          "emoji": "🔎",
+          "notes": ["2026-12-every-clue-in-full"],
+          "added": "2026-12-20",
+          "en": { "title": "Every clue in full", "text": "In the film of the day, tap a line of What you know (year, genres, cast…) to see it in full: what is in the film, everything your guesses ruled out, and each guess's year or length. The clue you ask for always tells you something new." },
+          "fr": { "title": "Chaque indice en détail", "text": "Dans le film du jour, touchez une ligne de Ce que vous savez (année, genres, acteurs…) pour la voir en entier : ce qui est dans le film, tout ce que vos essais ont écarté, et l’année ou la durée de chaque essai. L’indice que vous demandez vous apprend toujours quelque chose de nouveau." }
+        },
+        {
           "id": "friends",
           "emoji": "👥",
           "action": "friends",

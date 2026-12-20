@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-every-clue-in-full",
+   "date": "2026-12-20",
+   "emoji": "🔎",
+   "en": {
+    "title": "Every clue in full",
+    "text": "In the film of the day, tap any line of What you know: genres, director, cast, countries and languages show what is in the film and everything your guesses ruled out; year, length, box office and audience list each guess with which way the film lies. And the clue you ask for always tells you something new: no more \"the 2020s\" when you already know it's from 2020 on."
+   },
+   "fr": {
+    "title": "Chaque indice en détail",
+    "text": "Dans le film du jour, touchez une ligne de Ce que vous savez : genres, réalisateur, acteurs, pays et langues montrent ce qui est dans le film et tout ce que vos essais ont écarté ; année, durée, box-office et public listent chaque essai et de quel côté se trouve le film. Et l’indice que vous demandez vous apprend toujours quelque chose : plus de « années 2020 » quand vous savez déjà qu’il est sorti après 2020."
+   }
+  },
+  {
    "id": "2026-12-film-of-the-day-friends",
    "date": "2026-12-19",
    "emoji": "🤝",
