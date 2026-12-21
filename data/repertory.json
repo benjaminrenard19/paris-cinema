@@ -2059,6 +2059,23 @@
   "checked": "2026-12-13",
   "backfilled": "2026-12-16"
  },
+ "rep-1149": {
+  "ac": 1149,
+  "title": "Les Aventures fantastiques",
+  "duration": 78,
+  "genre": "Adventure, fantasy, sci-fi",
+  "year": "1958",
+  "dir": "Karel Zeman",
+  "cast": "Miroslav Holub, Lubor Tokos, Arnost Navrátil",
+  "origin": "Czechoslovakia",
+  "press": 4.4,
+  "spect": 4.0,
+  "lang": [
+   "cs"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/210/143/21014350_20130621120104784.jpg",
+  "checked": "2026-12-21"
+ },
  "rep-115": {
   "ac": 115,
   "title": "L'Aurore",
@@ -2657,6 +2674,23 @@
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/66/51/56/18984918.jpg",
   "checked": "2026-12-08"
+ },
+ "rep-1316": {
+  "ac": 1316,
+  "title": "Les Camarades",
+  "duration": 130,
+  "genre": "Comedy-drama",
+  "year": "1963",
+  "dir": "Mario Monicelli",
+  "cast": "Marcello Mastroianni, Renato Salvatori, Bernard Blier",
+  "origin": "Italy, France",
+  "spect": 4.1,
+  "lang": [
+   "it"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/18/09/24/11/33/2814569.jpg",
+  "checked": "2026-12-21",
+  "backfilled": "2026-12-21"
  },
  "rep-132178": {
   "ac": 132178,
@@ -5783,6 +5817,25 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/07/19/15/54/461210.jpg",
   "checked": "2026-12-02"
  },
+ "rep-25300": {
+  "ac": 25300,
+  "title": "Yi Yi",
+  "duration": 173,
+  "genre": "Drama",
+  "year": "2000",
+  "dir": "Edward Yang",
+  "cast": "Wu Nianzhen, Issey Ogata, Elaine Jin",
+  "origin": "Taiwan, Japan",
+  "press": 4.8,
+  "spect": 4.0,
+  "lang": [
+   "en",
+   "ja",
+   "zh"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/ba/33/ba334d03625c2c4b77ed1741d66f461a.jpg",
+  "checked": "2026-12-21"
+ },
  "rep-25444": {
   "ac": 25444,
   "title": "The Yards",
@@ -8034,6 +8087,21 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/77/e7/77e78eeaea26eef15eb3bd86a6bef8fe.jpg",
   "checked": "2026-12-09"
  },
+ "rep-316845": {
+  "ac": 316845,
+  "title": "Rano",
+  "duration": 81,
+  "genre": "Drama",
+  "year": "2025",
+  "dir": "Valéry Rosier, Farellia Tahina Venance",
+  "cast": "Mara Taquin, Francodris Mananjara, Maximilien Delmelle",
+  "origin": "Belgium",
+  "lang": [
+   "fr"
+  ],
+  "checked": "2026-12-21",
+  "backfilled": "2026-12-21"
+ },
  "rep-319485": {
   "ac": 319485,
   "title": "Chilly Scenes of Winter",
@@ -8411,6 +8479,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/99/63/19225586.jpg",
   "checked": "2026-12-13",
   "backfilled": "2026-12-16"
+ },
+ "rep-33270": {
+  "ac": 33270,
+  "title": "Quand passent les faisans",
+  "duration": 89,
+  "genre": "Comedy",
+  "year": "1965",
+  "dir": "Edouard Molinaro",
+  "cast": "Michel Serrault, Jacques Dynam, Paul Meurisse",
+  "origin": "France",
+  "spect": 3.5,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/79/10/04/19490163.jpg",
+  "checked": "2026-12-21",
+  "backfilled": "2026-12-21"
  },
  "rep-33746": {
   "ac": 33746,
@@ -9194,6 +9279,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/95/50/18779744.jpg",
   "checked": "2026-11-26"
  },
+ "rep-4165": {
+  "ac": 4165,
+  "title": "Chantage",
+  "duration": 86,
+  "genre": "Crime, thriller",
+  "year": "1929",
+  "dir": "Alfred Hitchcock",
+  "cast": "Anny Ondra, John Longden, Charles Paton",
+  "origin": "UK",
+  "spect": 3.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/41/6b/416b9aa121425ab283b8aaae68fec488.jpg",
+  "checked": "2026-12-21",
+  "backfilled": "2026-12-21"
+ },
  "rep-41777": {
   "ac": 41777,
   "title": "Le Solitaire",
@@ -9561,6 +9663,41 @@
   "spect": 2.6,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/00/02/45/56/k.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-45261": {
+  "ac": 45261,
+  "title": "Intervention divine",
+  "duration": 92,
+  "genre": "Drama, war, romance",
+  "year": "2002",
+  "dir": "Elia Suleiman",
+  "cast": "Elia Suleiman, Manal Khader, Nayef Fahoum Daher",
+  "origin": "Palestine, France, Morocco, Germany",
+  "press": 4.6,
+  "spect": 3.3,
+  "lang": [
+   "ar",
+   "en",
+   "he"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/46/14/affiche.jpg",
+  "checked": "2026-12-21"
+ },
+ "rep-45267": {
+  "ac": 45267,
+  "title": "Carlo Giuliani, Ragazzo",
+  "duration": 63,
+  "genre": "Documentary",
+  "year": "2002",
+  "dir": "Francesca Comencini",
+  "origin": "Italy",
+  "press": 3.4,
+  "spect": 3.4,
+  "lang": [
+   "it"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/09/19/affiche.jpg",
+  "checked": "2026-12-21"
  },
  "rep-45271": {
   "ac": 45271,
@@ -10325,6 +10462,20 @@
   "spect": 4.3,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/17/04/14/09/41/477957.jpg",
   "checked": "2026-12-07"
+ },
+ "rep-5596": {
+  "ac": 5596,
+  "title": "Quelle heure est-il",
+  "duration": 95,
+  "genre": "Comedy-drama",
+  "year": "1989",
+  "dir": "Ettore Scola",
+  "cast": "Marcello Mastroianni, Lou Castel, Anne Parillaud",
+  "origin": "Italy",
+  "spect": 3.8,
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/78/06/95/19445087.jpg",
+  "checked": "2026-12-21",
+  "backfilled": "2026-12-21"
  },
  "rep-55982": {
   "ac": 55982,
