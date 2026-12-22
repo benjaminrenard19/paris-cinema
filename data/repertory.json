@@ -4421,6 +4421,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/43/72/19106205.jpg",
   "checked": "2026-12-05"
  },
+ "rep-205131": {
+  "ac": 205131,
+  "title": "Enemy",
+  "duration": 90,
+  "genre": "Thriller",
+  "year": "2013",
+  "dir": "Denis Villeneuve",
+  "cast": "Jake Gyllenhaal, Mélanie Laurent, Sarah Gadon",
+  "origin": "Canada, Spain",
+  "press": 3.5,
+  "spect": 3.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/14/07/11/10/33/317481.jpg",
+  "checked": "2026-12-22"
+ },
  "rep-206710": {
   "ac": 206710,
   "title": "La Vie rêvée de Walter Mitty",
@@ -5260,6 +5277,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-231099": {
+  "ac": 231099,
+  "title": "De la neige pour Noël",
+  "duration": 76,
+  "genre": "Animation, family",
+  "year": "2013",
+  "dir": "Rasmus A. Sivertsen",
+  "cast": "Pascal Racan, Trond Braenne, Olivier Cuvellier",
+  "origin": "Norway",
+  "press": 3.3,
+  "spect": 3.5,
+  "lang": [
+   "no"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/14/10/21/16/11/535046.jpg",
+  "checked": "2026-12-22"
+ },
  "rep-231299": {
   "ac": 231299,
   "title": "Mademoiselle",
@@ -6042,6 +6076,23 @@
   "spect": 3.0,
   "checked": "2026-12-12",
   "backfilled": "2026-12-16"
+ },
+ "rep-26167": {
+  "ac": 26167,
+  "title": "L'Ombre d'un doute",
+  "duration": 108,
+  "genre": "Crime, thriller",
+  "year": "1943",
+  "dir": "Alfred Hitchcock",
+  "cast": "Teresa Wright, MacDonald Carey, Joseph Cotten",
+  "origin": "USA",
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/04/03/11/57/098258.jpg",
+  "checked": "2026-12-22",
+  "backfilled": "2026-12-22"
  },
  "rep-26171": {
   "ac": 26171,
@@ -7187,6 +7238,23 @@
   "spect": 3.9,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/11/28/11/03/2973866.jpg",
   "checked": "2026-12-09"
+ },
+ "rep-29144": {
+  "ac": 29144,
+  "title": "Le Pôle Express",
+  "duration": 99,
+  "genre": "Animation, adventure, family",
+  "year": "2004",
+  "dir": "Robert Zemeckis",
+  "cast": "Tom Hanks, Leslie Harter Zemeckis, Eddie Deezen",
+  "origin": "USA",
+  "press": 3.2,
+  "spect": 3.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/31/37/18396720.jpg",
+  "checked": "2026-12-22"
  },
  "rep-291771": {
   "ac": 291771,
@@ -8497,6 +8565,26 @@
   "checked": "2026-12-21",
   "backfilled": "2026-12-21"
  },
+ "rep-337": {
+  "ac": 337,
+  "title": "Huit et demi",
+  "duration": 138,
+  "genre": "Drama, fantasy",
+  "year": "1963",
+  "dir": "Federico Fellini",
+  "cast": "Marcello Mastroianni, Anouk Aimée, Sandra Milo",
+  "origin": "France, Italy",
+  "press": 3.2,
+  "spect": 4.0,
+  "lang": [
+   "en",
+   "fr",
+   "de",
+   "it"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/64/34/18/18770968.jpg",
+  "checked": "2026-12-22"
+ },
  "rep-33746": {
   "ac": 33746,
   "title": "A Propos de l'autre detail",
@@ -9103,6 +9191,23 @@
   "spect": 4.0,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/17/09/19542895.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-4": {
+  "ac": 4,
+  "title": "Haute pègre",
+  "duration": 83,
+  "genre": "Comedy",
+  "year": "1932",
+  "dir": "Ernst Lubitsch",
+  "cast": "Miriam Hopkins, Kay Francis, Herbert Marshall",
+  "origin": "USA",
+  "press": 4.5,
+  "spect": 4.2,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/01/03/15/01/0468048.jpg",
+  "checked": "2026-12-22"
  },
  "rep-40133": {
   "ac": 40133,
