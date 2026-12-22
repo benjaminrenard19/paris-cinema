@@ -6717,7 +6717,8 @@
  },
  "2026-12-11_makkal-kaavalan": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Pa Ranjith",
   "synopsis": null,
   "synopsisFr": "Un homme honnête qui n'aspire qu'à une vie tranquille se heurte à un système corrompu, et sa lutte pour survivre fait de lui, malgré lui, le défenseur des gens ordinaires."
  },
@@ -6868,7 +6869,8 @@
  },
  "2026-12-18_love-bite": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "AGS Productions",
   "synopsis": null,
   "synopsisFr": "Quand les morts reviennent à la vie, un groupe de gens ordinaires doit s'unir pour survivre."
  },
@@ -6995,19 +6997,26 @@
  },
  "2026-12-24_athimanoharam": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Ashiq Usman (Ashiq Usman Productions)",
   "synopsis": null,
   "synopsisFr": "Un sous-inspecteur de police jongle entre son travail et des soucis de famille qui mettent à l'épreuve ses convictions et son sens du devoir."
  },
+ "2026-12-24_dada": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Venkata Satish Kilaru"
+ },
  "2026-12-24_king": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Red Chillies Entertainment, Marflix Pictures",
   "synopsis": null,
   "synopsisFr": "Un tueur à gages redouté évolue dans la pègre, tandis qu'une histoire d'amour le tiraille entre deux vies."
  },
  "2026-12-24_moonwalk": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Manoj NS, Divya Manoj, Praveen Elak (Behindwoods Productions)",
   "synopsis": null,
   "synopsisFr": "La vie d'un chorégraphe fou de danse est bouleversée par l'arrivée de deux femmes, et les malentendus s'accumulent."
  },
@@ -7021,6 +7030,7 @@
  },
  "2026-12-25_rafadan-tayfa-gordion": {
   "cast": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Venus à Ankara tourner un clip, une bande d'amis se lance à la poursuite d'un vase volé et se retrouve plongée dans une légende oubliée autour du sceau de Midas."
@@ -7098,11 +7108,18 @@
   "synopsis": null,
   "synopsisFr": "Trente-quatre jours avant son incarcération, Elizabeth Holmes laisse une équipe sceptique filmer chacun de ses gestes."
  },
+ "2027-01-01_asareeri": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Vels Film International, Monsoon Movies"
+ },
  "2027-01-01_kaz-m-yar-m-kalan": {
   "cast": null,
   "producers": null,
   "synopsis": null,
   "synopsisFr": "La vie de Kazım Koyuncu, qui mêla musique folklorique de la mer Noire, rock et langue laze, et marqua la musique turque des années 1990."
+ },
+ "2027-01-01_perseveranza": {
+  "checkedAt": "2026-12-22T19:42:12Z"
  },
  "2027-01-06_c-ur-secret": {
   "cast": null,
@@ -7118,13 +7135,15 @@
  },
  "2027-01-06_gagne-ton-ciel": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Hany Ouichou, Nadim Cheikhrouha (Coop Vidéo de Montréal, Tanit Films)",
   "synopsis": null,
   "synopsisFr": "Côtoyant des parents fortunés à l'école de ses enfants, un quinquagénaire décide qu'il mérite mieux."
  },
  "2027-01-06_how-to-be-normal": {
   "cast": null,
-  "producers": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Arash T. Riahi, Sabine Gruber (Golden Girls Film Production)",
   "synopsis": null,
   "synopsisFr": "Après un séjour en psychiatrie, Pia retourne vivre chez ses parents et se débat entre petits boulots, chagrin d'amour, médicaments et préjugés."
  },
@@ -7165,6 +7184,10 @@
   "synopsis": null,
   "synopsisFr": "Une quinquagénaire revient seule vider la maison de son enfance, ravivant de vieilles amitiés et un premier amour."
  },
+ "2027-01-06_mouse": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Little Engine, Metropolitan, Rosalind Productions, Runaway Train"
+ },
  "2027-01-06_redemptions": {
   "cast": null,
   "producers": null,
@@ -7188,6 +7211,13 @@
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Un sombre conte médiéval où la dévotion religieuse se heurte à la damnation et à la part d'ombre des hommes."
+ },
+ "2027-01-08_pervaneler": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "BKM Film"
+ },
+ "2027-01-12_le-coeur-de-la-montagne": {
+  "checkedAt": "2026-12-22T19:42:12Z"
  },
  "2027-01-13_abracadabra": {
   "cast": null,
@@ -7221,6 +7251,7 @@
  },
  "2027-01-13_chronique-d-une-pension-de-famille": {
   "cast": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Une année parmi les résidents d'une pension de famille à Nevers : repas, habitudes, conversations."
@@ -7267,8 +7298,13 @@
   "synopsis": null,
   "synopsisFr": "Comment Jean Cocteau a mené sa vie d'artiste entre l'ombre et la gloire, bien avant que la célébrité ne devienne un art."
  },
+ "2027-01-13_kung-fu-soccer": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "YY Kong (Star Overseas, China Film Group, Ruyi Film)"
+ },
  "2027-01-13_l-apocalypse-a-deja-eu-lieu": {
   "cast": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Les villes-garages souterraines de Russie, menacées par les bulldozers, et les gens qui y vivent."
@@ -7291,6 +7327,10 @@
   "synopsis": null,
   "synopsisFr": "Une femme au foyer timide décroche un petit rôle au théâtre et s'y investit tant qu'elle se bat pour se l'approprier."
  },
+ "2027-01-13_no-country-for-old-men-non-ce-pays-n-est-pas-pour-le-vieil-homme": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Scott Rudin Productions, Miramax Films, Paramount Classics"
+ },
  "2027-01-13_popi-ou-l-etat-sauvage": {
   "cast": null,
   "producers": null,
@@ -7299,6 +7339,7 @@
  },
  "2027-01-13_un-soupir-dans-la-nuit": {
   "cast": null,
+  "checkedAt": "2026-12-22T19:42:12Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Un tueur méthodique et silencieux s'enfonce dans l'isolement en luttant pour maîtriser ses pulsions."
@@ -7308,6 +7349,22 @@
   "producers": null,
   "synopsis": null,
   "synopsisFr": "La carrière de Nora décolle et son mari l'adore, mais un séduisant nouveau venu la détourne d'un combat qu'elle croyait gagné."
+ },
+ "2027-01-14_bulakna": {
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "producers": "Terratreme Filmes, Barberousse Films, Los Otros"
+ },
+ "2027-02-10_viva": {
+  "synopsis": "Nora's career is taking off and her husband adores her, but a charming newcomer distracts her from a battle she thought won.",
+  "synopsisFr": "La carrière de Nora décolle et son mari l'adore, mais un séduisant nouveau venu la détourne d'un combat qu'elle croyait gagné."
+ },
+ "2027-02-17_de-ce-feu-la": {
+  "synopsis": "Homeless in San Francisco, Dawn and Tony find support with Miss Terry, who leads groups at Glide church.",
+  "synopsisFr": "Sans abri à San Francisco, Dawn et Tony trouvent du soutien auprès de Miss Terry, qui anime des groupes à l'église Glide."
+ },
+ "2027-04-28_abracadabra": {
+  "synopsis": "To keep his 15-year-old son from moving to his mother's, a father tries one last scheme: restoring an old plane.",
+  "synopsisFr": "Pour empêcher son fils de 15 ans de partir vivre chez sa mère, un père tente un dernier pari : restaurer un vieil avion."
  },
  "rep-1000000265": {
   "cast": null,

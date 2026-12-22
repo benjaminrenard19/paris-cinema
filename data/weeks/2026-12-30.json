@@ -1,7 +1,7 @@
 {
   "week": "2026-12-30",
   "source": "AlloCiné",
-  "updatedAt": "2026-12-15T19:40:02Z",
+  "updatedAt": "2026-12-22T19:38:39Z",
   "films": [
     ["2026-12-30", "Avis de tempête", "C", "Comedy", "France", "W", "Ludovic Bernard", "Christian Clavier, Elsa Zylberstein, Maxime Gasteuil", null, null, "To ease tensions, France lends the Mona Lisa to the US, and it vanishes mid-Atlantic aboard the new liner France."],
     ["2026-12-30", "L'Homme qui s'envola", "T", "Thriller", "France", "M", "Olivier Ducray", "Yvan Attal, Charlotte Gainsbourg, Pierre Deladonchamps", null, null, "After her rich husband dies in a private-jet crash, Sarah must run the family empire while an insurance investigator digs in."],
@@ -14,6 +14,8 @@
     ["2026-12-30", "White Snail", "D", "Drama, romance", null, "L", "Elsa Kremser, Levin Peter", "Marya Imbro, Mikhail Senkov, Olga Reptukh", null, null, "A Belarusian model chasing a career in China is drawn to a solitary night-shift morgue worker."],
     ["2026-12-30", "Tie Man", "T", "Action, comedy, horror", null, "L", "Rémi Fréchette", "Catherine Beauchemin, Jérémie Earp, Peter Seaborn", null, null, "A police officer hunts for her kidnapped sister after their parents' murder and suspects a megalomaniac businessman running for mayor."],
     ["2026-12-30", "Les Week-ends de Néron", "R", "Comedy, historical", "Italy / France", "L", "Steno", "Alberto Sordi, Vittorio De Sica, Gloria Swanson", "Mio figlio Nerone (1956)", null, "Nero, who fancies himself a singer, holidays with his mistress, his scheming mother and his adviser Seneca while the murder attempts mount up.", "Franco Cristaldi (Titanus, Les Films Marceau)"],
-    ["2027-01-01", "Kazım: Yarım Kalan", "M", "Biopic, drama", "Turkey", "L", "Özcan Alper", "Cem Yiğit Üzümoglu, Fikret Kuşkan, Ayça Bingöl", null, "Turkish release.", "The life of Kazım Koyuncu, who mixed Black Sea folk music, rock and the Laz language and left his mark on 1990s Turkish music.", "Nar Film"]
+    ["2027-01-01", "Kazım: Yarım Kalan", "M", "Biopic, drama", "Turkey", "L", "Özcan Alper", "Cem Yiğit Üzümoglu, Fikret Kuşkan, Ayça Bingöl", null, "Turkish release.", "The life of Kazım Koyuncu, who mixed Black Sea folk music, rock and the Laz language and left his mark on 1990s Turkish music.", "Nar Film"],
+    ["2027-01-01", "Perseveranza", "V", "Documentary", "France", "L", "Céline Beauquel", null, null, null, "In the Cinque Terre, two young winemakers reviving abandoned terraces and two fishermen protecting the seabed offer local answers to the damage done by mass tourism.", null],
+    ["2027-01-01", "Asareeri", "T", "Action, thriller", "India", "L", "C. Prem Kumar", "Fahadh Faasil, Harish Uthaman, Devadarshini Chetan", null, "Indian release.", "Raja Manickyam, a volatile man with serious psychological troubles, is forced into shock treatment as his condition worsens and he has to face his own demons.", null]
   ]
 }

@@ -11208,6 +11208,15 @@
   "checked": "2026-12-22",
   "duration": 150
  },
+ "2026-12-24_dada": {
+  "ac": 1000052921,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/aa/32/aa32955949ca926bf4cd6cb672950258.jpg",
+  "checked": "2026-12-22",
+  "duration": 157,
+  "lang": [
+   "te"
+  ]
+ },
  "2026-12-24_king": {
   "ac": 1000039097,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/7d/6e/7d6e3900a628e9d2ec12df35461214c9.jpg",
@@ -11367,6 +11376,15 @@
   ],
   "prod": "A24, Blow Out"
  },
+ "2027-01-01_asareeri": {
+  "ac": 1000056893,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/86/5b/865b31b633b3a70abe9905ba57ace466.jpg",
+  "checked": "2026-12-22",
+  "duration": 160,
+  "lang": [
+   "ta"
+  ]
+ },
  "2027-01-01_kaz-m-yar-m-kalan": {
   "ac": 1000054377,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/01/91/0191b6243792838a413feb29e86aa0b8.jpg",
@@ -11376,10 +11394,19 @@
    "tr"
   ]
  },
+ "2027-01-01_perseveranza": {
+  "ac": 1000057183,
+  "checked": "2026-12-22",
+  "duration": 48,
+  "lang": [
+   "fr",
+   "it"
+  ]
+ },
  "2027-01-06_c-ur-secret": {
   "ac": 1000044050,
-  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/b6/54/b6545c6e8f52e8ded7a4be960bda892d.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/02/f0/02f0bb9447ee4d89944a4292dbe8b78c.jpg",
+  "checked": "2026-12-22",
   "duration": 88,
   "lang": [
    "fr"
@@ -11389,7 +11416,7 @@
  "2027-01-06_en-haut-de-la-pile": {
   "ac": 1000028341,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/2f/b3/2fb330ab0e5d0db7c34337ff630b42a4.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "noDuration": true,
   "lang": [
    "fr"
@@ -11398,8 +11425,8 @@
  },
  "2027-01-06_gagne-ton-ciel": {
   "ac": 1000028959,
-  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/8a/13/8a1392882a614c42046110d8b1dc0c27.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/45/b1/45b1fdddbfecbb296977295586b8b48f.jpg",
+  "checked": "2026-12-22",
   "duration": 116,
   "lang": [
    "fr"
@@ -11408,8 +11435,8 @@
  },
  "2027-01-06_how-to-be-normal": {
   "ac": 1000018576,
-  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/4e/a5/4ea5525f01ab11d94e57a85f655e8b60.jpeg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/71/f4/71f4aa20b00401657aa7f75fb2b2e12d.jpg",
+  "checked": "2026-12-22",
   "duration": 102,
   "lang": [
    "de"
@@ -11418,8 +11445,8 @@
  },
  "2027-01-06_if-i-go": {
   "ac": 1000037196,
-  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/98/fa/98fa928464714225482ee5a0318bbd25.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/46/57/4657c87a9910eb31f3e044e6ee851991.jpg",
+  "checked": "2026-12-22",
   "duration": 95,
   "lang": [
    "en"
@@ -11429,7 +11456,7 @@
  "2027-01-06_la-conscience-politique": {
   "ac": 1000045262,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/76/b2/76b25afd3904d7b4dbe6a02262371532.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 71,
   "lang": [
    "fr"
@@ -11439,7 +11466,7 @@
  "2027-01-06_la-derive": {
   "ac": 4260,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/a4/ed/a4eda0bbc47de81f48a1d2da9643e255.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 83,
   "lang": [
    "fr"
@@ -11449,7 +11476,7 @@
  "2027-01-06_le-fils-ideal": {
   "ac": 1000035477,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/81/29/812944570524fa34debcf9a87075e026.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 126,
   "lang": [
    "ja"
@@ -11459,7 +11486,7 @@
  "2027-01-06_le-joueur": {
   "ac": 1000017996,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/62/d9/62d9a682d16714dd0712006fc6ab0cf7.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 103,
   "lang": [
    "fr"
@@ -11468,18 +11495,27 @@
  },
  "2027-01-06_les-jours-d-apres": {
   "ac": 1000037190,
-  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/08/fd/08fd1e58bb2cd1ba9e2645b8999e5112.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/54/de/54de56ef019965a46db0171fb46110c6.jpg",
+  "checked": "2026-12-22",
   "duration": 90,
   "lang": [
    "fr"
   ],
   "prod": "Felicity Production"
  },
+ "2027-01-06_mouse": {
+  "ac": 1000022734,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/1a/31/1a31cf62d5b4213058b69059b90cb2cf.jpg",
+  "checked": "2026-12-22",
+  "duration": 120,
+  "lang": [
+   "en"
+  ]
+ },
  "2027-01-06_redemptions": {
   "ac": 1000021762,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/ca/f6/caf6829b8d282da218f5d1069a299e4e.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 114,
   "lang": [
    "fr"
@@ -11489,7 +11525,7 @@
  "2027-01-06_tabloid": {
   "ac": 1000029498,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/aa/4f/aa4ff4f0a90d9754e51561d96c74ae6b.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 116,
   "lang": [
    "en"
@@ -11499,7 +11535,7 @@
  "2027-01-06_un-c-ur-fidele": {
   "ac": 1000033365,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/5a/4e/5a4e092ab180dfe79b2dfc93d0274643.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 103,
   "lang": [
    "es"
@@ -11509,12 +11545,30 @@
  "2027-01-06_werwulf-la-bete-maudite": {
   "ac": 1000018715,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ce/26/ce26d4103b6ce3af22abfca7d36bb8f5.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 120,
   "lang": [
    "en"
   ],
   "prod": "Focus Features, Maiden Voyage Pictures"
+ },
+ "2027-01-08_pervaneler": {
+  "ac": 1000052478,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/59/53/595358cb1a2429b0908d94686bb1e1cc.jpg",
+  "checked": "2026-12-22",
+  "noDuration": true,
+  "lang": [
+   "tr"
+  ]
+ },
+ "2027-01-12_le-coeur-de-la-montagne": {
+  "ac": 1000055892,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/84/12/8412c710f2d702e049f52d1d145f57dc.jpg",
+  "checked": "2026-12-22",
+  "duration": 67,
+  "lang": [
+   "fr"
+  ]
  },
  "2027-01-13_abracadabra": {
   "ac": 1000049862,
@@ -11528,7 +11582,7 @@
  "2027-01-13_annee-zero": {
   "ac": 1000015051,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/61/66/61664bedafb43e72fd3763e64b4f25be.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 115,
   "lang": [
    "en"
@@ -11537,8 +11591,8 @@
  },
  "2027-01-13_autostop": {
   "ac": 1000051801,
-  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/75/b3/75b3d026fbf470cf8f79ea7a7b568fd7.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/19/af/19afc823680f5f2f12c4266a2430a6b8.jpg",
+  "checked": "2026-12-22",
   "duration": 61,
   "lang": [
    "fr"
@@ -11548,7 +11602,7 @@
  "2027-01-13_call-me-queen": {
   "ac": 312915,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/2d/28/2d28a05103ff5e3326306f91f8d90b72.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 105,
   "lang": [
    "en"
@@ -11557,8 +11611,8 @@
  },
  "2027-01-13_chercheurs": {
   "ac": 315018,
-  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/0b/ef/0bef7e6a3218afb556b7ac4fafe543b4.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/2c/66/2c66b58050158aab8053535112cf2492.jpg",
+  "checked": "2026-12-22",
   "duration": 109,
   "lang": [
    "fr"
@@ -11568,7 +11622,7 @@
  "2027-01-13_chronique-d-une-pension-de-famille": {
   "ac": 1000050258,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/8c/98/8c98ae2bb02d93e40f4f4558a5ecba63.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 98,
   "lang": [
    "fr"
@@ -11587,17 +11641,18 @@
  },
  "2027-01-13_everest-the-other-side": {
   "ac": 1000049433,
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 115,
   "lang": [
    "en"
   ],
-  "prod": "Shannon Dill, Anna Barnes, Jimmy Chin (III), Bob Eisenhardt"
+  "prod": "Shannon Dill, Anna Barnes, Jimmy Chin (III), Bob Eisenhardt",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/c1/f8/c1f8b773a282b9faaef42eeab3f37b84.jpg"
  },
  "2027-01-13_fantasy": {
   "ac": 325279,
-  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/79/39/793900731500468d53e92b65b2769f2e.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/a3/bc/a3bcf9ababea6685ac54cd4482ee395d.jpg",
+  "checked": "2026-12-22",
   "duration": 99,
   "lang": [
    "sl"
@@ -11607,7 +11662,7 @@
  "2027-01-13_gentle-monster": {
   "ac": 1000023776,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/1f/2b/1f2b9719a25a4354900d7f0bba863167.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 115,
   "lang": [
    "en",
@@ -11618,8 +11673,8 @@
  },
  "2027-01-13_gibier": {
   "ac": 327810,
-  "poster": "https://fr.web.img4.acsta.net/c_310_420/img/b6/f8/b6f86557ebb75f6e2225e887aab7d39f.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/43/55/4355d496928165658a7fc2347fc0e72c.jpg",
+  "checked": "2026-12-22",
   "duration": 98,
   "lang": [
    "fr"
@@ -11629,7 +11684,7 @@
  "2027-01-13_gilles-united": {
   "ac": 1000033616,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/cc/53/cc53a200dd805194706e1129b675cf4f.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 93,
   "lang": [
    "fr"
@@ -11638,8 +11693,8 @@
  },
  "2027-01-13_jean-cocteau": {
   "ac": 119263,
-  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/c8/bf/c8bf7460628b9dea3798c8d32d57e558.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/bd/48/bd48e41edd3f3bea09e4c691dd021094.jpg",
+  "checked": "2026-12-22",
   "duration": 94,
   "lang": [
    "en",
@@ -11647,10 +11702,19 @@
   ],
   "prod": "Fischio Films"
  },
+ "2027-01-13_kung-fu-soccer": {
+  "ac": 62782,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/33/eb/33eb1ec74f5a79656d68386f547c9979.jpg",
+  "checked": "2026-12-22",
+  "duration": 106,
+  "lang": [
+   "zh"
+  ]
+ },
  "2027-01-13_l-apocalypse-a-deja-eu-lieu": {
   "ac": 1000048256,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/8c/b6/8cb62c9b54389af39ccd0e4bf72831c5.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 54,
   "lang": [
    "ru"
@@ -11660,7 +11724,7 @@
  "2027-01-13_le-faux-soir": {
   "ac": 1000024109,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a5/a4/a5a4d6dc634565dcbd1bebcd51108405.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 132,
   "lang": [
    "fr"
@@ -11669,8 +11733,8 @@
  },
  "2027-01-13_lord-of-war-2": {
   "ac": 316022,
-  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ec/ba/ecbaec0943b4ab9f0e9836e8226be59c.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/ec/8b/ec8b1a74e51ee92605cbfec8170a69f8.jpg",
+  "checked": "2026-12-22",
   "duration": 100,
   "lang": [
    "en"
@@ -11680,17 +11744,27 @@
  "2027-01-13_mona": {
   "ac": 1000015811,
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/8c/06/8c068c5637be4482584a5632685e0009.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 105,
   "lang": [
    "en"
   ],
   "prod": "Topic Studios, Fruit Tree Media"
  },
+ "2027-01-13_no-country-for-old-men-non-ce-pays-n-est-pas-pour-le-vieil-homme": {
+  "ac": 110096,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/63/fd/63fda628a086ed9e4b74624edac508c0.jpg",
+  "checked": "2026-12-22",
+  "duration": 122,
+  "lang": [
+   "en",
+   "es"
+  ]
+ },
  "2027-01-13_popi-ou-l-etat-sauvage": {
   "ac": 1000047933,
-  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/5a/e0/5ae079b5cce59f447c7e06c0ec8c1c9e.jpg",
-  "checked": "2026-11-26",
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/7a/01/7a0128dda5d3b12a701cbf0a01625e4d.jpg",
+  "checked": "2026-12-22",
   "duration": 80,
   "lang": [
    "fr"
@@ -11700,7 +11774,7 @@
  "2027-01-13_un-soupir-dans-la-nuit": {
   "ac": 1000052052,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/90/ae/90ae7388b8dd431db84ef04b9eca0c3c.jpg",
-  "checked": "2026-11-26",
+  "checked": "2026-12-22",
   "duration": 90,
   "lang": [
    "fr"
@@ -11716,5 +11790,11 @@
    "es"
   ],
   "prod": "Ikiru Films, Funicular Films"
+ },
+ "2027-01-14_bulakna": {
+  "ac": 1000027661,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a9/7e/a97eb65d318553d43aeb8fbfd408623d.jpg",
+  "checked": "2026-12-22",
+  "duration": 90
  }
 }

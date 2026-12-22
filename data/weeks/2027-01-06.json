@@ -1,7 +1,7 @@
 {
   "week": "2027-01-06",
   "source": "AlloCiné",
-  "updatedAt": "2026-11-26T15:00:00Z",
+  "updatedAt": "2026-12-22T19:38:39Z",
   "films": [
     ["2027-01-06", "Werwulf : La Bête maudite", "Thriller / action / sci-fi", "Horror, historical", "USA", "Wide", "Robert Eggers", "Aaron Taylor-Johnson, Lily-Rose Depp, Willem Dafoe", "Werwulf", null, "A grim medieval tale where religious devotion collides with damnation and the darkness in people.", null],
     ["2027-01-06", "En haut de la pile", "Drama", "Comedy-drama", "France", "Mid", "Louis-Julien Petit", "Anthony Bajon, Aliocha Schneider, Alexandra Lamy", null, null, "Two men who dream of becoming parents consider breaking the law, while their families weigh in.", null],
@@ -14,8 +14,11 @@
     ["2027-01-06", "How to Be Normal", "Drama", "Drama", "Austria", "Limited", "Florian Pochlatko", "Luisa-Céline Gaffron, Cornelius Obonya, Elke Winkens", "How to Be Normal and the Oddness of the Other World", null, "After a psychiatric stay, Pia moves back in with her parents and battles jobs, heartbreak, medication and stigma.", null],
     ["2027-01-06", "If I Go", "Drama", "Drama", "USA", "Limited", "Walter Thompson-Hernández", "J. Alphonse Nicholson, Danielle Brooks, Bodhi Dell", "If I Go Will They Miss Me", null, "Twelve-year-old Lil Ant turns his LA neighbourhood under the airport flight path into a living myth, seeking his father.", null],
     ["2027-01-06", "Gagne ton ciel", "Thriller / action / sci-fi", "Thriller", null, "Limited", "Mathieu Denis", "Samir Guesmi, Crixus Lapointe, Meriem Medjkane", null, null, "Mixing with wealthy parents at his children's school, a man in his fifties decides he deserves more.", null],
-    ["2027-01-06", "Rédemptions", "Other", null, null, "Limited", null, null, null, null, "Forced into one last job, Marcel sets off a chain of events that upends lives from Montreal to Paris.", null],
+    ["2027-01-06", "Rédemptions", "Other", "Drama", null, "Limited", "Luc Picard", "Luc Picard, Damien Bonnard, Gérard Lanvin", null, null, "Forced into one last job, Marcel sets off a chain of events that upends lives from Montreal to Paris.", null],
     ["2027-01-06", "La Conscience politique", "Documentary", "Documentary", "France", "Limited", "Léolo Victor-Pujebet", "Geoffroy de Lagasnerie, Emmanuelle Béart, Rachida Brakni", null, null, "Institutional violence seen through philosopher Geoffroy de Lagasnerie's work, with activists and thinkers.", null],
-    ["2027-01-06", "La Dérive", "Re-release / classic", "Comedy-drama", "France", "Limited", "Paula Delsol", "Jacqueline Vandal, Lucien Barjon, Paulette Dubost", "1964", null, null, null]
+    ["2027-01-06", "La Dérive", "Re-release / classic", "Comedy-drama", "France", "Limited", "Paula Delsol", "Jacqueline Vandal, Lucien Barjon, Paulette Dubost", "1964", null, null, null],
+    ["2027-01-06", "Mouse", "Drama", "Drama", "USA", "Limited", "Alex Thompson, Kelly O'Sullivan", "Sophie Okonedo, Katherine Mallen Kupferer, Tara Mallen", null, null, "On the eve of their last year of school, best friends Minnie and Callie see their friendship turned upside down.", null],
+    ["2027-01-08", "Pervaneler", "Comedy", "Comedy", "Turkey", "Limited", "Hakan Algül", "Ata Demirer, Algı Eke, Furkan Andıç", null, "Turkish release.", "A Turkish comedy written by and starring Ata Demirer, directed by Hakan Algül.", null],
+    ["2027-01-12", "Le Coeur de la Montagne", "Documentary", "Documentary", "France", "Limited", "Patrice Abeille, Jérémy Cazes", null, null, null, "In the Pyrenean forests, a fleeting glimpse of a capercaillie sets young Uko on a lifelong quest to see the bird again, shaping him into a naturalist.", null]
   ]
 }

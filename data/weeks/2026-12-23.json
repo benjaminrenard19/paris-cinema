@@ -1,7 +1,7 @@
 {
   "week": "2026-12-23",
   "source": "AlloCiné",
-  "updatedAt": "2026-12-15T19:40:02Z",
+  "updatedAt": "2026-12-22T19:38:39Z",
   "films": [
     ["2026-12-23", "Jumanji : Bienvenue dans notre monde", "B", "Action, adventure, comedy", "USA", "W", "Jake Kasdan", "Dwayne Johnson, Jack Black, Karen Gillan", "Jumanji: Open World", null, "The players thought they'd escaped Jumanji, but now the game breaks out into the real world."],
     ["2026-12-23", "Angry Birds – La grande envolée", "A", "Animation, adventure, comedy", "USA / Finland", "W", "John Rice", "Jason Sudeikis, Josh Gad, Rachel Bloom", "The Angry Birds Movie 3", null, "Over the holidays, a young Angry Bird has to handle fatherhood and save the world at the same time."],
@@ -25,6 +25,7 @@
     ["2026-12-24", "King", "T", "Action, thriller", "India", "L", "Siddharth Anand", "Shah Rukh Khan, Suhana Khan, Deepika Padukone", null, "Indian release.", "A feared hitman moves through the underworld while a love story pulls him in two.", null],
     ["2026-12-24", "Athimanoharam", "D", "Drama, crime", "India", "L", "Tharun Moorthy", "Mohanlal, Meera Jasmine, Manoj K. Jayan", null, "Indian release.", "A police sub-inspector juggles work and family troubles that test his convictions and his sense of duty.", null],
     ["2026-12-24", "Moonwalk", "C", "Comedy", "India", "L", "Manoj Nirmala Sreedharan", "Prabhu Deva, A. R. Rahman, Yogi Babu", null, "Indian release.", "A dance-mad choreographer's life is upended when two women arrive and the misunderstandings pile up.", null],
-    ["2026-12-25", "Rafadan Tayfa: Gordion", "A", "Animation, adventure, family", "Turkey", "L", "İsmail Fidan", "Hakan Coşar, Yağmur Sergen, Levent Kol", null, "Turkish release.", "In Ankara to shoot a music video, a gang of friends chase a stolen vase into a forgotten legend about the seal of Midas.", null]
+    ["2026-12-25", "Rafadan Tayfa: Gordion", "A", "Animation, adventure, family", "Turkey", "L", "İsmail Fidan", "Hakan Coşar, Yağmur Sergen, Levent Kol", null, "Turkish release.", "In Ankara to shoot a music video, a gang of friends chase a stolen vase into a forgotten legend about the seal of Midas.", null],
+    ["2026-12-24", "Dada", "T", "Action, drama, crime", "India", "L", "Gopichand Malineni", "NBK, Manchu Manoj, Kajal Aggarwal", null, "Indian release.", "In the violent, corrupt streets of Mumbai, a charismatic underworld boss who lives by his own law goes to war with a criminal network hiding behind a business empire.", null]
   ]
 }
