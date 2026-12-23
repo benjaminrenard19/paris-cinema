@@ -21,6 +21,7 @@ struct StageHeader: View {
     @AppStorage("stageCount") private var showCount = true
     @AppStorage(StageCount.homeKey) private var showHome = true
     @AppStorage(StageCount.totalKey) private var grandTotal = false
+    @AppStorage(StageCount.homeHexKey) private var homeHex = 0
     @AppStorage("birthday") private var birthday = ""
 
     /// The main number: cinema films, plus home films when the grand total is ticked.
@@ -235,7 +236,7 @@ struct StageHeader: View {
                     let december = adventDay != nil
                     let prize = awards.map { AwardsLook(cesar: $0.ceremony.isCesar) }
                     FilmMarquee(count: n, home: home, tint: december ? FilmMarquee.pine : prize?.sign ?? FilmMarquee.lit(theme.color),
-                                homeTint: december ? FilmMarquee.santa : prize?.homeSign ?? Color(hex: 0xFFB45C))
+                                homeTint: december ? FilmMarquee.santa : prize?.homeSign ?? StageCount.homeTint(homeHex))
                         .frame(height: 110, alignment: .bottom)
                         .position(x: w * (awards != nil ? 0.115 : 0.87), y: h * (awards != nil ? 0.94 : 0.93) - 55)
                 }

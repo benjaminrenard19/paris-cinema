@@ -96,7 +96,10 @@ struct WhatsNewView: View {
             VStack(spacing: 14) {
                 Text(verbatim: (it.emoji.map { $0 + " " } ?? "") + it.words.title)
                     .font(.system(.title2, design: .serif).weight(.bold)).multilineTextAlignment(.center)
-                if let name = it.image, UIImage(named: name) != nil {
+                if it.id == StageCount.noteID {
+                    // This one asks: the answer applies at once
+                    HomeSignQuestion()
+                } else if let name = it.image, UIImage(named: name) != nil {
                     Image(name).resizable().scaledToFit()
                         .frame(maxHeight: 360)
                         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

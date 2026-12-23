@@ -234,7 +234,7 @@ struct AnimalAndBirthdayFields: View {
                 Text("Hanging from the curtain rod").tag("rod")
                 Text("Waiting on the stage").tag("stage")
             }
-            Toggle("My film count at the back of the stage", isOn: $stageCount)
+            Toggle("My film count on the stage", isOn: $stageCount)
             Text("Your sign earns a star as your year fills up: at 10, 25, 50, 75, 100 and 150 films.")
                 .font(.footnote).foregroundStyle(.secondary)
         } header: {

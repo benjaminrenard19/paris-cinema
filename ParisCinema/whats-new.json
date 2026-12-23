@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-home-sign",
+   "date": "2026-12-23",
+   "emoji": "🛋️",
+   "en": {
+    "title": "Your home films' sign",
+    "text": "The small sign on the stage that counts films watched at home is now up to you: show it or not, in a shade of your app colour or in a second colour of your own."
+   },
+   "fr": {
+    "title": "Le panneau de vos films à la maison",
+    "text": "Le petit panneau de la scène qui compte les films vus à la maison dépend maintenant de vous : affiché ou non, dans une nuance de la couleur de l’app ou dans une deuxième couleur de votre choix."
+   },
+   "image": "WhatsNew-homesign"
+  },
+  {
    "id": "2026-12-new-stages",
    "date": "2026-12-23",
    "emoji": "🎪",

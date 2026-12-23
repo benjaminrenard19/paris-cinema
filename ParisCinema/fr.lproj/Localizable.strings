@@ -861,7 +861,6 @@
 "On the stage" = "Sur scène";
 "Hanging from the curtain rod" = "Accroché à la tringle";
 "Waiting on the stage" = "Qui attend sur scène";
-"My film count at the back of the stage" = "Mon nombre de films au fond de la scène";
 "It's your profile picture, and it can take the sloth's place on the stage of the Films page: hanging from the curtain rod, or sitting on the boards with its popcorn, waiting for the film." = "C’est votre photo de profil, et il peut prendre la place du paresseux sur la scène de la page Films : accroché à la tringle, ou assis sur les planches avec son pop-corn, en attendant le film.";
 "Your sign earns a star as your year fills up: at 10, 25, 50, 75, 100 and 150 films." = "Votre panneau gagne une étoile au fil de votre année : à 10, 25, 50, 75, 100 et 150 films.";
 
@@ -1602,6 +1601,16 @@
 "My film count on the stage" = "Mon nombre de films sur la scène";
 "Add home films to the total" = "Ajouter les films vus à la maison au total";
 "Separate count for home films" = "Compteur à part pour la maison";
+"Colour of the home sign" = "Couleur du panneau maison";
+"A shade of my colour" = "Une nuance de ma couleur";
+"Another colour" = "Une autre couleur";
+"A shade of your app colour. December, the César and the Oscars keep their own colours." = "Une nuance de la couleur de l’app. Décembre, les César et les Oscars gardent leurs propres couleurs.";
+"Your second colour. December, the César and the Oscars keep their own colours." = "Votre deuxième couleur. Décembre, les César et les Oscars gardent leurs propres couleurs.";
+"Do you want a sign for the films you watch at home?" = "Voulez-vous un panneau pour les films vus à la maison ?";
+"Yes, show it" = "Oui, l’afficher";
+"No, cinema only" = "Non, cinéma seul";
+"You can change it any time in Settings › Film count." = "Vous pouvez changer d’avis dans Réglages › Nombre de films.";
+"Your film signs" = "Vos panneaux";
 "One number for all your films of the year, at the cinema and at home." = "Un seul nombre pour tous vos films de l’année, au cinéma et à la maison.";
 "The main number only counts films seen at the cinema this year. Films watched at home have their own, smaller count." = "Le nombre principal ne compte que les films vus au cinéma cette année. Les films vus à la maison ont leur propre compteur, plus petit.";
 "Only films seen at the cinema this year are counted." = "Seuls les films vus au cinéma cette année sont comptés.";

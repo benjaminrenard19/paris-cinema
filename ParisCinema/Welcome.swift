@@ -10,7 +10,7 @@ struct WelcomeView: View {
     @AppStorage("weekSort") private var sortRaw = WeekSort.standard.rawValue
     @AppStorage("filmsShow") private var showRaw = FilmsShow.recent.rawValue
     @State private var step = 0
-    private let lastStep = 7
+    private let lastStep = 8
     @State private var name = ""
     @FocusState private var typing: Bool
     @State private var restoring = false
@@ -42,6 +42,7 @@ struct WelcomeView: View {
                     IconGroupPicker(shown: $shownIcon)
                 }
                 .iconPreview($shownIcon)
+                case 7: ScrollView { HomeSignQuestion().padding(24) }
                 default: sortStep
                 }
                 Button {
@@ -82,6 +83,7 @@ struct WelcomeView: View {
         case 4: return String(localized: "Your ratings")
         case 5: return String(localized: "Films you've seen")
         case 6: return String(localized: "Your app icon")
+        case 7: return String(localized: "Your film signs")
         default: return String(localized: "Your Films page")
         }
     }

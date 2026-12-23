@@ -61,6 +61,14 @@ enum StageCount {
     static let homeKey = "stageCountHome"
     /// true: a single number, cinema and home together.
     static let totalKey = "stageCountTotal"
+    /// The home sign's colour (0: a shade of the app's). December and the awards have their own.
+    static let homeHexKey = "stageHomeHex"
+    /// The update note that asks whether you want the home sign (whats-new.json).
+    static let noteID = "2026-12-home-sign"
+
+    static func homeTint(_ hex: Int) -> Color {
+        hex == 0 ? FilmMarquee.shade(Theme.shared.color) : FilmMarquee.lit(Color(hex: UInt32(truncatingIfNeeded: hex)))
+    }
     static var grandTotal: Bool { UserDefaults.standard.bool(forKey: totalKey) }
 }
 
@@ -75,7 +83,10 @@ struct StageCountSettings: View {
             Toggle("My film count on the stage", isOn: $show.animation())
             if show {
                 Toggle("Add home films to the total", isOn: $total.animation())
-                if !total { Toggle("Separate count for home films", isOn: $home) }
+                if !total {
+                    Toggle("Separate count for home films", isOn: $home.animation())
+                    if home { HomeSignColour() }
+                }
             }
         } header: {
             Text("Film count")
@@ -86,6 +97,78 @@ struct StageCountSettings: View {
                      : String(localized: "Only films seen at the cinema this year are counted."))
             }
         }
+    }
+}
+
+/// The home sign's colour: a shade of the app's, one of the ready-made colours, or any other.
+struct HomeSignColour: View {
+    @AppStorage(StageCount.homeHexKey) private var hex = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Colour of the home sign")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 40), spacing: 8)], spacing: 8) {
+                dot(0, String(localized: "A shade of my colour"))
+                ForEach(Theme.presets.indices, id: \.self) { i in dot(Int(Theme.presets[i].hex), NSLocalizedString(Theme.presets[i].name, comment: "")) }
+                ColorPicker("Another colour", selection: Binding(get: { StageCount.homeTint(hex) }, set: { hex = Int(Theme.hex(of: $0) ?? 0) }),
+                            supportsOpacity: false)
+                    .labelsHidden().frame(width: 40, height: 40)
+            }
+            Text(hex == 0 ? String(localized: "A shade of your app colour. December, the César and the Oscars keep their own colours.")
+                 : String(localized: "Your second colour. December, the César and the Oscars keep their own colours."))
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func dot(_ value: Int, _ name: String) -> some View {
+        Button { hex = value } label: {
+            Circle().fill(StageCount.homeTint(value)).frame(width: 32, height: 32)
+                .overlay { if value == 0 { Image(systemName: "circle.lefthalf.filled").font(.system(size: 14)).foregroundStyle(.white).shadow(radius: 1) } }
+                .padding(4)
+                .overlay(Circle().strokeBorder(hex == value ? Color.primary : .clear, lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(name)
+        .accessibilityAddTraits(hex == value ? .isSelected : [])
+    }
+}
+
+/// "Do you want a sign for your home films?", asked on the first launch and in the update's note.
+struct HomeSignQuestion: View {
+    @AppStorage("stageCount") private var show = true
+    @AppStorage(StageCount.homeKey) private var home = true
+    @AppStorage(StageCount.totalKey) private var total = false
+    @AppStorage(StageCount.homeHexKey) private var hex = 0
+
+    private var wanted: Bool { show && home && !total }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            FilmMarquee(count: 37, home: wanted ? 11 : 0, tint: FilmMarquee.lit(Theme.shared.color), homeTint: StageCount.homeTint(hex))
+                .frame(width: 90, height: 100, alignment: .bottom)
+                .scaleEffect(1.4).frame(width: 150, height: 145)
+                .frame(maxWidth: .infinity)
+                .background(Color(hex: 0x1B1220), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            Text("Do you want a sign for the films you watch at home?").font(.headline).multilineTextAlignment(.center)
+            HStack(spacing: 10) {
+                answer(String(localized: "Yes, show it"), wanted) { show = true; home = true; total = false }
+                answer(String(localized: "No, cinema only"), !home && !total) { home = false; total = false }
+            }
+            if wanted { HomeSignColour() }
+            Text("You can change it any time in Settings › Film count.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+    }
+
+    private func answer(_ label: String, _ on: Bool, _ act: @escaping () -> Void) -> some View {
+        Button { withAnimation { act() } } label: {
+            Text(label).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity).padding(.vertical, 11).padding(.horizontal, 8)
+                .background(on ? AnyShapeStyle(Color.theme) : AnyShapeStyle(Color.secondary.opacity(0.15)), in: Capsule())
+                .foregroundStyle(on ? .white : .primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 

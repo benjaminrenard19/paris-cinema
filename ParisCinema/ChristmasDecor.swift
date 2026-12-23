@@ -505,8 +505,8 @@ struct FilmMarquee: View {
     var home = 0
     /// Your colour; pine green in December.
     var tint = FilmMarquee.lit(Theme.shared.color)
-    /// Lamplight; Santa's red in December.
-    var homeTint = Color(hex: 0xFFB45C)
+    /// A shade of your colour, or your second colour; Santa's red in December.
+    var homeTint = FilmMarquee.shade(Theme.shared.color)
     var year = Int(D.today.prefix(4)) ?? 2026
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -517,6 +517,13 @@ struct FilmMarquee: View {
         var h: CGFloat = 0, s: CGFloat = 0, v: CGFloat = 0, a: CGFloat = 0
         guard UIColor(color).getHue(&h, saturation: &s, brightness: &v, alpha: &a) else { return color }
         return Color(hue: h, saturation: min(s, 0.82), brightness: max(v, 0.9))
+    }
+
+    /// A paler shade of a colour, for the smaller sign (a darker one for the greys).
+    static func shade(_ color: Color) -> Color {
+        var h: CGFloat = 0, s: CGFloat = 0, v: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(color).getHue(&h, saturation: &s, brightness: &v, alpha: &a) else { return color }
+        return s < 0.25 ? Color(hue: h, saturation: s, brightness: 0.62) : Color(hue: h, saturation: min(s, 0.82) * 0.5, brightness: 0.98)
     }
 
     /// The year reads dark on a pale sign, white on the others.
