@@ -3,7 +3,7 @@ import UserNotifications
 
 // MARK: - Push notifications (only for invitations to play the film of the day with friends)
 //
-// An invitation gives 30 seconds to join, and the app reads its mailbox only while it's open. So the phone
+// An invitation gives 60 seconds to join, and the app reads its mailbox only while it's open. So the phone
 // registers with Apple, and keeps its push address in push/<your id> = {t: token, e: "prod" / "sandbox",
 // l: "fr" / "en"}, which only the server reads. The server's function (functions/index.js) sends one push
 // per invitation. A phone registers once you have friends and have allowed notifications.

@@ -1846,7 +1846,7 @@
 "%@ didn't answer. Play without them?" = "%@ n’a pas répondu. Jouer sans ?";
 "%@ invites you: join now" = "%@ vous invite : rejoignez vite";
 "%@, %@ and %lld others" = "%1$@, %2$@ et %3$lld autres";
-"%@: join in the next 30 seconds." = "%@ : rejoignez dans les 30 secondes.";
+"%@: join in the next 60 seconds." = "%@ : rejoignez dans les 60 secondes.";
 "A single no cancels the game." = "Un seul non annule la partie.";
 "Cancel the game" = "Annuler la partie";
 "Cancelled" = "Annulée";
@@ -1876,7 +1876,11 @@
 "Started without you" = "Commencée sans vous";
 "The day is done for all of you." = "La journée est faite pour tout le monde.";
 "The game counts as not found, for all of you." = "La partie compte comme non trouvée, pour tout le monde.";
-"Up to 8 friends. They have 30 seconds to join. If someone doesn't answer, the players who are in vote: go without them, or cancel." = "Jusqu’à 8 amis. Ils ont 30 secondes pour rejoindre. Si quelqu’un ne répond pas, les joueurs partants votent : jouer sans lui, ou annuler.";
+"Up to 8 friends. They have 60 seconds to join. If someone doesn't answer, the players who are in vote: go without them, or cancel." = "Jusqu’à 8 amis. Ils ont 60 secondes pour rejoindre. Si quelqu’un ne répond pas, les joueurs partants votent : jouer sans lui, ou annuler.";
+"Tell them first" = "Les prévenir d’abord";
+"Your friends only see the invitation while Sloth Cinema is open. Send them a message, then tap Send here once they're ready." = "Vos amis ne voient l’invitation que si Sloth Cinema est ouvert. Envoyez-leur un message, puis touchez Envoyer ici quand ils sont prêts.";
+"🏁 Film of the day race? Open Sloth Cinema and wait for my invitation before you guess: you'll have 60 seconds to join." = "🏁 Une course sur le film du jour ? Ouvrez Sloth Cinema et attendez mon invitation avant de jouer : vous aurez 60 secondes pour rejoindre.";
+"🤝 Shall we find the film of the day together? Open Sloth Cinema and wait for my invitation: you'll have 60 seconds to join." = "🤝 On cherche le film du jour ensemble ? Ouvrez Sloth Cinema et attendez mon invitation : vous aurez 60 secondes pour rejoindre.";
 "Waiting for everyone to join: %lld s" = "On attend que tout le monde rejoigne : %lld s";
 "Waiting for everyone to join…" = "On attend que tout le monde rejoigne…";
 "Waiting for the others…" = "En attente des autres…";

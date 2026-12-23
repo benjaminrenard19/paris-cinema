@@ -3,7 +3,7 @@
 //
 // Trigger: a new note in mail/<uid>/<key> (written by a phone, checked by database.rules.json).
 // Sent only for an invitation ("d" note, m: race or team) that the server confirms: the duo exists,
-// the sender started it, the recipient is invited, and its 30 seconds to join haven't run out.
+// the sender started it, the recipient is invited, and its 60 seconds to join haven't run out.
 // The device token comes from push/<uid> = {t: APNs token, e: "prod" or "sandbox", l: "fr" or "en"},
 // written by the app itself and readable by nobody else.
 //
@@ -24,7 +24,7 @@ const APNS_KEY = defineSecret("APNS_KEY");
 const APNS_KEY_ID = defineString("APNS_KEY_ID");
 const TEAM_ID = "C8X93FV7HX";
 const TOPIC = "com.benjaminrenard.pariscinema";
-const JOIN_WINDOW_MS = 30000;
+const JOIN_WINDOW_MS = 60000;
 
 // APNs wants a provider token signed with the key, refreshed at most every 20 to 60 minutes
 let cached = { token: "", at: 0 };
@@ -49,7 +49,7 @@ function sendPush(device, sandbox, payload, collapseId) {
       "apns-topic": TOPIC,
       "apns-push-type": "alert",
       "apns-priority": "10",
-      // An invitation is worth nothing after its 30 seconds: don't deliver it later
+      // An invitation is worth nothing after its 60 seconds: don't deliver it later
       "apns-expiration": String(Math.floor(Date.now() / 1000) + 60),
       "apns-collapse-id": collapseId,
     });
@@ -71,7 +71,7 @@ const TEXT = {
     team: (who, n) => (n > 0 ? `🤝 ${who} wants to find the film with you and ${n} others` : `🤝 ${who} wants to find the film with you`),
     today: "Today's film of the day",
     day: (d) => `Film of the day, ${d}`,
-    body: (when) => `${when}: join in the next 30 seconds.`,
+    body: (when) => `${when}: join in the next 60 seconds.`,
     friend: "A friend",
     locale: "en-GB",
   },
@@ -80,7 +80,7 @@ const TEXT = {
     team: (who, n) => (n > 0 ? `🤝 ${who} veut trouver le film avec vous et ${n} autres` : `🤝 ${who} veut trouver le film avec vous`),
     today: "Le film du jour",
     day: (d) => `Film du jour, ${d}`,
-    body: (when) => `${when} : rejoignez dans les 30 secondes.`,
+    body: (when) => `${when} : rejoignez dans les 60 secondes.`,
     friend: "Un ami",
     locale: "fr-FR",
   },

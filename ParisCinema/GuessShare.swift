@@ -49,6 +49,13 @@ extension Guess {
         return c.url ?? URL(string: Self.shareWeb)!
     }
 
+    /// The same page without a result: it opens that day's film in the app.
+    static func inviteURL(_ day: String) -> URL {
+        var c = URLComponents(string: shareWeb)!
+        c.queryItems = [URLQueryItem(name: "d", value: day), URLQueryItem(name: "l", value: D.lang)]
+        return c.url ?? URL(string: shareWeb)!
+    }
+
     /// Your streak, when this day is part of it and it's 2 days or more.
     func shareStreak(_ day: String) -> Int? {
         let s = streak

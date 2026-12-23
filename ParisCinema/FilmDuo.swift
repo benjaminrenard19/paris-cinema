@@ -8,15 +8,16 @@ import SwiftUI
 //   Race: you each play your own game of the same day (your real one, points included) and see the others'
 //   tries live. Whoever finds it in fewer tries wins, then whoever used fewer clues, then whoever found it first.
 //
-//   Starting: the friends you pick (up to 8) have 30 seconds to join. If everyone answers, it starts with
-//   whoever joined. If someone hasn't answered after 30 seconds, the players who are in vote for 30 more:
+//   Starting: the friends you pick (up to 8) have 60 seconds to join. If everyone answers, it starts with
+//   whoever joined. If someone hasn't answered after 60 seconds, the players who are in vote for 30 more:
 //   a single no cancels the game, otherwise it starts without them (no vote counts as yes).
+//   A closed app hears nothing until it's opened: "Tell them first" sends friends a message with a link before you start.
 //   Every phone works this out by itself from what the server holds, so nobody has to be online to "start" it.
 //
 // On the server (database.rules.json):
 //   duos/<id> = {o: who started it, p: {uid: true} the friends invited, d: day, m: "team" or "race",
-//                ts: server time it was created (the 30 seconds count from it),
-//                j: {uid: true joined / false said no} (within 30 s), v: {uid: true / false} (the vote, within 60 s),
+//                ts: server time it was created (the 60 seconds count from it),
+//                j: {uid: true joined / false said no} (within 60 s), v: {uid: true / false} (the vote, within 90 s),
 //                n/a: {uid: name / animal},
 //                g: {push key: {u, f: film id, ts}} (together), e: {w: false, u, ts} (together, gave up),
 //                r: {uid: {t: tries, w: found, h: clues, at: when it ended}} (race)}
@@ -122,7 +123,7 @@ final class FilmDuos {
     static let shared = FilmDuos()
     /// Friends you can invite to one game (9 players with you).
     static let maxFriends = 8
-    static let joinWindow: TimeInterval = 30
+    static let joinWindow: TimeInterval = 60
     static let voteWindow: TimeInterval = 30
 
     var duos: [DuoRef] = [] { didSet { save() } }
@@ -398,7 +399,7 @@ final class FilmDuos {
 
     // MARK: Mailbox
 
-    /// While the app is open: the mailbox every 5 seconds, so an invitation arrives within its 30 seconds.
+    /// While the app is open: the mailbox every 5 seconds, so an invitation arrives within its 60 seconds.
     func listen() async {
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(5))
@@ -472,7 +473,7 @@ final class FilmDuos {
                              : String(localized: "🏁 \(who) challenges you to a race")
         }
         Notifier.shared.notifyNow(id: "duo-" + key, title: title,
-                                  body: String(localized: "\(when): join in the next 30 seconds."),
+                                  body: String(localized: "\(when): join in the next 60 seconds."),
                                   info: ["type": "duo", "value": ref.id])
     }
 
@@ -761,7 +762,16 @@ struct FilmDuoStartView: View {
                 } header: {
                     Text(picked.isEmpty ? String(localized: "With") : String(localized: "With (\(picked.count))"))
                 } footer: {
-                    Text("Up to 8 friends. They have 30 seconds to join. If someone doesn't answer, the players who are in vote: go without them, or cancel.")
+                    Text("Up to 8 friends. They have 60 seconds to join. If someone doesn't answer, the players who are in vote: go without them, or cancel.")
+                }
+                if !picked.isEmpty && !raceBlocked && !teamBlocked {
+                    Section {
+                        ShareLink(item: heads + "\n" + Guess.inviteURL(day).absoluteString) {
+                            Label("Tell them first", systemImage: "message")
+                        }
+                    } footer: {
+                        Text("Your friends only see the invitation while Sloth Cinema is open. Send them a message, then tap Send here once they're ready.")
+                    }
                 }
                 if raceBlocked {
                     Section {
@@ -793,6 +803,13 @@ struct FilmDuoStartView: View {
                 picked.removeAll { id in hub.friends.first { $0.id == id }.map(busy) ?? true }
             }
         }
+    }
+
+    /// The message that gets your friends to open the app before you start. The link goes inside it: some apps drop a separate one.
+    private var heads: String {
+        mode == "race"
+            ? String(localized: "🏁 Film of the day race? Open Sloth Cinema and wait for my invitation before you guess: you'll have 60 seconds to join.")
+            : String(localized: "🤝 Shall we find the film of the day together? Open Sloth Cinema and wait for my invitation: you'll have 60 seconds to join.")
     }
 
     private func send() {

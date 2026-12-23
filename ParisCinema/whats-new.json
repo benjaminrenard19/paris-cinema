@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-tell-them-first",
+   "date": "2026-12-23",
+   "emoji": "💬",
+   "en": {
+    "title": "Tell your friends first",
+    "text": "Playing the film of the day with friends? Pick them, then tap Tell them first: it sends a message with a link that opens the app on the right film. Once they're ready, tap Send. They now have 60 seconds to join instead of 30."
+   },
+   "fr": {
+    "title": "Prévenez vos amis d’abord",
+    "text": "Vous jouez au film du jour entre amis ? Choisissez-les, puis touchez Les prévenir d’abord : un message part avec un lien qui ouvre l’app sur le bon film. Quand ils sont prêts, touchez Envoyer. Ils ont maintenant 60 secondes pour rejoindre au lieu de 30."
+   },
+   "image": "WhatsNew-tellfirst"
+  },
+  {
    "id": "2026-12-animated-films",
    "date": "2026-12-20",
    "emoji": "🧸",

@@ -199,13 +199,13 @@
         "ts": { ".validate": "newData.isNumber() && (data.exists() ? data.val() === newData.val() : newData.val() === now)" },
         "j": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('duos').child($id).child('p').child(auth.uid).exists() && now < root.child('duos').child($id).child('ts').val() + 30000",
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('duos').child($id).child('p').child(auth.uid).exists() && now < root.child('duos').child($id).child('ts').val() + 60000",
             ".validate": "newData.isBoolean()"
           }
         },
         "v": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && !data.exists() && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('j').child(auth.uid).val() === true) && now < root.child('duos').child($id).child('ts').val() + 60000",
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('j').child(auth.uid).val() === true) && now < root.child('duos').child($id).child('ts').val() + 90000",
             ".validate": "newData.isBoolean()"
           }
         },
