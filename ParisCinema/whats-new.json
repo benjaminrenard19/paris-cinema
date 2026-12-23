@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-films-since-1930",
+   "date": "2026-12-23",
+   "emoji": "🎞️",
+   "en": {
+    "title": "Films at home, back to 1930",
+    "text": "OTW at home › Browse films since 1930: the films from 1930 to 1979 that you can stream, rent or buy in France join the list, year by year, with their platforms. And a film IMDb hasn't rated now shows its TMDB rating, with the number of votes."
+   },
+   "fr": {
+    "title": "Films à la maison, jusqu’à 1930",
+    "text": "OTW à la maison › Parcourir les films depuis 1930 : les films de 1930 à 1979 à voir en streaming, à louer ou à acheter en France rejoignent la liste, année par année, avec leurs plateformes. Et un film sans note IMDb affiche maintenant sa note TMDB, avec le nombre de votes."
+   },
+   "image": "WhatsNew-catalogue"
+  },
+  {
    "id": "2026-12-turn-by-turn",
    "date": "2026-12-23",
    "emoji": "🔁",

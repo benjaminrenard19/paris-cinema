@@ -141,10 +141,10 @@
         {
           "id": "catalogue",
           "emoji": "🛋️",
-          "notes": ["2026-12-films-at-home"],
+          "notes": ["2026-12-films-at-home", "2026-12-films-since-1930"],
           "added": "2026-12-18",
-          "en": { "title": "Every film you can stream", "text": "Browse every film you can watch in France since 1980, with the platforms that have it this week. Choose your platforms, a genre or a year, and add a film with +." },
-          "fr": { "title": "Tous les films à la demande", "text": "Parcourez tous les films visibles en France depuis 1980, avec les plateformes qui les proposent cette semaine. Choisissez vos plateformes, un genre ou une année, et ajoutez un film avec +." }
+          "en": { "title": "Every film you can stream", "text": "Browse every film you can watch in France since 1980, and the older ones on the platforms, back to 1930, with the platforms that have it this week. Choose your platforms, a genre or a year, and add a film with +." },
+          "fr": { "title": "Tous les films à la demande", "text": "Parcourez tous les films visibles en France depuis 1980, et les plus anciens présents sur les plateformes, jusqu’à 1930, avec les plateformes qui les proposent cette semaine. Choisissez vos plateformes, un genre ou une année, et ajoutez un film avec +." }
         }
       ]
     },

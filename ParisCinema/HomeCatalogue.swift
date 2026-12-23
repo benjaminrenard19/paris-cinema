@@ -1,7 +1,8 @@
 import SwiftUI
 
-// MARK: - Films at home, since 1980
-// data/home-films.json (scripts/home.py): every film from 1980 to now known in France, with the platforms that
+// MARK: - Films at home, since 1930
+// data/home-films.json (scripts/tmdb.py): every film from 1980 to now known in France, and the ones from 1930 to
+// 1979 that a French platform has (subscription, free, rent or buy), with the platforms that
 // have it in a subscription or for free, from TMDB (whose platforms come from JustWatch), refreshed every week.
 // Newest year first, blockbusters (most IMDb votes) first inside a year. Films the app already knows keep their
 // id; the others are "jw…" (from the first JustWatch catalogue) or "tm…" (TMDB).
@@ -43,6 +44,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     let syf: String?      // synopsis, French
     let v: Int?
     let s: Double?
+    let tv: Int?          // TMDB votes
+    let ts: Double?       // TMDB score, shown when IMDb has none
     let p: Int?
     let u: String?
     let w: [String]?      // in a subscription
@@ -57,7 +60,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     /// The title for A to Z (folded, no leading article or punctuation), computed once.
     let azKey: String
 
-    enum CodingKeys: String, CodingKey { case id, jw, tm, pt, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, p, u, w, f, rb, n, b }
+    enum CodingKeys: String, CodingKey { case id, jw, tm, pt, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, tv, ts, p, u, w, f, rb, n, b }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -78,6 +81,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         syf = try c.decodeIfPresent(String.self, forKey: .syf)
         v = try c.decodeIfPresent(Int.self, forKey: .v)
         s = try c.decodeIfPresent(Double.self, forKey: .s)
+        tv = try c.decodeIfPresent(Int.self, forKey: .tv)
+        ts = try c.decodeIfPresent(Double.self, forKey: .ts)
         p = try c.decodeIfPresent(Int.self, forKey: .p)
         u = try c.decodeIfPresent(String.self, forKey: .u)
         w = try c.decodeIfPresent([String].self, forKey: .w)
@@ -97,6 +102,16 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     }
 
     var posterURL: String? { film.poster }
+    /// Its rating out of 10 and who it's from: IMDb's, or TMDB's for a film IMDb hasn't rated.
+    var rating: (source: String, score: Double, votes: Int)? {
+        if let s { return ("IMDb", s, v ?? 0) }
+        if let ts, let tv, tv > 0, ts > 0 { return ("TMDB", ts, tv) }
+        return nil
+    }
+    /// "IMDb 7.4" in the lists; a TMDB score only from 5 votes, as there's no room there to say how few.
+    var listRating: String? {
+        rating.flatMap { $0.source == "IMDb" || $0.votes >= 5 ? "\($0.source) " + String(format: "%.1f", $0.score) : nil }
+    }
     var imdbURL: URL? { i.flatMap { URL(string: "https://www.imdb.com/title/\($0)/") } }
     var page: URL? {
         if let tm { return URL(string: "https://www.themoviedb.org/movie/\(tm)/watch?locale=FR") }
@@ -208,7 +223,7 @@ enum MyPlatforms {
     static func codes(_ raw: String) -> Set<String> { Set(raw.split(separator: ",").map(String.init)) }
 }
 
-/// Browse every film since 1980 to watch at home: year by year, blockbusters first, on your platforms or all.
+/// Browse every film since 1930 to watch at home: year by year, blockbusters first, on your platforms or all.
 struct HomeCatalogueView: View {
     /// The navigation value that opens it (OTW at home's stacks).
     static let route = "route:home-catalogue"
@@ -244,7 +259,7 @@ struct HomeCatalogueView: View {
             if store.home.isEmpty {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text("Downloading films since 1980…").foregroundStyle(.secondary)
+                    Text("Downloading films since 1930…").foregroundStyle(.secondary)
                 }
             } else {
                 Section {
@@ -353,7 +368,7 @@ struct HomeCatalogueView: View {
                 }
                 if let at = store.homeUpdatedAt {
                     Section {} footer: {
-                        Text(String(localized: "\(store.home.count) films since 1980. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from TMDB and JustWatch.")
+                        Text(String(localized: "\(store.home.count) films since 1930. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from TMDB and JustWatch.")
                              + "\n" + String(localized: "This app uses the TMDB API but is not endorsed or certified by TMDB."))
                     }
                 }
@@ -433,7 +448,7 @@ struct HomeCatalogueView: View {
                             Text(h.t).font(.headline).lineLimit(2)
                             if h.b == true { Image(systemName: "flame.fill").font(.caption).foregroundStyle(.orange).accessibilityLabel("Blockbuster") }
                         }
-                        Text([h.y.map(String.init), h.d, h.s.map { String(format: "IMDb %.1f", $0) }].compactMap { $0 }.joined(separator: " · "))
+                        Text([h.y.map(String.init), h.d, h.listRating].compactMap { $0 }.joined(separator: " · "))
                             .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         platformIcons(h, new: new)
                     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Films to watch at home, from TMDB's official API (The Movie Database), in place of JustWatch's.
 
-    python3 scripts/tmdb.py              # newest year first, back to 1980; skips years read less than 6 days ago
+    python3 scripts/tmdb.py              # newest year first, back to 1930; skips years read less than 6 days ago
     python3 scripts/tmdb.py 2026 2025    # only those years (read again even if recent)
 
 Needs a TMDB API key (free, themoviedb.org › Settings › API): the TMDB_KEY environment variable, or the
@@ -11,7 +11,8 @@ Access Token" works.
 For each year:
 - the films, most voted first (TMDB's discover, 20 a page, at most 10,000 a list: a bigger year is read
   month by month), every film with at least MIN_VOTES votes;
-- only the films you can watch in France: on a French platform, or released in French cinemas;
+- only the films you can watch in France: on a French platform, or released in French cinemas; before 1980,
+  only the ones on a French platform (subscription, free, rent or buy);
 - where they are in France: for each French platform, the films it has in a subscription, then free or with
   ads; then the ones that can be rented or bought. TMDB's platforms come from JustWatch;
 - once per film, kept in data/home-tmdb-details.json: running time, director, cast, IMDb id, production
@@ -47,7 +48,9 @@ DETAILS = ROOT / "data" / "home-tmdb-details.json"    # {TMDB id: {r, d, c, i, p
 RATINGS = ROOT / "data" / "imdb-ratings.tsv.gz"       # IMDb's ratings file, downloaded again every week
 API = "https://api.themoviedb.org/3"
 IMG = "https://image.tmdb.org/t/p/"
+FIRST_YEAR = 1930
 MIN_VOTES = 5
+PLATFORMS_ONLY_BEFORE = 1980  # older films: only the ones on a French platform
 LIST_CAP = 10_000  # TMDB stops a list at 500 pages of 20
 WORKERS = 8        # TMDB allows about 50 requests a second; we stay well under
 
@@ -226,12 +229,17 @@ def in_france(f):
 
 
 def fetch_year(year, platforms):
-    films = {m["id"]: m for m in discover(year, **{"vote_count.gte": MIN_VOTES})}
+    old = year < PLATFORMS_ONLY_BEFORE
+    films = {} if old else {m["id"]: m for m in discover(year, **{"vote_count.gte": MIN_VOTES})}
     # Films with a subscription or free offer in France (however few votes): then exactly which platforms, film by film
     on = discover(year, watch_region="FR", with_watch_monetization_types="flatrate|free|ads")
     for m in on:
         films.setdefault(m["id"], m)
-    rb = {m["id"] for m in discover(year, watch_region="FR", with_watch_monetization_types="rent|buy")}
+    to_rent = discover(year, watch_region="FR", with_watch_monetization_types="rent|buy")
+    if old:
+        for m in to_rent:
+            films.setdefault(m["id"], m)
+    rb = {m["id"] for m in to_rent}
     codes = {pid: code for pid, code, _name, _logo in platforms}
     sub, free = {}, {}
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
@@ -253,7 +261,7 @@ def fetch_year(year, platforms):
         if f["o"] == f["t"]:
             f["o"] = None
         f = {k: v for k, v in f.items() if v not in (None, "", [])}
-        if in_france(f):
+        if (f.get("w") or f.get("f") or f.get("rb")) if old else in_france(f):
             out.append(f)
     return {"year": year, "fetchedAt": datetime.date.today().isoformat(), "total": len(out), "films": out}
 
@@ -291,7 +299,7 @@ def main():
     global KEY
     KEY = key()
     asked = [int(a) for a in sys.argv[1:]]
-    years = asked or list(range(datetime.date.today().year, home.FIRST_YEAR - 1, -1))
+    years = asked or list(range(datetime.date.today().year, FIRST_YEAR - 1, -1))
     YEARS.mkdir(parents=True, exist_ok=True)
     fresh = (datetime.date.today() - datetime.timedelta(days=6)).isoformat()
     platforms = providers()

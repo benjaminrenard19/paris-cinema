@@ -215,7 +215,7 @@ struct HomeWatchlistSections: View {
             ForEach(todo) { w in row(w) }
             Button { adding = true } label: { Label("Add a film to watch at home", systemImage: "plus.circle") }
             NavigationLink(value: HomeCatalogueView.route) {
-                Label("Browse films since 1980, by platform", systemImage: "play.tv")
+                Label("Browse films since 1930, by platform", systemImage: "play.tv")
             }
         } header: {
             Label(String(localized: "To watch at home (\(todo.count))"), systemImage: "sofa")
@@ -378,7 +378,7 @@ struct AddHomeWishView: View {
                         }
                         .disabled(adding)
                     } footer: {
-                        Text("Films released in France since 2015, and every film since 1980 on a French platform, are in the list. Any other title can be added as it's written.")
+                        Text("Films released in France since 2015, and every film since 1930 on a French platform, are in the list. Any other title can be added as it's written.")
                     }
                 } else {
                     Text("Type a title: a film you'd like to watch on a platform, on TV or on DVD.")

@@ -32,21 +32,23 @@ struct FilmDetailView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
 
-            let imdb = store.homeById[f.id].flatMap { h in h.s.map { ($0, h.v ?? 0) } }
+            let online = store.homeById[f.id]?.rating   // IMDb's, or TMDB's when IMDb has none
             let noAllocine = f.press == nil && f.spect == nil
             Section {
-                if noAllocine, let imdb {
-                    imdbCard(imdb.0, votes: imdb.1)
+                if noAllocine, let online {
+                    onlineCard(online.source, online.score, votes: online.votes)
                 } else {
                     ratingsCard(f)
-                    if let imdb { imdbLine(imdb.0, votes: imdb.1) }
+                    if let online { onlineLine(online.source, online.score, votes: online.votes) }
                 }
                 CommunityLine(filmId: f.id)
             } header: {
                 Text("Ratings")
             } footer: {
-                if noAllocine, imdb != nil {
-                    Text("IMDb rating out of 10, from its viewers' votes (stars out of 5).")
+                if noAllocine, let online {
+                    Text(online.source == "IMDb"
+                         ? String(localized: "IMDb rating out of 10, from its viewers' votes (stars out of 5).")
+                         : String(localized: "TMDB rating out of 10, from its users' votes (stars out of 5). IMDb has none for this film."))
                 } else {
                     Text(noAllocine
                          ? String(localized: "No ratings on AlloCiné yet. They usually appear in the first days of release.")
@@ -158,7 +160,7 @@ struct FilmDetailView: View {
         }
         .fullScreenCover(item: $viewer) { film in
             PosterViewer(film: film, posters: posters(film), minutes: alt?.minutes,
-                         imdb: store.homeById[film.id]?.s, yearOnly: store.isCatalogueOnly(film.id))
+                         online: store.homeById[film.id]?.rating, yearOnly: store.isCatalogueOnly(film.id))
         }
         .task(id: id) {
             if let film = store.index[id], film.poster == nil || film.duration == nil {
@@ -257,30 +259,30 @@ struct FilmDetailView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// A film AlloCiné hasn't rated: its IMDb rating, out of 10, with stars out of 5.
-    private func imdbCard(_ score: Double, votes: Int) -> some View {
+    /// A film AlloCiné hasn't rated: its IMDb (or TMDB) rating, out of 10, with stars out of 5.
+    private func onlineCard(_ source: String, _ score: Double, votes: Int) -> some View {
         VStack(spacing: 4) {
-            Text("IMDb").font(.subheadline.weight(.semibold))
+            Text(verbatim: source).font(.subheadline.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(String(format: "%.1f", score)).font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
                 Text("/10").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             }
             RatingStars(value: score / 2, size: 11)
-            Text(String(localized: "\(Self.votes(votes)) votes")).font(.caption2).foregroundStyle(.secondary)
+            Text(votes == 1 ? String(localized: "1 vote") : String(localized: "\(Self.votes(votes)) votes")).font(.caption2).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "IMDb: \(String(format: "%.1f", score)) out of 10, \(Self.votes(votes)) votes"))
+        .accessibilityLabel(String(localized: "\(source): \(String(format: "%.1f", score)) out of 10, \(Self.votes(votes)) votes"))
     }
 
-    private func imdbLine(_ score: Double, votes: Int) -> some View {
+    private func onlineLine(_ source: String, _ score: Double, votes: Int) -> some View {
         HStack(spacing: 8) {
-            Text("IMDb").font(.subheadline.weight(.semibold))
+            Text(verbatim: source).font(.subheadline.weight(.semibold))
             RatingStars(value: score / 2, size: 10)
             Text(String(format: "%.1f/10", score)).font(.subheadline.weight(.semibold)).monospacedDigit()
             Spacer()
-            Text(String(localized: "\(Self.votes(votes)) votes")).font(.caption).foregroundStyle(.secondary)
+            Text(votes == 1 ? String(localized: "1 vote") : String(localized: "\(Self.votes(votes)) votes")).font(.caption).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
     }

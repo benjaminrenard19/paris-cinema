@@ -7,8 +7,8 @@ struct PosterViewer: View {
     let film: Film
     let posters: [String]
     let minutes: Int?
-    /// Its IMDb rating out of 10, shown when AlloCiné hasn't rated it.
-    let imdb: Double?
+    /// Its rating out of 10 from IMDb (or TMDB, with its votes), shown when AlloCiné hasn't rated it.
+    let online: (source: String, score: Double, votes: Int)?
     /// Only its year is known (a film from the home catalogue): its date is a placeholder, 1 January.
     let yearOnly: Bool
     @State private var page = 0
@@ -120,12 +120,12 @@ struct PosterViewer: View {
             rating("Critics", film.press)
             rating("Audience", film.spect)
             if let a = film.average, film.press != nil, film.spect != nil { rating("Average", a) }
-            if film.press == nil, film.spect == nil, let imdb { rating("IMDb", imdb / 2, text: String(format: "%.1f / 10", imdb)) }
+            if film.press == nil, film.spect == nil, let online { rating(online.source, online.score / 2, text: String(format: "%.1f / 10", online.score) + (online.source == "TMDB" ? " · " + (online.votes == 1 ? String(localized: "1 vote") : String(localized: "\(FilmDetailView.votes(online.votes)) votes")) : "")) }
             if yearOnly { fact("Year", film.year, symbol: "calendar") } else { fact("In cinemas", D.fmt(film.date, "EEEE d MMMM yyyy"), symbol: "calendar") }
             if let g = film.genreText { fact("Genres", g, symbol: "theatermasks") }
             if let o = film.originText { fact("Origin", o, symbol: "globe.europe.africa") }
             if let l = film.languagesText { fact("Languages", l, symbol: "character.bubble") }
-            if film.press == nil && film.spect == nil && imdb == nil {
+            if film.press == nil && film.spect == nil && online == nil {
                 Text(film.date > D.today ? "No ratings yet. They appear once the film is out." : "No ratings yet").font(.footnote).foregroundStyle(.white.opacity(0.6))
             }
         }

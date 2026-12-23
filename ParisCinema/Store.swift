@@ -20,7 +20,7 @@ final class Store {
     /// Films since 2015 (History.swift): in `index` for pages, search and imports, never on the Films page.
     private(set) var history: [Film] = []
     @ObservationIgnored var historyIds: Set<String> = []
-    /// Films to watch at home since 1980 (HomeCatalogue.swift): also in `index`, so their pages open.
+    /// Films to watch at home since 1930 (HomeCatalogue.swift): also in `index`, so their pages open.
     private(set) var home: [HomeFilm] = []
     private(set) var homePackages: [String: HomePackage] = [:]
     private(set) var homeUpdatedAt: String?
@@ -174,7 +174,7 @@ final class Store {
         homePackages = file?.packages ?? [:]
         homeUpdatedAt = file?.updatedAt
         homeById = Dictionary(home.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        homeByYear = Dictionary(grouping: home.filter { ($0.y ?? 0) >= 1980 }, by: { $0.y ?? 0 })
+        homeByYear = Dictionary(grouping: home.filter { ($0.y ?? 0) >= 1930 }, by: { $0.y ?? 0 })
         homeYears = homeByYear.keys.sorted(by: >)
         homeNew = home.filter { $0.arrivedRecently(on: nil) }.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
         homeAllTime = home.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
