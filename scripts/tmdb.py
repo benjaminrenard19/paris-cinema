@@ -73,10 +73,11 @@ def key():
 KEY = None
 _lock = threading.Lock()
 _last = [0.0]
+PACE = 0.04  # seconds between two requests, across threads
 
 
 def get(path, **params):
-    """One TMDB request, at most ~25 a second across threads, retried on errors and 429."""
+    """One TMDB request, at most one every PACE seconds across threads, retried on errors and 429."""
     long_token = len(KEY) > 40
     if not long_token:
         params["api_key"] = KEY
@@ -86,7 +87,7 @@ def get(path, **params):
         headers["Authorization"] = f"Bearer {KEY}"
     for attempt in range(6):
         with _lock:
-            wait = _last[0] + 0.04 - time.time()
+            wait = _last[0] + PACE - time.time()
             if wait > 0:
                 time.sleep(wait)
             _last[0] = time.time()

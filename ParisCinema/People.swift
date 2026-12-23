@@ -1,12 +1,16 @@
 import SwiftUI
 
-// MARK: - Actors and directors: their best-known films, from every film the app knows (2015 to now)
+// MARK: - Actors and directors: all their films that the app knows
 
 enum PersonRole: String, Hashable {
-    case actor, director
+    case actor, director, producer
 
     var title: String {
-        self == .actor ? String(localized: "Actor") : String(localized: "Director")
+        switch self {
+        case .actor: return String(localized: "Actor")
+        case .director: return String(localized: "Director")
+        case .producer: return String(localized: "Producer")
+        }
     }
 }
 
@@ -28,20 +32,27 @@ extension Store {
         return score
     }
 
-    /// The films with this person, best known first.
-    func films(with name: String, as role: PersonRole, limit: Int = 12) -> [Film] {
+    /// Every film with this person, best known first.
+    func films(with name: String, as role: PersonRole) -> [Film] {
         let key = name.folded
-        // An actor's films from the full casts too: the listings only name the two or three leads
-        let cast = role == .actor ? casts.films(with: name) : []
-        let all = index.values.filter { f in
-            if cast.contains(f.id) { return true }
-            let list = role == .actor ? Store.names(f.cast) : Store.names(f.dir)
-            return list.contains { $0.folded == key }
+        func listed(_ f: Film) -> Bool {
+            // "Two People (Their Company)": anyone named there
+            let names = role == .actor ? f.cast : role == .director ? f.dir : f.prod?.replacingOccurrences(of: "[()]", with: ",", options: .regularExpression)
+            return Store.names(names).contains { $0.folded == key }
         }
-        return Array(once(all).sorted { a, b in
-            let fa = fame(a), fb = fame(b)
-            return fa != fb ? fa > fb : a.date > b.date
-        }.prefix(limit))
+        let all: [Film]
+        if credits.isEmpty {
+            // Until the credits are downloaded: the names in the lists, and the well-known actors
+            let cast = role == .actor ? casts.films(with: name) : []
+            all = index.values.filter { cast.contains($0.id) || listed($0) }
+        } else {
+            // The credits, and the films they don't have (this week's new ones), but not a namesake's
+            let (theirs, namesakes) = credits.films(of: name, as: role)
+            all = theirs.compactMap { index[$0] }
+                + (films + history).filter { !theirs.contains($0.id) && !namesakes.contains($0.id) && listed($0) }.compactMap { index[$0.id] }
+        }
+        return once(all).map { ($0, homeById[$0.id]?.v ?? 0, fame($0)) }
+            .sorted { a, b in (a.1, a.2, a.0.date) > (b.1, b.2, b.0.date) }.map(\.0)
     }
 
     /// Each film once: a film can be in several lists (in cinemas again, released since 2015, to watch at home)
@@ -149,21 +160,31 @@ extension String {
 extension Film {
     /// The year it was made, for an old film back in cinemas (whose date is this year's).
     var firstYear: String {
-        if isRepertory, let o = orig, o.count == 4, Int(o) != nil { return o }
+        if isRepertory || category == .R, let o = orig, o.count == 4, Int(o) != nil { return o }
         return year
     }
 }
 
-/// One actor or director: the films of theirs that the app knows, best known first.
+/// One actor or director: every film of theirs that the app knows, best known or newest first.
 struct PersonView: View {
     @Environment(Store.self) private var store
     let name: String
     let role: PersonRole
+    @State private var films: [Film]?
+    @State private var newest = false
 
     var body: some View {
-        let list = store.films(with: name, as: role)
-        let seenCount = store.films(with: name, as: role, limit: 500).filter { store.seen[$0.id] != nil }.count
+        let known = films ?? []
+        let list = newest ? known.sorted { ($0.firstYear, $0.date) > ($1.firstYear, $1.date) } : known
+        let seenCount = known.filter { store.seen[$0.id] != nil }.count
         List {
+            if known.count > 1 {
+                Picker("Sort", selection: $newest) {
+                    Text("Best known").tag(false)
+                    Text("Newest").tag(true)
+                }
+                .pickerStyle(.segmented)
+            }
             Section {
                 ForEach(list) { f in
                     NavigationLink(value: f.id) {
@@ -190,18 +211,21 @@ struct PersonView: View {
                     }
                 }
             } header: {
-                Text("Best-known films")
+                if films != nil { Text(list.count == 1 ? String(localized: "1 film") : String(localized: "\(list.count) films")) }
             } footer: {
-                Text(seenCount == 0 ? String(localized: "Films released in France since 2015 that Sloth Cinema knows, the most seen first.")
-                                    : String(localized: "You've seen \(seenCount) of them. Films released in France since 2015 that Sloth Cinema knows, the most seen first."))
+                if films != nil {
+                    Text(seenCount == 0 ? String(localized: "Every film of theirs that Sloth Cinema knows.")
+                                        : String(localized: "You've seen \(seenCount) of them. Every film of theirs that Sloth Cinema knows."))
+                }
             }
         }
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: store.credits.built) { films = store.films(with: name, as: role) }
     }
 }
 
-/// The credits lines of a film page: one row per name, each opening their best-known films.
+/// The credits lines of a film page: one row per name, each opening all their films.
 struct PeopleLinks: View {
     let label: String
     let names: String?
@@ -219,7 +243,7 @@ struct PeopleLinks: View {
                     Text(n)
                 }
             }
-            .accessibilityHint(String(localized: "Shows their best-known films"))
+            .accessibilityHint(String(localized: "Shows all their films"))
         }
     }
 }

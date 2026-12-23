@@ -56,6 +56,7 @@ struct ParisCinemaApp: App {
                 await store.loadHistory()
                 await store.receiveImport()
                 await store.loadHome()
+                await store.loadCredits()
                 await Guess.shared.refresh()
                 // Joined: send your points, name and animal (they may have changed), then read everyone
                 if Leaderboard.shared.joined { await Leaderboard.shared.upload() } else { await Leaderboard.shared.refresh() }
@@ -427,7 +428,7 @@ struct FilmRow: View {
                 if let line = subtitle { Text(line).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
                 HStack(spacing: 6) {
                     CatBadge(cat: film.category)
-                    if !film.isRepertory { Text(film.releaseSize.label).font(.caption2).foregroundStyle(.secondary) }
+                    if !film.isRepertory, !store.isCatalogueOnly(film.id) { Text(film.releaseSize.label).font(.caption2).foregroundStyle(.secondary) }
                     if let s = store.seen[film.id] { RatingStars(value: s.value, size: 9) }
                 }
                 if !film.genres.isEmpty {
@@ -469,7 +470,9 @@ struct FilmRow: View {
 
     private var subtitle: String? {
         var parts: [String] = []
-        if !film.isRepertory && (showDate || film.date != film.week) {
+        if store.isCatalogueOnly(film.id) {
+            parts.append(film.year)  // its day isn't known
+        } else if !film.isRepertory && (showDate || film.date != film.week) {
             // Older films (since 2015) show their year too.
             parts.append(D.fmt(film.date, film.date.hasPrefix(String(D.today.prefix(4))) ? "EEE d MMM" : "d MMM yyyy"))
         }

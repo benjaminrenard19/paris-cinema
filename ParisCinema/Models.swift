@@ -270,7 +270,7 @@ struct Film: Identifiable, Hashable, Codable {
     }
 
     var searchText: String {
-        [title, orig, aka?.joined(separator: " "), dir, cast, genre, origin].compactMap { $0 }.joined(separator: " ").folded
+        [title, orig, aka?.joined(separator: " "), dir, cast, prod, genre, origin].compactMap { $0 }.joined(separator: " ").folded
     }
 
     var trailerURL: URL? {

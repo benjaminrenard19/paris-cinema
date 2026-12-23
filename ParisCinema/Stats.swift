@@ -1117,7 +1117,7 @@ struct StatsList: View {
                 } header: {
                     Text("Who and what you watch most")
                 } footer: {
-                    Text("Films seen in this period. Tap a name for their best-known films.")
+                    Text("Films seen in this period. Tap a name for all their films.")
                 }
             }
             if stats.words.count >= 2 {

@@ -18,6 +18,7 @@ SDK/
 data/casts-tmdb.json
 data/history-weeks/
 data/history-next.json
+data/credits-tmdb.jsonl
 .omdb-key
 data/facts-wikidata.json
 data/facts-pages.json

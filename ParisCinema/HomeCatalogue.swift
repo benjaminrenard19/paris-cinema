@@ -57,7 +57,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     let b: Bool?
     /// The same film as the app's other films, for its page and your lists.
     let film: Film
-    /// Title, original title and director, folded, for search.
+    /// Title, original title, director, cast and producers, folded, for search.
     let searchText: String
     /// The title for A to Z (folded, no leading article or punctuation), computed once.
     let azKey: String
@@ -96,7 +96,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         rb = try c.decodeIfPresent(Int.self, forKey: .rb)
         n = try c.decodeIfPresent([String: String].self, forKey: .n)
         b = try c.decodeIfPresent(Bool.self, forKey: .b)
-        searchText = [t, o ?? "", d ?? "", self.c ?? ""].joined(separator: " ").folded
+        searchText = [t, o ?? "", d ?? "", self.c ?? "", pr ?? ""].joined(separator: " ").folded
         azKey = HomeCatalogueView.sortKey(t)
         titleKey = t.lettersOnly
         var film = Film(home: id, title: t, orig: o, year: y, minutes: r, genres: g ?? [], director: d, blockbuster: b == true,

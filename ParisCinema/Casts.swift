@@ -191,7 +191,7 @@ struct ActorPodium: View {
             ForEach([1, 0, 2].filter { stars.indices.contains($0) }, id: \.self) { rank in
                 if let open {
                     Button { open(stars[rank]) } label: { column(rank) }.buttonStyle(.borderless)
-                        .accessibilityHint(String(localized: "Shows their best-known films"))
+                        .accessibilityHint(String(localized: "Shows all their films"))
                 } else {
                     column(rank)
                 }

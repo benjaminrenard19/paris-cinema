@@ -119,6 +119,10 @@ struct WeeksView: View {
     @AppStorage("hideSeen") private var hideSeen = true
     @State private var didScroll = false
     @State private var showSeenResults = false
+    @State private var found = FilmsFound()
+    /// How many films each part of the results shows ("Show more" adds a page).
+    @State private var shown = WeeksView.page
+    private static let page = 150
     @State private var slideshow: EditTarget?
 
     /// "now": every film with sessions this week; "week": releases of one week.
@@ -135,6 +139,28 @@ struct WeeksView: View {
         }
     }
     private var nowEnd: String { max(D.addDays(store.currentWeek, 6), D.addDays(D.today, 6)) }
+
+    /// Searches again when the words change, or when more films or credits have arrived.
+    private struct SearchKey: Equatable { let query: String, films: Int, credits: String }
+
+    @ViewBuilder
+    private func past(_ list: [Film], title: String) -> some View {
+        if !list.isEmpty {
+            Section("\(title) · \(list.count)") {
+                ForEach(list.prefix(shown)) { f in
+                    NavigationLink(value: f.id) { FilmRow(film: f, showDate: true) }
+                }
+                moreButton(list.count)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func moreButton(_ count: Int) -> some View {
+        if count > shown {
+            Button(String(localized: "Show more (\(count - shown) left)")) { shown += Self.page }
+        }
+    }
 
     private var sort: WeekSort { WeekSort(rawValue: sortRaw) ?? .standard }
 
@@ -196,33 +222,30 @@ struct WeeksView: View {
                         }
                     }
                 } else {
-                    let found = store.searchOnce(store.search(query), store.searchHistory(query))
-                    let all = found[0]
+                    let all = found.current
                     let hidden = hideSeen && !showSeenResults ? all.filter { store.seen[$0.id] != nil } : []
                     let results = hidden.isEmpty ? all : all.filter { store.seen[$0.id] == nil }
-                    Section(results.count == 1 ? String(localized: "1 result") : String(localized: "\(results.count) results")) {
-                        ForEach(results.prefix(150)) { f in
-                            NavigationLink(value: f.id) { FilmRow(film: f, showDate: true) }
-                        }
-                        if !hidden.isEmpty {
-                            Button(hidden.count == 1 ? String(localized: "Show 1 film you've seen") : String(localized: "Show \(hidden.count) films you've seen")) {
-                                showSeenResults = true
-                            }
-                        }
+                    if found.query.isEmpty {
+                        Section { Text("Searching…").foregroundStyle(.secondary) }
+                    } else if all.isEmpty && found.older.isEmpty && found.home.isEmpty {
+                        Section { Text("No film found").foregroundStyle(.secondary) }
                     }
-                    // Older films (since 2015): not in cinemas now, but there to find, rate and mark as seen.
-                    let older = found[1]
-                    if !older.isEmpty {
-                        Section {
-                            ForEach(older.prefix(60)) { f in
+                    if !all.isEmpty {
+                        Section(String(localized: "This year in cinemas") + " · \(all.count)") {
+                            ForEach(results.prefix(shown)) { f in
                                 NavigationLink(value: f.id) { FilmRow(film: f, showDate: true) }
                             }
-                        } header: {
-                            Text("Since 2015 · not in cinemas now")
-                        } footer: {
-                            if older.count > 60 { Text("The 60 most recent. Add a word to narrow it down.") }
+                            moreButton(results.count)
+                            if !hidden.isEmpty {
+                                Button(hidden.count == 1 ? String(localized: "Show 1 film you've seen") : String(localized: "Show \(hidden.count) films you've seen")) {
+                                    showSeenResults = true
+                                }
+                            }
                         }
                     }
+                    // Not in cinemas now, but there to find, rate and mark as seen: since 2015, then all the others.
+                    past(found.older, title: String(localized: "Since 2015 · not in cinemas now"))
+                    past(found.home, title: String(localized: "All other films"))
                 }
             }
             .listStyle(.insetGrouped)
@@ -233,12 +256,22 @@ struct WeeksView: View {
                 try? await Task.sleep(for: .milliseconds(120))
                 proxy.scrollTo("filters", anchor: .top)
             }
-            .onChange(of: query) { _, q in if q.isEmpty { showSeenResults = false } }
+            .onChange(of: query) { _, q in
+                shown = Self.page
+                if q.isEmpty { showSeenResults = false }
+            }
+            .task(id: SearchKey(query: query, films: store.index.count, credits: store.credits.built)) {
+                guard !query.isEmpty else { found = FilmsFound(); return }
+                try? await Task.sleep(for: .milliseconds(150))  // still typing
+                guard !Task.isCancelled else { return }
+                let answer = await store.findEverywhere(query)
+                if !Task.isCancelled { found = answer }
+            }
             }
             .refreshable { await store.refreshFromFeed(force: true) }
             .navigationTitle("Sloth Cinema")
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $query, prompt: "Title, director, actor")
+            .searchable(text: $query, prompt: "Title, actor, director, producer")
             .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

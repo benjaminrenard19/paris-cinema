@@ -2002,3 +2002,13 @@
 "🔁 Turn by turn: %@ starts" = "🔁 Chacun son tour : %@ commence";
 "One guess each, in turn. Find it between you in as few tries as you can." = "Un essai chacun, à tour de rôle. Trouvez-le ensemble en un minimum d’essais.";
 "⏳ Waiting for %@ to guess" = "⏳ On attend l’essai de %@";
+"Title, actor, director, producer" = "Titre, acteur, réalisateur, producteur";
+"All other films" = "Tous les autres films";
+"Best known" = "Les plus connus";
+"Newest" = "Les plus récents";
+"Every film of theirs that Sloth Cinema knows." = "Tous ses films que Sloth Cinema connaît.";
+"You've seen %lld of them. Every film of theirs that Sloth Cinema knows." = "Vous en avez vu %lld. Tous ses films que Sloth Cinema connaît.";
+"Shows all their films" = "Affiche tous ses films";
+"Films seen in this period. Tap a name for all their films." = "Films vus sur cette période. Touchez un nom pour voir tous ses films.";
+"This year in cinemas" = "Cette année au cinéma";
+"Producer" = "Producteur";

@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-search-everything",
+   "date": "2026-12-23",
+   "emoji": "🔎",
+   "en": {
+    "title": "Search finds everything",
+    "text": "Search an actor, a director, a producer or a studio in Films: you now get all their films in the app, not only the famous ones."
+   },
+   "fr": {
+    "title": "La recherche trouve tout",
+    "text": "Cherchez un acteur, un réalisateur, un producteur ou un studio dans Films : vous voyez maintenant tous ses films dans l’app, pas seulement les plus connus."
+   }
+  },
+  {
    "id": "2026-12-fun-facts",
    "date": "2026-12-23",
    "emoji": "💡",

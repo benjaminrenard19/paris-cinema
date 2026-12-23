@@ -115,6 +115,7 @@ Add an entry at the top of `ParisCinema/whats-new.json` (a new `id`, English and
 
 - Film listings, ratings and poster links come from AlloCiné. The posters are loaded from AlloCiné's servers and are not stored in this repo.
 - When AlloCiné has no poster, the app looks one up in Apple's iTunes film catalogue.
+- Everyone behind every film (whole cast, directors, producers, studios), for the search and the people pages, comes from TMDB: `python3 scripts/credits.py` (with a TMDB key) reads the new films and writes `data/credits.json`, which the app downloads once a week. The weekly refresh runs it.
 - Full casts, for the actor stats and the cast of your year, come from TMDB: `python3 scripts/casts.py` (with a TMDB key) adds the new films to `data/casts.json`, which the app downloads once a day. Run it after each week's new films, once `scripts/home.py` has run. The photos on that page are loaded from TMDB's servers.
 - Actors' photos in the film of the day come from TMDB (a few from Wikimedia Commons) and are loaded from their servers: `python3 scripts/guess_films.py faces` (with a TMDB key) adds the ones missing after a `build` brought in new actors.
 - Awards nominees and winners come from Wikipedia and Wikidata; streaming offers in France from JustWatch.
