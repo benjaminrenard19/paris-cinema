@@ -394,6 +394,22 @@
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
  },
+ "rep-1000023494": {
+  "ac": 1000023494,
+  "title": "Mary Anning",
+  "duration": 72,
+  "genre": "Animation, adventure, historical",
+  "year": "2025",
+  "dir": "Marcel Barelli",
+  "origin": "Belgium, Switzerland, France",
+  "press": 3.5,
+  "spect": 3.6,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/51/92/5192ce315feb283568728f5bd3860d8b.jpg",
+  "checked": "2026-12-23"
+ },
  "rep-1000023611": {
   "ac": 1000023611,
   "title": "Somnambule",
@@ -1118,7 +1134,7 @@
   "spect": 3.4,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/8c/62/8c62dab5f867526b407950758b4ccc3f.jpeg",
   "checked": "2026-12-02",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-1000047569": {
   "ac": 1000047569,
@@ -1568,6 +1584,52 @@
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
  },
+ "rep-1000057089": {
+  "ac": 1000057089,
+  "title": "Soins et beauté + Du Soleil pour les gueux",
+  "duration": 98,
+  "genre": "Comedy-drama",
+  "year": "1999",
+  "dir": "Alejandra Rojo, Alain Guiraudie",
+  "origin": "France",
+  "lang": [
+   "fr",
+   "es"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a5/60/a560c2caa6a6fc9c4eae7049c2aa2bc9.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
+ "rep-1000057090": {
+  "ac": 1000057090,
+  "title": "La Beauté du monde + La Brèche de Roland",
+  "duration": 100,
+  "genre": "Comedy-drama",
+  "year": "1998",
+  "dir": "Yves Caumon, Arnaud Larrieu, Jean-Marie Larrieu",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a5/60/a560c2caa6a6fc9c4eae7049c2aa2bc9.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
+ "rep-1000057091": {
+  "ac": 1000057091,
+  "title": "L’Arche de Noé + Promène-toi donc tout  nu !",
+  "duration": 107,
+  "genre": "Miscellaneous",
+  "year": "1999",
+  "dir": "Philippe Ramos, Emmanuel Mouret",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a5/60/a560c2caa6a6fc9c4eae7049c2aa2bc9.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
  "rep-100714": {
   "ac": 100714,
   "title": "Pour une poignée de dollars",
@@ -1819,6 +1881,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-109546": {
+  "ac": 109546,
+  "title": "Cette nuit et toujours",
+  "duration": 92,
+  "genre": "Musical",
+  "year": "1945",
+  "dir": "Victor Saville",
+  "cast": "Rita Hayworth, Lee Bowman, Janet Blair",
+  "origin": "USA",
+  "spect": 2.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/25/02/18878610.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
  "rep-109680": {
   "ac": 109680,
   "title": "La Nuit nous appartient",
@@ -1909,6 +1988,23 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/63/18/05/18879749.jpg",
   "checked": "2026-12-18"
+ },
+ "rep-110729": {
+  "ac": 110729,
+  "title": "Bled number one",
+  "duration": 97,
+  "genre": "Drama",
+  "year": "2005",
+  "dir": "Rabah Ameur-Zaïmeche",
+  "cast": "Rabah Ameur-Zaïmeche, Meriem Serbah, Abel Jafri",
+  "origin": "France, Algeria",
+  "press": 3.9,
+  "spect": 2.4,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/60/15/29/18616551.jpg",
+  "checked": "2026-12-23"
  },
  "rep-11091": {
   "ac": 11091,
@@ -2261,6 +2357,23 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-123534": {
+  "ac": 123534,
+  "title": "Dragons",
+  "duration": 93,
+  "genre": "Animation, adventure, family",
+  "year": "2010",
+  "dir": "Chris Sanders, Dean DeBlois",
+  "cast": "Donald Reignoux, Jay Baruchel, Emmanuel Jacomy",
+  "origin": "USA",
+  "press": 3.9,
+  "spect": 4.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/73/01/74/19343191.jpg",
+  "checked": "2026-12-23"
  },
  "rep-12359": {
   "ac": 12359,
@@ -2692,6 +2805,24 @@
   "checked": "2026-12-21",
   "backfilled": "2026-12-21"
  },
+ "rep-132039": {
+  "ac": 132039,
+  "title": "Shutter Island",
+  "duration": 137,
+  "genre": "Thriller",
+  "year": "2010",
+  "dir": "Martin Scorsese",
+  "cast": "Leonardo DiCaprio, Mark Ruffalo, Ben Kingsley",
+  "origin": "USA",
+  "press": 3.8,
+  "spect": 4.4,
+  "lang": [
+   "en",
+   "de"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/69/96/84/19151192.jpg",
+  "checked": "2026-12-23"
+ },
  "rep-132178": {
   "ac": 132178,
   "title": "L'angle du monde",
@@ -3099,7 +3230,7 @@
   "lang": [
    "yue"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-144685": {
   "ac": 144685,
@@ -3639,6 +3770,23 @@
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
  },
+ "rep-176455": {
+  "ac": 176455,
+  "title": "Salomé",
+  "duration": 103,
+  "genre": "Drama, historical",
+  "year": "1953",
+  "dir": "William Dieterle",
+  "cast": "Rita Hayworth, Stewart Granger, Charles Laughton",
+  "origin": "USA",
+  "spect": 2.8,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/73/62/52/19209437.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
  "rep-176472": {
   "ac": 176472,
   "title": "Le Clandestin",
@@ -3704,7 +3852,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-178974": {
   "ac": 178974,
@@ -3777,6 +3925,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/81/06/19431307.jpg",
   "checked": "2026-12-10",
   "backfilled": "2026-12-16"
+ },
+ "rep-180887": {
+  "ac": 180887,
+  "title": "Prisoners",
+  "duration": 153,
+  "genre": "Thriller",
+  "year": "2013",
+  "dir": "Denis Villeneuve",
+  "cast": "Hugh Jackman, Jake Gyllenhaal, Viola Davis",
+  "origin": "USA",
+  "press": 3.8,
+  "spect": 4.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/210/280/21028038_20130813155654441.jpg",
+  "checked": "2026-12-23"
  },
  "rep-18113": {
   "ac": 18113,
@@ -4159,6 +4324,23 @@
   "spect": 3.2,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/210/497/21049757_20131015170623847.jpg",
   "checked": "2026-12-07"
+ },
+ "rep-19553": {
+  "ac": 19553,
+  "title": "The Manxman",
+  "duration": 105,
+  "genre": "Drama",
+  "year": "1929",
+  "dir": "Alfred Hitchcock",
+  "cast": "Malcolm Keen, Carl Brisson, Randle Ayrton",
+  "origin": "UK",
+  "spect": 3.2,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/ed/87/ed8778047d770d59bfc0b8aa5e195374.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
  },
  "rep-196194": {
   "ac": 196194,
@@ -5423,6 +5605,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/c7/7d/c77df6d6e08f86ed59dca30552e15cc1.jpg",
   "checked": "2026-12-04"
  },
+ "rep-235632": {
+  "ac": 235632,
+  "title": "Annette",
+  "duration": 140,
+  "genre": "Musical, drama, romance",
+  "year": "2021",
+  "dir": "Leos Carax",
+  "cast": "Adam Driver, Marion Cotillard, Simon Helberg",
+  "origin": "France, USA, Mexico, Switzerland, Belgium, Germany, Japan",
+  "press": 3.9,
+  "spect": 3.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/21/06/01/12/08/4034608.jpg",
+  "checked": "2026-12-23"
+ },
  "rep-2366": {
   "ac": 2366,
   "title": "Coup de Torchon",
@@ -5475,7 +5674,7 @@
    "fr",
    "it"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-239264": {
   "ac": 239264,
@@ -6964,6 +7163,22 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/91/04/20183103.jpg",
   "checked": "2026-11-26"
  },
+ "rep-280074": {
+  "ac": 280074,
+  "title": "Muyi, la légende du village des femmes",
+  "duration": 90,
+  "genre": "Animation, adventure",
+  "year": "2026",
+  "dir": "Julien Chheng",
+  "cast": "Lucie Zhang, Guillaume Bouchède, Colette Venhard",
+  "origin": "France",
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/98/2d/982d77184b756fc2c26d1a2008e9027d.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
  "rep-280244": {
   "ac": 280244,
   "title": "Les Rivières",
@@ -7716,6 +7931,22 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/16/07/25/09/52/295266.jpg",
   "checked": "2026-12-10"
  },
+ "rep-303454": {
+  "ac": 303454,
+  "title": "Opération Père Noël",
+  "duration": 43,
+  "genre": "Animation, adventure, family",
+  "year": "2022",
+  "dir": "Marc Robinet, Caroline Attia Larivière",
+  "origin": "France",
+  "press": 3.7,
+  "spect": 2.9,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/04/06/12/32/3978196.jpg",
+  "checked": "2026-12-23"
+ },
  "rep-303803": {
   "ac": 303803,
   "title": "Aftersun",
@@ -7778,6 +8009,23 @@
    "hu"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-305606": {
+  "ac": 305606,
+  "title": "Un hérisson dans la neige",
+  "duration": 39,
+  "genre": "Animation, family",
+  "year": "2022",
+  "dir": "Pascale Hecquet, Isabelle Favez",
+  "cast": "Lucien Volsy-Roussel, Arnaud Demuynck, Martin Spinhayer",
+  "origin": "France, Belgium, Switzerland",
+  "press": 3.7,
+  "spect": 3.2,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/22/06/29/10/49/5823117.jpg",
+  "checked": "2026-12-23"
  },
  "rep-306616": {
   "ac": 306616,
@@ -8500,7 +8748,7 @@
   "lang": [
    "ja"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-328445": {
   "ac": 328445,
@@ -8564,6 +8812,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/79/10/04/19490163.jpg",
   "checked": "2026-12-21",
   "backfilled": "2026-12-21"
+ },
+ "rep-334": {
+  "ac": 334,
+  "title": "Love Streams",
+  "duration": 140,
+  "genre": "Drama",
+  "year": "1984",
+  "dir": "John Cassavetes",
+  "cast": "Gena Rowlands, John Cassavetes, Diahnne Abbott",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/17/01/24/13/23/106427.jpg",
+  "checked": "2026-12-23"
  },
  "rep-337": {
   "ac": 337,
@@ -9558,6 +9823,23 @@
   "checked": "2026-12-17",
   "backfilled": "2026-12-17"
  },
+ "rep-43888": {
+  "ac": 43888,
+  "title": "Wesh Wesh, qu'est-ce qui se passe ?",
+  "duration": 83,
+  "genre": "Drama",
+  "year": "2001",
+  "dir": "Rabah Ameur-Zaïmeche",
+  "cast": "Rabah Ameur-Zaïmeche, Ahmed Hammoudi, Brahim Ameur-Zaïmeche",
+  "origin": "France",
+  "press": 4.2,
+  "spect": 3.1,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/00/02/44/82/affwesh.jpg",
+  "checked": "2026-12-23"
+ },
  "rep-439": {
   "ac": 439,
   "title": "O toi ma charmante",
@@ -10056,6 +10338,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/16/05/03/11/52/201209.jpg",
   "checked": "2026-12-19",
   "backfilled": "2026-12-19"
+ },
+ "rep-4836": {
+  "ac": 4836,
+  "title": "Le Petit dinosaure et la vallée des merveilles",
+  "duration": 68,
+  "genre": "Animation, adventure, family",
+  "year": "1988",
+  "dir": "Don Bluth",
+  "cast": "Gabriel Damon, Candace Hutson, Bill Erwin",
+  "origin": "USA",
+  "press": 4.5,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/15/05/05/15/10/457052.jpg",
+  "checked": "2026-12-23"
  },
  "rep-48398": {
   "ac": 48398,
@@ -10824,7 +11123,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-60": {
   "ac": 60,
@@ -11155,7 +11454,7 @@
    "fr",
    "de"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-6641": {
   "ac": 6641,
@@ -11401,6 +11700,19 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-7057": {
+  "ac": 7057,
+  "title": "Maudite soit la guerre",
+  "duration": 40,
+  "genre": "Drama",
+  "year": "1913",
+  "dir": "Alfred Machin",
+  "cast": "Baert, Suzanne Berni, Albert Hendrickx",
+  "origin": "Belgium",
+  "spect": 3.5,
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
  },
  "rep-709": {
   "ac": 709,
@@ -11657,6 +11969,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/e5/dc/e5dc68a34d3a400a61f38676fc13cfa1.jpg",
   "checked": "2026-12-06"
  },
+ "rep-7940": {
+  "ac": 7940,
+  "title": "Sonatine, mélodie mortelle",
+  "duration": 94,
+  "genre": "Action, thriller",
+  "year": "1993",
+  "dir": "Takeshi Kitano",
+  "cast": "Takeshi Kitano, Aya Kokumai, Tetsu Watanabe",
+  "origin": "Japan",
+  "spect": 3.8,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/35/18/18476821.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
+ },
  "rep-7968": {
   "ac": 7968,
   "title": "Merry-Go-Round",
@@ -11856,7 +12185,7 @@
    "pl",
    "ru"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-23"
  },
  "rep-856": {
   "ac": 856,
@@ -12274,6 +12603,20 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-985": {
+  "ac": 985,
+  "title": "Gosses de Tokyo",
+  "duration": 91,
+  "genre": "Comedy-drama",
+  "year": "1932",
+  "dir": "Yasujirô Ozu",
+  "cast": "Tatsuo Saitô, Tomio Aoki, Mitsuko Yoshikawa",
+  "origin": "Japan",
+  "spect": 4.2,
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a5/82/a582c5d26d223242cca2a30731da0dff.jpg",
+  "checked": "2026-12-23",
+  "backfilled": "2026-12-23"
  },
  "rep-99131": {
   "ac": 99131,

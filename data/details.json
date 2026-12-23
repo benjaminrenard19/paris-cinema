@@ -7004,7 +7004,8 @@
  },
  "2026-12-24_dada": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "Venkata Satish Kilaru"
+  "producers": "Venkata Satish Kilaru",
+  "synopsisFr": "Dans les rues violentes et corrompues de Mumbai, un chef charismatique de la pègre qui ne connaît que sa propre loi entre en guerre contre un réseau criminel dissimulé derrière un empire commercial."
  },
  "2026-12-24_king": {
   "cast": null,
@@ -7110,7 +7111,8 @@
  },
  "2027-01-01_asareeri": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "Vels Film International, Monsoon Movies"
+  "producers": "Vels Film International, Monsoon Movies",
+  "synopsisFr": "Raja Manickyam, un homme instable souffrant de graves troubles psychologiques, est contraint de subir des électrochocs quand son état s'aggrave et doit affronter ses propres démons."
  },
  "2027-01-01_kaz-m-yar-m-kalan": {
   "cast": null,
@@ -7119,7 +7121,8 @@
   "synopsisFr": "La vie de Kazım Koyuncu, qui mêla musique folklorique de la mer Noire, rock et langue laze, et marqua la musique turque des années 1990."
  },
  "2027-01-01_perseveranza": {
-  "checkedAt": "2026-12-22T19:42:12Z"
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "synopsisFr": "Dans les Cinque Terre, deux jeunes vignerons qui font revivre des terrasses abandonnées et deux pêcheurs qui protègent les fonds marins apportent des réponses locales aux dégâts du tourisme de masse."
  },
  "2027-01-06_c-ur-secret": {
   "cast": null,
@@ -7186,7 +7189,8 @@
  },
  "2027-01-06_mouse": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "Little Engine, Metropolitan, Rosalind Productions, Runaway Train"
+  "producers": "Little Engine, Metropolitan, Rosalind Productions, Runaway Train",
+  "synopsisFr": "À la veille de leur dernière année scolaire, les meilleures amies Minnie et Callie voient leur amitié bouleversée."
  },
  "2027-01-06_redemptions": {
   "cast": null,
@@ -7214,10 +7218,12 @@
  },
  "2027-01-08_pervaneler": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "BKM Film"
+  "producers": "BKM Film",
+  "synopsisFr": "Une comédie turque écrite et interprétée par Ata Demirer, réalisée par Hakan Algül."
  },
  "2027-01-12_le-coeur-de-la-montagne": {
-  "checkedAt": "2026-12-22T19:42:12Z"
+  "checkedAt": "2026-12-22T19:42:12Z",
+  "synopsisFr": "Dans les forêts pyrénéennes, l'apparition furtive d'un grand tétras lance le jeune Uko dans une quête de toute une vie pour revoir l'oiseau, et fait de lui un naturaliste."
  },
  "2027-01-13_abracadabra": {
   "cast": null,
@@ -7300,7 +7306,8 @@
  },
  "2027-01-13_kung-fu-soccer": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "YY Kong (Star Overseas, China Film Group, Ruyi Film)"
+  "producers": "YY Kong (Star Overseas, China Film Group, Ruyi Film)",
+  "synopsisFr": "Condamnées avant même d'entrer sur le terrain, les joueuses de l'équipe de football féminine d'Emei s'engagent dans la Supreme Invincible Cup, où elles mêlent arts martiaux et football pour tenter de décrocher le titre."
  },
  "2027-01-13_l-apocalypse-a-deja-eu-lieu": {
   "cast": null,
@@ -7329,7 +7336,8 @@
  },
  "2027-01-13_no-country-for-old-men-non-ce-pays-n-est-pas-pour-le-vieil-homme": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "Scott Rudin Productions, Miramax Films, Paramount Classics"
+  "producers": "Scott Rudin Productions, Miramax Films, Paramount Classics",
+  "synopsisFr": "À la frontière entre le Texas et le Mexique, un chasseur qui s'empare de deux millions de dollars après un trafic de drogue qui a mal tourné déclenche une spirale de violence qu'un shérif vieillissant ne parvient pas à contenir."
  },
  "2027-01-13_popi-ou-l-etat-sauvage": {
   "cast": null,
@@ -7352,7 +7360,8 @@
  },
  "2027-01-14_bulakna": {
   "checkedAt": "2026-12-22T19:42:12Z",
-  "producers": "Terratreme Filmes, Barberousse Films, Los Otros"
+  "producers": "Terratreme Filmes, Barberousse Films, Los Otros",
+  "synopsisFr": "Un portrait en miroir qui relie les Philippines et l'Europe, le passé colonial et l'économie d'aujourd'hui, à travers deux femmes exilées employées comme travailleuses domestiques."
  },
  "2027-02-10_viva": {
   "synopsis": "Nora's career is taking off and her husband adores her, but a charming newcomer distracts her from a battle she thought won.",
@@ -7546,6 +7555,13 @@
   "producers": null,
   "synopsis": "Los Angeles, 1977: stuntman Cliff Booth gets by on odd jobs and favours that tend to put him in harm's way.",
   "synopsisFr": "Los Angeles, 1977 : le cascadeur Cliff Booth vit de petits boulots et de services qui l'exposent souvent au danger."
+ },
+ "rep-1000023494": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "In 19th-century England, a girl who hunts fossils on the beach loses her father, then finds a cryptic message he left her. Animated film by Marcel Barelli.",
+  "synopsisFr": "Dans l'Angleterre du XIXe siècle, une fillette qui cherche des fossiles sur la plage perd son père, puis découvre un message énigmatique qu'il lui a laissé. Film d'animation de Marcel Barelli."
  },
  "rep-1000023611": {
   "cast": null,
@@ -8067,6 +8083,27 @@
   "synopsis": "Home from a lakeside holiday, Cowboy and Indian find a treasure map in an old pirate coat and set off after the loot in this anarchic stop-motion romp from A Town Called Panic.",
   "synopsisFr": "De retour de vacances au bord du lac, Cowboy et Indien trouvent une carte au trésor dans un vieux manteau de pirate et partent à la chasse au butin dans cette nouvelle aventure déjantée de Panique au village."
  },
+ "rep-1000057089": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "First of three programmes of short films from the Décadrage collection, pairing Soins et beauté by Alejandra Rojo with Du soleil pour les gueux by Alain Guiraudie.",
+  "synopsisFr": "Premier des trois programmes de courts métrages de la collection Décadrage, qui réunit Soins et beauté d'Alejandra Rojo et Du soleil pour les gueux d'Alain Guiraudie."
+ },
+ "rep-1000057090": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Third of three programmes of short films from the Décadrage collection, pairing La Beauté du monde by Yves Caumon with La Brèche de Roland by Arnaud and Jean-Marie Larrieu.",
+  "synopsisFr": "Troisième des trois programmes de courts métrages de la collection Décadrage, qui réunit La Beauté du monde d'Yves Caumon et La Brèche de Roland d'Arnaud et Jean-Marie Larrieu."
+ },
+ "rep-1000057091": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Second of three programmes of short films from the Décadrage collection, pairing L'Arche de Noé by Philippe Ramos with Promène-toi donc tout nu ! by Emmanuel Mouret.",
+  "synopsisFr": "Deuxième des trois programmes de courts métrages de la collection Décadrage, qui réunit L'Arche de Noé de Philippe Ramos et Promène-toi donc tout nu ! d'Emmanuel Mouret."
+ },
  "rep-100714": {
   "cast": null,
   "checkedAt": "2026-12-10T05:49:34Z",
@@ -8178,6 +8215,13 @@
   "synopsis": "Two American jazz musicians playing nightly in a Paris club see their lives change when they meet two American students on holiday.",
   "synopsisFr": "Deux musiciens de jazz américains qui jouent chaque soir dans un club parisien voient leur vie changer lorsqu'ils rencontrent deux étudiantes américaines en vacances."
  },
+ "rep-109546": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "A Life magazine reporter tells the story of a London music hall that never missed a show during the Second World War. Musical by Victor Saville, with Rita Hayworth.",
+  "synopsisFr": "Un reporter du magazine Life raconte l'histoire d'un music-hall londonien qui n'a manqué aucune représentation pendant la Seconde Guerre mondiale. Comédie musicale de Victor Saville, avec Rita Hayworth."
+ },
  "rep-109680": {
   "cast": null,
   "checkedAt": "2026-12-04T05:53:59Z",
@@ -8212,6 +8256,13 @@
   "producers": null,
   "synopsis": "As the far right nears power in France, young suburban robbers flee to a remote inn near the Luxembourg border, where their hosts turn out to be far worse than the police. Xavier Gens.",
   "synopsisFr": "Alors que l'extrême droite s'apprête à prendre le pouvoir en France, de jeunes braqueurs de banlieue se réfugient dans une auberge isolée près de la frontière luxembourgeoise, où leurs hôtes se révèlent bien pires que la police. Xavier Gens."
+ },
+ "rep-110729": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Released from a French jail and deported to Algeria, Kamel discovers a society caught between modern aspirations and age-old customs. By Rabah Ameur-Zaïmeche.",
+  "synopsisFr": "Libéré d'une prison française puis expulsé vers l'Algérie, Kamel découvre une société partagée entre aspirations modernes et coutumes séculaires. De Rabah Ameur-Zaïmeche."
  },
  "rep-11091": {
   "cast": null,
@@ -8365,6 +8416,13 @@
   "producers": null,
   "synopsis": "A working-class woman marries a wealthy man who soon leaves her, and devotes her life to giving their daughter a better future. King Vidor's melodrama.",
   "synopsisFr": "Une femme d'origine modeste épouse un homme fortuné qui la quitte bientôt, et consacre sa vie à offrir un meilleur avenir à leur fille. Le mélodrame de King Vidor."
+ },
+ "rep-123534": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "A scrawny Viking teenager in a village of dragon fighters befriends an injured dragon, a bond that challenges everything his people believe. DreamWorks animation by Chris Sanders and Dean DeBlois.",
+  "synopsisFr": "Dans un village de chasseurs de dragons, un adolescent viking malingre se lie d'amitié avec un dragon blessé, une complicité qui remet en cause tout ce que croient les siens. Animation DreamWorks de Chris Sanders et Dean DeBlois."
  },
  "rep-12359": {
   "cast": null,
@@ -8547,6 +8605,13 @@
   "producers": null,
   "synopsis": "In late 19th-century Turin, textile workers worn down by long shifts and accidents find an unlikely strike leader in a penniless, idealistic teacher. Mario Monicelli.",
   "synopsisFr": "À Turin, à la fin du XIXe siècle, des ouvriers du textile usés par les longues journées et les accidents trouvent un meneur de grève inattendu en la personne d'un instituteur idéaliste et sans le sou. Mario Monicelli."
+ },
+ "rep-132039": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "In 1954, a US marshal and his partner travel to an island asylum for the criminally insane to investigate a patient's impossible disappearance from a locked cell. Martin Scorsese, with Leonardo DiCaprio.",
+  "synopsisFr": "En 1954, un marshal américain et son coéquipier se rendent dans un asile insulaire pour criminels aliénés afin d'enquêter sur la disparition inexplicable d'une patiente, enfermée dans une cellule verrouillée. Martin Scorsese, avec Leonardo DiCaprio."
  },
  "rep-132178": {
   "cast": null,
@@ -8939,6 +9004,13 @@
   "synopsis": "A reckless Secret Service agent obsessed with catching a counterfeiter abandons the rulebook after his partner is killed. William Friedkin.",
   "synopsisFr": "Un agent des services secrets casse-cou, obsédé par la capture d'un faussaire, s'affranchit des règles après la mort de son coéquipier. William Friedkin."
  },
+ "rep-176455": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "In Roman-ruled Galilee, Queen Herodias wants John the Baptist silenced and hopes to sway King Herod through her daughter Salome, whom he desires. Biblical drama by William Dieterle, with Rita Hayworth.",
+  "synopsisFr": "En Galilée, sous la domination romaine, la reine Hérodiade veut faire taire Jean-Baptiste et compte influencer le roi Hérode grâce à sa fille Salomé, qu'il convoite. Drame biblique de William Dieterle, avec Rita Hayworth."
+ },
  "rep-176472": {
   "cast": null,
   "checkedAt": "2026-12-19T05:47:52Z",
@@ -9001,6 +9073,13 @@
   "producers": null,
   "synopsis": "A poetic animated short addressed to Vasco, a restless young man drawn ever further towards the horizon, beyond everything that tries to hold him back. Sébastien Laudenbach.",
   "synopsisFr": "Un court métrage d'animation poétique adressé à Vasco, un jeune homme agité attiré toujours plus loin vers l'horizon, au-delà de tout ce qui cherche à le retenir. Sébastien Laudenbach."
+ },
+ "rep-180887": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "When two little girls disappear on Thanksgiving, a desperate father takes matters into his own hands while a detective races to find them. Denis Villeneuve, with Hugh Jackman and Jake Gyllenhaal.",
+  "synopsisFr": "Quand deux fillettes disparaissent le jour de Thanksgiving, un père désespéré décide de prendre les choses en main tandis qu'un inspecteur tente de les retrouver au plus vite. Denis Villeneuve, avec Hugh Jackman et Jake Gyllenhaal."
  },
  "rep-18113": {
   "cast": null,
@@ -9168,6 +9247,13 @@
   "producers": null,
   "synopsis": "New York, 1921: with her sick sister held at Ellis Island, a young Polish immigrant falls under the sway of a manipulative pimp, while his cousin, a magician, offers her hope. James Gray.",
   "synopsisFr": "New York, 1921 : sa sœur malade retenue à Ellis Island, une jeune immigrée polonaise tombe sous l'emprise d'un souteneur manipulateur, tandis que le cousin de celui-ci, un magicien, lui redonne espoir. James Gray."
+ },
+ "rep-19553": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "On the Isle of Man, a fisherman and his best friend, an ambitious lawyer, fall for the same young woman, the innkeeper's daughter. One of Alfred Hitchcock's last silent films.",
+  "synopsisFr": "Sur l'île de Man, un pêcheur et son meilleur ami, un avocat ambitieux, s'éprennent de la même jeune femme, la fille de l'aubergiste. L'un des derniers films muets d'Alfred Hitchcock."
  },
  "rep-196194": {
   "cast": null,
@@ -9711,6 +9797,13 @@
   "producers": null,
   "synopsis": "A shy teenager bullied at school and smothered by her fanatical mother discovers she has telekinetic powers as the senior prom approaches. Brian De Palma.",
   "synopsisFr": "Une adolescente timide, harcelée au lycée et étouffée par une mère fanatique, se découvre des pouvoirs télékinésiques à l'approche du bal de fin d'année. Brian De Palma."
+ },
+ "rep-235632": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "A provocative stand-up comedian and a celebrated opera singer make a glamorous Los Angeles couple, until the birth of their mysterious daughter, Annette, changes everything. Leos Carax's musical with Adam Driver and Marion Cotillard.",
+  "synopsisFr": "Un humoriste provocateur et une cantatrice célèbre forment un couple glamour à Los Angeles, jusqu'à ce que la naissance de leur mystérieuse fille, Annette, change tout. Comédie musicale de Leos Carax, avec Adam Driver et Marion Cotillard."
  },
  "rep-2379": {
   "cast": null,
@@ -10344,6 +10437,13 @@
   "synopsis": "A woman troubled by vivid sexual fantasies confides in her psychiatrist, shortly before a razor-wielding killer strikes. Brian De Palma.",
   "synopsisFr": "Une femme troublée par des fantasmes sexuels très vifs se confie à son psychiatre, peu avant qu'un tueur armé d'un rasoir ne frappe. Brian De Palma."
  },
+ "rep-280074": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Raised by her grandmother in a Chinese mountain village where men are forbidden, a fearless girl meets a travelling opera troupe whose ancient legend leads her to her family's secrets. Animation by Julien Chheng.",
+  "synopsisFr": "Élevée par sa grand-mère dans un village des montagnes chinoises interdit aux hommes, une fillette intrépide rencontre une troupe d'opéra itinérante dont la légende ancienne la mène vers les secrets de sa famille. Film d'animation de Julien Chheng."
+ },
  "rep-280244": {
   "cast": null,
   "checkedAt": "2026-12-16T05:46:13Z",
@@ -10671,6 +10771,13 @@
   "synopsis": "A well-off New England widow scandalises her grown children and her small-town circle by falling for her younger, free-spirited gardener. Douglas Sirk.",
   "synopsisFr": "Une veuve aisée de Nouvelle-Angleterre scandalise ses enfants adultes et son entourage provincial en tombant amoureuse de son jardinier, plus jeune et épris de liberté. Douglas Sirk."
  },
+ "rep-303454": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "A spoiled boy who always gets what he wants asks for Father Christmas himself as his present, so his father hires a big-game hunter to catch him. Animated Christmas tale.",
+  "synopsisFr": "Un garçon gâté qui obtient toujours tout ce qu'il veut demande le Père Noël en personne comme cadeau, et son père engage un chasseur de fauves pour le capturer. Conte de Noël en animation."
+ },
  "rep-303803": {
   "cast": null,
   "checkedAt": "2026-11-26T23:56:29Z",
@@ -10691,6 +10798,13 @@
   "producers": null,
   "synopsis": "Yvonne, a young Frenchwoman of Vietnamese descent, dreams of musical theatre while her mother wants her to take over the family restaurant; cooking together may help them understand each other.",
   "synopsisFr": "Yvonne, jeune Française d'origine vietnamienne, rêve de comédie musicale alors que sa mère voudrait qu'elle reprenne le restaurant familial ; cuisiner ensemble pourrait les aider à se comprendre."
+ },
+ "rep-305606": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "A curious little hedgehog wonders where snow comes from and why it is white, in a gentle programme of animated shorts about winter for very young children.",
+  "synopsisFr": "Un petit hérisson curieux se demande d'où vient la neige et pourquoi elle est blanche, dans un doux programme de courts métrages d'animation sur l'hiver pour les tout-petits."
  },
  "rep-306616": {
   "cast": null,
@@ -11018,6 +11132,13 @@
   "producers": null,
   "synopsis": "A small-time crook tries to con a former police inspector, who makes him his partner instead in a scheme to sell bogus medals to the vain. Édouard Molinaro.",
   "synopsisFr": "Un petit escroc tente de rouler un ancien inspecteur de police, qui fait plutôt de lui son associé dans une combine consistant à vendre de fausses médailles aux vaniteux. Édouard Molinaro."
+ },
+ "rep-334": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "A possessive woman whose marriage has fallen apart takes refuge with Robert, a womanising writer who has just been left in charge of his young son. John Cassavetes, with Gena Rowlands.",
+  "synopsisFr": "Une femme possessive dont le mariage s'est effondré trouve refuge chez Robert, un écrivain coureur de jupons qui vient de se voir confier son jeune fils. John Cassavetes, avec Gena Rowlands."
  },
  "rep-337": {
   "cast": null,
@@ -11452,6 +11573,13 @@
   "synopsis": "To save his marriage, a Broadway producer asks his choreographer to pose as the admirer of a dancer he has been courting himself. A musical comedy with Fred Astaire and Rita Hayworth.",
   "synopsisFr": "Pour sauver son mariage, un producteur de Broadway demande à son chorégraphe de se faire passer pour le soupirant d'une danseuse qu'il courtise lui-même. Une comédie musicale avec Fred Astaire et Rita Hayworth."
  },
+ "rep-43888": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "After prison and deportation, Kamel returns to his family's housing estate in Seine-Saint-Denis hoping to find work, but sees his neighbourhood coming apart. Rabah Ameur-Zaïmeche's first film.",
+  "synopsisFr": "Après la prison et l'expulsion, Kamel revient dans la cité familiale en Seine-Saint-Denis avec l'espoir de trouver du travail, mais voit son quartier se désagréger. Premier film de Rabah Ameur-Zaïmeche."
+ },
  "rep-439": {
   "cast": null,
   "checkedAt": "2026-12-12T05:49:14Z",
@@ -11654,6 +11782,13 @@
   "producers": null,
   "synopsis": "During a sweltering Brooklyn summer day, racial tensions simmer between the neighbourhood's residents and the Italian-American family who run the local pizzeria. Spike Lee.",
   "synopsisFr": "Par une journée d'été étouffante à Brooklyn, les tensions raciales montent entre les habitants du quartier et la famille italo-américaine qui tient la pizzeria du coin. Spike Lee."
+ },
+ "rep-4836": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Separated from their families by an earthquake, a young long-necked dinosaur and four unlikely companions cross a parched land in search of the lush Great Valley. Animated film by Don Bluth.",
+  "synopsisFr": "Séparés de leurs familles par un tremblement de terre, un jeune dinosaure au long cou et quatre compagnons improbables traversent une terre desséchée en quête de la verdoyante vallée des merveilles. Film d'animation de Don Bluth."
  },
  "rep-48398": {
   "cast": null,
@@ -12214,6 +12349,13 @@
   "producers": null,
   "synopsis": "A young FBI agent goes undercover among Los Angeles surfers to catch a gang of bank robbers, and falls under the spell of their leader. Kathryn Bigelow."
  },
+ "rep-7057": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Made a year before the First World War, this pacifist drama foresees a modern war of planes and machine guns that sets two friends against each other. By Alfred Machin.",
+  "synopsisFr": "Tourné un an avant la Première Guerre mondiale, ce drame pacifiste anticipe une guerre moderne d'avions et de mitrailleuses qui dresse deux amis l'un contre l'autre. D'Alfred Machin."
+ },
  "rep-709": {
   "cast": null,
   "checkedAt": "2026-12-06T05:56:30Z",
@@ -12324,6 +12466,13 @@
   "producers": null,
   "synopsis": "Near the Polish border in the 1930s, two village boys, one Jewish and one not, run away together, pursued by one boy's sister and a young communist on the run. Yolande Zauberman.",
   "synopsisFr": "Près de la frontière polonaise, dans les années 1930, deux garçons d'un village, l'un juif, l'autre non, s'enfuient ensemble, suivis par la sœur de l'un d'eux et un jeune communiste en cavale. Yolande Zauberman."
+ },
+ "rep-7940": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Weary of gangster life, a Tokyo yakuza enforcer is sent with his men to Okinawa to help an allied clan in a gang war, and finds an unexpected lull by the sea. Takeshi Kitano.",
+  "synopsisFr": "Las de sa vie de gangster, un homme de main yakuza de Tokyo est envoyé avec ses hommes à Okinawa pour soutenir un clan allié dans une guerre de gangs, et y trouve un répit inattendu au bord de la mer. Takeshi Kitano."
  },
  "rep-7968": {
   "cast": null,
@@ -12582,6 +12731,13 @@
   "producers": null,
   "synopsis": "Confined to his apartment with a broken leg, a photographer spies on his neighbours across the courtyard and becomes convinced one of them has committed murder. Alfred Hitchcock.",
   "synopsisFr": "Cloué dans son appartement par une jambe cassée, un photographe épie ses voisins de l'autre côté de la cour et se persuade que l'un d'eux a commis un meurtre. Alfred Hitchcock."
+ },
+ "rep-985": {
+  "cast": null,
+  "checkedAt": "2026-12-23T05:49:36Z",
+  "producers": null,
+  "synopsis": "Two young brothers who have just moved to a Tokyo suburb are mortified to see their father grovel before his boss, and refuse to eat in protest. Silent comedy by Yasujiro Ozu.",
+  "synopsisFr": "Deux jeunes frères tout juste installés dans la banlieue de Tokyo sont mortifiés de voir leur père s'aplatir devant son patron, et refusent de manger pour protester. Comédie muette de Yasujirô Ozu."
  },
  "rep-99131": {
   "cast": null,
