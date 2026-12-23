@@ -24,6 +24,7 @@ import collections
 import concurrent.futures
 import datetime
 import json
+import math
 import re
 import sys
 import time
@@ -40,6 +41,9 @@ RETRY, RECENT = 120, 14  # days; this year's films get their prizes as they come
 AGENT = {"User-Agent": "SlothCinema/1.0 (film app data script)"}
 KNOWN = 50_000  # the database is complete once every film with this many IMDb votes has a story
 WEEKS = 8  # how far ahead --upcoming looks
+FAMILIAR = 100_000  # IMDb votes of the films named as examples
+NOT_ABOUT = {"Q488169", "Q93701", "Q29050314",  # films whose real person gives away the ending, then those not really about theirs
+             "Q104007933", "Q110010607", "Q126041429", "Q159054", "Q1639118", "Q17515125", "Q314642", "Q471362", "Q536756"}
 MOST = 3  # facts shown for one film
 WORKERS = 4  # Wikidata allows 5 questions at once
 
@@ -300,7 +304,54 @@ def money(n):
     return f"${n:,.0f}", f"{n:,.0f} dollars".replace(",", "\u202f")
 
 
-def told(rows, names):
+def in_common(all_films, cache):
+    """What the app's films share: {place, author or person: [their Wikidata pages, the best known first]}, and
+    {page: (votes, title in English, in French)}. A title comes from the film's English Wikipedia page."""
+    films_of, known = collections.defaultdict(set), {}
+    for f in all_films.values():
+        q = page_of(f, cache)
+        e = cache["films"].get(q)
+        if not e:
+            continue
+        if f["v"] >= known.get(q, (0,))[0] and e[2]:
+            known[q] = (f["v"], re.sub(r" \([^)]*\)$", "", e[2]), f["t"] if re.search("[A-Za-zÀ-ÿ0-9]", f["t"]) else re.sub(r" \([^)]*\)$", "", e[2]))
+        for role, x, who in e[1]:
+            if role in ("place", "about", "book"):
+                films_of[who if role == "book" else x].add(q)
+    return {x: sorted(qs, key=lambda q: (-known.get(q, (0,))[0], q)) for x, qs in films_of.items()}, known
+
+
+SHARED = {  # what is said of one other film, of two, and of many, in English and French
+    "place": (" {} was shot there too.", " {} were shot there too.", " At least {} other films in the app were shot there too, such as {}.",
+              " {} y a aussi été tourné.", " {} y ont aussi été tournés.", " Au moins {} autres films de l’app y ont aussi été tournés, dont {}."),
+    "book": (" By the same author: {}.", " By the same author: {}.", " At least {} other films in the app come from the same author, such as {}.",
+             " De la même plume : {}.", " De la même plume : {}.", " Au moins {} autres films de l’app viennent de la même plume, dont {}."),
+    "about": (" {} is about the same person.", " {} are about the same person.", " At least {} other films in the app are about the same person, such as {}.",
+              " {} parle de la même personne.", " {} parlent de la même personne.", " Au moins {} autres films de l’app parlent de la même personne, dont {}."),
+}
+
+
+def like(role, q, x, common):
+    """" At least 91 other films in the app were shot there too, such as “Scarface” and “Iron Man”.", in English and
+    French; nothing when the film is alone. "At least": Wikidata doesn't list everything. The examples change from film to film."""
+    films_of, known = common
+    others = [o for o in films_of.get(x, []) if o != q]
+    titles = {known.get(q, (0, "", ""))[1]}
+    named = [o for o in others if o in known and not (known[o][1] in titles or titles.add(known[o][1]))]
+    famous = [o for o in named[:8] if known[o][0] >= FAMILIAR] or named[:2]
+    if not famous:
+        return "", ""
+    start = int(q[1:]) % len(famous)
+    some = [known[o] for o in dict.fromkeys((famous[start], famous[(start + 1) % len(famous)]))]
+    en, fr = " and ".join(f"“{k[1]}”" for k in some), " et ".join(f"« {k[2]} »" for k in some)
+    say = SHARED[role]
+    if len(others) <= len(some):
+        return say[len(some) - 1].format(en), say[len(some) + 2].format(fr)
+    n = f"{len(others):,}"
+    return say[2].format(n, en), say[5].format(n.replace(",", chr(0x202f)), fr)
+
+
+def told(rows, names, q="Q0", common=({}, {})):
     """The facts Wikidata's rows give, the best first: [[emoji, English, French]]"""
     out, won, nom, razz = [], {}, {}, {}
     for role, x, who in rows:
@@ -343,10 +394,13 @@ def told(rows, names):
         (x, who), = books.items()
         if len(who) <= 3:
             en, fr = names[x]
-            out.append(["📖", f"It's based on “{en}”, by {' and '.join(names[w][0] for w in who)}.", f"Il est tiré de « {fr or en} » ({', '.join(names[w][1] or names[w][0] for w in who)})."])
-    about = [names[r[1]] for r in rows if r[0] == "about" and names.get(r[1], ("",))[0]]
-    if len(about) == 1:
-        out.append(["👤", f"It's about a real person: {about[0][0]}.", f"Il parle d’une personne réelle : {about[0][1] or about[0][0]}."])
+            more = like("book", q, who[0], common) if len(who) == 1 and len(common[0].get(who[0], [])) >= 3 else ("", "")
+            out.append(["📖", f"It's based on “{en}”, by {' and '.join(names[w][0] for w in who)}.{more[0]}", f"Il est tiré de « {fr or en} » ({', '.join(names[w][1] or names[w][0] for w in who)}).{more[1]}"])
+    about = list(dict.fromkeys(r[1] for r in rows if r[0] == "about" and names.get(r[1], ("",))[0]))
+    if len(about) == 1 and q not in NOT_ABOUT:
+        en, fr = names[about[0]]
+        more = like("about", q, about[0], common)
+        out.append(["👤", f"It's about a real person: {en}.{more[0]}", f"Il parle d’une personne réelle : {fr or en}.{more[1]}"])
     first = sorted({(r[2], names[r[1]]) if not isinstance(names[r[1]], list) else (r[2], tuple(names[r[1]])) for r in rows if r[0] == "remake" and names.get(r[1], ("",))[0]})
     if first and len({n for _, n in first}) == 1 and not books:
         year, (en, fr) = first[0]
@@ -366,12 +420,21 @@ def told(rows, names):
             some = sorted(set(razz[role]), key=list(RAZZIES).index)[:3]
             out.append(["🍅", f"{en}: {', '.join(s.lower() for s in some)}.", f"{fr} : {', '.join(RAZZIES[s] for s in some)}."])
             break
-    places = list(dict.fromkeys(tuple(names[r[1]]) for r in rows if r[0] == "place" and names.get(r[1], ("",))[0]))
+    places = list(dict.fromkeys(r[1] for r in rows if r[0] == "place" and names.get(r[1], ("",))[0]))
     if places:
-        some = places[:4]
-        out.append(["📍", f"Where it was filmed: {', '.join(p[0] for p in some)}{' and elsewhere' if len(places) > 4 else ''}.",
-                    f"Lieux de tournage : {', '.join(p[1] or p[0] for p in some)}{' et ailleurs' if len(places) > 4 else ''}."])
-    return [[e, *(re.sub(r"(?<!\.)\.\.$", ".", t) for t in texts)] for e, *texts in out]  # "Jr.." is "Jr."
+        # The place whose films are the best known, and rather a small one than a whole country
+        films_of, known = common
+        def fame(p):
+            others = [known.get(o, (0,))[0] for o in films_of.get(p, []) if o != q][:2]
+            return math.log10(1 + sum(others)) - 0.7 * math.log10(1 + len(films_of.get(p, []))) if others else -1
+        best = max(places, key=fame)
+        more = like("place", q, best, common)
+        if more[0]:
+            out.append(["📍", f"Filming places include {names[best][0]}.{more[0]}", f"Parmi ses lieux de tournage : {names[best][1] or names[best][0]}.{more[1]}"])
+        else:
+            some = [names[p] for p in places[:4]]
+            out.append(["📍", f"Filming places include {', '.join(p[0] for p in some)}.", f"Parmi ses lieux de tournage : {', '.join(p[1] or p[0] for p in some)}."])
+    return [[e, *(re.sub(r"(?<!\.)\.\.(?!\.)", ".", t) for t in texts)] for e, *texts in out]  # "Jr.." is "Jr."
 
 
 def build():
@@ -379,11 +442,13 @@ def build():
     if not cache["films"]:
         sys.exit("Nothing fetched yet: run without --build first")
     known = {cache["ids"].get(f"P345:{i}", ["", ""])[1]: s for i, s in stories.items()}
-    for i, f in films().items():
+    all_films = films()
+    common = in_common(all_films, cache)
+    for i, f in all_films.items():
         q = page_of(f, cache)
         s = stories.get(f["i"]) or stories.get(i) or (known.get(q) if q else None)
         facts = [[s["e"], s["en"], s["fr"]]] if s else []
-        facts += told(cache["films"].get(q, ["", [], ""])[1], cache["names"])
+        facts += told(cache["films"].get(q, ["", [], ""])[1], cache["names"], q, common)
         if facts:
             out[i] = facts[:MOST]
             kinds.update("story" if s and n == 0 else x[0] for n, x in enumerate(out[i]))
