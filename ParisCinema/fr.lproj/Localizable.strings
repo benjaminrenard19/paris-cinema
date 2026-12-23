@@ -106,6 +106,7 @@
 "Couldn't find “%@”. Try a street, a métro station or a postcode." = "Impossible de trouver « %@ ». Essayez une rue, une station de métro ou un code postal.";
 "Couldn't reach GitHub. Check your connection." = "GitHub est injoignable. Vérifiez votre connexion.";
 "Credits" = "Générique";
+"Did you know?" = "Le saviez-vous ?";
 "Critics" = "Critiques";
 "Critics %@" = "Critiques %@";
 "Critics rating" = "Note des critiques";

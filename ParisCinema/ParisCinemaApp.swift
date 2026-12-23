@@ -49,6 +49,7 @@ struct ParisCinemaApp: App {
             Guess.shared.scheduleReminders()
             Community.shared.rememberIdentity()
             Task { @MainActor in await store.loadCasts() }
+            Task { @MainActor in await store.loadFacts() }
             Task { @MainActor in
                 await store.cloudBackupIfDue()
                 await store.refreshFromFeed()

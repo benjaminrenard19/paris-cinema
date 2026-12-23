@@ -19,3 +19,5 @@ data/casts-tmdb.json
 data/history-weeks/
 data/history-next.json
 .omdb-key
+data/facts-wikidata.json
+data/facts-pages.json

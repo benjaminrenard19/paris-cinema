@@ -22,6 +22,8 @@ final class Store {
     @ObservationIgnored var historyIds: Set<String> = []
     /// The full casts behind the actor stats (Casts.swift).
     var casts = CastBook()
+    /// Fun facts on the film pages (FilmFacts.swift).
+    var facts = FactBook()
     /// Films to watch at home since 1930 (HomeCatalogue.swift): also in `index`, so their pages open.
     private(set) var home: [HomeFilm] = []
     private(set) var homePackages: [String: HomePackage] = [:]

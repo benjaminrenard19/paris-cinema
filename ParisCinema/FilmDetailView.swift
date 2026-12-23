@@ -123,6 +123,8 @@ struct FilmDetailView: View {
                 if let n = f.noteText, !n.isEmpty { row("Note", n) }
             }
 
+            FilmFactsSection(filmId: f.id)
+
             Section {
                 if let u = f.trailerURL {
                     Link(destination: u) {
