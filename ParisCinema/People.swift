@@ -38,10 +38,95 @@ extension Store {
             let list = role == .actor ? Store.names(f.cast) : Store.names(f.dir)
             return list.contains { $0.folded == key }
         }
-        return Array(all.sorted { a, b in
+        return Array(once(all).sorted { a, b in
             let fa = fame(a), fb = fame(b)
             return fa != fb ? fa > fb : a.date > b.date
         }.prefix(limit))
+    }
+
+    /// Each film once: a film can be in several lists (in cinemas again, released since 2015, to watch at home)
+    /// under different ids. The one kept is the one you've seen or put in OTW, then the one from the cinema lists.
+    /// In a search, one that's in cinemas now comes before them all: it's the one with the session times.
+    func once(_ list: [Film], playingFirst: Bool = false) -> [Film] {
+        func rank(_ f: Film) -> Int {
+            if playingFirst, currentIds.contains(f.id), inCinemasNow(f) { return -1 }
+            return seen[f.id] != nil ? 0 : favs.contains(f.id) ? 1 : currentIds.contains(f.id) ? 2 : isCatalogueOnly(f.id) ? 4 : 3
+        }
+        var out: [Film] = []
+        for (_, copies) in Dictionary(grouping: list, by: { $0.title.lettersOnly }) {
+            if copies.count == 1 { out += copies; continue }
+            var kept: [Film] = []
+            for f in copies.sorted(by: { (rank($0), fame($1), $0.id) < (rank($1), fame($0), $1.id) })
+            where !kept.contains(where: { same($0, f) }) {
+                kept.append(f)
+            }
+            out += kept
+        }
+        return out
+    }
+
+    private func same(_ a: Film, _ b: Film) -> Bool {
+        if isCatalogueOnly(a.id), isCatalogueOnly(b.id), let x = homeById[a.id], let y = homeById[b.id] { return Store.sameInCatalogue(x, y) }
+        return Store.sameFilm(a, b)
+    }
+
+    /// Search results, each film once across the lists, in their order.
+    func searchOnce(_ lists: [Film]...) -> [[Film]] {
+        let kept = Set(once(lists.flatMap { $0 }, playingFirst: true).map(\.id))
+        return lists.map { $0.filter { kept.contains($0.id) } }
+    }
+
+    /// Two entries with the same title that are one film, and not a remake or the short film it grew from
+    /// (The Killer by John Woo, 1989 and 2024).
+    nonisolated static func sameFilm(_ a: Film, _ b: Film) -> Bool {
+        if let x = a.ac, let y = b.ac { return x == y }
+        guard sameDirector(a.dir, b.dir) else { return false }
+        if let x = a.duration, let y = b.duration, abs(x - y) * 5 > max(x, y) { return false }
+        let ca = nameWords(a.cast), cb = nameWords(b.cast)
+        guard !ca.isEmpty, !cb.isEmpty, ca.isDisjoint(with: cb) else { return true }
+        if otherActors.contains(a.id) || otherActors.contains(b.id) { return true }
+        // No actor in common: names written in another alphabet, if it's from the same years
+        let foreign = [a.cast, b.cast].contains { ($0 ?? "").folded.unicodeScalars.contains { $0.value > 0x2FF && $0.properties.isAlphabetic } }
+        if let x = a.duration, let y = b.duration, abs(x - y) > 5 { return false }  // filmed twice, in two languages
+        return foreign && abs((Int(a.firstYear) ?? 0) - (Int(b.firstYear) ?? 9999)) <= 3
+    }
+
+    /// A director in common: "Bong Joon Ho" and "Bong Joon-ho", but not John Ford and John Huston.
+    nonisolated static func sameDirector(_ a: String?, _ b: String?) -> Bool {
+        let na = names(a).map { ($0.folded, nameWords($0)) }, nb = names(b).map { ($0.folded, nameWords($0)) }
+        return na.contains { x in
+            nb.contains { y in x.0 == y.0 || (x.1.count > 1 && (x.1 == y.1 || x.1.intersection(y.1).count > 1)) }
+        }
+    }
+
+    /// Checked by hand: one film whose two lists name other actors (the French voices, or the supporting parts).
+    private nonisolated static let otherActors: Set<String> = [
+        "2026-08-12_l-ile",
+        "rep-222799",
+        "2023-10-25_chambre-666",
+        "2022-11-30_meurtre-dans-un-jardin-anglais",
+        "2019-06-19_dans-les-tenebres",
+        "2025-11-26_un-ete-chez-grand-pere",
+        "2023-04-19_pompoko",
+        "2018-03-14_l-ami-americain",
+        "2018-03-14_l-etat-des-choses",
+        "2015-03-18_before-we-go",
+        "2025-11-05_hotel-de-france",
+        "2017-11-22_le-consul-de-bordeaux",
+        "2018-05-09_leo-et-les-extra-terrestres",
+        "2019-11-20_l-audition",
+        "2020-01-29_la-bataille-geante-de-boules-de-neige-2-l-incroyable-course-de-luge",
+        "2021-07-07_fritzi",
+        "2021-11-10_empathie",
+        "2022-02-16_la-nuit-des-femmes",
+        "2022-11-16_qui-a-peur-de-pauline-kael",
+        "2025-07-16_confusion-chez-confucius",
+        "2025-07-16_mahjong",
+    ]
+
+    /// "Bong Joon-ho" → ["bong", "joon"]
+    private nonisolated static func nameWords(_ s: String?) -> Set<String> {
+        Set((s ?? "").folded.lowercased().split { !("a"..."z").contains($0) }.map(String.init).filter { $0.count > 2 })
     }
 
     func filmCount(with name: String, as role: PersonRole) -> Int {
@@ -50,6 +135,22 @@ extension Store {
             let list = role == .actor ? Store.names(f.cast) : Store.names(f.dir)
             return n + (list.contains { $0.folded == key } ? 1 : 0)
         }
+    }
+}
+
+extension String {
+    /// "Star Wars : Episode III" and "Star Wars, épisode III" → the same letters
+    var lettersOnly: String {
+        let s = folded.lowercased().filter { $0.isLetter || $0.isNumber }
+        return s.isEmpty ? self : s
+    }
+}
+
+extension Film {
+    /// The year it was made, for an old film back in cinemas (whose date is this year's).
+    var firstYear: String {
+        if isRepertory, let o = orig, o.count == 4, Int(o) != nil { return o }
+        return year
     }
 }
 
@@ -70,7 +171,7 @@ struct PersonView: View {
                             PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(f.title).font(.headline).lineLimit(2)
-                                Text([f.year, f.genres.first.map { Film.genreLabel($0) }].compactMap { $0 }.joined(separator: " · "))
+                                Text([f.firstYear, f.genres.first.map { Film.genreLabel($0) }].compactMap { $0 }.joined(separator: " · "))
                                     .font(.caption).foregroundStyle(.secondary)
                                 HStack(spacing: 6) {
                                     if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", a))")) }

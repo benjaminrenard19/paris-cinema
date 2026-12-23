@@ -18,6 +18,7 @@ week to see where each film is now. data/home-films.json is what the app downloa
            "i" IMDb id, "v" IMDb votes, "s" IMDb score, "p" poster id (images.justwatch.com/poster/<p>/s332),
            "u" JustWatch page, "w" platforms with it in a subscription ["nfx", "dnp"], "f" free ones,
            "rb" 1 when it can be rented or bought, "c" cast (3 names), "pr" producers (Wikidata),
+           "pp" 1 when "pr" is people and not companies (scripts/producers.py),
            "sy" / "syf" synopsis in English / French (data/home-synopses.json), "n" {code: day it arrived on that subscription or
            free platform, when it came after the first run}, "b" true for a blockbuster}
 
@@ -27,11 +28,13 @@ else "jw<JustWatch id>". data/home-changes.json lists, for the last run, the fil
 subscription or free platform and the ones that left it.
 """
 import datetime
+import difflib
 import json
 import pathlib
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -151,35 +154,73 @@ def fetch_year(year):
             "packages": packages, "films": films}
 
 
-# MARK: - Matching the app's films (same title and year)
+# MARK: - Matching the app's films (same title, year and director)
+
+def words(names):
+    """The words of these names in Latin letters, without accents: {"bong", "joon"}."""
+    s = unicodedata.normalize("NFD", (names or "").lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return {w for w in re.split(r"[^a-z0-9]+", s) if len(w) > 2}
+
+
+def latin(title):
+    """The title as a key, or nothing when it's in another alphabet: only its odd Latin word would be left (シグナル100)."""
+    return "" if any(ord(c) > 0x2FF and c.isalpha() for c in title or "") else slug(title or "")
+
+
+def near(a, b):
+    """The same name spelled in two ways: Merkoulova, Merkulova."""
+    return any(len(x) > 4 and len(y) > 4 and difflib.SequenceMatcher(None, x, y).ratio() > 0.8 for x in a for y in b)
+
+
+# Checked by hand: the same film, but the two sources don't name the same directors (collections of short films, concerts)
+SAME = {"2025-02-12_from-ground-zero", "2022-09-14_le-tigre-qui-s-invita-pour-le-the", "2018-11-14_petits-contes-sous-la-neige",
+        "2017-09-27_des-tresors-plein-ma-poche", "2017-04-05_les-p-tits-explorateurs",
+        "2019-01-23_bts-world-tour-love-yourself-in-seoul", "2019-08-21_mighty-pups-la-super-patrouille"}
+# and these are other films, though the director's name in another alphabet can't tell
+OTHER = {"2022-11-02_x-le-film": "Ti West", "2023-02-22_missing-disparition-inquietante": "Will Merrick",
+         "2016-02-10_le-tresor": "Corneliu Porumboiu", "2015-03-18_hacker": "Michael Mann"}
+
+
+def other_film(f, a):
+    """Two films with the same title and year, but by different people."""
+    if a["id"] in SAME:
+        return False
+    if a["id"] in OTHER and f.get("d"):
+        return not words(f["d"]) & words(OTHER[a["id"]])
+    d, e = words(f.get("d")), words(a.get("dir"))
+    if not d or not e or d & e or near(d, e):
+        return False
+    return len(words(f.get("c")) & words(a.get("cast"))) < 2  # a director's other name (Igort, Igor Tuveri): same actors
+
 
 def app_films():
     known = {}
-    def add(fid, year, *titles):
+    def add(a, year, *titles):
         for t in titles:
-            if t:
-                known.setdefault((slug(t), year), fid)
+            if latin(t):
+                known.setdefault((latin(t), year), []).append(a)
     hist = ROOT / "data" / "history.json"
     if hist.exists():
         for f in json.loads(hist.read_text(encoding="utf-8"))["films"]:
             y = int(f["date"][:4])
-            add(f["id"], y, f["title"], f.get("orig"), *(f.get("en") or []), *(f.get("aka") or []))
+            add(f, y, f["title"], f.get("orig"), *(f.get("en") or []), *(f.get("aka") or []))
     feed = ROOT / "data" / "paris-cinema.json"
     if feed.exists():
         for f in json.loads(feed.read_text(encoding="utf-8")).get("films", []):
             if isinstance(f, dict) and f.get("date") and not f.get("rep"):
-                add(f["id"], int(f["date"][:4]), f.get("title"), f.get("orig"))
+                add(f, int(f["date"][:4]), f.get("title"), f.get("orig"))
     return known
 
 
 def match(f, known):
     for t in (f.get("t"), f.get("o")):
-        if not t:
+        if not latin(t):
             continue
         for y in (f.get("y"), (f.get("y") or 0) + 1, (f.get("y") or 0) - 1):
-            fid = known.get((slug(t), y))
-            if fid:
-                return fid
+            for a in known.get((latin(t), y), []):
+                if not other_film(f, a):
+                    return a["id"]
     return None
 
 
@@ -232,6 +273,7 @@ def assemble():
         for f in json.loads(OUT.read_text(encoding="utf-8"))["films"]:
             old[key(f)] = f
     known, packages, films, used = app_films(), {}, [], set()
+    by_id = {a["id"]: a for found in known.values() for a in found}
     years = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(YEARS.glob("*.json"), reverse=True)]
     prods = producers([f.get("i") for y in years for f in y["films"]])
     synopses = json.loads(SYNOPSES.read_text(encoding="utf-8")) if SYNOPSES.exists() else {}
@@ -240,6 +282,7 @@ def assemble():
     if details.exists():  # this year's films already have one in the app
         written |= {k for k, v in json.loads(details.read_text(encoding="utf-8")).items() if v.get("synopsis")}
     today = datetime.date.today().isoformat()
+    settled = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
     arrived, left = [], []
     for year in years:
         packages.update(year["packages"])
@@ -249,6 +292,14 @@ def assemble():
                 continue
             used.add(key(f))
             fid = match(f, known)
+            was = old.get(key(f), {}).get("id")
+            mine = by_id.get(was)
+            if was and mine and other_film(f, mine):
+                was = None  # it was under another film's id
+            if fid and was and fid[:10] < settled:  # only a new release changes a film's id: ratings stay under the first one
+                fid = None if was == key(f) else was
+            elif was and mine and not fid:
+                fid = was
             f["id"] = fid if fid and fid not in used else key(f)
             used.add(f["id"])
             if (f.get("v") or 0) >= BLOCKBUSTER_VOTES:
@@ -274,6 +325,8 @@ def assemble():
                 if since:
                     f["n"] = since
             films.append(f)
+    from producers import fill_home  # TMDB's and Wikidata's further answers, or the people credited as producers
+    fill_home(films)
     # The next synopses to write: the best-known films first (blockbusters), whatever their year
     todo = sorted((f for f in films if f["id"] not in written and popularity(f) >= 5000), key=lambda f: -popularity(f))
     TODO.write_text(json.dumps([{"id": f["id"], "title": f["t"], "orig": f.get("o"), "year": f.get("y"), "dir": f.get("d"),

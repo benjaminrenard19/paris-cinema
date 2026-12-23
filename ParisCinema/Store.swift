@@ -180,11 +180,13 @@ final class Store {
         homePackages = file?.packages ?? [:]
         homeUpdatedAt = file?.updatedAt
         homeById = Dictionary(home.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        homeByYear = Dictionary(grouping: home.filter { ($0.y ?? 0) >= 1930 }, by: { $0.y ?? 0 })
+        // The lists to browse show each film once; the others stay in `home`, where a rating may be waiting for them
+        let once = homeOnce()
+        homeByYear = Dictionary(grouping: once.filter { ($0.y ?? 0) >= 1930 }, by: { $0.y ?? 0 })
         homeYears = homeByYear.keys.sorted(by: >)
-        homeNew = home.filter { $0.arrivedRecently(on: nil) }.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
-        homeAllTime = home.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
-        homeAZ = home.sorted { $0.azKey < $1.azKey }
+        homeNew = once.filter { $0.arrivedRecently(on: nil) }.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
+        homeAllTime = once.sorted { ($0.v ?? 0) > ($1.v ?? 0) }
+        homeAZ = once.sorted { $0.azKey < $1.azKey }
         rebuildIndex()
     }
 

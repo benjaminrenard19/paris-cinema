@@ -739,7 +739,7 @@ struct FilmChooserView: View {
                 }
                 Section("In cinemas now") { ForEach(outNow) { f in choice(f) } }
             } else {
-                Section { ForEach(Array(store.search(query).prefix(80))) { f in choice(f) } }
+                Section { ForEach(Array(store.searchOnce(store.search(query))[0].prefix(80))) { f in choice(f) } }
             }
         }
         .navigationTitle("Choose a film")

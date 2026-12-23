@@ -347,7 +347,7 @@ struct AddHomeWishView: View {
             List {
                 let q = query.trimmingCharacters(in: .whitespaces)
                 if q.count >= 2 {
-                    let hits = Array((store.search(q) + store.searchHistory(q) + store.searchHome(q)).prefix(60))
+                    let hits = Array(store.searchOnce(store.search(q), store.searchHistory(q), store.searchHome(q)).joined().prefix(60))
                     Section {
                         ForEach(hits) { f in
                             Button { store.toggleHomeWish(f) } label: {

@@ -196,7 +196,8 @@ struct WeeksView: View {
                         }
                     }
                 } else {
-                    let all = store.search(query)
+                    let found = store.searchOnce(store.search(query), store.searchHistory(query))
+                    let all = found[0]
                     let hidden = hideSeen && !showSeenResults ? all.filter { store.seen[$0.id] != nil } : []
                     let results = hidden.isEmpty ? all : all.filter { store.seen[$0.id] == nil }
                     Section(results.count == 1 ? String(localized: "1 result") : String(localized: "\(results.count) results")) {
@@ -210,7 +211,7 @@ struct WeeksView: View {
                         }
                     }
                     // Older films (since 2015): not in cinemas now, but there to find, rate and mark as seen.
-                    let older = store.searchHistory(query)
+                    let older = found[1]
                     if !older.isEmpty {
                         Section {
                             ForEach(older.prefix(60)) { f in
