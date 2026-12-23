@@ -33,6 +33,7 @@
         {
           "id": "film-page",
           "emoji": "🎞️",
+          "notes": ["2026-12-cast-photos"],
           "en": { "title": "Everything about a film", "text": "Tap a film for its poster full screen, ratings, story and the cinemas showing it. The credits show the well-known cast, the director and the producers with their photos and, for an animated film, the original and French voices of its main characters. Swipe a row for its cinemas, trailer or details." },
           "fr": { "title": "Tout sur un film", "text": "Touchez un film pour son affiche en grand, ses notes, son histoire et les cinémas qui le passent. Le générique montre les acteurs connus, la réalisation et les producteurs avec leur photo et, pour un film d’animation, les voix originales et françaises de ses personnages principaux. Balayez une ligne pour ses cinémas, sa bande-annonce ou ses infos." }
         },

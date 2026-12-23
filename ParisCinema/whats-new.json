@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-cast-photos",
+   "date": "2026-12-23",
+   "emoji": "🌟",
+   "en": {
+    "title": "Faces and voices",
+    "text": "A film's page now shows more of its cast, with photos of the actors, directors and producers. Animated films list their main characters' voices, original and French. In “Did you know?”, prizes and nominations are grouped by award. And the César and Oscars ballot will go one prize at a time."
+   },
+   "fr": {
+    "title": "Des visages et des voix",
+    "text": "La page d’un film montre maintenant plus d’acteurs, avec les photos des acteurs, des réalisateurs et des producteurs. Les films d’animation donnent les voix des personnages principaux, originales et françaises. Dans « Le saviez-vous ? », les prix et nominations sont rangés par récompense. Et les pronostics des César et des Oscars se feront un prix à la fois."
+   },
+   "image": "WhatsNew-cast"
+  },
+  {
    "id": "2026-12-studio-logos",
    "date": "2026-12-23",
    "emoji": "🎬",

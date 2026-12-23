@@ -257,6 +257,38 @@ def french(name):
     return re.sub(r"\s+", " ", name[:1].upper() + name[1:])
 
 
+# The awards a film's prizes are grouped under, in the order shown: (Wikidata's English name, English, French)
+AWARDS = [(r"^Academy Award", "Oscar", "Oscar"), (r"^César Award", "César", "César"),
+          (r"^Palme d'Or$|^Cannes |^Jury Prize$|^Un Certain Regard$|^Caméra d'Or$", "Cannes", "Cannes"),
+          (r"^Golden Lion$|^Silver Lion|^Volpi Cup|Venice", "Venice", "Venise"), (r"^Golden Bear$|^Silver Bear", "Berlin", "Berlin"),
+          (r"^Golden Globe", "Golden Globe", "Golden Globe"), (r"^BAFTA", "BAFTA", "BAFTA"),
+          (r"^European Film Award", "European Film Award", "Prix du cinéma européen"), (r"^Goya", "Goya", "Goya"),
+          (r"^David di Donatello", "David di Donatello", "David di Donatello"), (r"^AACTA", "AACTA", "AACTA"),
+          (r"^Filmfare", "Filmfare", "Filmfare"), (r"", "Other awards", "Autres prix")]
+# Under each award, the main prizes first
+ORDER = [r"^Palme d'Or$|^Golden (Lion|Bear)$", r"Best (Picture|Film|Motion Picture)( –| -|,|$)", r"(?<!Supporting )Actor(?!.*(Supporting|Series|Miniseries))", r"(?<!Supporting )Actress(?!.*(Supporting|Series|Miniseries))",
+         r"Supporting Actor|Actor.*Supporting", r"Supporting Actress|Actress.*Supporting", r"Direct(or|ion)(?!.*Assistant)", r"Writing|Screenplay|Adaptation$", r"Film|Feature"]
+
+
+def award(name):
+    return next(n for n, (p, _, _) in enumerate(AWARDS) if re.search(p, name))
+
+
+def place(name):
+    return next((n for n, p in enumerate(ORDER) if re.search(p, name) and not re.search(r"Art Direction|Assistant|Dance|Film Editing|Newcomer|New Star", name)), len(ORDER))
+
+
+def short(text, name):
+    """A prize without its award's name, for the list under that award: Oscar du meilleur film → Meilleur film"""
+    head = AWARDS[award(name)][1]
+    if head in ("Venice", "Berlin", "Other awards"):
+        return text
+    text = re.sub(r" at Cannes$| du Festival de Cannes$", "", text)
+    text = re.sub(r"^(Prix )?(Oscar|César|Golden Globe|BAFTA|European Film|Goya|David di Donatello|AACTA|Filmfare|du cinéma européen)( Award)?( for| du| de la| des| de l’) ?", "", text)
+    text = re.sub(r"^Best ([A-Z])", lambda m: "Best " + m[1].lower(), text)
+    return text[:1].upper() + text[1:]
+
+
 def money(n):
     """1200000 → ("$1.2 million", "1,2 million de dollars")"""
     for size, en, fr in ((1e9, "billion", "milliard"), (1e6, "million", "million")):
@@ -282,11 +314,19 @@ def told(rows, names):
             (won if role == "won" else nom).setdefault((rank(en), en, fr), set()).update({who} - {""})
 
     def line(prizes, emoji, en, fr):
-        some = sorted(prizes)[:4]
-        more = len(prizes) > len(some)
+        # One prize: a sentence. Several: under each award's name, a line for each prize
         who = lambda k: f" ({', '.join(sorted(prizes[k])[:2])})" if prizes[k] else ""
-        out.append([emoji, f"{en}: " + "; ".join(english(k[1]) + who(k) for k in some) + (", and more." if more else "."),
-                    f"{fr} : " + " ; ".join(french(k[2]) + who(k) for k in some) + (", et d’autres encore." if more else ".")])
+        texts = []
+        for n, name, head in ((1, english, en), (2, french, fr + " ")):
+            if len({name(k[n]) + who(k) for k in prizes}) == 1:
+                k = min(prizes)
+                texts.append(f"{head}: {name(k[n])}{who(k)}.")
+                continue
+            groups = {}
+            for k in sorted(prizes, key=lambda k: (award(k[1]), place(k[1]), k)):
+                groups.setdefault(AWARDS[award(k[1])][n], {})[short(name(k[n]), k[1]) + who(k)] = 1
+            texts.append(f"{head}:" + "\n".join(f"\n{g}{' ' if n == 2 else ''}:" + "".join(f"\n• {p}" for p in ps) for g, ps in groups.items()))
+        out.append([emoji] + texts)
 
     if won:
         line(won, "🏆", "Won", "Récompensé")
