@@ -157,9 +157,10 @@
         {
           "id": "guess",
           "emoji": "🕵️",
+          "notes": ["2026-12-animated-films"],
           "action": "guess",
-          "en": { "title": "Film of the day", "text": "Guess a famous film every day: each try shows how close you are. Play past days, earn badges and climb the ranking. It's the film button at the top left of Films." },
-          "fr": { "title": "Film du jour", "text": "Devinez un film célèbre chaque jour : chaque essai montre si vous êtes proche. Rejouez les jours passés, gagnez des badges et grimpez au classement. C’est le bouton film en haut à gauche de Films." }
+          "en": { "title": "Film of the day", "text": "Guess a famous film every day, animated ones included: each try shows how close you are. Play past days, earn badges and climb the ranking. It's the film button at the top left of Films." },
+          "fr": { "title": "Film du jour", "text": "Devinez un film célèbre chaque jour, films d’animation compris : chaque essai montre si vous êtes proche. Rejouez les jours passés, gagnez des badges et grimpez au classement. C’est le bouton film en haut à gauche de Films." }
         },
         {
           "id": "guess-duo",
