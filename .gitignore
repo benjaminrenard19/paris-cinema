@@ -16,3 +16,5 @@ data/imdb-ratings.tsv.gz
 SDK/
 *firebase-adminsdk*.json
 data/casts-tmdb.json
+data/history-weeks/
+data/history-next.json

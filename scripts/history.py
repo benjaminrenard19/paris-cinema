@@ -108,7 +108,39 @@ def fetch_week(week, terms):
     return films
 
 
+def home_ids(home):
+    """{title: [(year, directors, id)]} of the films to watch at home."""
+    out = {}
+    for f in home:
+        for t in {slug(t) for t in (f.get("t"), f.get("o")) if t} - {""}:
+            out.setdefault(t, []).append((f.get("y") or 0, {slug(d) for d in (f.get("d") or "").split(", ")} - {""}, f["id"]))
+    return out
+
+
+def all_time(base, weeks, home):
+    """The films of `base`, untouched, and those of older weeks it doesn't have. A film the home catalogue
+    already has takes its id there: ratings and lists on the iPhones are kept under that id."""
+    known, ids, acs, added = home_ids(home), {f["id"] for f in base}, {f["ac"] for f in base if f.get("ac")}, []
+    for f in (f for w in weeks for f in w):
+        if f.get("ac") in acs:
+            continue
+        year, dirs = int(f["date"][:4]), {slug(d) for d in (f.get("dir") or "").split(", ")} - {""}
+        same = [(abs(year - y), i) for t in {slug(t) for t in (f["title"], f.get("orig")) if t} - {""}
+                for y, d, i in known.get(t, []) if d & dirs and y <= year + 1]
+        fid = min(same)[1] if same else f["id"]
+        if fid in ids:
+            continue
+        ids.add(fid)
+        acs.add(f.get("ac"))
+        added.append({**f, "id": fid})
+    return sorted(base + added, key=lambda f: (f["date"], f["title"]))
+
+
 def assemble():
+    if OUT.exists():  # data/history-weeks isn't in git: never lose the films already listed
+        have = {f["date"][:4] for f in json.loads(OUT.read_text(encoding="utf-8"))["films"]}
+        if len(list(WEEKS.glob("*.json"))) < 52 * len(have & {str(y) for y in range(2015, 2026)}):
+            sys.exit("data/history-weeks is incomplete: data/history.json left as it is (scripts/nightly.py adds older films)")
     # Weeks in order, so a film shown again later (a re-release) keeps its first week.
     seen, films = set(), []
     for path in sorted(WEEKS.glob("*.json")):
@@ -122,6 +154,8 @@ def assemble():
     from history_titles import CACHE, apply  # English and original titles (scripts/history_titles.py), kept on a rebuild
     if CACHE.exists():
         apply(films, json.loads(CACHE.read_text(encoding="utf-8")))
+    from producers import fill_listed  # production companies, or the people credited as producers
+    fill_listed(films)
     OUT.write_text(json.dumps({"format": 1, "updatedAt": datetime.date.today().isoformat(), "films": films},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(films)} films in {OUT.relative_to(ROOT)}")

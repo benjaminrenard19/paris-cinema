@@ -154,6 +154,9 @@ def main():
         films.append({k: v for k, v in f.items() if v is not None})
         rep_count += 1
 
+    from producers import fill_listed  # those AlloCiné doesn't list (yet)
+    fill_listed(films)
+
     # France admissions week by week, for the app's fun facts.
     ids = {f["id"] for f in films}
     boxoffice = {k: v["weeks"] for k, v in sorted(load(DATA / "boxoffice.json", {}).items())

@@ -59,6 +59,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     let searchText: String
     /// The title for A to Z (folded, no leading article or punctuation), computed once.
     let azKey: String
+    /// The letters of the title only, to find the same film listed twice.
+    let titleKey: String
 
     enum CodingKeys: String, CodingKey { case id, jw, tm, pt, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, tv, ts, p, u, w, f, rb, n, b }
 
@@ -92,6 +94,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         b = try c.decodeIfPresent(Bool.self, forKey: .b)
         searchText = [t, o ?? "", d ?? "", self.c ?? ""].joined(separator: " ").folded
         azKey = HomeCatalogueView.sortKey(t)
+        titleKey = t.lettersOnly
         var film = Film(home: id, title: t, orig: o, year: y, minutes: r, genres: g ?? [], director: d, blockbuster: b == true,
                     poster: pt.map { "https://image.tmdb.org/t/p/w342\($0)" } ?? p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" })
         film.cast = self.c
@@ -202,6 +205,30 @@ extension Store {
         setHome(file)
     }
 
+    /// Two entries of the catalogue with the same title that are one film. Stricter than between two lists:
+    /// here another length, year or IMDb page is a sequel, a new version or another production.
+    nonisolated static func sameInCatalogue(_ a: HomeFilm, _ b: HomeFilm) -> Bool {
+        if let x = a.i, let y = b.i { return x == y }
+        guard sameDirector(a.d, b.d), let ya = a.y, let yb = b.y, abs(ya - yb) <= 1 else { return false }
+        if let x = a.r, let y = b.r { return abs(x - y) <= 2 }
+        return a.o == nil && b.o == nil
+    }
+
+    /// The catalogue without the films it has twice: the copy you've seen or want to watch, else the most watched,
+    /// else the one on more platforms.
+    func homeOnce() -> [HomeFilm] {
+        let wishes = Set(homeWishes.map(\.id))
+        func score(_ h: HomeFilm) -> (Int, Int, Int) { (seen[h.id] != nil ? 2 : wishes.contains(h.id) ? 1 : 0, h.v ?? 0, h.platforms.count) }
+        var dropped: Set<String> = []
+        for (_, same) in Dictionary(grouping: home, by: \.titleKey) where same.count > 1 {
+            var kept: [HomeFilm] = []
+            for h in same.sorted(by: { score($0) > score($1) }) {
+                if kept.contains(where: { Store.sameInCatalogue($0, h) }) { dropped.insert(h.id) } else { kept.append(h) }
+            }
+        }
+        return dropped.isEmpty ? home : home.filter { !dropped.contains($0.id) }
+    }
+
     /// Home films matching a search that aren't this year's or the older films' (searched separately).
     func searchHome(_ q: String, limit: Int = 40) -> [Film] {
         let words = q.folded.split(separator: " ").map(String.init)
@@ -300,7 +327,7 @@ struct HomeCatalogueView: View {
                 if q.count >= 2 {
                     let words = q.folded.split(separator: " ").map(String.init)
                     // Each film ranked once, then the 80 best: title matches first, the most-watched first
-                    let hits = store.home.compactMap { h -> (HomeFilm, Int)? in
+                    let hits = store.homeAllTime.compactMap { h -> (HomeFilm, Int)? in
                         guard words.allSatisfy(h.searchText.contains), passes(h), !streamingOnly || !h.platforms.isEmpty else { return nil }
                         return (h, Self.rank(h, words))
                     }
@@ -368,7 +395,7 @@ struct HomeCatalogueView: View {
                 }
                 if let at = store.homeUpdatedAt {
                     Section {} footer: {
-                        Text(String(localized: "\(store.home.count) films since 1930. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from TMDB and JustWatch.")
+                        Text(String(localized: "\(store.homeAllTime.count) films since 1930. Platforms checked on \(D.fmt(at, "d MMMM yyyy")), from TMDB and JustWatch.")
                              + "\n" + String(localized: "This app uses the TMDB API but is not endorsed or certified by TMDB."))
                     }
                 }

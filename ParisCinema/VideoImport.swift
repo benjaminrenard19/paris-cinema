@@ -580,7 +580,8 @@ struct FilmChooser: View {
         NavigationStack {
             List {
                 // This year's films, then older ones (the films of a recording are often from past years).
-                ForEach(Array((store.search(query).prefix(30) + store.searchHistory(query).prefix(60)))) { f in
+                let found = store.searchOnce(store.search(query), store.searchHistory(query))
+                ForEach(Array(found[0].prefix(30) + found[1].prefix(60))) { f in
                     Button { onPick(f) } label: { FilmRow(film: f, showDate: true) }
                         .buttonStyle(.plain)
                 }
