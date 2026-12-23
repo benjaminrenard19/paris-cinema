@@ -18,6 +18,7 @@ data/producers-imdb.json: {IMDb id: "Name, Name"}, producers from IMDb's own cre
 personal and non-commercial use, read once on 2026-12-23), for films the sources above have nothing for. scripts/home.py, history.py and build.py use it for the films they have nothing for.
 """
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -233,6 +234,8 @@ def fill_home(films, found=None):
         e = found.get(f"tm{f.get('tm')}", {})
         if not e.get("s") and not f.get("pr") and imdb.get(f.get("i")):
             e = {"s": imdb[f["i"]], "pp": 1}
+        if (f.get("pr"), f.get("pp")) == (e.get("s"), e.get("pp")):
+            continue
         if e.get("s") and (not f.get("pr") or f.get("pp")):
             f.pop("pp", None)
             f["pr"] = e["s"]
@@ -271,8 +274,16 @@ def apply():
     n = fill_listed(h["films"], found, d["films"])
     write(path, h)
     print(f"history.json: {n} filled, {sum(1 for f in h['films'] if not f.get('prod'))} of {len(h['films'])} still without")
-    import build
-    build.main()
+    path = DATA / "paris-cinema.json"  # in place: a rebuild would bring in whatever else is unfinished in data/
+    y = load(path, {"films": []})
+    n = fill_listed(y["films"], found, d["films"])
+    if n:  # the app only takes this list when its date is newer (same as build.py)
+        body = {k: y[k] for k in ("format", "films", "showtimes", "cinemas", "boxoffice")}
+        y["digest"] = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        y["exportedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        write(path, y)
+        write(ROOT / "ParisCinema" / "paris-cinema.json", y)  # the copy inside the app
+    print(f"paris-cinema.json: {n} filled, {sum(1 for f in y['films'] if not f.get('prod'))} of {len(y['films'])} still without")
 
 
 if __name__ == "__main__":

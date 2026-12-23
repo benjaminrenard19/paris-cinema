@@ -1,4 +1,8 @@
 {
+"2015-01-07_hard-day": {
+"at": "2026-12-23",
+"s": "AD406, Dasepo Club"
+},
 "2015-01-07_le-scandale-paradjanov-ou-la-vie-tumultueuse-d-un-artiste-sovietique": {
 "at": "2026-12-23",
 "s": "Interfilm Production Studio, Araprod, Studio \"Gemini\""
@@ -27,9 +31,22 @@
 "at": "2026-12-23",
 "s": "SF Film Production ApS"
 },
+"2015-01-14_alda-et-maria": {
+"at": "2026-12-23",
+"s": "LX Filmes",
+"tm": 116368
+},
+"2015-01-14_darling": {
+"at": "2026-12-23"
+},
 "2015-01-14_dos-a-la-mer": {
 "at": "2026-12-23",
 "s": "Les Films du Voilier"
+},
+"2015-01-14_joker": {
+"at": "2026-12-23",
+"s": "SJ Pictures, SJ Heat Productions, Current Entertainment",
+"tm": 265208
 },
 "2015-01-14_l-invasion-des-profanateurs-de-sepultures": {
 "at": "2026-12-23",
@@ -38,6 +55,11 @@
 "2015-01-14_les-aventures-d-emile-a-la-ferme": {
 "at": "2026-12-23",
 "s": "Filmlance International, PennFilm Studio, SVT"
+},
+"2015-01-14_wild": {
+"at": "2026-12-23",
+"s": "Fox Searchlight Pictures, Pacific Standard, TSG Entertainment",
+"tm": 228970
 },
 "2015-01-21_la-magie-karel-zeman": {
 "at": "2026-12-23"
@@ -58,6 +80,10 @@
 "at": "2026-12-23",
 "s": "Parallaxes, La Vie est Belle, Amérique Film"
 },
+"2015-01-28_hope": {
+"at": "2026-12-23",
+"s": "Zadig Films"
+},
 "2015-01-28_la-dixieme-victime": {
 "at": "2026-12-23",
 "s": "C. C. Champion, Les Films Concordia"
@@ -69,6 +95,10 @@
 "2015-01-28_pioneer": {
 "at": "2026-12-23",
 "s": "Friland A/S"
+},
+"2015-01-28_sam": {
+"at": "2026-12-23",
+"s": "Elena Hazanov"
 },
 "2015-01-28_sud-eau-nord-deplacer": {
 "at": "2026-12-23",
@@ -85,6 +115,11 @@
 "2015-02-04_kaddish-pour-un-ami": {
 "at": "2026-12-23",
 "s": "Sima Film"
+},
+"2015-02-04_kertu": {
+"at": "2026-12-23",
+"s": "Amrion",
+"tm": 227261
 },
 "2015-02-04_l-extravagant-mr-deeds": {
 "at": "2026-12-23",
@@ -158,8 +193,17 @@
 "at": "2026-12-23",
 "s": "Aris Chatzistefanou"
 },
+"2015-02-18_vincent-n-a-pas-d-ecailles": {
+"at": "2026-12-23",
+"s": "Christmas In July",
+"tm": 294458
+},
 "2015-02-25_bien-de-chez-nous": {
 "at": "2026-12-23"
+},
+"2015-02-25_birdman": {
+"at": "2026-12-23",
+"s": "New Regency Pictures, R. et M. Productions, Grisbi Productions"
 },
 "2015-02-25_inupiluk-le-film-que-nous-tournerons-au-groenland": {
 "at": "2026-12-23",
@@ -192,6 +236,11 @@
 "2015-03-04_enakkul-oruvan-la-personne-en-moi": {
 "at": "2026-12-23"
 },
+"2015-03-04_l-abri": {
+"at": "2026-12-23",
+"s": "Climage, SRG SSR, RTS",
+"tm": 296577
+},
 "2015-03-04_l-ennemi-de-la-classe": {
 "at": "2026-12-23",
 "s": "Triglav film"
@@ -199,6 +248,11 @@
 "2015-03-04_la-vie-des-gens": {
 "at": "2026-12-23",
 "s": "Hervé Houssou, Bertrand Guerry"
+},
+"2015-03-04_le-petit-garcon": {
+"at": "2026-12-23",
+"s": "Sozosha, Art Theatre Guild",
+"tm": 104193
 },
 "2015-03-04_retour-a-la-vie": {
 "at": "2026-12-23",
@@ -242,18 +296,35 @@
 "at": "2026-12-23",
 "s": "Phantasma Films"
 },
+"2015-03-18_before-we-go": {
+"at": "2026-12-23",
+"s": "Dérives, RTBF, CBA",
+"tm": 345265
+},
 "2015-03-18_bonjour-studio": {
 "at": "2026-12-23",
 "s": "Les Productions de l’Arbre Fou"
+},
+"2015-03-18_hacker": {
+"at": "2026-12-23",
+"s": "Legendary Pictures, Forward Pass",
+"tm": 201088
 },
 "2015-03-18_l-antiquaire": {
 "at": "2026-12-23",
 "s": "François Margolin, Benoît Baverel",
 "pp": 1
 },
+"2015-03-18_la-ceremonie": {
+"at": "2026-12-23"
+},
 "2015-03-18_la-double-croisee": {
 "at": "2026-12-23",
 "s": "Les films de l'autre cougar"
+},
+"2015-03-18_la-mouette": {
+"at": "2026-12-23",
+"s": "Mosfilm"
 },
 "2015-03-18_la-pendaison": {
 "at": "2026-12-23",
@@ -316,9 +387,18 @@
 "at": "2026-12-23",
 "s": "Media Research, II Film"
 },
+"2015-04-01_san-francisco-1985": {
+"at": "2026-12-23",
+"s": "Gloss Studio, Serious Productions",
+"tm": 226979
+},
 "2015-04-01_vivant": {
 "at": "2026-12-23",
 "s": "The Kingdom"
+},
+"2015-04-08_jack": {
+"at": "2026-12-23",
+"s": "Port au Prince Film- und Kulturproduktion GmbH"
 },
 "2015-04-08_l-homme-qui-venait-d-ailleurs": {
 "at": "2026-12-23",
@@ -447,6 +527,14 @@
 "at": "2026-12-23",
 "s": "JBA Production, Baya Films"
 },
+"2015-05-06_un-peu-beaucoup-aveuglement": {
+"at": "2026-12-23",
+"s": "Cine Nomine",
+"tm": 334878
+},
+"2015-05-13_36-vayadhinile": {
+"at": "2026-12-23"
+},
 "2015-05-13_d-amour-et-de-dettes": {
 "at": "2026-12-23",
 "s": "Élisabeth Perelló-Santandreu"
@@ -555,6 +643,10 @@
 "at": "2026-12-23",
 "s": "Documento Films"
 },
+"2015-06-10_ivan-le-terrible-2": {
+"at": "2026-12-23",
+"s": "Mosfilm, TsOKS"
+},
 "2015-06-10_l-appel": {
 "at": "2026-12-23",
 "s": "La Casquette productions, L'Atelier 321"
@@ -594,6 +686,10 @@
 "at": "2026-12-23",
 "s": "Ultramar Films"
 },
+"2015-06-24_stand": {
+"at": "2026-12-23",
+"s": "Grizouille Production"
+},
 "2015-07-01_dominique-a-la-memoire-vive": {
 "at": "2026-12-23"
 },
@@ -626,9 +722,18 @@
 "s": "Shi Nansun, Yu Tsang, Melissa Lee",
 "pp": 1
 },
+"2015-07-15_boys": {
+"at": "2026-12-23",
+"s": "NTR, Pupkin",
+"tm": 244063
+},
 "2015-07-15_les-innocents": {
 "at": "2026-12-23",
 "s": "Achilles, 20th Century Fox"
+},
+"2015-07-15_love": {
+"at": "2026-12-23",
+"s": "Les Cinémas de la Zone, RT Features, Rectangle Productions, Goodfellas"
 },
 "2015-07-15_rocco-et-ses-freres": {
 "at": "2026-12-23",
@@ -669,6 +774,10 @@
 "2015-08-05_pauvres-mais-beaux": {
 "at": "2026-12-23",
 "s": "Société Générale de Cinématographie, Titanus"
+},
+"2015-08-12_brothers": {
+"at": "2026-12-23",
+"s": "Dharma Productions, Lionsgate"
 },
 "2015-08-12_dragon-inn": {
 "at": "2026-12-23",
@@ -751,6 +860,11 @@
 "at": "2026-12-23",
 "s": "Bas Canal"
 },
+"2015-09-09_the-lesson": {
+"at": "2026-12-23",
+"s": "Screening Emotions, Little Wing Productions, Abraxas Film",
+"tm": 287497
+},
 "2015-09-09_youth": {
 "at": "2026-12-23",
 "s": "Indigo Film"
@@ -776,6 +890,10 @@
 },
 "2015-09-23_agnee-2": {
 "at": "2026-12-23"
+},
+"2015-09-23_brooklyn": {
+"at": "2026-12-23",
+"s": "Manufactura, Film Factory, Les enfants de la Dalle, Cypher films"
 },
 "2015-09-23_croix-de-fer": {
 "at": "2026-12-23",
@@ -812,6 +930,10 @@
 "at": "2026-12-23",
 "s": "Kaléo Films"
 },
+"2015-09-30_lamb": {
+"at": "2026-12-23",
+"s": "Heimatfilm, Dublin Films, Gloria Films, Slum Kid Films"
+},
 "2015-09-30_le-salsifis-du-bengale-et-autres-poemes-de-robert-desnos": {
 "at": "2026-12-23"
 },
@@ -834,8 +956,22 @@
 "2015-09-30_puli": {
 "at": "2026-12-23"
 },
+"2015-09-30_sous-sols": {
+"at": "2026-12-23",
+"s": "MMK Media, Ulrich Seidl Filmproduktion, Coop99 Filmproduktion",
+"tm": 288708
+},
 "2015-10-07_demokratia": {
 "at": "2026-12-23"
+},
+"2015-10-07_fever": {
+"at": "2026-12-23",
+"s": "Strutt Films"
+},
+"2015-10-07_je-suis-a-toi": {
+"at": "2026-12-23",
+"s": "Frakas Productions, Boréal Films",
+"tm": 292619
 },
 "2015-10-07_le-chant-de-la-fleur-ecarlate": {
 "at": "2026-12-23",
@@ -892,6 +1028,9 @@
 "2015-10-21_alphabet": {
 "at": "2026-12-23",
 "s": "Rommel Film, Prisma Film"
+},
+"2015-10-21_je-compte-jusqu-a-10": {
+"at": "2026-12-23"
 },
 "2015-10-21_kukuczka": {
 "at": "2026-12-23",
@@ -988,6 +1127,10 @@
 "2015-11-11_la-neige-en-deuil": {
 "at": "2026-12-23",
 "s": "Paramount Pictures"
+},
+"2015-11-11_le-bonheur": {
+"at": "2026-12-23",
+"s": "Parc Films"
 },
 "2015-11-11_le-corniaud": {
 "at": "2026-12-23",
@@ -1160,6 +1303,10 @@
 "at": "2026-12-23",
 "s": "Miramax Films"
 },
+"2015-12-09_une-femme-dans-la-tourmente": {
+"at": "2026-12-23",
+"s": "Toho Company Ltd."
+},
 "2015-12-16_elle-et-lui": {
 "at": "2026-12-23",
 "s": "Jerry Wald Productions, 20th Century Fox"
@@ -1273,6 +1420,11 @@
 "at": "2026-12-23",
 "s": "Les Films du Kiosque"
 },
+"2016-01-13_gethu": {
+"at": "2026-12-23",
+"s": "Red Giant Movies",
+"tm": 367778
+},
 "2016-01-13_jacques-weber-eclats-de-vie": {
 "at": "2026-12-23"
 },
@@ -1322,6 +1474,11 @@
 "at": "2026-12-23",
 "s": "altra banda films"
 },
+"2016-01-27_aranmanai-2": {
+"at": "2026-12-23",
+"s": "Avni Cinemax",
+"tm": 367842
+},
 "2016-01-27_dernier-round": {
 "at": "2026-12-23",
 "s": "UTV Motion Pictures"
@@ -1368,6 +1525,10 @@
 "2016-02-03_goya-visions-of-flesh-and-blood": {
 "at": "2026-12-23",
 "s": "Arts Alliance, Seventh Art Productions"
+},
+"2016-02-03_happily-ever-after": {
+"at": "2026-12-23",
+"s": "JvdW film"
 },
 "2016-02-03_la-traviata-arts-alliance": {
 "at": "2026-12-23"
@@ -1417,6 +1578,11 @@
 "at": "2026-12-23",
 "s": "Lowik Media"
 },
+"2016-02-10_le-tresor": {
+"at": "2026-12-23",
+"s": "Rouge International, Les films du Worso, 42 Km Film",
+"tm": 334924
+},
 "2016-02-10_les-espiegles": {
 "at": "2026-12-23"
 },
@@ -1454,6 +1620,11 @@
 "2016-02-17_un-soleil-froid-en-ete": {
 "at": "2026-12-23",
 "s": "Mathieu Gari et Paulina Veltina"
+},
+"2016-02-24_aurora": {
+"at": "2026-12-23",
+"s": "Forastero, Caco Producciones",
+"tm": 307699
 },
 "2016-02-24_courts-aux-oscars-animation": {
 "at": "2026-12-23"
@@ -1631,6 +1802,11 @@
 "at": "2026-12-23",
 "s": "Kouz Production, Lylo post-production, Planimonteur"
 },
+"2016-03-30_le-sanctuaire": {
+"at": "2026-12-23",
+"s": "Fantastic Films, Hallow Films, Occupant Entertainment",
+"tm": 312831
+},
 "2016-03-30_madame-butterfly-pathe-live": {
 "at": "2026-12-23"
 },
@@ -1645,6 +1821,10 @@
 "2016-03-30_shadow-days": {
 "at": "2026-12-23",
 "s": "Lantern Films China, Skyforth Investment Fund Management"
+},
+"2016-03-30_taklub": {
+"at": "2026-12-23",
+"s": "Centerstage Productions"
 },
 "2016-03-30_undergronde": {
 "at": "2026-12-23"
@@ -1746,6 +1926,11 @@
 "at": "2026-12-23",
 "s": "APJAC Productions, 20th Century Fox"
 },
+"2016-04-20_la-saison-des-femmes": {
+"at": "2026-12-23",
+"s": "Blue Waters Motion Pictures, Shivalaya Entertainment, Airan Consultants",
+"tm": 352205
+},
 "2016-04-20_le-potager-de-mon-grand-pere": {
 "at": "2026-12-23",
 "s": "Mother & Son"
@@ -1832,6 +2017,10 @@
 "at": "2026-12-23",
 "s": "20th Century Fox"
 },
+"2016-05-04_les-egares": {
+"at": "2026-12-23",
+"s": "Antonio Pellizari"
+},
 "2016-05-04_the-whole-gritty-city": {
 "at": "2026-12-23",
 "s": "Band Room Productions"
@@ -1868,6 +2057,11 @@
 "at": "2026-12-23",
 "s": "Luigi Musini",
 "pp": 1
+},
+"2016-05-11_sisters": {
+"at": "2026-12-23",
+"s": "Little Stranger",
+"tm": 266294
 },
 "2016-05-11_the-cinema-travellers": {
 "at": "2026-12-23",
@@ -1918,6 +2112,11 @@
 },
 "2016-05-25_eddy-mitchell-big-band-en-direct-au-cinema": {
 "at": "2026-12-23"
+},
+"2016-05-25_joyeuse-fete-des-meres": {
+"at": "2026-12-23",
+"s": "Rice Films, GulfStream Pictures, May Day Movies",
+"tm": 353069
 },
 "2016-05-25_la-comtesse-aux-pieds-nus": {
 "at": "2026-12-23",
@@ -2140,6 +2339,11 @@
 "at": "2026-12-23",
 "s": "Société Nouvelle des Établissements Gaumont (SNEG), UGC Films"
 },
+"2016-07-20_absence": {
+"at": "2026-12-23",
+"s": "Bossa Nova Films, Anhangabaú Produções, Ciné-Sud Promotion",
+"tm": 298013
+},
 "2016-07-20_american-nightmare-3-elections": {
 "at": "2026-12-23",
 "s": "Platinum Dunes, Universal Pictures, Blumhouse Productions"
@@ -2241,6 +2445,11 @@
 "at": "2026-12-23",
 "s": "M.O.P. Productions"
 },
+"2016-09-07_jeunesse": {
+"at": "2026-12-23",
+"s": "Leopardo Filmes, Alfama Films",
+"tm": 406516
+},
 "2016-09-07_la-nuit-et-l-enfant": {
 "at": "2026-12-23"
 },
@@ -2251,6 +2460,12 @@
 "2016-09-07_propriete-privee": {
 "at": "2026-12-23",
 "s": "Stanley Colbert"
+},
+"2016-09-07_releve-histoire-d-une-creation": {
+"at": "2026-12-23",
+"s": "Stéphanie Schorter",
+"pp": 1,
+"tm": 390518
 },
 "2016-09-14_ainsi-va-la-vie": {
 "at": "2026-12-23",
@@ -2444,6 +2659,9 @@
 "at": "2026-12-23"
 },
 "2016-10-12_la-legende-du-roi-arthur-en-3d": {
+"at": "2026-12-23"
+},
+"2016-10-12_la-voie-lactee": {
 "at": "2026-12-23"
 },
 "2016-10-12_les-impressionnistes": {
@@ -2647,6 +2865,10 @@
 "at": "2026-12-23",
 "s": "Intent Produccions, TV3"
 },
+"2016-11-16_aynabaji": {
+"at": "2026-12-23",
+"s": "Gousul Alam, Mahjabin Reza, Esha Yousuf"
+},
 "2016-11-16_choeurs-en-exil": {
 "at": "2026-12-23",
 "s": "Odra-Film"
@@ -2695,6 +2917,11 @@
 "2016-11-23_la-colline-a-des-yeux": {
 "at": "2026-12-23",
 "s": "Blood Relations Co."
+},
+"2016-11-23_le-disciple": {
+"at": "2026-12-23",
+"s": "Hype Film",
+"tm": 392817
 },
 "2016-11-23_le-secret-de-la-fleur-de-noel": {
 "at": "2026-12-23"
@@ -2822,9 +3049,22 @@
 "2016-12-14_romeo-juliette-all-opera-cgr-events": {
 "at": "2026-12-23"
 },
+"2016-12-21_amour": {
+"at": "2026-12-23",
+"s": "Hungarofilm, Mafilm"
+},
 "2016-12-21_juste-apres-les-larmes": {
 "at": "2026-12-23",
 "s": "Synopsis"
+},
+"2016-12-21_la-prunelle-de-mes-yeux": {
+"at": "2026-12-23",
+"s": "Les Films Pelléas",
+"tm": 408274
+},
+"2016-12-21_quand-une-femme-monte-l-escalier": {
+"at": "2026-12-23",
+"s": "Toho Company Ltd."
 },
 "2016-12-28_franck-jouneau-cineaste": {
 "at": "2026-12-23"
@@ -2854,6 +3094,10 @@
 "2017-01-04_masha-et-michka-au-cinema": {
 "at": "2026-12-23",
 "s": "Dujass Film"
+},
+"2017-01-04_mountain": {
+"at": "2026-12-23",
+"s": "July August Productions"
 },
 "2017-01-04_nabucco-met-pathe-live": {
 "at": "2026-12-23"
@@ -2971,6 +3215,11 @@
 "2017-01-25_notre-revolution-interieure": {
 "at": "2026-12-23"
 },
+"2017-01-25_raees": {
+"at": "2026-12-23",
+"s": "Red Chillies Entertainment, Excel Entertainment",
+"tm": 363343
+},
 "2017-01-25_retrospective-akira-kurosawa-partie-2": {
 "at": "2026-12-23"
 },
@@ -3006,6 +3255,11 @@
 "at": "2026-12-23",
 "s": "Cinéma Saint-André des Arts"
 },
+"2017-02-08_le-concours": {
+"at": "2026-12-23",
+"s": "Andolfi",
+"tm": 413767
+},
 "2017-02-08_le-livre-de-la-jungle": {
 "at": "2026-12-23",
 "s": "Alexander Korda"
@@ -3020,6 +3274,11 @@
 "2017-02-08_les-nouvelles-aventures-de-ferda-la-fourmi": {
 "at": "2026-12-23"
 },
+"2017-02-08_silence": {
+"at": "2026-12-23",
+"s": "Waypoint Entertainment, CatchPlay, Fábrica de Cine",
+"tm": 68730
+},
 "2017-02-08_un-paese-di-calabria": {
 "at": "2026-12-23"
 },
@@ -3033,6 +3292,11 @@
 },
 "2017-02-15_cosi-fan-tutte-ugc-viva-l-opera-fra-cinema": {
 "at": "2026-12-23"
+},
+"2017-02-15_dans-la-foret": {
+"at": "2026-12-23",
+"s": "Les Films de Françoise, GötaFilm, Film i Väst",
+"tm": 406298
 },
 "2017-02-15_ils-l-ont-fait": {
 "at": "2026-12-23"
@@ -3077,6 +3341,11 @@
 "s": "Manuel Sánchez",
 "pp": 1
 },
+"2017-02-22_lion": {
+"at": "2026-12-23",
+"s": "The Weinstein Company, See-Saw Films, Screen Australia",
+"tm": 334543
+},
 "2017-02-22_rusalka-met-pathe-live": {
 "at": "2026-12-23"
 },
@@ -3120,6 +3389,10 @@
 },
 "2017-03-01_sous-peine-d-innocence": {
 "at": "2026-12-23"
+},
+"2017-03-08_blanche": {
+"at": "2026-12-23",
+"s": "Télépresse Films, Abel & Charton"
 },
 "2017-03-08_faces-nord-le-defi-de-tom": {
 "at": "2026-12-23",
@@ -3297,12 +3570,21 @@
 "2017-04-05_l-etroit-mousquetaire": {
 "at": "2026-12-23"
 },
+"2017-04-05_la-consolation": {
+"at": "2026-12-23",
+"s": "UNITÉ",
+"tm": 450402
+},
 "2017-04-05_les-sauteurs": {
 "at": "2026-12-23",
 "s": "DR, Final Cut for Real"
 },
 "2017-04-05_low-notes": {
 "at": "2026-12-23"
+},
+"2017-04-05_mandy": {
+"at": "2026-12-23",
+"s": "J. Arthur Rank Films, Ealing Studios"
 },
 "2017-04-05_massilia-sound-system-le-film": {
 "at": "2026-12-23",
@@ -3483,6 +3765,10 @@
 "at": "2026-12-23",
 "s": "Russ Meyer, Eve Meyer"
 },
+"2017-05-10_14-ans-premier-amour": {
+"at": "2026-12-23",
+"s": "September Planet Studios"
+},
 "2017-05-10_andre": {
 "at": "2026-12-23",
 "s": "Jonathan Gallaud, Armelle Daprey"
@@ -3549,6 +3835,10 @@
 "2017-05-17_sword-art-online-movie": {
 "at": "2026-12-23",
 "s": "Aniplex, A-1 Pictures"
+},
+"2017-05-24_cul-de-sac": {
+"at": "2026-12-23",
+"s": "Tekli British Productions, Compton films"
 },
 "2017-05-24_le-couteau-dans-l-eau": {
 "at": "2026-12-23",
@@ -3683,6 +3973,11 @@
 "2017-06-21_aaa": {
 "at": "2026-12-23"
 },
+"2017-06-21_ava": {
+"at": "2026-12-23",
+"s": "Trois Brigands Productions, F Comme Film, ARTE France Cinéma",
+"tm": 453354
+},
 "2017-06-21_frankenstein-junior": {
 "at": "2026-12-23",
 "s": "Crossbow Productions, Gruskoff/Venture Films, Jouer Limited"
@@ -3709,6 +4004,10 @@
 "at": "2026-12-23",
 "s": "Ecce Films"
 },
+"2017-06-28_detour": {
+"at": "2026-12-23",
+"s": "Partizan"
+},
 "2017-06-28_le-prive": {
 "at": "2026-12-23",
 "s": "United Artists, Lion's Gate Films"
@@ -3726,10 +4025,27 @@
 "s": "Franck Ribière, Vérane Frédiani",
 "pp": 1
 },
+"2017-07-05_andrei-roublev": {
+"at": "2026-12-23",
+"s": "Mosfilm"
+},
+"2017-07-05_anna": {
+"at": "2026-12-23",
+"s": "Noodles Production"
+},
+"2017-07-05_l-enfance-d-ivan": {
+"at": "2026-12-23",
+"s": "Mosfilm",
+"tm": 31442
+},
 "2017-07-05_la-boheme-taormina": {
 "at": "2026-12-23"
 },
 "2017-07-05_le-miroir": {
+"at": "2026-12-23",
+"s": "Mosfilm"
+},
+"2017-07-05_solaris": {
 "at": "2026-12-23",
 "s": "Mosfilm"
 },
@@ -3840,6 +4156,11 @@
 "at": "2026-12-23",
 "s": "sentimentalfilm"
 },
+"2017-08-02_petite-amie": {
+"at": "2026-12-23",
+"s": "Lama Films",
+"tm": 361069
+},
 "2017-08-02_the-black-prince": {
 "at": "2026-12-23"
 },
@@ -3857,6 +4178,11 @@
 },
 "2017-08-09_keaton-en-quatre": {
 "at": "2026-12-23"
+},
+"2017-08-09_kids-return": {
+"at": "2026-12-23",
+"s": "Bandai Visual, Office Kitano, Ohta Publishing",
+"tm": 27233
 },
 "2017-08-09_le-cadet-d-eau-douce": {
 "at": "2026-12-23"
@@ -3885,6 +4211,11 @@
 },
 "2017-08-23_andre-rieu-le-concert-de-maastricht-au-cinema-pathe-live": {
 "at": "2026-12-23"
+},
+"2017-08-23_les-proies": {
+"at": "2026-12-23",
+"s": "American Zoetrope",
+"tm": 399019
 },
 "2017-08-23_profession-magliari": {
 "at": "2026-12-23",
@@ -3964,6 +4295,10 @@
 "2017-09-13_colombiennes": {
 "at": "2026-12-23"
 },
+"2017-09-13_home": {
+"at": "2026-12-23",
+"s": "Prime Time"
+},
 "2017-09-13_laurent-et-safi": {
 "at": "2026-12-23"
 },
@@ -3976,6 +4311,9 @@
 "s": "Chris Pictures, 2D Entertainment"
 },
 "2017-09-13_perdu-entre-ciel-et-terre": {
+"at": "2026-12-23"
+},
+"2017-09-13_phase-iv": {
 "at": "2026-12-23"
 },
 "2017-09-13_pink-floyd-s-david-gilmour-live-a-pompei": {
@@ -3997,6 +4335,11 @@
 "2017-09-20_dieu-n-est-pas-mort": {
 "at": "2026-12-23",
 "s": "Pure Flix Entertainment, Greg Jenkins Productions, Pure Flix Productions"
+},
+"2017-09-20_kiss-cry": {
+"at": "2026-12-23",
+"s": "Ecce Films",
+"tm": 455202
 },
 "2017-09-20_l-arbre-de-l-enfance": {
 "at": "2026-12-23"
@@ -4108,6 +4451,9 @@
 "2017-10-04_samedi-soir-dimanche-matin": {
 "at": "2026-12-23",
 "s": "Woodfall Film Productions"
+},
+"2017-10-04_solo": {
+"at": "2026-12-23"
 },
 "2017-10-04_va-toto": {
 "at": "2026-12-23",
@@ -4406,6 +4752,11 @@
 "2017-11-29_haldaa": {
 "at": "2026-12-23"
 },
+"2017-11-29_la-promesse": {
+"at": "2026-12-23",
+"s": "Babieka Films, Wonderful Films, Survivor Pictures",
+"tm": 354859
+},
 "2017-11-29_le-roundup-face-a-ses-juges": {
 "at": "2026-12-23",
 "s": "Fondation MIT, M2R Films, ARTE"
@@ -4448,8 +4799,18 @@
 "at": "2026-12-23",
 "s": "Dariush Mehrjui"
 },
+"2017-12-06_los-nadie": {
+"at": "2026-12-23",
+"s": "Alexander Arbeláez Osorio, Jose Manuel Duque López",
+"pp": 1,
+"tm": 408424
+},
 "2017-12-06_richie": {
 "at": "2026-12-23"
+},
+"2017-12-06_the-chase": {
+"at": "2026-12-23",
+"s": "Perea Studios"
 },
 "2017-12-13_casse-noisette-bolchoi-pathe-live": {
 "at": "2026-12-23"
@@ -4557,6 +4918,11 @@
 "2018-01-10_rigoletto-royal-opera-house": {
 "at": "2026-12-23"
 },
+"2018-01-10_seule-sur-la-plage-la-nuit": {
+"at": "2026-12-23",
+"s": "Jeonwonsa Film",
+"tm": 434773
+},
 "2018-01-10_thaanaa-serndha-koottam": {
 "at": "2026-12-23",
 "s": "2D Entertainment, Studio Green"
@@ -4640,6 +5006,11 @@
 "2018-01-31_etre-plutot-qu-avoir-a-l-ecole-autrement": {
 "at": "2026-12-23"
 },
+"2018-01-31_indivisibili": {
+"at": "2026-12-23",
+"s": "Tramp, O'Groove, Medusa Film",
+"tm": 408438
+},
 "2018-01-31_le-ciel-peut-attendre": {
 "at": "2026-12-23",
 "s": "20th Century Studios"
@@ -4677,6 +5048,11 @@
 "at": "2026-12-23",
 "s": "Schaller 08 Film- und Fernsehgärtnerei, Supersonicglide"
 },
+"2018-02-07_kalakalappu-2": {
+"at": "2026-12-23",
+"s": "Avni Movies",
+"tm": 493103
+},
 "2018-02-07_kinders": {
 "at": "2026-12-23",
 "s": "Partisan Filmverleih"
@@ -4701,6 +5077,11 @@
 },
 "2018-02-07_rosa-dara-leur-fabuleux-voyage": {
 "at": "2026-12-23"
+},
+"2018-02-07_the-ride": {
+"at": "2026-12-23",
+"s": "Rouge International",
+"tm": 390749
 },
 "2018-02-07_tosca-royal-opera-house": {
 "at": "2026-12-23"
@@ -4877,6 +5258,10 @@
 "2018-03-07_venus-obscura": {
 "at": "2026-12-23"
 },
+"2018-03-14_america": {
+"at": "2026-12-23",
+"s": "Gloria Films"
+},
 "2018-03-14_au-fil-du-temps": {
 "at": "2026-12-23",
 "s": "Filmverlag der Autoren"
@@ -4951,6 +5336,11 @@
 "at": "2026-12-23",
 "s": "Sister Productions, Kriti a Work of Art"
 },
+"2018-03-21_dokhtar": {
+"at": "2026-12-23",
+"s": "Arvand Free Zone Organization",
+"tm": 407427
+},
 "2018-03-21_l-elegie-d-osaka": {
 "at": "2026-12-23",
 "s": "Daiichi Eiga"
@@ -4972,6 +5362,11 @@
 "at": "2026-12-23",
 "s": "Ecransud Distribution"
 },
+"2018-03-21_the-captain-l-usurpateur": {
+"at": "2026-12-23",
+"s": "Filmgalerie 451, Alfama Films, Opus Film",
+"tm": 475094
+},
 "2018-03-21_vincent-et-moi": {
 "at": "2026-12-23",
 "s": "Collectif multimédia (CMM), L'Arbre productions, Bagan Films"
@@ -4984,8 +5379,17 @@
 "at": "2026-12-23",
 "s": "ISKRA"
 },
+"2018-03-28_blue": {
+"at": "2026-12-23",
+"s": "Silverback Films, Disneynature",
+"tm": 454291
+},
 "2018-03-28_cosi-fan-tutte-met-pathe-live": {
 "at": "2026-12-23"
+},
+"2018-03-28_detective-bureau-2-3": {
+"at": "2026-12-23",
+"s": "Nikkatsu Corporation"
 },
 "2018-03-28_eiffel-i-m-in-love-2": {
 "at": "2026-12-23",
@@ -5024,6 +5428,11 @@
 "s": "Imed Markouz, Saïd Hamich, Anthony Rey",
 "pp": 1
 },
+"2018-04-04_big-boss": {
+"at": "2026-12-23",
+"s": "Orange Sky Golden Harvest",
+"tm": 12481
+},
 "2018-04-04_des-figues-en-avril": {
 "at": "2026-12-23"
 },
@@ -5037,6 +5446,10 @@
 "2018-04-04_la-fille-aux-deux-visages": {
 "at": "2026-12-23",
 "s": "Marteau Films Production, Cine Fuzz"
+},
+"2018-04-04_la-fureur-de-vaincre": {
+"at": "2026-12-23",
+"s": "Golden Harvest Company Ltd."
 },
 "2018-04-04_la-fureur-du-dragon": {
 "at": "2026-12-23",
@@ -5092,6 +5505,11 @@
 },
 "2018-04-11_luisa-miller-met-pathe-live": {
 "at": "2026-12-23"
+},
+"2018-04-11_luna": {
+"at": "2026-12-23",
+"s": "Agat Films & Cie / Ex Nihilo",
+"tm": 479758
 },
 "2018-04-11_mercury": {
 "at": "2026-12-23"
@@ -5535,6 +5953,15 @@
 "2018-07-11_muse-drones-world-tour-pathe-live": {
 "at": "2026-12-23"
 },
+"2018-07-11_thamizh-padam-2-0": {
+"at": "2026-12-23",
+"s": "Y NOT Studios",
+"tm": 527833
+},
+"2018-07-18_break": {
+"at": "2026-12-23",
+"s": "Nynamor Films, Screen Runner"
+},
 "2018-07-18_junga": {
 "at": "2026-12-23",
 "s": "A & P GROUPS, Vijay Sethupathi Productions"
@@ -5629,8 +6056,16 @@
 "at": "2026-12-23",
 "s": "Shellac Sud"
 },
+"2018-08-15_le-profond-desir-des-dieux": {
+"at": "2026-12-23",
+"s": "Nikkatsu Studio"
+},
 "2018-08-15_pooramon-2": {
 "at": "2026-12-23"
+},
+"2018-08-15_the-intruder": {
+"at": "2026-12-23",
+"s": "Roger Corman Productions"
 },
 "2018-08-15_ultra-reve": {
 "at": "2026-12-23",
@@ -5647,6 +6082,11 @@
 "2018-08-22_elvis-presley-68-comeback-special-cgr-events": {
 "at": "2026-12-23"
 },
+"2018-08-22_en-eaux-troubles": {
+"at": "2026-12-23",
+"s": "Apelles Entertainment, Gravity Pictures, di Bonaventura Pictures",
+"tm": 345940
+},
 "2018-08-22_king-de-montgomery-a-memphis": {
 "at": "2026-12-23",
 "s": "Ely A. Landau"
@@ -5662,6 +6102,11 @@
 "at": "2026-12-23",
 "s": "Kyoto Animation, ABC Animation, Kodansha"
 },
+"2018-08-29_il-ou-elle": {
+"at": "2026-12-23",
+"s": "Mass Ornament Films",
+"tm": 350050
+},
 "2018-08-29_imaikkaa-nodigal": {
 "at": "2026-12-23",
 "s": "Cameo Films"
@@ -5675,9 +6120,17 @@
 "at": "2026-12-23",
 "s": "40 Acres & a Mule Filmworks, Rai Cinema, Touchstone Pictures, On My Own"
 },
+"2018-09-05_anatahan": {
+"at": "2026-12-23",
+"s": "Kazuo Takimura"
+},
 "2018-09-05_en-douce": {
 "at": "2026-12-23",
 "s": "Freeatlast Films"
+},
+"2018-09-05_invasion": {
+"at": "2026-12-23",
+"s": "Wowow"
 },
 "2018-09-05_l-hermione-de-l-atlantique-a-la-mediterranee": {
 "at": "2026-12-23",
@@ -5817,6 +6270,10 @@
 "2018-09-26_les-fraises-sauvages": {
 "at": "2026-12-23",
 "s": "SF Studios"
+},
+"2018-09-26_libre": {
+"at": "2026-12-23",
+"s": "SaNoSi"
 },
 "2018-09-26_monika": {
 "at": "2026-12-23",
@@ -5980,6 +6437,10 @@
 "at": "2026-12-23",
 "s": "Baldanders Films"
 },
+"2018-10-24_le-silence": {
+"at": "2026-12-23",
+"s": "Svensk Filmindustri (S.F.)"
+},
 "2018-10-24_le-visage": {
 "at": "2026-12-23",
 "s": "SF Studios"
@@ -6126,6 +6587,9 @@
 "2018-11-14_l-adieu-aux-armes": {
 "at": "2026-12-23"
 },
+"2018-11-14_l-autre": {
+"at": "2026-12-23"
+},
 "2018-11-14_l-emigre": {
 "at": "2026-12-23",
 "s": "Gaby Khoury, Youssef Chahine",
@@ -6218,6 +6682,10 @@
 "at": "2026-12-23",
 "s": "British Lion Film Corporation, London Film Productions"
 },
+"2018-11-21_reves-de-femmes": {
+"at": "2026-12-23",
+"s": "Sandrews"
+},
 "2018-11-21_the-doors-live-at-the-bowl-68-pathe-live": {
 "at": "2026-12-23",
 "s": "Eagle Rock Entertainment, Doors Video Company"
@@ -6273,6 +6741,11 @@
 "at": "2026-12-23",
 "s": "Heyi Pictures"
 },
+"2018-12-05_la-veillee": {
+"at": "2026-12-23",
+"s": "Dublin Films",
+"tm": 490334
+},
 "2018-12-05_le-sous-bois-des-insenses-une-traversee-avec-jean-oury": {
 "at": "2026-12-23",
 "s": "Les Films du Tambour de Soie"
@@ -6281,8 +6754,22 @@
 "at": "2026-12-23",
 "s": "RKO Radio Pictures Inc."
 },
+"2018-12-05_ma-mere-est-folle": {
+"at": "2026-12-23",
+"s": "Alexandre Films, Canal+",
+"tm": 500902
+},
+"2018-12-05_monsieur": {
+"at": "2026-12-23",
+"s": "Magnéto Prod, La Bambola"
+},
 "2018-12-05_olivia": {
 "at": "2026-12-23"
+},
+"2018-12-05_pig": {
+"at": "2026-12-23",
+"s": "Dark Precursor Productions, Filmiran, Hedayat Film",
+"tm": 499153
 },
 "2018-12-05_romeo-et-juliette-comedie-francaise-pathe-live": {
 "at": "2026-12-23"
@@ -6376,6 +6863,11 @@
 "at": "2026-12-23",
 "s": "Inkpot Films Private Limited, Ciné-Sud Promotion"
 },
+"2018-12-26_sarvam-thaala-mayam": {
+"at": "2026-12-23",
+"s": "Mindscreen Cinemas",
+"tm": 504437
+},
 "2018-12-26_sous-le-nom-de-tania": {
 "at": "2026-12-23",
 "s": "Clin d'oeil Films, CBA, Fonds Audiovisuel de Flandres (VAF)"
@@ -6411,12 +6903,27 @@
 "at": "2026-12-23",
 "s": "Projectile, Répliques"
 },
+"2019-01-09_in-my-room": {
+"at": "2026-12-23",
+"s": "Pandora Film, Komplizen Film, ARTE",
+"tm": 488453
+},
 "2019-01-09_jean-vanier-le-sacrement-de-la-tendresse": {
 "at": "2026-12-23"
+},
+"2019-01-09_l-ange": {
+"at": "2026-12-23",
+"s": "El Deseo, K & S Films, INCAA",
+"tm": 507505
 },
 "2019-01-09_l-enfer-dans-la-ville": {
 "at": "2026-12-23",
 "s": "Riama Films, Francinex"
+},
+"2019-01-09_les-invisibles": {
+"at": "2026-12-23",
+"s": "Elemiah, Apollo Films, France 3 Cinéma",
+"tm": 501633
 },
 "2019-01-09_les-revoltes": {
 "at": "2026-12-23",
@@ -6431,6 +6938,11 @@
 },
 "2019-01-16_chemins-de-travers": {
 "at": "2026-12-23"
+},
+"2019-01-16_colette": {
+"at": "2026-12-23",
+"s": "Number 9 Films, Bold Films, Killer Films",
+"tm": 454652
 },
 "2019-01-16_je-ne-veux-pas-etre-paysan": {
 "at": "2026-12-23"
@@ -6468,6 +6980,10 @@
 "at": "2026-12-23",
 "s": "Girelle Production"
 },
+"2019-01-23_dhilluku-dhuddu-2": {
+"at": "2026-12-23",
+"s": "Santhanam"
+},
 "2019-01-23_ghode-ko-jalebi-khilane-le-ja-riya-hoon": {
 "at": "2026-12-23"
 },
@@ -6480,6 +6996,15 @@
 },
 "2019-01-23_la-derniere-etape": {
 "at": "2026-12-23"
+},
+"2019-01-23_le-chateau-de-cagliostro": {
+"at": "2026-12-23",
+"s": "Haruyo Kanesaku, Tetsuo Katayama, Carl Macek, Yutaka Maseba"
+},
+"2019-01-23_les-fauves": {
+"at": "2026-12-23",
+"s": "Kazak Productions, Diaphana Films",
+"tm": 490447
 },
 "2019-01-23_les-raisins-de-la-colere": {
 "at": "2026-12-23",
@@ -6646,6 +7171,11 @@
 "at": "2026-12-23",
 "s": "Why Not Productions, Black Dynamite Films, TNG"
 },
+"2019-02-20_euforia": {
+"at": "2026-12-23",
+"s": "HT Film, Indigo Film, RAI Cinema",
+"tm": 517940
+},
 "2019-02-20_food-evolution": {
 "at": "2026-12-23",
 "s": "Black Valley Films, Boomdozer"
@@ -6786,6 +7316,10 @@
 "2019-03-06_nepal-a-chacun-sa-voie": {
 "at": "2026-12-23"
 },
+"2019-03-06_nour": {
+"at": "2026-12-23",
+"s": "Khalil Dreyfus Zaarour"
+},
 "2019-03-06_on-ment-toujours-a-ceux-qu-on-aime": {
 "at": "2026-12-23",
 "s": "Pio & Co"
@@ -6816,6 +7350,11 @@
 },
 "2019-03-13_light-play": {
 "at": "2026-12-23"
+},
+"2019-03-13_lune-de-miel": {
+"at": "2026-12-23",
+"s": "Mobra Films, Peripheria Productions, 42film",
+"tm": 500824
 },
 "2019-03-13_pau": {
 "at": "2026-12-23",
@@ -6908,6 +7447,11 @@
 "2019-03-27_let-the-kid-play": {
 "at": "2026-12-23",
 "s": "AT Yapım"
+},
+"2019-04-03_des-gens-bien": {
+"at": "2026-12-23",
+"s": "Helo Films",
+"tm": 589307
 },
 "2019-04-03_khalid-free-spirit": {
 "at": "2026-12-23"
@@ -7002,6 +7546,10 @@
 "2019-04-17_fanon-hier-aujourd-hui": {
 "at": "2026-12-23"
 },
+"2019-04-17_kanchana-3": {
+"at": "2026-12-23",
+"s": "Sun Pictures"
+},
 "2019-04-17_l-ange-ivre": {
 "at": "2026-12-23",
 "s": "Toho"
@@ -7093,6 +7641,11 @@
 },
 "2019-05-01_mal-de-maire-au-beuchay": {
 "at": "2026-12-23"
+},
+"2019-05-08_100-police-secours": {
+"at": "2026-12-23",
+"s": "Auraa Cinemas",
+"tm": 534963
 },
 "2019-05-08_a-coeur-d-avocats": {
 "at": "2026-12-23",
@@ -7246,6 +7799,11 @@
 "at": "2026-12-23",
 "s": "Seine Zoo Records, FullDawa Films, Lieurac Productions"
 },
+"2019-06-05_les-particules": {
+"at": "2026-12-23",
+"s": "Les Films du Poisson, Bande à Part Films, Auvergne-Rhône-Alpes Cinéma",
+"tm": 582926
+},
 "2019-06-05_lucie-apres-moi-le-deluge": {
 "at": "2026-12-23",
 "s": "Cinédia Films"
@@ -7308,6 +7866,11 @@
 "at": "2026-12-23",
 "s": "Fair Film, Incei Film, Mountfluor Film"
 },
+"2019-06-19_nevada": {
+"at": "2026-12-23",
+"s": "Légende Films, France 3 Cinéma, Nexus Factory",
+"tm": 500860
+},
 "2019-06-19_pepi-luci-bom-et-les-autres-filles-du-quartier": {
 "at": "2026-12-23",
 "s": "Figaro Films"
@@ -7324,6 +7887,11 @@
 "at": "2026-12-23",
 "s": "Jérôme Dopffer",
 "pp": 1
+},
+"2019-06-26_consequences": {
+"at": "2026-12-23",
+"s": "Temporama",
+"tm": 539504
 },
 "2019-06-26_des-ados-pas-comme-il-faut": {
 "at": "2026-12-23",
@@ -7346,6 +7914,11 @@
 "2019-06-26_la-terre-tremble": {
 "at": "2026-12-23",
 "s": "Universalia Film, AR.TE.AS Film"
+},
+"2019-06-26_made-in-china": {
+"at": "2026-12-23",
+"s": "Montauk Films, Riplay Films, Mars Films",
+"tm": 602971
 },
 "2019-06-26_ville-neuve": {
 "at": "2026-12-23",
@@ -7503,6 +8076,10 @@
 "at": "2026-12-23",
 "s": "Daiei Studios"
 },
+"2019-07-31_l-intendant-sansho": {
+"at": "2026-12-23",
+"s": "Daiei Studios"
+},
 "2019-07-31_la-rue-de-la-honte": {
 "at": "2026-12-23",
 "s": "Daiei Film"
@@ -7511,9 +8088,22 @@
 "at": "2026-12-23",
 "s": "Shochiku"
 },
+"2019-07-31_les-amants-crucifies": {
+"at": "2026-12-23",
+"s": "Daiei Studios"
+},
+"2019-07-31_les-contes-de-la-lune-vague-apres-la-pluie": {
+"at": "2026-12-23",
+"s": "Daiei Studios"
+},
 "2019-07-31_les-musiciens-de-gion": {
 "at": "2026-12-23",
 "s": "Daiei Studios"
+},
+"2019-07-31_miss-oyu": {
+"at": "2026-12-23",
+"s": "Daiei Film, Daiei Pictures Kyoto Studio",
+"tm": 46043
 },
 "2019-07-31_printemps-precoce": {
 "at": "2026-12-23",
@@ -7526,6 +8116,14 @@
 "2019-07-31_tout-ce-que-le-ciel-permet": {
 "at": "2026-12-23",
 "s": "Universal International Pictures"
+},
+"2019-07-31_voyage-a-tokyo": {
+"at": "2026-12-23",
+"s": "Shochiku Films Ltd."
+},
+"2019-08-07_carmen": {
+"at": "2026-12-23",
+"s": "Television Espanola (TVE), Emiliano Piedra"
 },
 "2019-08-07_mirage-de-la-vie": {
 "at": "2026-12-23",
@@ -7562,6 +8160,10 @@
 "2019-08-21_le-deserteur": {
 "at": "2026-12-23",
 "s": "Metafilms"
+},
+"2019-08-21_memoria": {
+"at": "2026-12-23",
+"s": "Les Nouveaux Films"
 },
 "2019-08-28_l-uf-dure": {
 "at": "2026-12-23",
@@ -7697,6 +8299,11 @@
 "2019-10-02_bas-les-masques": {
 "at": "2026-12-23"
 },
+"2019-10-02_bonjour-le-monde": {
+"at": "2026-12-23",
+"s": "Normaal Animation",
+"tm": 627451
+},
 "2019-10-02_breves-rencontres": {
 "at": "2026-12-23",
 "s": "Odessa Film Studios"
@@ -7728,6 +8335,10 @@
 "at": "2026-12-23",
 "s": "Odessa Film Studio"
 },
+"2019-10-02_les-longs-adieux": {
+"at": "2026-12-23",
+"s": "Odessa Film Studios"
+},
 "2019-10-02_les-mondes-imaginaires-de-jean-francois-laguionie": {
 "at": "2026-12-23",
 "s": "L'Agence du court métrage"
@@ -7741,6 +8352,9 @@
 "s": "Odessa Film Studios"
 },
 "2019-10-02_trois-cafes-gourmands-au-cinema": {
+"at": "2026-12-23"
+},
+"2019-10-02_war": {
 "at": "2026-12-23"
 },
 "2019-10-02_willy-et-le-lac-gele": {
@@ -7819,6 +8433,11 @@
 "2019-10-16_warrior-women": {
 "at": "2026-12-23",
 "s": "ITVS, Women Make Movies, Sundance Institute"
+},
+"2019-10-23_abominable": {
+"at": "2026-12-23",
+"s": "DreamWorks Animation, Pearl Studio, Zhong Ming You Ying Film",
+"tm": 431580
 },
 "2019-10-23_braquer-poitiers": {
 "at": "2026-12-23",
@@ -7919,9 +8538,18 @@
 "2019-10-30_leonard-de-vinci-l-histoire-complete": {
 "at": "2026-12-23"
 },
+"2019-10-30_loulou": {
+"at": "2026-12-23",
+"s": "Nero Films"
+},
 "2019-10-30_necrologies": {
 "at": "2026-12-23",
 "s": "Sticky Notes Films, Les Films d'à Côté"
+},
+"2019-10-30_quand-passent-les-cigognes": {
+"at": "2026-12-23",
+"s": "Mosfilm",
+"tm": 38360
 },
 "2019-10-30_quatre-de-l-infanterie": {
 "at": "2026-12-23"
@@ -7936,6 +8564,11 @@
 "2019-11-06_black-journal": {
 "at": "2026-12-23",
 "s": "Italfrance Films, Rewind Film"
+},
+"2019-11-06_furie": {
+"at": "2026-12-23",
+"s": "22H22, APC, Canal+",
+"tm": 622654
 },
 "2019-11-06_l-affaire-ciceron": {
 "at": "2026-12-23",
@@ -8089,6 +8722,11 @@
 "at": "2026-12-23",
 "s": "Les films du Bélier"
 },
+"2019-11-27_freedom": {
+"at": "2026-12-23",
+"s": "Causeway Films, Feracious Entertainment, Screen Australia",
+"tm": 528089
+},
 "2019-11-27_johnny-hallyday-un-soir-a-l-olympia": {
 "at": "2026-12-23"
 },
@@ -8099,6 +8737,9 @@
 "2019-11-27_tenzo": {
 "at": "2026-12-23",
 "s": "Kuzoku"
+},
+"2019-11-27_transition-verticale": {
+"at": "2026-12-23"
 },
 "2019-12-04_ceux-qui-nous-restent": {
 "at": "2026-12-23",
@@ -8230,6 +8871,10 @@
 "at": "2026-12-23",
 "s": "Buster Keaton Productions, Joseph M. Schenck Productions"
 },
+"2019-12-25_mirage": {
+"at": "2026-12-23",
+"s": "Kindred 4925"
+},
 "2019-12-25_sabrina": {
 "at": "2026-12-23",
 "s": "Paramount Pictures"
@@ -8264,6 +8909,16 @@
 "at": "2026-12-23",
 "s": "Anti-Archive, Tipasa Production"
 },
+"2020-01-08_les-enfants-du-temps": {
+"at": "2026-12-23",
+"s": "CoMix Wave Films, Story, TOHO",
+"tm": 568160
+},
+"2020-01-08_sol": {
+"at": "2026-12-23",
+"s": "Illiade & Films, Canal+, Ciné+",
+"tm": 613339
+},
 "2020-01-08_wozzeck-metropolitan-opera": {
 "at": "2026-12-23"
 },
@@ -8284,6 +8939,11 @@
 "at": "2026-12-23",
 "s": "Lucie Bouilleret, Maxence Paris",
 "pp": 1
+},
+"2020-01-15_swallow": {
+"at": "2026-12-23",
+"s": "Charades, Logical Pictures, Stand Alone Productions",
+"tm": 586461
 },
 "2020-01-15_terence-lewis-indian-man": {
 "at": "2026-12-23",
@@ -8411,6 +9071,10 @@
 "at": "2026-12-23",
 "s": "Columbia Pictures"
 },
+"2020-02-05_adam": {
+"at": "2026-12-23",
+"s": "Artemis Film, Les Films du Nouveau Monde, Ali n' Productions"
+},
 "2020-02-05_aquarela-l-odyssee-de-l-eau": {
 "at": "2026-12-23",
 "s": "Ma.Ja.De Filmproduktion, Louverture Films, Rundfunk Berlin-Brandenburg (RBB)"
@@ -8500,6 +9164,10 @@
 "at": "2026-12-23",
 "s": "Les Productions de la Guéville"
 },
+"2020-02-19_des-hommes": {
+"at": "2026-12-23",
+"s": "UNITÉ"
+},
 "2020-02-19_les-nuits-de-cabiria": {
 "at": "2026-12-23",
 "s": "DDL Cinematografica, Les Films Marceau"
@@ -8555,6 +9223,10 @@
 "at": "2026-12-23",
 "s": "Hell, It's Paradise, Born Wild Agency, Bon Enfant Production"
 },
+"2020-02-26_lucky": {
+"at": "2026-12-23",
+"s": "Tchin Tchin Production, 2.4.7 Films"
+},
 "2020-03-04_gypsy": {
 "at": "2026-12-23"
 },
@@ -8579,6 +9251,9 @@
 "2020-03-04_temps-sans-pitie": {
 "at": "2026-12-23",
 "s": "Harlequin Productions Ltd., Eros Film Ltd."
+},
+"2020-03-04_trouble": {
+"at": "2026-12-23"
 },
 "2020-03-04_vendredi-est-une-fete": {
 "at": "2026-12-23"
@@ -8642,6 +9317,11 @@
 "at": "2026-12-23",
 "s": "PIC Agency, Artemis Rising"
 },
+"2020-06-17_elephant-man": {
+"at": "2026-12-23",
+"s": "Brooksfilms, EMI Films",
+"tm": 1955
+},
 "2020-06-17_les-levres-rouges": {
 "at": "2026-12-23",
 "s": "Showking Films, Maya Films, Ciné Vog Films"
@@ -8701,6 +9381,11 @@
 "at": "2026-12-23",
 "s": "Turner Entertainment, First National Pictures Inc."
 },
+"2020-07-01_jumbo": {
+"at": "2026-12-23",
+"s": "Insolence Productions, Les Films Fauves, Kwassa Films",
+"tm": 510631
+},
 "2020-07-01_themroc": {
 "at": "2026-12-23",
 "s": "Filmanthrope, Les Productions FDL"
@@ -8708,6 +9393,10 @@
 "2020-07-08_celles-qui-chantent": {
 "at": "2026-12-23",
 "s": "Les Films Pelléas"
+},
+"2020-07-08_chained": {
+"at": "2026-12-23",
+"s": "The Post Republic, Black Sheep Film Productions Ltd."
 },
 "2020-07-08_chantal-ladesou-on-the-road-again": {
 "at": "2026-12-23"
@@ -8719,6 +9408,11 @@
 "2020-07-08_park": {
 "at": "2026-12-23",
 "s": "Faliro House Productions"
+},
+"2020-07-15_exit": {
+"at": "2026-12-23",
+"s": "Beo Starling",
+"tm": 531489
 },
 "2020-07-15_mon-ninja-et-moi": {
 "at": "2026-12-23",
@@ -8738,9 +9432,19 @@
 "s": "Blerim Gjinovci",
 "pp": 1
 },
+"2020-07-22_les-fleurs-de-shanghai": {
+"at": "2026-12-23",
+"s": "3-H Films, Shochiku",
+"tm": 45935
+},
 "2020-07-22_les-grands-voisins-la-cite-revee": {
 "at": "2026-12-23",
 "s": "La Vingt-Cinquième Heure"
+},
+"2020-07-22_madre": {
+"at": "2026-12-23",
+"s": "Le Pacte, Malvalanda, Caballo Films",
+"tm": 594692
 },
 "2020-07-22_ne-a-jerusalem-et-toujours-vivant": {
 "at": "2026-12-23",
@@ -8754,6 +9458,11 @@
 "2020-07-29_guendalina": {
 "at": "2026-12-23",
 "s": "Les Films Marceau, CEI Incom, Carlo Ponti Cinematografica"
+},
+"2020-07-29_l-oiseau-de-paradis": {
+"at": "2026-12-23",
+"s": "Local Films",
+"tm": 689619
 },
 "2020-07-29_les-adolescentes": {
 "at": "2026-12-23",
@@ -8850,6 +9559,10 @@
 "at": "2026-12-23",
 "s": "Shochiku"
 },
+"2020-08-19_fleurs-d-equinoxe": {
+"at": "2026-12-23",
+"s": "Shochiku"
+},
 "2020-08-19_herbes-flottantes": {
 "at": "2026-12-23",
 "s": "Daiei"
@@ -8861,6 +9574,15 @@
 "2020-08-19_le-gout-du-sake": {
 "at": "2026-12-23",
 "s": "Shochiku Films Ltd."
+},
+"2020-08-19_my-hero-academia-heroes-rising": {
+"at": "2026-12-23",
+"s": "BONES, dentsu, movic",
+"tm": 592350
+},
+"2020-08-19_raining-in-the-mountain": {
+"at": "2026-12-23",
+"s": "Lo & Hu Company Productions Ltd."
 },
 "2020-08-26_ariane": {
 "at": "2026-12-23",
@@ -8917,6 +9639,10 @@
 "2020-09-02_la-jeune-fille-a-l-echo": {
 "at": "2026-12-23",
 "s": "Lietuvos Kinostudija"
+},
+"2020-09-02_police": {
+"at": "2026-12-23",
+"s": "F Comme Film, Ciné-@"
 },
 "2020-09-02_vacances-a-venise": {
 "at": "2026-12-23",
@@ -9039,6 +9765,10 @@
 "at": "2026-12-23",
 "s": "The Filmakers Group"
 },
+"2020-09-30_faire-face": {
+"at": "2026-12-23",
+"s": "The Filmakers"
+},
 "2020-09-30_jours-d-amour": {
 "at": "2026-12-23",
 "s": "Excelsa Film, Minerva Film"
@@ -9087,6 +9817,11 @@
 "2020-10-07_lupin-iii-the-first": {
 "at": "2026-12-23",
 "s": "Marza Animation Planet, TMS Entertainment"
+},
+"2020-10-07_maternal": {
+"at": "2026-12-23",
+"s": "Campo Cine, dispàrte, Vivo Film",
+"tm": 616221
 },
 "2020-10-07_piege-pour-cendrillon": {
 "at": "2026-12-23",
@@ -9142,6 +9877,10 @@
 "at": "2026-12-23",
 "s": "Bonne Pioche Cinéma"
 },
+"2020-10-21_michel-ange": {
+"at": "2026-12-23",
+"s": "Rai Cinema, Jean Vigo Italia, Andrei Konchalovsky Studios"
+},
 "2020-10-21_pas-en-mon-nom": {
 "at": "2026-12-23"
 },
@@ -9172,6 +9911,9 @@
 "2020-10-28_vivante": {
 "at": "2026-12-23"
 },
+"2020-10-28_vortex": {
+"at": "2026-12-23"
+},
 "2020-12-02_les-dames-encore-femmes": {
 "at": "2026-12-23",
 "s": "Climage"
@@ -9192,6 +9934,11 @@
 "at": "2026-12-23",
 "s": "Gobelins, Qui vive !, Université du Québec à Montréal, Apaches Films"
 },
+"2021-05-19_demon-slayer-kimetsu-no-yaiba-le-film-le-train-de-l-infini": {
+"at": "2026-12-23",
+"s": "ufotable, Aniplex, Shueisha",
+"tm": 635302
+},
 "2021-05-19_l-avventura": {
 "at": "2026-12-23",
 "s": "Cino del Duca, Societé Cinématographique Lyre, Produzioni Cinematografiche Europee (P.C.E.)"
@@ -9199,6 +9946,10 @@
 "2021-05-19_pas-de-printemps-pour-marnie": {
 "at": "2026-12-23",
 "s": "Alfred J. Hitchcock Productions, Universal Pictures"
+},
+"2021-05-19_the-wicker-man": {
+"at": "2026-12-23",
+"s": "British Lion Film Corporation"
 },
 "2021-05-26_a-la-recherche-de-l-excellence": {
 "at": "2026-12-23",
@@ -9239,6 +9990,11 @@
 "at": "2026-12-23",
 "s": "Imaginaria Films, Noodles Production"
 },
+"2021-06-02_au-travers-des-oliviers": {
+"at": "2026-12-23",
+"s": "CiBy 2000, Kiarostami Foundation, Farabi Cinema",
+"tm": 47104
+},
 "2021-06-02_des-hommes": {
 "at": "2026-12-23",
 "s": "Synecdoche, Artémis Productions"
@@ -9249,6 +10005,11 @@
 "2021-06-02_devoirs-du-soir": {
 "at": "2026-12-23",
 "s": "Kanoon – Iran"
+},
+"2021-06-02_et-la-vie-continue": {
+"at": "2026-12-23",
+"s": "Kanoon",
+"tm": 83761
 },
 "2021-06-02_juliette-ou-la-clef-des-songes": {
 "at": "2026-12-23",
@@ -9277,6 +10038,11 @@
 },
 "2021-06-02_les-ours-gloutons": {
 "at": "2026-12-23"
+},
+"2021-06-02_mere-et-fille": {
+"at": "2026-12-23",
+"s": "Sekvenca, Wake Up Films, Les Films de l’œil sauvage",
+"tm": 662053
 },
 "2021-06-02_operation-panda": {
 "at": "2026-12-23",
@@ -9316,6 +10082,11 @@
 "at": "2026-12-23",
 "s": "Rose Mécanique"
 },
+"2021-06-09_le-discours": {
+"at": "2026-12-23",
+"s": "Les Films sur Mesure, France 2 Cinéma, Le Pacte",
+"tm": 712150
+},
 "2021-06-09_le-miracle-de-berne": {
 "at": "2026-12-23",
 "s": "Little Shark Entertainment GmbH, Senator Film Produktion"
@@ -9328,6 +10099,9 @@
 "at": "2026-12-23"
 },
 "2021-06-09_may-b": {
+"at": "2026-12-23"
+},
+"2021-06-09_reset": {
 "at": "2026-12-23"
 },
 "2021-06-09_sauvez-le-cinema": {
@@ -9408,6 +10182,10 @@
 "at": "2026-12-23",
 "s": "Aniene Film, Ariston Film GmbH"
 },
+"2021-06-30_la-vengeance-d-un-acteur": {
+"at": "2026-12-23",
+"s": "Daiei Studios"
+},
 "2021-06-30_le-retour-d-afrique": {
 "at": "2026-12-23",
 "s": "Alain Tanner"
@@ -9435,6 +10213,11 @@
 "2021-06-30_stromboli": {
 "at": "2026-12-23",
 "s": "RKO Radio Pictures, Berit Film, The Criterion Collection"
+},
+"2021-06-30_teddy": {
+"at": "2026-12-23",
+"s": "Les Films Velvet, Baxter Films, The Jokers Films",
+"tm": 712123
 },
 "2021-06-30_voyage-en-italie": {
 "at": "2026-12-23",
@@ -9538,6 +10321,10 @@
 "at": "2026-12-23",
 "s": "YG Entertainment, CJ 4DPLEX, ScreenX Studio"
 },
+"2021-08-04_duel-a-ichijoji": {
+"at": "2026-12-23",
+"s": "Toho Company Ltd."
+},
 "2021-08-04_fendas": {
 "at": "2026-12-23",
 "s": "Aun Filmes, O Sopro do Tempo, Casa da Praia"
@@ -9604,6 +10391,11 @@
 "at": "2026-12-23",
 "s": "Oko-Za-Oko, Terran Magazines"
 },
+"2021-09-01_gogo": {
+"at": "2026-12-23",
+"s": "Ladybirds Cinéma, Wild Bunch, Le Pacte",
+"tm": 676615
+},
 "2021-09-01_il-varco": {
 "at": "2026-12-23",
 "s": "Kiné, Istituto Luce Cinecittà, Home Movies"
@@ -9631,6 +10423,11 @@
 "2021-09-08_i-i": {
 "at": "2026-12-23"
 },
+"2021-09-08_la-cure": {
+"at": "2026-12-23",
+"s": "Les Films d'Argile, Shellac Films",
+"tm": 853204
+},
 "2021-09-08_le-ministere-de-la-peur": {
 "at": "2026-12-23",
 "s": "Paramount Pictures"
@@ -9652,6 +10449,11 @@
 "2021-09-08_rush-cinema-strangiato-director-s-cut": {
 "at": "2026-12-23",
 "s": "Trafalgar Releasing, Anthem Entertainment"
+},
+"2021-09-08_supernova": {
+"at": "2026-12-23",
+"s": "Quiddity Films, The Bureau, BBC Film",
+"tm": 642208
 },
 "2021-09-08_thalaivi": {
 "at": "2026-12-23",
@@ -9771,6 +10573,11 @@
 "at": "2026-12-23",
 "s": "Franfilmdis, Argui-Film"
 },
+"2021-10-06_7-jours": {
+"at": "2026-12-23",
+"s": "Ajiado",
+"tm": 608085
+},
 "2021-10-06_a-bigger-splash": {
 "at": "2026-12-23",
 "s": "Travis Productions and Circle Associates LTD"
@@ -9797,6 +10604,11 @@
 "2021-10-13_altair-conferences-norvege-destination-cap-nord": {
 "at": "2026-12-23"
 },
+"2021-10-13_aranmanai-3": {
+"at": "2026-12-23",
+"s": "Avni Cinemax",
+"tm": 858073
+},
 "2021-10-13_arbres-et-forets-remarquables-un-univers-a-explorer": {
 "at": "2026-12-23",
 "s": "MUSEO Films"
@@ -9814,6 +10626,10 @@
 },
 "2021-10-13_la-fine-equipe-du-bush": {
 "at": "2026-12-23"
+},
+"2021-10-13_le-chemin": {
+"at": "2026-12-23",
+"s": "Bosco Films"
 },
 "2021-10-13_le-poete-illumine-germain-nouveau-1851-1920": {
 "at": "2026-12-23",
@@ -9926,6 +10742,10 @@
 "at": "2026-12-23",
 "s": "Hammer Film Productions, Terra-Filmkunst"
 },
+"2021-11-03_au-mepris-de-nos-differences": {
+"at": "2026-12-23",
+"tm": 881714
+},
 "2021-11-03_chromosome-3": {
 "at": "2026-12-23",
 "s": "Elgin International Films, Mutual Productions, Canadian Film Development Corporation"
@@ -9934,6 +10754,14 @@
 "at": "2026-12-23",
 "s": "SEGA Enterprises Ltd., Production I.G., Gainax, Toei Company"
 },
+"2021-11-03_faire-face": {
+"at": "2026-12-23"
+},
+"2021-11-03_la-porte-de-l-enfer": {
+"at": "2026-12-23",
+"s": "Daiei Film",
+"tm": 43349
+},
 "2021-11-03_paani-ch-madhaani": {
 "at": "2026-12-23",
 "s": "Dara Films Entertainment"
@@ -9941,6 +10769,9 @@
 "2021-11-03_pingouin-goeland-et-leurs-500-petits": {
 "at": "2026-12-23",
 "s": "Ex Nihilo, Agat Films & Cie"
+},
+"2021-11-03_spartacus-ballet-du-bolchoi": {
+"at": "2026-12-23"
 },
 "2021-11-03_the-end-of-evangelion": {
 "at": "2026-12-23",
@@ -9963,13 +10794,23 @@
 "at": "2026-12-23",
 "s": "Toho"
 },
+"2021-11-10_empathie": {
+"at": "2026-12-23"
+},
 "2021-11-10_entre-deux-trains": {
 "at": "2026-12-23",
 "s": "Almano Films, Prodigima Films, Studio Orlando"
 },
+"2021-11-10_joao-de-deus-ombre-et-lumiere": {
+"at": "2026-12-23",
+"tm": 886462
+},
 "2021-11-10_kurup": {
 "at": "2026-12-23",
 "s": "Wayfarer Films, M Star Entertainments"
+},
+"2021-11-10_la-flute-enchantee-glyndebourne-fra-cinema": {
+"at": "2026-12-23"
 },
 "2021-11-10_marcher-sur-l-eau": {
 "at": "2026-12-23",
@@ -9983,10 +10824,19 @@
 "at": "2026-12-23",
 "s": "De l’autre côté du périph, Luman Communications"
 },
+"2021-11-10_the-doors-live-at-the-bowl-68-special-edition": {
+"at": "2026-12-23"
+},
 "2021-11-10_une-maison": {
 "at": "2026-12-23",
 "s": "Delphine Jeanneret, Judith Auffray",
 "pp": 1
+},
+"2021-11-17_altair-conferences-il-etait-une-fois-hong-kong": {
+"at": "2026-12-23"
+},
+"2021-11-17_altair-conferences-inde-penjab-sikh-et-fier-de-l-etre": {
+"at": "2026-12-23"
 },
 "2021-11-17_brother": {
 "at": "2026-12-23",
@@ -10016,9 +10866,16 @@
 "at": "2026-12-23",
 "s": "Vivement lundi !, La Boîte, ... Productions, Nadasdy Film"
 },
+"2021-11-17_les-dolomites-d-ilio": {
+"at": "2026-12-23",
+"tm": 887523
+},
 "2021-11-17_loin-de-vous-j-ai-grandi": {
 "at": "2026-12-23",
 "s": "Les films du Bélier"
+},
+"2021-11-17_marathon-one-piece-1000-logs": {
+"at": "2026-12-23"
 },
 "2021-11-17_maudit": {
 "at": "2026-12-23",
@@ -10041,6 +10898,10 @@
 "at": "2026-12-23",
 "s": "Amato Film, Rizzoli Film, Produzioni De Sica"
 },
+"2021-11-17_warning": {
+"at": "2026-12-23",
+"tm": 898981
+},
 "2021-11-24_antim-the-final-truth": {
 "at": "2026-12-23",
 "s": "Salman Khan Films, Zee Studios, Reflection Pictures Studio"
@@ -10048,6 +10909,9 @@
 "2021-11-24_au-crepuscule": {
 "at": "2026-12-23",
 "s": "Sirena Film, KinoElektron, Terratreme Filmes, Biberche Productions"
+},
+"2021-11-24_en-attendant-la-neige": {
+"at": "2026-12-23"
 },
 "2021-11-24_frida-viva-la-vida": {
 "at": "2026-12-23",
@@ -10077,6 +10941,9 @@
 "at": "2026-12-23",
 "s": "La Voie Lactée"
 },
+"2021-11-24_maanaadu": {
+"at": "2026-12-23"
+},
 "2021-11-24_mon-fils-malik": {
 "at": "2026-12-23",
 "s": "Les Films à Fleur de Peau, The Magic Films"
@@ -10089,13 +10956,22 @@
 "at": "2026-12-23",
 "s": "AMLF, Les Films Christian Fechner, Renn Productions"
 },
+"2021-11-24_zaz-le-concert-unique-au-cinema": {
+"at": "2026-12-23"
+},
 "2021-12-01_akhanda": {
 "at": "2026-12-23",
 "s": "Dwaraka Creations"
 },
+"2021-12-01_altair-conferences-ma-russie-traditions-et-modernite": {
+"at": "2026-12-23"
+},
 "2021-12-01_en-formation": {
 "at": "2026-12-23",
 "s": "Triptyque Films, Quilombo Films, Proarti"
+},
+"2021-12-01_eurydice-metropolitan-opera": {
+"at": "2026-12-23"
 },
 "2021-12-01_hellaro": {
 "at": "2026-12-23",
@@ -10109,6 +10985,10 @@
 "at": "2026-12-23",
 "s": "Euro International Films, Les Films Corona, Selenia Cinematografica"
 },
+"2021-12-01_les-reves-ne-meurent-jamais": {
+"at": "2026-12-23",
+"tm": 891455
+},
 "2021-12-01_marakkar": {
 "at": "2026-12-23",
 "s": "Antony Perumbavoor"
@@ -10116,6 +10996,10 @@
 "2021-12-01_mission-extreme": {
 "at": "2026-12-23",
 "s": "Cop Creation, Mime Multimedia"
+},
+"2021-12-01_objectif-kilimandjaro": {
+"at": "2026-12-23",
+"tm": 768528
 },
 "2021-12-01_slam": {
 "at": "2026-12-23",
@@ -10148,6 +11032,9 @@
 "at": "2026-12-23",
 "s": "Les Films du Carrosse, Les Productions Artistes Associés"
 },
+"2021-12-08_casse-noisette-royal-opera-house": {
+"at": "2026-12-23"
+},
 "2021-12-08_chroniques-algeriennes": {
 "at": "2026-12-23",
 "s": "K-Rec Films, Supérion Films"
@@ -10155,6 +11042,12 @@
 "2021-12-08_domicile-conjugal": {
 "at": "2026-12-23",
 "s": "Valoria Films, Fida Cinematografica, Les Films du Carrosse"
+},
+"2021-12-08_drums-of-resistance": {
+"at": "2026-12-23"
+},
+"2021-12-08_gorillaz-song-machine-live-from-kong": {
+"at": "2026-12-23"
 },
 "2021-12-08_l-amour-en-fuite": {
 "at": "2026-12-23",
@@ -10179,6 +11072,13 @@
 "2021-12-08_louise-l-insoumise": {
 "at": "2026-12-23",
 "s": "Gerland Productions, Les Amis du Cinéma Populaire"
+},
+"2021-12-08_rose": {
+"at": "2026-12-23",
+"s": "Silex Films, Germaine Films"
+},
+"2021-12-15_casse-noisette-ballet-du-bolchoi": {
+"at": "2026-12-23"
 },
 "2021-12-15_double-destinee": {
 "at": "2026-12-23",
@@ -10216,6 +11116,23 @@
 "at": "2026-12-23",
 "s": "Gabriel Pascal Productions, J. Arthur Rank Organisation"
 },
+"2021-12-15_romeo-et-juliette-opera-de-paris-fra-cinema": {
+"at": "2026-12-23"
+},
+"2021-12-15_tilo-koto": {
+"at": "2026-12-23",
+"tm": 906220
+},
+"2021-12-15_tosca-royal-opera-house": {
+"at": "2026-12-23"
+},
+"2021-12-15_zamal-paradise-les-voies-du-seigneur-sont-absurdes": {
+"at": "2026-12-23",
+"tm": 996965
+},
+"2021-12-22_b-for-busy": {
+"at": "2026-12-23"
+},
 "2021-12-22_copyright-van-gogh": {
 "at": "2026-12-23",
 "s": "ICTV, Century Image Media, Trueworks"
@@ -10232,6 +11149,12 @@
 "at": "2026-12-23",
 "s": "Hal Roach Studios, Stan Laurel Productions, Metro-Goldwyn-Mayer"
 },
+"2021-12-22_laurel-et-hardy-delires-a-deux": {
+"at": "2026-12-23"
+},
+"2021-12-22_laurel-et-hardy-premiers-coups-de-genie": {
+"at": "2026-12-23"
+},
 "2021-12-22_le-journal-d-anne-frank": {
 "at": "2026-12-23",
 "s": "George Stevens Jr. Productions, 20th Century Fox"
@@ -10244,9 +11167,38 @@
 "at": "2026-12-23",
 "s": "La Prod, Elzévir Films, Orange Studio"
 },
+"2021-12-22_my-kid": {
+"at": "2026-12-23",
+"s": "Spiro Films, Rosamont",
+"tm": 712117
+},
 "2021-12-22_thalli-pogathey": {
 "at": "2026-12-23",
 "s": "Masala Pix"
+},
+"2021-12-29_carte-blanche": {
+"at": "2026-12-23"
+},
+"2021-12-29_cendrillon-metropolitan-opera": {
+"at": "2026-12-23",
+"tm": 869183
+},
+"2021-12-29_coup-de-foudre-quai-n-3": {
+"at": "2026-12-23"
+},
+"2021-12-29_lamb": {
+"at": "2026-12-23",
+"s": "Go to Sheep, Film i Väst, Chimney Sweden",
+"tm": 788929
+},
+"2021-12-29_rex-studios": {
+"at": "2026-12-23"
+},
+"2022-01-05_altair-conferences-laos-une-renaissance-indochinoise": {
+"at": "2026-12-23"
+},
+"2022-01-05_altair-conferences-route-66-sur-la-piste-du-reve-americain": {
+"at": "2026-12-23"
 },
 "2022-01-05_europe-51": {
 "at": "2026-12-23",
@@ -10255,6 +11207,10 @@
 "2022-01-05_guanzhou-une-nouvelle-ere": {
 "at": "2026-12-23",
 "s": "Macalube Films, Prima Luce"
+},
+"2022-01-05_hk-la-plume-et-l-espoir": {
+"at": "2026-12-23",
+"tm": 917136
 },
 "2022-01-05_innocence-sans-protection": {
 "at": "2026-12-23",
@@ -10268,6 +11224,9 @@
 "at": "2026-12-23",
 "s": "Avala film"
 },
+"2022-01-05_le-lac-des-cygnes-chaillot-fra-cinema": {
+"at": "2026-12-23"
+},
 "2022-01-05_le-messager": {
 "at": "2026-12-23",
 "s": "EMI Films"
@@ -10275,6 +11234,10 @@
 "2022-01-05_mai-68-au-masculin": {
 "at": "2026-12-23",
 "s": "Utopiart"
+},
+"2022-01-05_make-me-a-man": {
+"at": "2026-12-23",
+"tm": 917137
 },
 "2022-01-05_marche-noir": {
 "at": "2026-12-23",
@@ -10284,6 +11247,15 @@
 "at": "2026-12-23",
 "s": "Residue DC"
 },
+"2022-01-05_sword-art-online-progressive-aria-of-a-starless-night": {
+"at": "2026-12-23",
+"s": "A-1 Pictures, EGG FIRM, Straight Edge",
+"tm": 761898
+},
+"2022-01-05_tous-les-garcons-et-les-filles": {
+"at": "2026-12-23",
+"tm": 926247
+},
 "2022-01-05_traverser": {
 "at": "2026-12-23",
 "s": "RTBF, Les films du Djabadjah, VraiVrai Films, Dancing Dog Productions"
@@ -10291,6 +11263,12 @@
 "2022-01-05_une-affaire-de-coeur-la-tragedie-d-une-employee-des-p-t-t": {
 "at": "2026-12-23",
 "s": "Avala film"
+},
+"2022-01-12_altair-conferences-himalaya-meconnu": {
+"at": "2026-12-23"
+},
+"2022-01-12_bangarraju": {
+"at": "2026-12-23"
 },
 "2022-01-12_conference": {
 "at": "2026-12-23",
@@ -10308,6 +11286,9 @@
 "at": "2026-12-23",
 "s": "AGS Entertainment"
 },
+"2022-01-12_salute": {
+"at": "2026-12-23"
+},
 "2022-01-12_vitalina-varela": {
 "at": "2026-12-23",
 "s": "Optec Filmes"
@@ -10316,6 +11297,9 @@
 "at": "2026-12-23",
 "s": "Esteban Schroeder, Leandro Barneche",
 "pp": 1
+},
+"2022-01-19_joyaux-ballet-du-bolchoi": {
+"at": "2026-12-23"
 },
 "2022-01-19_l-elu": {
 "at": "2026-12-23",
@@ -10337,6 +11321,9 @@
 "at": "2026-12-23",
 "s": "Instituto Mexicano de Cinematografía (IMCINE), Animal de Luz Films, Fondo de Inversión y Estímulos al Cine (FIDECINE)"
 },
+"2022-01-26_altair-conferences-equateur-terre-de-diversite": {
+"at": "2026-12-23"
+},
 "2022-01-26_chronique-d-un-amour": {
 "at": "2026-12-23",
 "s": "Fincine, Villani Film"
@@ -10353,6 +11340,10 @@
 "at": "2026-12-23",
 "s": "Anupheap Production, France 3, Catherine Dussart Productions"
 },
+"2022-01-26_jardins-enchantes": {
+"at": "2026-12-23",
+"tm": 925491
+},
 "2022-01-26_jusqu-a-la-mer": {
 "at": "2026-12-23",
 "s": "Marco Gastine"
@@ -10361,9 +11352,24 @@
 "at": "2026-12-23",
 "s": "Federiz, Francoriz Production, Film Duemila"
 },
+"2022-01-26_les-blanches-terres": {
+"at": "2026-12-23"
+},
 "2022-01-26_municipale": {
 "at": "2026-12-23",
 "s": "Heure d'Eté Productions"
+},
+"2022-01-26_my-hero-academia-world-heroes-mission": {
+"at": "2026-12-23",
+"s": "BONES, TOHO, Yomiuri Telecasting Corporation",
+"tm": 768744
+},
+"2022-01-26_paysan-paysage": {
+"at": "2026-12-23",
+"tm": 930869
+},
+"2022-01-26_rigoletto-metropolitan-opera": {
+"at": "2026-12-23"
 },
 "2022-01-26_sunless-shadows": {
 "at": "2026-12-23",
@@ -10372,6 +11378,12 @@
 "2022-01-26_the-servant": {
 "at": "2026-12-23",
 "s": "Springbok Productions"
+},
+"2022-01-26_the-smile-radiohead-concert-exclusif-au-cinema": {
+"at": "2026-12-23"
+},
+"2022-02-02_altair-conferences-cappadoce-sur-un-tapis-de-turquie": {
+"at": "2026-12-23"
 },
 "2022-02-02_dillinger-est-mort": {
 "at": "2026-12-23",
@@ -10385,6 +11397,9 @@
 "at": "2026-12-23",
 "s": "a.p.r.e.s production"
 },
+"2022-02-02_les-noces-de-figaro-opera-de-paris-fra-cinema": {
+"at": "2026-12-23"
+},
 "2022-02-02_the-souvenir-part-i": {
 "at": "2026-12-23",
 "s": "Sikelia Productions"
@@ -10396,6 +11411,16 @@
 "2022-02-09_bulado": {
 "at": "2026-12-23",
 "s": "Keplerfilm, NTR"
+},
+"2022-02-09_cezanne-portraits-d-une-vie": {
+"at": "2026-12-23"
+},
+"2022-02-09_des-films-en-campagne": {
+"at": "2026-12-23",
+"tm": 933910
+},
+"2022-02-09_fir": {
+"at": "2026-12-23"
 },
 "2022-02-09_golda-maria": {
 "at": "2026-12-23",
@@ -10425,6 +11450,13 @@
 "at": "2026-12-23",
 "s": "R&C Produzioni, Warner Bros Pictures Italia, Faros Film"
 },
+"2022-02-09_romeo-juliet-royal-opera-house": {
+"at": "2026-12-23"
+},
+"2022-02-09_ruptures": {
+"at": "2026-12-23",
+"tm": 876832
+},
 "2022-02-09_satyricon": {
 "at": "2026-12-23",
 "s": "PEA"
@@ -10453,6 +11485,11 @@
 "at": "2026-12-23",
 "s": "Daiei Studios"
 },
+"2022-02-16_la-vraie-famille": {
+"at": "2026-12-23",
+"s": "Petit Film, Deuxième Ligne Films",
+"tm": 860700
+},
 "2022-02-16_lettre-d-amour": {
 "at": "2026-12-23",
 "s": "Shintoho Company Ltd"
@@ -10472,6 +11509,12 @@
 "2022-02-23_aaja-mexico-challiye": {
 "at": "2026-12-23",
 "s": "Thind Motion Films, Ammy Virk Productions"
+},
+"2022-02-23_bheemla-nayak": {
+"at": "2026-12-23"
+},
+"2022-02-23_la-nature": {
+"at": "2026-12-23"
 },
 "2022-02-23_le-parrain": {
 "at": "2026-12-23",
@@ -10509,6 +11552,9 @@
 "at": "2026-12-23",
 "s": "Les Films de la Lagune"
 },
+"2022-03-02_amazonia-les-cueilleurs-de-memoires": {
+"at": "2026-12-23"
+},
 "2022-03-02_girl-bird": {
 "at": "2026-12-23",
 "s": "Movie Moon"
@@ -10533,6 +11579,27 @@
 "at": "2026-12-23",
 "s": "Vides Cinematografica, Galatea Film, Lux Film"
 },
+"2022-03-09_altair-conferences-katmandou-nepal-magie-et-couleurs": {
+"at": "2026-12-23"
+},
+"2022-03-09_ariane-a-naxos-metropolitan-opera": {
+"at": "2026-12-23"
+},
+"2022-03-09_bts-permission-to-dance-on-stage-seoul-live-viewing": {
+"at": "2026-12-23"
+},
+"2022-03-09_climbing-blind": {
+"at": "2026-12-23"
+},
+"2022-03-09_des-mots-qui-restent": {
+"at": "2026-12-23",
+"tm": 942181
+},
+"2022-03-09_l-homme-de-dieu": {
+"at": "2026-12-23",
+"s": "2|35, Cinnamon Production, DNA LAB",
+"tm": 733209
+},
 "2022-03-09_la-campagne-de-france": {
 "at": "2026-12-23",
 "s": "Sésame Films"
@@ -10549,6 +11616,9 @@
 "at": "2026-12-23",
 "s": "Museo Films"
 },
+"2022-03-09_rigoletto-royal-opera-house": {
+"at": "2026-12-23"
+},
 "2022-03-09_sans-frapper": {
 "at": "2026-12-23",
 "s": "Alter Ego Films, C.V.B."
@@ -10556,6 +11626,11 @@
 "2022-03-09_soy-libre": {
 "at": "2026-12-23",
 "s": "Perspective Films, Need Productions"
+},
+"2022-03-09_the-housewife": {
+"at": "2026-12-23",
+"s": "Nikkatsu Corporation, Pony Canyon, Yomiuri Shimbun Company",
+"tm": 705862
 },
 "2022-03-16_babbar": {
 "at": "2026-12-23",
@@ -10565,6 +11640,9 @@
 "2022-03-16_bachchan-pandey": {
 "at": "2026-12-23",
 "s": "Nadiadwala Grandson Entertainment"
+},
+"2022-03-16_belladones": {
+"at": "2026-12-23"
 },
 "2022-03-16_chere-louise": {
 "at": "2026-12-23",
@@ -10578,9 +11656,16 @@
 "at": "2026-12-23",
 "s": "Basic Pictures"
 },
+"2022-03-16_infernal-affairs-ii": {
+"at": "2026-12-23",
+"s": "Eastern Dragon Film Co. Ltd., Media Asia Films Ltd., Basic Pictures, Mediacorp Raintree Pictures"
+},
 "2022-03-16_infernal-affairs-iii": {
 "at": "2026-12-23",
 "s": "Basic Pictures, Eastern Dragon Film Co. Ltd., Media Asia Films Ltd."
+},
+"2022-03-16_l-empire-du-silence": {
+"at": "2026-12-23"
 },
 "2022-03-16_l-heure-du-depart": {
 "at": "2026-12-23",
@@ -10590,17 +11675,30 @@
 "at": "2026-12-23",
 "s": "Société Algérienne"
 },
+"2022-03-16_rocky-iv-rocky-vs-drago": {
+"at": "2026-12-23"
+},
 "2022-03-16_the-brain-cinq-nouvelles-du-cerveau": {
 "at": "2026-12-23",
 "s": "Les Films Pelléas, Bande à Part Films"
+},
+"2022-03-23_cine-club-debordements-pratiques-spectrales": {
+"at": "2026-12-23"
 },
 "2022-03-23_compatible": {
 "at": "2026-12-23",
 "s": "Nema Production"
 },
+"2022-03-23_don-carlos-metropolitan-opera": {
+"at": "2026-12-23"
+},
 "2022-03-23_en-nous": {
 "at": "2026-12-23",
 "s": "Shellac Sud"
+},
+"2022-03-23_fils-de-garches": {
+"at": "2026-12-23",
+"tm": 943081
 },
 "2022-03-23_la-drolesse": {
 "at": "2026-12-23",
@@ -10623,17 +11721,45 @@
 "at": "2026-12-23",
 "s": "Les Chiens Andalous"
 },
+"2022-03-23_lyon-chicago-acte-1": {
+"at": "2026-12-23",
+"tm": 952754
+},
 "2022-03-23_seule-la-terre-est-eternelle": {
 "at": "2026-12-23",
 "s": "Rosebud Entertainment Pictures"
+},
+"2022-03-30_altair-conferences-l-age-de-la-marche-en-route-vers-compostelle": {
+"at": "2026-12-23"
+},
+"2022-03-30_altair-conferences-le-tour-du-monde-en-courant": {
+"at": "2026-12-23"
+},
+"2022-03-30_altair-conferences-suisse-un-bonheur-a-l-ecart": {
+"at": "2026-12-23"
 },
 "2022-03-30_deux-sous-d-espoir": {
 "at": "2026-12-23",
 "s": "Universalcine"
 },
+"2022-03-30_en-corps": {
+"at": "2026-12-23",
+"s": "France 2 Cinéma, StudioCanal, Panache Productions",
+"tm": 771077
+},
+"2022-03-30_le-chili-la-poesie-des-extremes": {
+"at": "2026-12-23"
+},
 "2022-03-30_le-grand-silence": {
 "at": "2026-12-23",
 "s": "Les Films Corona, Adelphia Compagnia Cinematografica"
+},
+"2022-03-30_le-tour-d-un-monde": {
+"at": "2026-12-23",
+"tm": 944910
+},
+"2022-03-30_les-secrets-du-gout-conference-france-inter": {
+"at": "2026-12-23"
 },
 "2022-03-30_paques-dans-l-histoire-de-l-art": {
 "at": "2026-12-23",
@@ -10647,9 +11773,35 @@
 "at": "2026-12-23",
 "s": "Saint Thomas Productions, Ouragan films, nWave Pictures"
 },
+"2022-03-30_touroulis-voyage-entre-le-larzac-et-le-causse-comtal": {
+"at": "2026-12-23",
+"tm": 949144
+},
 "2022-04-06_a-la-folie": {
 "at": "2026-12-23",
 "s": "France 2 Cinéma, Damned Films, Sony Pictures Entertainment France"
+},
+"2022-04-06_c-est-magic-a-la-baguette": {
+"at": "2026-12-23",
+"tm": 947975
+},
+"2022-04-06_c-est-magic-de-pere-en-fils": {
+"at": "2026-12-23",
+"tm": 947978
+},
+"2022-04-06_c-est-magic-sucre-sale": {
+"at": "2026-12-23",
+"tm": 947977
+},
+"2022-04-06_c-est-magic-tout-feu-tout-flamme": {
+"at": "2026-12-23",
+"tm": 947979
+},
+"2022-04-06_cendrillon-opera-de-paris-fra-cinema-opera": {
+"at": "2026-12-23"
+},
+"2022-04-06_courtes-escapades": {
+"at": "2026-12-23"
 },
 "2022-04-06_damnation": {
 "at": "2026-12-23",
@@ -10683,6 +11835,20 @@
 "at": "2026-12-23",
 "s": "Promenades Films, La Maison Garage"
 },
+"2022-04-13_audition": {
+"at": "2026-12-23",
+"s": "Basara Pictures, Creators Company Connection, Omega Project",
+"tm": 11075
+},
+"2022-04-13_beast": {
+"at": "2026-12-23",
+"s": "Sun Pictures"
+},
+"2022-04-13_dark-water": {
+"at": "2026-12-23",
+"s": "Office Augusta Co. Ltd., Oz Company, KADOKAWA Shoten",
+"tm": 12205
+},
 "2022-04-13_faux-fuyants": {
 "at": "2026-12-23",
 "s": "La Cecilia"
@@ -10695,6 +11861,16 @@
 "2022-04-13_kgf2-version-tamoul": {
 "at": "2026-12-23",
 "s": "Hombale Films"
+},
+"2022-04-13_la-fraude": {
+"at": "2026-12-23",
+"tm": 944911
+},
+"2022-04-13_la-traviata-royal-opera-house": {
+"at": "2026-12-23"
+},
+"2022-04-13_les-barbapapa-partent-a-la-decouverte-des-animaux": {
+"at": "2026-12-23"
 },
 "2022-04-13_ring": {
 "at": "2026-12-23",
@@ -10720,6 +11896,11 @@
 "at": "2026-12-23",
 "s": "Gastibeltza Filmak, La Bande Passante, Prima Luce, Sister Productions"
 },
+"2022-04-20_le-monde-apres-nous": {
+"at": "2026-12-23",
+"s": "Les Idiots, 21juin Cinéma, Tandem",
+"tm": 795775
+},
 "2022-04-20_les-heures-heureuses": {
 "at": "2026-12-23",
 "s": "Les Films du Tambour de soie"
@@ -10736,6 +11917,12 @@
 "2022-04-20_seventeen-power-of-love-the-movie": {
 "at": "2026-12-23",
 "s": "Pledis Entertainment, HYBE, CJ 4DPLEX"
+},
+"2022-04-27_dans-les-yeux-de-thomas-pesquet-court": {
+"at": "2026-12-23"
+},
+"2022-04-27_dans-les-yeux-de-thomas-pesquet-et-autres-aventures-spatiales": {
+"at": "2026-12-23"
 },
 "2022-04-27_das-glaszimmer": {
 "at": "2026-12-23",
@@ -10761,13 +11948,22 @@
 "at": "2026-12-23",
 "s": "Christophe Hanauer"
 },
+"2022-04-27_la-fille-du-pharaon-ballet-du-bolchoi": {
+"at": "2026-12-23"
+},
 "2022-04-27_la-vie-criminelle-d-archibald-de-la-cruz": {
 "at": "2026-12-23",
 "s": "Alianza Cinematográfica Española"
 },
+"2022-04-27_memoires-de-loire": {
+"at": "2026-12-23"
+},
 "2022-04-27_pas-de-quartier": {
 "at": "2026-12-23",
 "s": "Dialectik"
+},
+"2022-04-27_rammstein-zeit-the-atmos-experience": {
+"at": "2026-12-23"
 },
 "2022-04-27_volodarka": {
 "at": "2026-12-23",
@@ -10777,9 +11973,15 @@
 "at": "2026-12-23",
 "s": "Diversion, Damned Films, Sluizer Films"
 },
+"2022-05-04_cbi-5-the-brain": {
+"at": "2026-12-23"
+},
 "2022-05-04_detroiters": {
 "at": "2026-12-23",
 "s": "Spectre Productions"
+},
+"2022-05-04_l-imitateur": {
+"at": "2026-12-23"
 },
 "2022-05-04_la-cite-de-l-indicible-peur": {
 "at": "2026-12-23",
@@ -10793,9 +11995,19 @@
 "at": "2026-12-23",
 "s": "Kafard Films"
 },
+"2022-05-04_le-temoin": {
+"at": "2026-12-23",
+"s": "Belstar Productions, M. Films",
+"tm": 81198
+},
 "2022-05-04_les-dragueurs": {
 "at": "2026-12-23",
 "s": "Lisbon Films"
+},
+"2022-05-04_limbo": {
+"at": "2026-12-23",
+"s": "Caravan Cinema, Film4 Productions, Screen Scotland",
+"tm": 554371
 },
 "2022-05-04_los-fuertes": {
 "at": "2026-12-23",
@@ -10805,6 +12017,13 @@
 "at": "2026-12-23",
 "s": "Vivo Film, Tarantula, VOO"
 },
+"2022-05-04_parde-mein-rehne-do": {
+"at": "2026-12-23"
+},
+"2022-05-04_pissarro-pere-de-l-impressionnisme": {
+"at": "2026-12-23",
+"tm": 1375377
+},
 "2022-05-04_soiree-ima-film-et-showcase": {
 "at": "2026-12-23",
 "s": "Silk & Sun"
@@ -10812,9 +12031,19 @@
 "2022-05-04_solo": {
 "at": "2026-12-23"
 },
+"2022-05-04_turandot-metropolitan-opera": {
+"at": "2026-12-23",
+"tm": 869196
+},
 "2022-05-04_un-drole-de-paroissien": {
 "at": "2026-12-23",
 "s": "SNC, ATICA, Corflor"
+},
+"2022-05-11_big-bang-l-appel-des-origines": {
+"at": "2026-12-23"
+},
+"2022-05-11_cannes-court-metrage": {
+"at": "2026-12-23"
 },
 "2022-05-11_harada-sculpter-pour-la-paix": {
 "at": "2026-12-23",
@@ -10836,9 +12065,16 @@
 "at": "2026-12-23",
 "s": "Merapi productions, Bear Team Production"
 },
+"2022-05-11_sarkaru-vaari-paata": {
+"at": "2026-12-23"
+},
 "2022-05-11_suis-moi-je-te-fuis": {
 "at": "2026-12-23",
 "s": "moutain gate production, Shogakukan, Nagoya Broadcasting Network"
+},
+"2022-05-11_tom": {
+"at": "2026-12-23",
+"s": "Rhamsa Productions, Pictanovo Région Hauts de France"
 },
 "2022-05-11_tourner-pour-vivre": {
 "at": "2026-12-23",
@@ -10851,6 +12087,14 @@
 "2022-05-11_un-visa-pour-la-liberte-mr-gay-syria": {
 "at": "2026-12-23",
 "s": "Coin Film, Les Films d'Antoine"
+},
+"2022-05-11_vivant": {
+"at": "2026-12-23",
+"s": "Hakuna Films, Hakuna 2019 Producciones",
+"tm": 811828
+},
+"2022-05-18_aida-opera-de-paris-fra-cinema": {
+"at": "2026-12-23"
 },
 "2022-05-18_electrique": {
 "at": "2026-12-23",
@@ -10865,6 +12109,9 @@
 "s": "Nagoya Broadcasting Network"
 },
 "2022-05-18_l-ecureuil-qui-voyait-tout-en-vert": {
+"at": "2026-12-23"
+},
+"2022-05-18_le-lac-des-cygnes-royal-opera-house": {
 "at": "2026-12-23"
 },
 "2022-05-18_le-quartier": {
@@ -10883,6 +12130,9 @@
 "at": "2026-12-23",
 "s": "Isabelle Gripon, Nancy de Meritens"
 },
+"2022-05-18_my-country-my-parents": {
+"at": "2026-12-23"
+},
 "2022-05-18_nenjuku-needhi": {
 "at": "2026-12-23",
 "s": "Zee Studios, Bayview Projects"
@@ -10890,6 +12140,9 @@
 "2022-05-18_peche-mortel": {
 "at": "2026-12-23",
 "s": "20th Century Fox"
+},
+"2022-05-18_twenty-one-pilots-cinema-experience": {
+"at": "2026-12-23"
 },
 "2022-05-18_van-gogh-in-love": {
 "at": "2026-12-23",
@@ -10911,13 +12164,25 @@
 "at": "2026-12-23",
 "s": "Ceskoslovensky Statni Film"
 },
+"2022-05-25_shaan": {
+"at": "2026-12-23"
+},
 "2022-06-01_chantons-sous-la-pluie": {
 "at": "2026-12-23",
 "s": "Metro-Goldwyn-Mayer"
 },
+"2022-06-01_hamlet-metropolitan-opera": {
+"at": "2026-12-23",
+"tm": 869203
+},
 "2022-06-01_juste-avant-la-nuit-michel-bouquet": {
 "at": "2026-12-23",
 "s": "Piera Productions"
+},
+"2022-06-01_la-ruche": {
+"at": "2026-12-23",
+"s": "AlbaSky Film, Alva Film, Black Cat Production",
+"tm": 776541
 },
 "2022-06-01_lettre-a-l-enfant-que-tu-nous-as-donne": {
 "at": "2026-12-23",
@@ -10951,6 +12216,10 @@
 "at": "2026-12-23",
 "s": "Transcontinental Film Productions (London), Transcontinental Films"
 },
+"2022-06-08_pierre-pinoncelli-l-artiste-a-la-phalange-coupee": {
+"at": "2026-12-23",
+"tm": 975436
+},
 "2022-06-08_the-earth-is-blue-as-an-orange": {
 "at": "2026-12-23",
 "s": "Giedrė Žickytė, Anna Kapustina"
@@ -10962,6 +12231,10 @@
 "2022-06-15_adade-sundara": {
 "at": "2026-12-23",
 "s": "Mythri Movie Makers"
+},
+"2022-06-15_boum-boum": {
+"at": "2026-12-23",
+"tm": 940386
 },
 "2022-06-15_demain-je-traverse": {
 "at": "2026-12-23",
@@ -10975,6 +12248,18 @@
 "at": "2026-12-23",
 "s": "Forastero, Caponeto"
 },
+"2022-06-15_le-grec-au-saint-andre-des-arts-13": {
+"at": "2026-12-23"
+},
+"2022-06-15_le-prince": {
+"at": "2026-12-23",
+"s": "Komplizen Film, Federal Government Commissioner for Culture and Media, Filmförderung Hessen",
+"tm": 852460
+},
+"2022-06-15_les-immortelles": {
+"at": "2026-12-23",
+"tm": 987539
+},
 "2022-06-15_magical-doremi-a-la-recherche-des-apprenties-sorcieres": {
 "at": "2026-12-23",
 "s": "Tôei Animation Company"
@@ -10982,6 +12267,9 @@
 "2022-06-15_mon-amour": {
 "at": "2026-12-23",
 "s": "Les Films d'Ici"
+},
+"2022-06-15_platee-opera-de-paris-fra-cinema": {
+"at": "2026-12-23"
 },
 "2022-06-15_sweat": {
 "at": "2026-12-23",
@@ -11027,6 +12315,9 @@
 "at": "2026-12-23",
 "s": "Association Holosens"
 },
+"2022-06-22_vittorio-de-seta-le-monde-perdu": {
+"at": "2026-12-23"
+},
 "2022-06-29_au-coeur-de-la-nuit": {
 "at": "2026-12-23",
 "s": "Ealing Studios"
@@ -11042,6 +12333,11 @@
 "2022-06-29_cite-capable-d-aimer": {
 "at": "2026-12-23",
 "s": "SOUTHfilms"
+},
+"2022-06-29_en-roue-libre": {
+"at": "2026-12-23",
+"s": "The Film, Memento Production, Anomalie Films",
+"tm": 892494
 },
 "2022-06-29_goodnight-soldier": {
 "at": "2026-12-23",
@@ -11063,6 +12359,9 @@
 "at": "2026-12-23",
 "s": "FilmVergnuegen, MZ-Film, AVE Publishing GmbH & Co. KG"
 },
+"2022-07-06_histoires-de-petites-gens": {
+"at": "2026-12-23"
+},
 "2022-07-06_khaao-piyo-aish-karo": {
 "at": "2026-12-23",
 "s": "Harsimran Singh",
@@ -11079,6 +12378,10 @@
 "2022-07-06_monsieur-klein": {
 "at": "2026-12-23",
 "s": "Adel Productions, Lira Films, Nova Films"
+},
+"2022-07-06_shareek-2": {
+"at": "2026-12-23",
+"tm": 997526
 },
 "2022-07-13_bajre-da-sitta": {
 "at": "2026-12-23",
@@ -11100,6 +12403,10 @@
 "at": "2026-12-23",
 "s": "AVCO Embassy Pictures"
 },
+"2022-07-20_cosplay-universe": {
+"at": "2026-12-23",
+"tm": 582245
+},
 "2022-07-20_des-oiseaux-petits-et-gros": {
 "at": "2026-12-23",
 "s": "Arco Film"
@@ -11112,9 +12419,15 @@
 "at": "2026-12-23",
 "s": "Blacky Genie & My Left Foot Productions"
 },
+"2022-07-20_kuroko-s-basket-les-10-ans": {
+"at": "2026-12-23"
+},
 "2022-07-20_l-evangile-selon-saint-matthieu": {
 "at": "2026-12-23",
 "s": "Arco Film, Lux Compagnie Cinématographique de France"
+},
+"2022-07-20_la-lfl-fait-son-cinema": {
+"at": "2026-12-23"
 },
 "2022-07-20_la-ricotta": {
 "at": "2026-12-23",
@@ -11152,6 +12465,9 @@
 "at": "2026-12-23",
 "s": "Nikkatsu Corporation, RIKI PROJECT"
 },
+"2022-07-20_thank-you": {
+"at": "2026-12-23"
+},
 "2022-07-27_becoming-father": {
 "at": "2026-12-23",
 "s": "Star Sands"
@@ -11159,6 +12475,9 @@
 "2022-07-27_destruction-babies": {
 "at": "2026-12-23",
 "s": "Tokyo Theatre"
+},
+"2022-07-27_the-legend": {
+"at": "2026-12-23"
 },
 "2022-08-03_des-feux-dans-la-nuit": {
 "at": "2026-12-23",
@@ -11200,6 +12519,10 @@
 "at": "2026-12-23",
 "s": "Mini Studios, Darkroom Pictures"
 },
+"2022-08-10_dino-ranch-les-aventures-des-dino-rancheurs-au-cinema": {
+"at": "2026-12-23",
+"tm": 1003044
+},
 "2022-08-10_loin-de-chez-nous": {
 "at": "2026-12-23",
 "s": "Abbout Productions"
@@ -11207,6 +12530,11 @@
 "2022-08-10_raksha-bandhan": {
 "at": "2026-12-23",
 "s": "Colour Yellow Pictures, Cape of Good Films, Zee Studios"
+},
+"2022-08-10_rashomon": {
+"at": "2026-12-23",
+"s": "Daiei Film",
+"tm": 548
 },
 "2022-08-10_viruman": {
 "at": "2026-12-23",
@@ -11228,6 +12556,9 @@
 "at": "2026-12-23",
 "s": "Mockingbird Pictures, Division Films"
 },
+"2022-08-17_methagu-2": {
+"at": "2026-12-23"
+},
 "2022-08-24_beast": {
 "at": "2026-12-23",
 "s": "RVK Studios, Will Packer Productions, Universal Pictures"
@@ -11243,13 +12574,30 @@
 "at": "2026-12-23",
 "s": "Bandai Visual, Shochiku, Madhouse"
 },
+"2022-08-31_jalsa": {
+"at": "2026-12-23"
+},
+"2022-08-31_la-verite-sur-freud-des-archives-freud-a-metoo": {
+"at": "2026-12-23",
+"tm": 1013798
+},
 "2022-08-31_les-petites-marguerites": {
 "at": "2026-12-23",
 "s": "Filmové studio Barrandov"
 },
+"2022-08-31_the-princess": {
+"at": "2026-12-23",
+"s": "HBO, Lightbox Media, Sky Studios"
+},
 "2022-09-07_april-april": {
 "at": "2026-12-23",
 "s": "UFA AG"
+},
+"2022-09-07_captain": {
+"at": "2026-12-23"
+},
+"2022-09-07_du-meme-titre": {
+"at": "2026-12-23"
 },
 "2022-09-07_kanam": {
 "at": "2026-12-23",
@@ -11295,6 +12643,15 @@
 "at": "2026-12-23",
 "s": "Les Films du Bilboquet, Tangente Distribution, Vertigo"
 },
+"2022-09-07_walden": {
+"at": "2026-12-23",
+"s": "Sedna Films, KINEMA, Tremora",
+"tm": 718091
+},
+"2022-09-14_don-sauvage": {
+"at": "2026-12-23",
+"tm": 957338
+},
 "2022-09-14_il-etait-une-fois-palilula": {
 "at": "2026-12-23",
 "s": "Libra Films"
@@ -11310,6 +12667,13 @@
 "2022-09-14_maa-da-ladla": {
 "at": "2026-12-23",
 "s": "Vehli Janta Films, Omjee Star Studios"
+},
+"2022-09-14_renee-fleming-s-cities-that-sing-paris": {
+"at": "2026-12-23",
+"tm": 1023680
+},
+"2022-09-14_sinam": {
+"at": "2026-12-23"
 },
 "2022-09-14_transe": {
 "at": "2026-12-23",
@@ -11328,9 +12692,22 @@
 "s": "Lasse Nyhaugen, Miriam Eeg",
 "pp": 1
 },
+"2022-09-21_bakugan-evolutions": {
+"at": "2026-12-23"
+},
+"2022-09-21_chenna-kesava-reddy": {
+"at": "2026-12-23"
+},
 "2022-09-21_chup": {
 "at": "2026-12-23",
 "s": "R. Balki, Gauri Shinde"
+},
+"2022-09-21_concert-d-andre-rieu-maastricht-2022-happy-days-are-here-again": {
+"at": "2026-12-23"
+},
+"2022-09-21_le-chameau-et-le-meunier": {
+"at": "2026-12-23",
+"tm": 1011530
 },
 "2022-09-21_metamorphosis-la-lutte-pour-la-vie": {
 "at": "2026-12-23",
@@ -11340,6 +12717,21 @@
 "2022-09-21_on-a-grandi-ensemble": {
 "at": "2026-12-23",
 "s": "Les Films Qui Causent"
+},
+"2022-09-21_royal-opera-house-madame-butterfly": {
+"at": "2026-12-23"
+},
+"2022-09-28_et-si-on-passait-a-l-intelligence-intuitive-et-spirituelle-au-travail": {
+"at": "2026-12-23"
+},
+"2022-09-28_hawa": {
+"at": "2026-12-23"
+},
+"2022-09-28_la-rose-de-sang": {
+"at": "2026-12-23"
+},
+"2022-09-28_les-capulet-et-les-montaigu-opera-de-paris": {
+"at": "2026-12-23"
 },
 "2022-09-28_les-jeunes-loups": {
 "at": "2026-12-23",
@@ -11357,13 +12749,31 @@
 "at": "2026-12-23",
 "s": "Norsk Film AS, Norvegian Broadcasting, Sveridges Radio Service"
 },
+"2022-10-05_eiger-face-nord": {
+"at": "2026-12-23",
+"tm": 1004922
+},
+"2022-10-05_l-interdite-sur-les-traces-de-l-absinthe": {
+"at": "2026-12-23"
+},
 "2022-10-05_licu-une-histoire-roumaine": {
 "at": "2026-12-23",
 "s": "Jules et Films"
 },
+"2022-10-05_novembre": {
+"at": "2026-12-23",
+"s": "Chi-Fou-Mi Productions, Récifilms, uMedia",
+"tm": 823951
+},
+"2022-10-05_royal-opera-house-mayerling-ballet": {
+"at": "2026-12-23"
+},
 "2022-10-05_the-hours-and-times": {
 "at": "2026-12-23",
 "s": "Antarctic Pictures"
+},
+"2022-10-12_grosse-colere-et-fantaisies": {
+"at": "2026-12-23"
 },
 "2022-10-12_l-honneur-perdu-de-katharina-blum": {
 "at": "2026-12-23",
@@ -11376,6 +12786,14 @@
 "at": "2026-12-23",
 "s": "WDR, Neue Bioskop Film"
 },
+"2022-10-12_que-se-passe-t-il-a-vourles": {
+"at": "2026-12-23",
+"tm": 983934
+},
+"2022-10-12_royal-opera-house-aida": {
+"at": "2026-12-23",
+"tm": 987497
+},
 "2022-10-12_temps-morts": {
 "at": "2026-12-23",
 "s": "Stéphane Jourdain"
@@ -11383,6 +12801,9 @@
 "2022-10-12_un-bon-debut": {
 "at": "2026-12-23",
 "s": "Moteur s'il vous plaît"
+},
+"2022-10-19_bluey-au-cinema": {
+"at": "2026-12-23"
 },
 "2022-10-19_du-tgm-au-tgv": {
 "at": "2026-12-23",
@@ -11400,6 +12821,20 @@
 "2022-10-19_le-marin-qui-abandonna-la-mer": {
 "at": "2026-12-23",
 "s": "Haworth Productions, Martin Poll-Lewis John Carlino Production, Sailor Company"
+},
+"2022-10-19_medee-metropolitan-opera": {
+"at": "2026-12-23"
+},
+"2022-10-19_reprise-en-main": {
+"at": "2026-12-23",
+"s": "Elzévir Films, VLR Productions",
+"tm": 960570
+},
+"2022-10-19_royal-opera-house-la-boheme": {
+"at": "2026-12-23"
+},
+"2022-10-19_sardar": {
+"at": "2026-12-23"
 },
 "2022-10-19_solex-dans-les-pres": {
 "at": "2026-12-23",
@@ -11421,9 +12856,16 @@
 "at": "2026-12-23",
 "s": "Heartwood Production"
 },
+"2022-10-26_grateful-dead-meet-up-2022": {
+"at": "2026-12-23"
+},
 "2022-10-26_ha-non-mais-si": {
 "at": "2026-12-23",
 "s": "Movie Moon (FR)"
+},
+"2022-10-26_la-malediction-des-dunois": {
+"at": "2026-12-23",
+"tm": 1027646
 },
 "2022-10-26_le-jour-de-la-bete": {
 "at": "2026-12-23",
@@ -11436,6 +12878,9 @@
 "2022-10-26_nosferatu-le-vampire": {
 "at": "2026-12-23",
 "s": "Prana-Film"
+},
+"2022-10-26_salome-opera-de-paris": {
+"at": "2026-12-23"
 },
 "2022-10-26_straight-up": {
 "at": "2026-12-23",
@@ -11462,12 +12907,27 @@
 "at": "2026-12-23",
 "s": "Producciones Tepeyac"
 },
+"2022-11-02_entre-ciel-et-terre": {
+"at": "2026-12-23",
+"s": "Fundacja Filmowa im. św. Maksymiliana Kolbe, KONDRAT-MEDIA",
+"tm": 787619
+},
+"2022-11-02_la-traviata-metropolitan-opera": {
+"at": "2026-12-23"
+},
 "2022-11-02_le-boss": {
 "at": "2026-12-23"
 },
 "2022-11-02_le-monde-de-kaleb": {
 "at": "2026-12-23",
 "s": "Agat Films & Cie, Ex Nihilo"
+},
+"2022-11-02_league-of-legends-world-championship-final-2022": {
+"at": "2026-12-23"
+},
+"2022-11-02_les-choses-qui-nous-echappent": {
+"at": "2026-12-23",
+"tm": 1037750
 },
 "2022-11-02_milan-calibre-9": {
 "at": "2026-12-23",
@@ -11476,6 +12936,20 @@
 "2022-11-02_passeport-pour-deux-tueurs": {
 "at": "2026-12-23",
 "s": "Cineproduzioni Daunia 70"
+},
+"2022-11-02_redanserons-nous-la-gavotte": {
+"at": "2026-12-23",
+"tm": 1037764
+},
+"2022-11-02_seule-la-joie": {
+"at": "2026-12-23",
+"s": "Flare Film, ZDF",
+"tm": 795410
+},
+"2022-11-02_x-le-film": {
+"at": "2026-12-23",
+"s": "A24, Little Lamb Productions",
+"tm": 760104
 },
 "2022-11-09_aakasam": {
 "at": "2026-12-23",
@@ -11513,6 +12987,9 @@
 "at": "2026-12-23",
 "s": "Nouvelles Éditions de Film"
 },
+"2022-11-09_love-today": {
+"at": "2026-12-23"
+},
 "2022-11-09_mission-regeneration": {
 "at": "2026-12-23",
 "s": "Kiss the Ground, Big Picture Ranch, Benenson Productions"
@@ -11546,6 +13023,10 @@
 "at": "2026-12-23",
 "s": "Sridevi Movies"
 },
+"2022-11-16_alaska-l-aventure-a-skis": {
+"at": "2026-12-23",
+"tm": 1022656
+},
 "2022-11-16_black-is-beltza-ii-ainhoa": {
 "at": "2026-12-23",
 "s": "Talka Records & Films, AMBRA Projectes Culturals"
@@ -11558,6 +13039,15 @@
 "at": "2026-12-23",
 "s": "Khojandi Productions"
 },
+"2022-11-16_la-maison": {
+"at": "2026-12-23",
+"s": "Rezo Productions, Radar Films, uMedia",
+"tm": 960139
+},
+"2022-11-16_la-promesse-de-l-aidant": {
+"at": "2026-12-23",
+"tm": 1048792
+},
 "2022-11-16_le-defi-de-noel": {
 "at": "2026-12-23",
 "s": "FH Production"
@@ -11565,6 +13055,9 @@
 "2022-11-16_main-basse-sur-la-ville": {
 "at": "2026-12-23",
 "s": "Galatea Film"
+},
+"2022-11-16_noel-avec-les-freres-koalas": {
+"at": "2026-12-23"
 },
 "2022-11-16_notre-histoire-jean-stacy-et-les-autres": {
 "at": "2026-12-23",
@@ -11577,6 +13070,13 @@
 "2022-11-16_qui-a-peur-de-pauline-kael": {
 "at": "2026-12-23",
 "s": "29Pictures"
+},
+"2022-11-16_royal-opera-house-un-anniversaire-de-diamant-ballet": {
+"at": "2026-12-23"
+},
+"2022-11-16_tous-resistants-dans-l-ame": {
+"at": "2026-12-23",
+"tm": 1039500
 },
 "2022-11-23_cambio-de-sexo-je-veux-etre-femme": {
 "at": "2026-12-23",
@@ -11593,6 +13093,9 @@
 "2022-11-23_la-generale": {
 "at": "2026-12-23",
 "s": "Allumage"
+},
+"2022-11-23_manger-autrement-mais-comment-conference-france-inter": {
+"at": "2026-12-23"
 },
 "2022-11-23_mauvaises-filles": {
 "at": "2026-12-23",
@@ -11623,6 +13126,9 @@
 "at": "2026-12-23",
 "s": "Filmimaa, Les Films d'un Jour, Hansen & Pedersen"
 },
+"2022-11-30_desole-les-chats": {
+"at": "2026-12-23"
+},
 "2022-11-30_dsp": {
 "at": "2026-12-23",
 "s": "Stone Bench Creations"
@@ -11631,6 +13137,15 @@
 "at": "2026-12-23",
 "s": "Vishnu Vishal Studioz, RT Teamworks, D Company"
 },
+"2022-11-30_gold": {
+"at": "2026-12-23"
+},
+"2022-11-30_johnny-hallyday-bercy-1992-au-cinema": {
+"at": "2026-12-23"
+},
+"2022-11-30_la-puce-a-l-oreille-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2022-11-30_meurtre-dans-un-jardin-anglais": {
 "at": "2026-12-23",
 "s": "BFI, Channel Four Films"
@@ -11638,6 +13153,12 @@
 "2022-11-30_museum": {
 "at": "2026-12-23",
 "s": "Yonathan Levy"
+},
+"2022-11-30_nct-dream-the-movie-in-a-dream": {
+"at": "2026-12-23"
+},
+"2022-11-30_neil-young-harvest-time": {
+"at": "2026-12-23"
 },
 "2022-11-30_revolution-sida": {
 "at": "2026-12-23",
@@ -11666,9 +13187,15 @@
 "2022-12-07_la-souris-du-pere-noel": {
 "at": "2026-12-23"
 },
+"2022-12-07_la-vie-parisienne-bru-zane": {
+"at": "2026-12-23"
+},
 "2022-12-07_le-temps-des-ovnis": {
 "at": "2026-12-23",
 "s": "PGA Films"
+},
+"2022-12-07_mourir-a-ibiza-un-film-en-trois-etes": {
+"at": "2026-12-23"
 },
 "2022-12-07_naai-sekar-returns": {
 "at": "2026-12-23",
@@ -11682,6 +13209,9 @@
 "at": "2026-12-23",
 "s": "Forceps Media"
 },
+"2022-12-07_the-hours-metropolitan-opera": {
+"at": "2026-12-23"
+},
 "2022-12-14_a-nous-la-liberte": {
 "at": "2026-12-23",
 "s": "Société des films sonores Tobis"
@@ -11693,6 +13223,12 @@
 "2022-12-14_cathedrale-sauvage": {
 "at": "2026-12-23",
 "s": "Ere Production"
+},
+"2022-12-14_despedida": {
+"at": "2026-12-23",
+"s": "Jaqueline Beltrame",
+"pp": 1,
+"tm": 883006
 },
 "2022-12-14_honni-soit-qui-mal-y-pense": {
 "at": "2026-12-23",
@@ -11782,6 +13318,9 @@
 "at": "2026-12-23",
 "s": "Picomedia, Mad Entertainment, Rosebud Entertainment Pictures"
 },
+"2023-01-04_pop-psy-comprendre-la-sante-mentale-avec-le-cinema-et-les-series": {
+"at": "2026-12-23"
+},
 "2023-01-04_professeur-yamamoto-part-a-la-retraite": {
 "at": "2026-12-23",
 "s": "Laboratory X"
@@ -11800,6 +13339,11 @@
 "2023-01-11_fedora-metropolitan-opera": {
 "at": "2026-12-23",
 "s": "The Metropolitan Opera"
+},
+"2023-01-11_la-ligne": {
+"at": "2026-12-23",
+"s": "Bandita Films, Les Films de Pierre, Les Films du Fleuve",
+"tm": 926332
 },
 "2023-01-11_le-pari": {
 "at": "2026-12-23",
@@ -11825,6 +13369,11 @@
 "at": "2026-12-23",
 "s": "Picture Movers Anonymous, H2L Media Group"
 },
+"2023-01-11_thunivu": {
+"at": "2026-12-23",
+"s": "Bayview Projects",
+"tm": 904557
+},
 "2023-01-11_veera-simha-reddy": {
 "at": "2026-12-23",
 "s": "Mythri Movie Makers"
@@ -11833,9 +13382,34 @@
 "at": "2026-12-23",
 "s": "Quartett Production"
 },
+"2023-01-18_goodbye": {
+"at": "2026-12-23",
+"s": "Madhouse, KADOKAWA, TV Tokyo",
+"tm": 846993
+},
+"2023-01-18_inseparables": {
+"at": "2026-12-23"
+},
+"2023-01-18_introduction-a-la-musique-d-accompagnement-pour-une-scene-de-film-d-arnold-schoenberg-une-visite-au-louvre": {
+"at": "2026-12-23"
+},
 "2023-01-18_l-homme-a-la-peau-de-serpent": {
 "at": "2026-12-23",
 "s": "Pennebaker Productions, United Artists"
+},
+"2023-01-18_la-belle-bleue": {
+"at": "2026-12-23",
+"tm": 1021293
+},
+"2023-01-18_le-fiance-la-comedienne-et-le-maquereau-othon": {
+"at": "2026-12-23"
+},
+"2023-01-18_le-perche-les-richesses-du-territoire": {
+"at": "2026-12-23",
+"tm": 1075267
+},
+"2023-01-18_machorka-muff-non-reconcilies": {
+"at": "2026-12-23"
 },
 "2023-01-18_moise-et-aaron": {
 "at": "2026-12-23",
@@ -11844,6 +13418,16 @@
 "2023-01-18_mon-vieux": {
 "at": "2026-12-23",
 "s": "Les Films des Deux Rives, Syndicat des Distributeurs Indépendants, Caméra Subjective"
+},
+"2023-01-18_royal-opera-house-chocolat-amer-ballet": {
+"at": "2026-12-23"
+},
+"2023-01-18_secrets-toxiques": {
+"at": "2026-12-23",
+"tm": 1075264
+},
+"2023-01-18_toute-revolution-est-un-coup-de-des-chronique-d-anna-magdalena-bach": {
+"at": "2026-12-23"
 },
 "2023-01-25_alis": {
 "at": "2026-12-23",
@@ -11869,6 +13453,14 @@
 "at": "2026-12-23",
 "s": "Arora"
 },
+"2023-01-25_panorama-histoires-du-vin-naturel": {
+"at": "2026-12-23",
+"tm": 1078034
+},
+"2023-01-25_pompon-ours": {
+"at": "2026-12-23",
+"tm": 993281
+},
 "2023-01-25_quitte-pour-la-peur": {
 "at": "2026-12-23",
 "s": "Bon Voyage Films"
@@ -11876,6 +13468,16 @@
 "2023-01-25_saloum": {
 "at": "2026-12-23",
 "s": "Lacmé Studios, Rumble Fish Productions, Tableland Pictures"
+},
+"2023-01-25_tosca-opera-national-des-pays-bas": {
+"at": "2026-12-23",
+"tm": 1062537
+},
+"2023-02-01_altair-conferences-croatie-un-tresor-en-mediterranee": {
+"at": "2026-12-23"
+},
+"2023-02-01_altair-conferences-peuples-du-froid-siberie-mongolie-himalaya": {
+"at": "2026-12-23"
 },
 "2023-02-01_asterix-et-obelix-l-empire-du-milieu": {
 "at": "2026-12-23",
@@ -11890,9 +13492,20 @@
 "s": "Clay Tatum, Whitmer Thomas",
 "pp": 1
 },
+"2023-02-01_inertie": {
+"at": "2026-12-23"
+},
 "2023-02-01_l-aventure-de-mme-muir": {
 "at": "2026-12-23",
 "s": "20th Century Fox"
+},
+"2023-02-01_la-montagne": {
+"at": "2026-12-23",
+"s": "Christmas In July, Auvergne-Rhône-Alpes Cinéma",
+"tm": 958736
+},
+"2023-02-01_piro-piro": {
+"at": "2026-12-23"
 },
 "2023-02-01_seuls-les-pirates": {
 "at": "2026-12-23",
@@ -11920,6 +13533,11 @@
 "2023-02-08_l-inde-fantome-episode-6-les-etrangers-en-inde": {
 "at": "2026-12-23"
 },
+"2023-02-08_l-ordre-des-choses": {
+"at": "2026-12-23",
+"s": "Cinéphage Productions",
+"tm": 1119728
+},
 "2023-02-08_la-ferme-a-gege": {
 "at": "2026-12-23",
 "s": "Entre2Prises"
@@ -11927,6 +13545,10 @@
 "2023-02-08_le-proces": {
 "at": "2026-12-23",
 "s": "Hisa-Film, Paris-Europa Productions, Finanziaria Cinematografica Italiana (FICIT)"
+},
+"2023-02-08_le-roi-lear-comedie-francaise": {
+"at": "2026-12-23",
+"tm": 1073476
 },
 "2023-02-08_lucie-perd-son-cheval": {
 "at": "2026-12-23",
@@ -11969,6 +13591,15 @@
 "at": "2026-12-23",
 "s": "PULP FILM"
 },
+"2023-02-22_last-dance": {
+"at": "2026-12-23",
+"s": "My Box Films"
+},
+"2023-02-22_missing-disparition-inquietante": {
+"at": "2026-12-23",
+"s": "Stage 6 Films, Search Party, Bazelevs",
+"tm": 768362
+},
 "2023-02-22_n-effacez-pas-nos-traces-dominique-grange-une-chanteuse-engagee": {
 "at": "2026-12-23",
 "s": "A.P .A.C.H.E. / KINO MARGEM FILMS"
@@ -11977,6 +13608,13 @@
 "at": "2026-12-23",
 "s": "François Margolin",
 "pp": 1
+},
+"2023-03-01_claire-aime-ou-la-joie-de-vivre": {
+"at": "2026-12-23",
+"tm": 1567672
+},
+"2023-03-01_george-balanchine-opera-de-paris": {
+"at": "2026-12-23"
 },
 "2023-03-01_holodomor-la-grande-famine-ukrainienne": {
 "at": "2026-12-23",
@@ -12002,9 +13640,16 @@
 "at": "2026-12-23",
 "s": "Pantheon Films"
 },
+"2023-03-08_en-marche-vers-l-effondrement": {
+"at": "2026-12-23",
+"tm": 1092638
+},
 "2023-03-08_femme-de-mere-en-fille": {
 "at": "2026-12-23",
 "s": "Airelles Vidéo, A Vif Cinémas"
+},
+"2023-03-08_le-ballon-attache": {
+"at": "2026-12-23"
 },
 "2023-03-08_les-orphelins-de-sankara": {
 "at": "2026-12-23",
@@ -12017,6 +13662,13 @@
 "2023-03-08_mitran-da-naa-chalda": {
 "at": "2026-12-23",
 "s": "ZEE5"
+},
+"2023-03-08_nous-etions-jeunes": {
+"at": "2026-12-23"
+},
+"2023-03-08_paysans-du-ciel-a-la-terre": {
+"at": "2026-12-23",
+"tm": 1084751
 },
 "2023-03-08_soula": {
 "at": "2026-12-23",
@@ -12034,6 +13686,9 @@
 "at": "2026-12-23",
 "s": "Elías Querejeta PC"
 },
+"2023-03-15_ephemere-le-concert-au-cinema": {
+"at": "2026-12-23"
+},
 "2023-03-15_harry-plotnick-seul-contre-tous": {
 "at": "2026-12-23"
 },
@@ -12045,6 +13700,14 @@
 "at": "2026-12-23",
 "s": "Bon Voyage Films"
 },
+"2023-03-15_lohengrin-metropolitan-opera": {
+"at": "2026-12-23",
+"tm": 987775
+},
+"2023-03-15_lointaine-andromede": {
+"at": "2026-12-23",
+"tm": 1083398
+},
 "2023-03-15_nothing-but-a-man": {
 "at": "2026-12-23",
 "s": "Nothing But a Man Company, DuArt Film and Video"
@@ -12054,6 +13717,12 @@
 "s": "Walid Sabri",
 "pp": 1
 },
+"2023-03-15_vengeance-is-mine": {
+"at": "2026-12-23"
+},
+"2023-03-22_chhakka-panja-4": {
+"at": "2026-12-23"
+},
 "2023-03-22_dilwale-dulhania-le-jayenge": {
 "at": "2026-12-23",
 "s": "Yash Raj Films Pvt. Ltd."
@@ -12061,6 +13730,9 @@
 "2023-03-22_je-m-abandonne-a-toi": {
 "at": "2026-12-23",
 "s": "Hésiode Productions"
+},
+"2023-03-22_royal-opera-house-turandot": {
+"at": "2026-12-23"
 },
 "2023-03-22_valentina": {
 "at": "2026-12-23",
@@ -12074,9 +13746,18 @@
 "at": "2026-12-23",
 "s": "Elías Querejeta PC"
 },
+"2023-03-29_batch-81": {
+"at": "2026-12-23"
+},
 "2023-03-29_caprice": {
 "at": "2026-12-23",
 "s": "Joanna Hogg"
+},
+"2023-03-29_connaissance-du-monde-l-antarctique-aux-confins-de-la-planete": {
+"at": "2026-12-23"
+},
+"2023-03-29_contes-de-printemps": {
+"at": "2026-12-23"
 },
 "2023-03-29_exhibition": {
 "at": "2026-12-23",
@@ -12085,6 +13766,10 @@
 "2023-03-29_kisapmata": {
 "at": "2026-12-23",
 "s": "Bancom Audiovision"
+},
+"2023-03-29_la-naissance-des-oasis": {
+"at": "2026-12-23",
+"tm": 1105446
 },
 "2023-03-29_la-roya": {
 "at": "2026-12-23",
@@ -12098,6 +13783,9 @@
 "at": "2026-12-23",
 "s": "Pierson Productions, Elías Querejeta PC, Les Films Molière"
 },
+"2023-04-05_a-vol-d-oiseaux": {
+"at": "2026-12-23"
+},
 "2023-04-05_coeur-errant": {
 "at": "2026-12-23",
 "s": "Ruda Cine, INCAA, Visions Sud Est"
@@ -12105,6 +13793,19 @@
 "2023-04-05_kokon": {
 "at": "2026-12-23",
 "s": "Das Kleine Fernsehspiel"
+},
+"2023-04-05_le-petit-herisson-dans-la-brume-et-autres-merveilles": {
+"at": "2026-12-23"
+},
+"2023-04-05_miracles": {
+"at": "2026-12-23"
+},
+"2023-04-05_princes-et-princesses-le-spectacle-au-cinema": {
+"at": "2026-12-23",
+"tm": 1094562
+},
+"2023-04-05_quand-le-forestier-montre-la-lune": {
+"at": "2026-12-23"
 },
 "2023-04-05_relaxe": {
 "at": "2026-12-23",
@@ -12126,6 +13827,10 @@
 "at": "2026-12-23",
 "s": "Jack H. Harris Enterprises"
 },
+"2023-04-12_l-automne-a-pyongyang-un-portrait-de-claude-lanzmann": {
+"at": "2026-12-23",
+"tm": 1098388
+},
 "2023-04-12_la-colline": {
 "at": "2026-12-23",
 "s": "Pivonka, Naoko Films, Dérives"
@@ -12138,9 +13843,28 @@
 "at": "2026-12-23",
 "s": "The Metropolitan Opera"
 },
+"2023-04-12_le-prix-du-passage": {
+"at": "2026-12-23",
+"s": "TS Productions, Artémis Productions",
+"tm": 977553
+},
+"2023-04-12_les-ames-s-urs": {
+"at": "2026-12-23",
+"s": "ARTE France Cinéma, Legato Films, Curiosa Films",
+"tm": 892509
+},
+"2023-04-12_metallica-72-seasons-global-premiere": {
+"at": "2026-12-23"
+},
+"2023-04-12_nikon-film-festival-2023": {
+"at": "2026-12-23"
+},
 "2023-04-12_portrait-de-famille": {
 "at": "2026-12-23",
 "s": "Kanoon – Iran"
+},
+"2023-04-12_royal-opera-house-cendrillon-ballet": {
+"at": "2026-12-23"
 },
 "2023-04-19_annhi-dea-mazaak-ae": {
 "at": "2026-12-23",
@@ -12174,6 +13898,9 @@
 "at": "2026-12-23",
 "s": "Maítrise Artisanale de l'Industrie Cinematographique (MAIC), Sedis"
 },
+"2023-04-26_agent": {
+"at": "2026-12-23"
+},
 "2023-04-26_amel-les-fauves": {
 "at": "2026-12-23",
 "s": "Yol Film House, Tarantula Luxembourg, MPM Film"
@@ -12185,6 +13912,9 @@
 "2023-04-26_c-est-normal": {
 "at": "2026-12-23",
 "s": "Films Saint-André des arts"
+},
+"2023-04-26_champion-metropolitan-opera": {
+"at": "2026-12-23"
 },
 "2023-04-26_dirty-difficult-dangerous": {
 "at": "2026-12-23",
@@ -12217,6 +13947,21 @@
 "at": "2026-12-23",
 "s": "Tippett Studio"
 },
+"2023-04-26_royal-opera-house-les-noces-de-figaro": {
+"at": "2026-12-23"
+},
+"2023-04-26_san-babila-un-crime-inutile": {
+"at": "2026-12-23"
+},
+"2023-04-26_storie-di-vita-e-malavita": {
+"at": "2026-12-23"
+},
+"2023-04-26_yaathisai": {
+"at": "2026-12-23"
+},
+"2023-05-03_jodi": {
+"at": "2026-12-23"
+},
 "2023-05-03_le-pantheon-de-la-joie": {
 "at": "2026-12-23",
 "s": "45 RDLC, Canal+ International, Tabou-Tabac Films"
@@ -12241,9 +13986,16 @@
 "at": "2026-12-23",
 "s": "Dream Warrior Pictures"
 },
+"2023-05-10_kill-dating": {
+"at": "2026-12-23",
+"tm": 1107587
+},
 "2023-05-10_la-kaza-blanche": {
 "at": "2026-12-23",
 "s": "Grand Angle Productions"
+},
+"2023-05-10_la-nuit-des-rois-comedie-francaise-pathe-live": {
+"at": "2026-12-23"
 },
 "2023-05-10_la-revole-nature-de-la-vigne-au-verre": {
 "at": "2026-12-23",
@@ -12302,6 +14054,12 @@
 "at": "2026-12-23",
 "s": "Kannan Ravi Groups"
 },
+"2023-05-17_ramona-fait-son-cinema": {
+"at": "2026-12-23",
+"s": "Sergio Uguet de Resayre",
+"pp": 1,
+"tm": 953661
+},
 "2023-05-17_sidhus-of-southall": {
 "at": "2026-12-23",
 "s": "White Hill Studios"
@@ -12342,6 +14100,11 @@
 "at": "2026-12-23",
 "s": "Capitolina Produzioni Cinematografiche, Films 66, Mara Films"
 },
+"2023-05-24_la-petite-sirene": {
+"at": "2026-12-23",
+"s": "Walt Disney Pictures, Lucamar Productions, Marc Platt Productions",
+"tm": 447277
+},
 "2023-05-24_le-mepris": {
 "at": "2026-12-23",
 "s": "Rome-Paris Films, Les Films Concordia, C. C. Champion"
@@ -12350,13 +14113,35 @@
 "at": "2026-12-23",
 "s": "SK Films, Tangled Bank Studios, Océanic Films"
 },
+"2023-05-24_maurice-bejart-opera-de-paris": {
+"at": "2026-12-23"
+},
+"2023-05-24_paul-armand-gette-au-pays-des-merveilles": {
+"at": "2026-12-23",
+"tm": 1116125
+},
 "2023-05-24_ramses-2": {
 "at": "2026-12-23",
 "s": "Saveria Besset"
 },
+"2023-05-24_royal-opera-house-la-belle-au-bois-dormant-ballet": {
+"at": "2026-12-23"
+},
+"2023-05-31_altair-conferences-kamtchatka-lettres-a-olga": {
+"at": "2026-12-23"
+},
+"2023-05-31_altair-conferences-la-reunion-la-belle-creole": {
+"at": "2026-12-23"
+},
+"2023-05-31_altair-conferences-thailande-de-bouddha-a-la-mondialisation": {
+"at": "2026-12-23"
+},
 "2023-05-31_aux-masques-citoyennes": {
 "at": "2026-12-23",
 "s": "Daisy Day Films"
+},
+"2023-05-31_comme-une-vague": {
+"at": "2026-12-23"
 },
 "2023-05-31_de-l-eau-jaillit-le-feu": {
 "at": "2026-12-23",
@@ -12369,6 +14154,18 @@
 "2023-05-31_kathar-basha-endra-muthuramalingam": {
 "at": "2026-12-23",
 "s": "Zee Studios"
+},
+"2023-05-31_kazhuvethi-moorkkan": {
+"at": "2026-12-23"
+},
+"2023-05-31_la-flute-enchantee-metropolitan-opera": {
+"at": "2026-12-23"
+},
+"2023-05-31_terrain-favorable": {
+"at": "2026-12-23"
+},
+"2023-05-31_veeran": {
+"at": "2026-12-23"
 },
 "2023-05-31_zara-hatke-zara-bachke": {
 "at": "2026-12-23",
@@ -12394,6 +14191,9 @@
 "at": "2026-12-23",
 "s": "V. M. Productions, Ciné Qua Non, Les Films du Losange"
 },
+"2023-06-07_la-rosiere-de-pessac-1968-1979": {
+"at": "2026-12-23"
+},
 "2023-06-07_le-chanteur-de-jazz": {
 "at": "2026-12-23",
 "s": "Warner Bros. Pictures, The Vitaphone Corporation"
@@ -12405,6 +14205,12 @@
 "2023-06-07_les-grandes-vacances-de-cowboy-et-indien": {
 "at": "2026-12-23",
 "s": "Autour de Minuit, Panique!, Cinéma Public Films"
+},
+"2023-06-07_les-mauvaises-frequentations-le-pere-noel-a-les-yeux-bleus-du-cote-de-robinson": {
+"at": "2026-12-23"
+},
+"2023-06-07_low-tech": {
+"at": "2026-12-23"
 },
 "2023-06-07_mes-petites-amoureuses": {
 "at": "2026-12-23",
@@ -12418,17 +14224,29 @@
 "at": "2026-12-23",
 "s": "Armada Productions, Warner Bros. Pictures"
 },
+"2023-06-07_takkar": {
+"at": "2026-12-23"
+},
 "2023-06-07_une-sale-histoire": {
 "at": "2026-12-23",
 "s": "Les Films du Losange"
+},
+"2023-06-14_crepuscule": {
+"at": "2026-12-23"
 },
 "2023-06-14_falstaff": {
 "at": "2026-12-23",
 "s": "Internacional Films Espagnol, Alpine Productions, Peppercorn-Wormser Inc"
 },
+"2023-06-14_johnny-hallyday-parc-des-princes-93-au-cinema": {
+"at": "2026-12-23"
+},
 "2023-06-14_le-coup-de-grace": {
 "at": "2026-12-23",
 "s": "Argos films, Neue Bioskop Film"
+},
+"2023-06-14_le-medaillon-du-crime": {
+"at": "2026-12-23"
 },
 "2023-06-14_le-tambour": {
 "at": "2026-12-23",
@@ -12446,6 +14264,9 @@
 "at": "2026-12-23",
 "s": "Naad SStudios, Rhythm Boyz Entertainment"
 },
+"2023-06-14_roberto-la-douceur": {
+"at": "2026-12-23"
+},
 "2023-06-14_trois-milliards-d-un-coup": {
 "at": "2026-12-23",
 "s": "Oakhurst Productions"
@@ -12453,6 +14274,9 @@
 "2023-06-14_une-aube-differente": {
 "at": "2026-12-23",
 "s": "Emilio Gomez Muriel"
+},
+"2023-06-21_bliss-stories-le-spectacle-au-cinema": {
+"at": "2026-12-23"
 },
 "2023-06-21_dhoomam": {
 "at": "2026-12-23",
@@ -12470,6 +14294,16 @@
 "at": "2026-12-23",
 "s": "Massala Production, ABCDEFLOIRAC"
 },
+"2023-06-21_respire-souris-vis": {
+"at": "2026-12-23",
+"tm": 1142553
+},
+"2023-06-21_romeo-et-juliette-opera-de-paris": {
+"at": "2026-12-23"
+},
+"2023-06-21_savoir-re-faire": {
+"at": "2026-12-23"
+},
 "2023-06-28_derniere-seance-a-bucarest": {
 "at": "2026-12-23",
 "s": "LACO Films, Tazfilm Productions"
@@ -12477,6 +14311,9 @@
 "2023-06-28_elle-s-appelle-barbara": {
 "at": "2026-12-23",
 "s": "Mitosfilm"
+},
+"2023-06-28_grateful-dead-meet-up-at-the-movies-2023": {
+"at": "2026-12-23"
 },
 "2023-06-28_house": {
 "at": "2026-12-23",
@@ -12490,9 +14327,15 @@
 "at": "2026-12-23",
 "s": "High Sea Production, Nois Productions, San Cinema"
 },
+"2023-06-28_la-voix-des-ameriques-une-aventure-au-c-ur-de-l-humanite": {
+"at": "2026-12-23"
+},
 "2023-06-28_le-samourai": {
 "at": "2026-12-23",
 "s": "Compagnie Industrielle et Commerciale Cinématographique, Fida Cinematografica, Filmel"
+},
+"2023-06-28_sherlock-holmes-contre-moriarty": {
+"at": "2026-12-23"
 },
 "2023-07-05_asterix-et-obelix-mission-cleopatre": {
 "at": "2026-12-23",
@@ -12526,6 +14369,11 @@
 "at": "2026-12-23",
 "s": "Rizzoli Film S.p.a., Seda Spettacoli"
 },
+"2023-07-12_limbo": {
+"at": "2026-12-23",
+"s": "Sun Entertainment Culture, Bona Film Group, Er Dong Pictures",
+"tm": 591222
+},
 "2023-07-12_little-nemo": {
 "at": "2026-12-23",
 "s": "Yutaka Fujioka"
@@ -12533,6 +14381,10 @@
 "2023-07-12_nymph-maniac-director-s-cut-volume-1": {
 "at": "2026-12-23",
 "s": "Zentropa Entertainments"
+},
+"2023-07-12_ollie-compagnie": {
+"at": "2026-12-23",
+"tm": 1138078
 },
 "2023-07-12_opera": {
 "at": "2026-12-23",
@@ -12553,6 +14405,9 @@
 "2023-07-26_l-affaire-mori": {
 "at": "2026-12-23",
 "s": "Rizzoli Film"
+},
+"2023-07-26_lgm-let-s-get-married": {
+"at": "2026-12-23"
 },
 "2023-07-26_miracle-a-l-italienne": {
 "at": "2026-12-23",
@@ -12578,12 +14433,23 @@
 "at": "2026-12-23",
 "s": "R.M. Films, Marco Film"
 },
+"2023-08-02_francesca-et-l-amour": {
+"at": "2026-12-23"
+},
 "2023-08-02_furie-au-missouri": {
+"at": "2026-12-23"
+},
+"2023-08-02_girls-can-t-surf-une-revolution-sur-les-vagues": {
 "at": "2026-12-23"
 },
 "2023-08-02_la-vengeance-est-un-plat-qui-se-mange-froid": {
 "at": "2026-12-23",
 "s": "Filmes Cinematografica"
+},
+"2023-08-02_les-tournesols-sauvages": {
+"at": "2026-12-23",
+"s": "A Contracorriente Films, Fresdeval Films, Oberón Cinematográfica",
+"tm": 766804
 },
 "2023-08-02_priyotoma": {
 "at": "2026-12-23",
@@ -12594,6 +14460,9 @@
 "s": "Sanson Film"
 },
 "2023-08-02_sartana-dans-la-vallee-des-vautours": {
+"at": "2026-12-23"
+},
+"2023-08-02_the-wastetown": {
 "at": "2026-12-23"
 },
 "2023-08-02_trois-salopards-une-poignee-d-or": {
@@ -12614,6 +14483,9 @@
 "2023-08-02_yamabuki": {
 "at": "2026-12-23",
 "s": "Film Union Maniwa, Survivance"
+},
+"2023-08-09_amorosa": {
+"at": "2026-12-23"
 },
 "2023-08-09_bholaa-shankar": {
 "at": "2026-12-23",
@@ -12638,6 +14510,9 @@
 "2023-08-09_les-promesses": {
 "at": "2026-12-23",
 "s": "Indiana Production, Barbary Films, Vision Distribution"
+},
+"2023-08-09_mamamoo-my-con-the-movie": {
+"at": "2026-12-23"
 },
 "2023-08-16_abdelinho": {
 "at": "2026-12-23",
@@ -12695,9 +14570,15 @@
 "at": "2026-12-23",
 "s": "Vehli Janta Films, Omjee Star Studios, Fateh Film Production"
 },
+"2023-08-23_partner": {
+"at": "2026-12-23"
+},
 "2023-08-30_banel-adama": {
 "at": "2026-12-23",
 "s": "La Chauve Souris, ARTE France Cinéma, Tandem"
+},
+"2023-08-30_kangdaniel-my-parade": {
+"at": "2026-12-23"
 },
 "2023-08-30_la-louve": {
 "at": "2026-12-23",
@@ -12708,9 +14589,19 @@
 "at": "2026-12-23",
 "s": "Copacabana Filmes"
 },
+"2023-08-30_le-reve-de-daisy": {
+"at": "2026-12-23"
+},
+"2023-08-30_mystery-of-the-tattoo": {
+"at": "2026-12-23"
+},
 "2023-08-30_n-10": {
 "at": "2026-12-23",
 "s": "Graniet Film, CZAR Belgium, BNNVARA"
+},
+"2023-08-30_paradis": {
+"at": "2026-12-23",
+"s": "Petit à Petit production, Intermezzo Films S.A., ARTE FRANCE"
 },
 "2023-08-30_sapta-sagaradaache-ello": {
 "at": "2026-12-23",
@@ -12720,9 +14611,18 @@
 "at": "2026-12-23",
 "s": "Neue Bioskop Film, Nouvelles Éditions de Films"
 },
+"2023-09-06_coupe-du-monde-de-rugby-2023": {
+"at": "2026-12-23"
+},
+"2023-09-06_l-avare-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2023-09-06_le-champ-des-possibles": {
 "at": "2026-12-23",
 "s": "Grafo Audiovisual, Fado Filmes, Anacoluto"
+},
+"2023-09-06_league-of-legends-emea-championship-final-2023": {
+"at": "2026-12-23"
 },
 "2023-09-06_les-roues-de-l-avenir": {
 "at": "2026-12-23",
@@ -12736,9 +14636,16 @@
 "at": "2026-12-23",
 "s": "Saeed Bashiri"
 },
+"2023-09-06_un-peu-d-imagination": {
+"at": "2026-12-23"
+},
 "2023-09-13_abba-the-movie": {
 "at": "2026-12-23",
 "s": "AB Svensk Film"
+},
+"2023-09-13_colargol-l-ours-qui-chante": {
+"at": "2026-12-23",
+"tm": 1171128
 },
 "2023-09-13_hester-street": {
 "at": "2026-12-23",
@@ -12771,6 +14678,9 @@
 "2023-09-13_la-grande-lessive": {
 "at": "2026-12-23",
 "s": "Balzac Films, Firmament Film, Méditerranée Cinéma"
+},
+"2023-09-13_le-misanthrope-comedie-francaise": {
+"at": "2026-12-23"
 },
 "2023-09-13_le-piege-a-cons": {
 "at": "2026-12-23",
@@ -12853,6 +14763,9 @@
 "at": "2026-12-23",
 "s": "The Filmakers"
 },
+"2023-09-20_les-fourberies-de-scapin-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2023-09-20_riviere-rouge": {
 "at": "2026-12-23",
 "s": "Stank"
@@ -12877,6 +14790,14 @@
 "at": "2026-12-23",
 "s": "Gébéka Films"
 },
+"2023-09-27_chandramukhi-2": {
+"at": "2026-12-23",
+"s": "Lyca Productions",
+"tm": 987580
+},
+"2023-09-27_chithha": {
+"at": "2026-12-23"
+},
 "2023-09-27_danse": {
 "at": "2026-12-23",
 "s": "Je Dirais Même Plus"
@@ -12884,6 +14805,9 @@
 "2023-09-27_gaddi-jaandi-ae-chalaangaan-maardi": {
 "at": "2026-12-23",
 "s": "White Hill Studios"
+},
+"2023-09-27_iu-concert-the-golden-hour": {
+"at": "2026-12-23"
 },
 "2023-09-27_jeune-cinema": {
 "at": "2026-12-23",
@@ -12893,6 +14817,9 @@
 "at": "2026-12-23",
 "s": "TF1 Films Production"
 },
+"2023-09-27_le-bourgeois-gentil-homme-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2023-09-27_non-alignes-scenes-des-archives-labudovic": {
 "at": "2026-12-23",
 "s": "Survivance, Poppy Pictures"
@@ -12901,9 +14828,16 @@
 "at": "2026-12-23",
 "s": "Pathé Live"
 },
+"2023-09-27_parking": {
+"at": "2026-12-23"
+},
 "2023-09-27_poisson-rouge": {
 "at": "2026-12-23",
 "s": "Couac Productions"
+},
+"2023-09-27_self-fiction-self-migration": {
+"at": "2026-12-23",
+"tm": 1183727
 },
 "2023-09-27_skanda": {
 "at": "2026-12-23",
@@ -12912,6 +14846,10 @@
 "2023-09-27_we-have-a-dream": {
 "at": "2026-12-23",
 "s": "Eady East Prod"
+},
+"2023-10-04_bichette": {
+"at": "2026-12-23",
+"tm": 1154922
 },
 "2023-10-04_dehors-dedans": {
 "at": "2026-12-23",
@@ -12929,6 +14867,9 @@
 "at": "2026-12-23",
 "s": "MUSEO Films"
 },
+"2023-10-04_le-tartuffe-ou-l-hypocrite-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2023-10-04_lost-in-the-night": {
 "at": "2026-12-23",
 "s": "Pimienta Films"
@@ -12941,9 +14882,16 @@
 "at": "2026-12-23",
 "s": "Magnet Films, Alief, 1991 Productions"
 },
+"2023-10-04_the-chosen-l-evenement-au-cinema": {
+"at": "2026-12-23"
+},
 "2023-10-11_coming-apart": {
 "at": "2026-12-23",
 "s": "Kaleidoscope Films"
+},
+"2023-10-11_contes-et-silhouettes": {
+"at": "2026-12-23",
+"tm": 1189151
 },
 "2023-10-11_de-la-conquete": {
 "at": "2026-12-23",
@@ -12953,6 +14901,9 @@
 "at": "2026-12-23",
 "s": "Produzioni Atlas Consorziate (P.A.C.)"
 },
+"2023-10-11_la-colline-aux-cailloux": {
+"at": "2026-12-23"
+},
 "2023-10-11_la-fille-qui-en-savait-trop": {
 "at": "2026-12-23",
 "s": "Galatea Film, Coronet s.r.l."
@@ -12961,9 +14912,17 @@
 "at": "2026-12-23",
 "s": "Nina Schulman"
 },
+"2023-10-11_le-malade-imaginaire-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2023-10-11_le-masque-du-demon": {
 "at": "2026-12-23",
 "s": "Galatea Film, Jolly Film"
+},
+"2023-10-11_le-ravissement": {
+"at": "2026-12-23",
+"s": "MACT Productions, Marianne Productions",
+"tm": 995757
 },
 "2023-10-11_les-chiens-enrages": {
 "at": "2026-12-23",
@@ -12997,6 +14956,12 @@
 "at": "2026-12-23",
 "s": "Dev Entertainment Ventures"
 },
+"2023-10-18_cine-concert-breaking-bad": {
+"at": "2026-12-23"
+},
+"2023-10-18_dead-man-walking-la-derniere-marche-metropolitan-opera": {
+"at": "2026-12-23"
+},
 "2023-10-18_la-comedie-humaine": {
 "at": "2026-12-23",
 "s": "Seinendan"
@@ -13008,6 +14973,9 @@
 "2023-10-18_sacerdoce": {
 "at": "2026-12-23",
 "s": "Orawa Prod"
+},
+"2023-10-18_tiger-nageswara-rao": {
+"at": "2026-12-23"
 },
 "2023-10-18_yaariyan-2": {
 "at": "2026-12-23",
@@ -13029,6 +14997,14 @@
 "at": "2026-12-23",
 "s": "Yomiuri Telecasting Corporation"
 },
+"2023-10-25_expositions-sur-grand-ecran-klimt-et-le-baiser": {
+"at": "2026-12-23"
+},
+"2023-10-25_kuroneko": {
+"at": "2026-12-23",
+"s": "Nihon Eiga Shinsha, Kindai Eiga Kyokai",
+"tm": 40149
+},
 "2023-10-25_la-nuit-des-morts-vivants": {
 "at": "2026-12-23",
 "s": "Image Ten"
@@ -13036,6 +15012,11 @@
 "2023-10-25_les-soeurs-munakata": {
 "at": "2026-12-23",
 "s": "Hiroshi Higo"
+},
+"2023-10-25_onibaba": {
+"at": "2026-12-23",
+"s": "Kindai Eiga Kyokai",
+"tm": 3763
 },
 "2023-10-25_the-appointment": {
 "at": "2026-12-23",
@@ -13097,6 +15078,9 @@
 "at": "2026-12-23",
 "s": "Cinéas"
 },
+"2023-11-01_le-royal-ballet-don-quichotte": {
+"at": "2026-12-23"
+},
 "2023-11-01_le-tresor-de-cantenac": {
 "at": "2026-12-23",
 "s": "Pierre Médioni",
@@ -13126,9 +15110,27 @@
 "at": "2026-12-23",
 "s": "Anthology Studios, Luz y Sonidos, Barunson"
 },
+"2023-11-08_dernier-caprice": {
+"at": "2026-12-23",
+"s": "Takarazaka Productions, Toho"
+},
+"2023-11-08_femmes-et-voyous": {
+"at": "2026-12-23"
+},
+"2023-11-08_il-etait-un-pere": {
+"at": "2026-12-23",
+"s": "Shochiku Films Ltd."
+},
+"2023-11-08_l-hiver-d-edmond-et-lucy": {
+"at": "2026-12-23",
+"tm": 1202205
+},
 "2023-11-08_le-germe-du-renouveau": {
 "at": "2026-12-23",
 "s": "Andy Anison"
+},
+"2023-11-08_montreux-comedy-pop-corn-les-humoristes-des-bancs-publics": {
+"at": "2026-12-23"
 },
 "2023-11-08_recit-d-un-proprietaire": {
 "at": "2026-12-23",
@@ -13146,6 +15148,15 @@
 "at": "2026-12-23",
 "s": "Yash Raj Films, First Step Productions, Etalon-Film"
 },
+"2023-11-08_turandot-opera-de-paris": {
+"at": "2026-12-23"
+},
+"2023-11-08_yallah-gaza": {
+"at": "2026-12-23"
+},
+"2023-11-15_cher-bassin": {
+"at": "2026-12-23"
+},
 "2023-11-15_foul-king": {
 "at": "2026-12-23",
 "s": "b.o.m. Film Productions Co., Ltd."
@@ -13158,9 +15169,18 @@
 "at": "2026-12-23",
 "s": "Aardman"
 },
+"2023-11-15_la-nuit-de-la-glisse-2023": {
+"at": "2026-12-23"
+},
+"2023-11-15_league-of-legends-world-championship-final-2023": {
+"at": "2026-12-23"
+},
 "2023-11-15_les-harmonies-werckmeister": {
 "at": "2026-12-23",
 "s": "Goëss Film, Von Vietinghoff Filmproduktion, 13 Prods"
+},
+"2023-11-15_michel-polnareff-le-concert-iconique-au-cinema": {
+"at": "2026-12-23"
 },
 "2023-11-15_moribito-un-docteur-de-la-terre": {
 "at": "2026-12-23",
@@ -13173,6 +15193,13 @@
 "2023-11-15_vigneronnes": {
 "at": "2026-12-23",
 "s": "Guillaume Bodin"
+},
+"2023-11-15_x-la-vie-de-malcolm-x-metropolitan-opera": {
+"at": "2026-12-23"
+},
+"2023-11-22_capelito-fait-son-cinema": {
+"at": "2026-12-23",
+"tm": 1184781
 },
 "2023-11-22_change-pas-de-main": {
 "at": "2026-12-23",
@@ -13226,6 +15253,18 @@
 "at": "2026-12-23",
 "s": "Pathé Live"
 },
+"2023-11-22_the-illusionists": {
+"at": "2026-12-23"
+},
+"2023-11-29_48h-film-project-2024-groupe-1": {
+"at": "2026-12-23"
+},
+"2023-11-29_48h-film-project-2024-groupe-2-remise-des-prix": {
+"at": "2026-12-23"
+},
+"2023-11-29_48h-film-project-2024-online": {
+"at": "2026-12-23"
+},
 "2023-11-29_anna": {
 "at": "2026-12-23",
 "s": "Service de la Recherche de l'ORTF"
@@ -13242,6 +15281,9 @@
 "at": "2026-12-23",
 "s": "Mammootty Kampany"
 },
+"2023-11-29_le-noel-de-peppa-pig": {
+"at": "2026-12-23"
+},
 "2023-11-29_les-39-marches": {
 "at": "2026-12-23",
 "s": "Gaumont-British Picture Corporation"
@@ -13254,9 +15296,21 @@
 "at": "2026-12-23",
 "s": "Gainsborough Pictures"
 },
+"2023-12-06_20-000-lieues-sous-les-mers-comedie-francaise": {
+"at": "2026-12-23"
+},
 "2023-12-06_aalavandhan": {
 "at": "2026-12-23",
 "s": "V. Creations"
+},
+"2023-12-06_echo-pop-symphonic": {
+"at": "2026-12-23"
+},
+"2023-12-06_film-officiel-24-heures-du-mans-2023": {
+"at": "2026-12-23"
+},
+"2023-12-06_florencia-sur-l-amazone-metropolitan-opera": {
+"at": "2026-12-23"
 },
 "2023-12-06_joram": {
 "at": "2026-12-23",
@@ -13281,9 +15335,22 @@
 "at": "2026-12-23",
 "s": "Satyajit Ray"
 },
+"2023-12-06_le-royal-ballet-casse-noisette": {
+"at": "2026-12-23"
+},
+"2023-12-06_lego-marvel-les-briques-de-l-infini": {
+"at": "2026-12-23"
+},
 "2023-12-06_m-en-revalite-le-concert-au-cinema": {
 "at": "2026-12-23",
 "s": "Pathé Live"
+},
+"2023-12-06_paris-lost-and-found": {
+"at": "2026-12-23",
+"tm": 1213868
+},
+"2023-12-06_sivaji": {
+"at": "2026-12-23"
 },
 "2023-12-06_the-soiled-doves-of-tijuana": {
 "at": "2026-12-23",
@@ -13294,6 +15361,9 @@
 "at": "2026-12-23",
 "s": "BASILE BOLI EVENEMENT, M2L Productions"
 },
+"2023-12-13_aalambana": {
+"at": "2026-12-23"
+},
 "2023-12-13_andre-rieu-white-christmas": {
 "at": "2026-12-23",
 "s": "Piece of Magic Entertainment"
@@ -13302,9 +15372,18 @@
 "at": "2026-12-23",
 "s": "Uma Pedra no Sapato, Laranja Azul, Stayblack Productions"
 },
+"2023-12-13_naa-naa": {
+"at": "2026-12-23"
+},
+"2023-12-13_seventeen-tour-follow-to-japan-live-viewing": {
+"at": "2026-12-23"
+},
 "2023-12-13_the-strong-man": {
 "at": "2026-12-23",
 "s": "First National Pictures Inc."
+},
+"2023-12-20_le-petit-chose": {
+"at": "2026-12-23"
 },
 "2023-12-20_mon-nom-est-personne": {
 "at": "2026-12-23",
@@ -13351,6 +15430,9 @@
 "at": "2026-12-23",
 "s": "S.N. Prodis, Saroy Films, Les Films de la Licorne"
 },
+"2023-12-27_nuit-de-la-glisse-winter-edition": {
+"at": "2026-12-23"
+},
 "2024-01-03_koban-louzou": {
 "at": "2026-12-23",
 "s": "petit chaos"
@@ -13358,6 +15440,10 @@
 "2024-01-03_l-usine-le-bon-la-brute-et-le-truand": {
 "at": "2026-12-23",
 "s": "Steamboat Films, Joparige Films, Schuch Productions"
+},
+"2024-01-03_la-hess": {
+"at": "2026-12-23",
+"tm": 1211833
 },
 "2024-01-03_nabucco-metropolitan-opera": {
 "at": "2026-12-23",
@@ -13372,6 +15458,9 @@
 "s": "Collyns Tafial, Léa Poulin",
 "pp": 1
 },
+"2024-01-10_ayalaan": {
+"at": "2026-12-23"
+},
 "2024-01-10_bizkarsoro": {
 "at": "2026-12-23",
 "s": "Gastibeltza Filmak, Tentazioa Produkzioak, Adabaki Ekoizpenak"
@@ -13379,6 +15468,13 @@
 "2024-01-10_la-derniere-danse": {
 "at": "2026-12-23",
 "s": "SOUTHfilms"
+},
+"2024-01-10_la-reponse-des-bergers": {
+"at": "2026-12-23",
+"tm": 1225517
+},
+"2024-01-10_le-prix-a-tout-prix": {
+"at": "2026-12-23"
 },
 "2024-01-10_mere-jeanne-des-anges": {
 "at": "2026-12-23",
@@ -13392,9 +15488,24 @@
 "at": "2026-12-23",
 "s": "Manual Movie Makers"
 },
+"2024-01-17_giselle-dutch-national-ballet": {
+"at": "2026-12-23"
+},
 "2024-01-17_husbands": {
 "at": "2026-12-23",
 "s": "Faces Music, Columbia Pictures"
+},
+"2024-01-17_ju-dou": {
+"at": "2026-12-23",
+"s": "China Film Co-Production Corporation, Xi'an Film Studio, Tokuma Shoten, China Film Group Corporation"
+},
+"2024-01-17_krisha-et-le-maitre-de-la-foret": {
+"at": "2026-12-23",
+"s": "Korean Academy of Films Arts (KAFA)"
+},
+"2024-01-17_la-perichole-theatre-des-champs-elysees": {
+"at": "2026-12-23",
+"tm": 1205805
 },
 "2024-01-17_mael-et-la-revolution": {
 "at": "2026-12-23",
@@ -13404,13 +15515,31 @@
 "at": "2026-12-23",
 "s": "Jim Beach, Saul Swimmer"
 },
+"2024-01-17_retour-a-la-terre": {
+"at": "2026-12-23",
+"tm": 1228974
+},
 "2024-01-17_si-proche-du-soleil": {
 "at": "2026-12-23",
 "s": "Leva Productions"
 },
+"2024-01-17_terra-luna": {
+"at": "2026-12-23",
+"tm": 1228977
+},
+"2024-01-24_blue-star": {
+"at": "2026-12-23"
+},
 "2024-01-24_carmen-metropolitan-opera": {
 "at": "2026-12-23",
 "s": "The Metropolitan Opera"
+},
+"2024-01-24_cyrano-de-bergerac-comedie-francaise": {
+"at": "2026-12-23"
+},
+"2024-01-24_felix-et-moi-sur-les-traces-du-chanteur-de-viens-poupoule": {
+"at": "2026-12-23",
+"tm": 1228987
 },
 "2024-01-24_ici-brazza": {
 "at": "2026-12-23",
@@ -13440,6 +15569,10 @@
 "at": "2026-12-23",
 "s": "A Vif Cinémas"
 },
+"2024-01-24_queerying-nature": {
+"at": "2026-12-23",
+"tm": 1127694
+},
 "2024-01-24_singapore-saloon": {
 "at": "2026-12-23",
 "s": "Vels Film International"
@@ -13465,6 +15598,9 @@
 "at": "2026-12-23",
 "s": "Film Bellissima"
 },
+"2024-01-31_benissez-nos-seins": {
+"at": "2026-12-23"
+},
 "2024-01-31_brigitte-et-brigitte": {
 "at": "2026-12-23"
 },
@@ -13479,6 +15615,10 @@
 "2024-01-31_la-foret-c-est-la-classe": {
 "at": "2026-12-23",
 "s": "Seppia Films, Faites un vœu productions, France Télévisions"
+},
+"2024-01-31_les-affaires-sont-les-affaires": {
+"at": "2026-12-23",
+"tm": 1238179
 },
 "2024-01-31_les-contrebandieres": {
 "at": "2026-12-23",
@@ -13496,9 +15636,15 @@
 "at": "2026-12-23",
 "s": "Milorad Vucelic, Alain Depardieu"
 },
+"2024-02-07_en-route": {
+"at": "2026-12-23"
+},
 "2024-02-07_l-enfer-des-armes": {
 "at": "2026-12-23",
 "s": "Fotocine Film Production"
+},
+"2024-02-07_le-royal-ballet-manon": {
+"at": "2026-12-23"
 },
 "2024-02-07_les-petits-singuliers": {
 "at": "2026-12-23",
@@ -13508,6 +15654,9 @@
 "at": "2026-12-23",
 "s": "Aardman Animations"
 },
+"2024-02-07_pororo-l-ile-aux-tresors": {
+"at": "2026-12-23"
+},
 "2024-02-07_roquette-et-les-mal-aimes": {
 "at": "2026-12-23",
 "s": "Citron Bien Cinéma"
@@ -13515,6 +15664,12 @@
 "2024-02-07_teri-baaton-mein-aisa-uljha-jiya": {
 "at": "2026-12-23",
 "s": "Maddock Films, Jio Studios"
+},
+"2024-02-07_un-voyage-en-bonne-compagnie": {
+"at": "2026-12-23"
+},
+"2024-02-07_youtube-cine-club-geraldine-nakache-joyca": {
+"at": "2026-12-23"
 },
 "2024-02-14_bramayugam": {
 "at": "2026-12-23",
@@ -13524,6 +15679,9 @@
 "at": "2026-12-23",
 "s": "Les Films d'Ici, Close Up Films"
 },
+"2024-02-14_giulio-cesare-opera-national-des-pays-bas": {
+"at": "2026-12-23"
+},
 "2024-02-14_le-tresor-perdu": {
 "at": "2026-12-23",
 "s": "Chocolatine Production"
@@ -13532,9 +15690,19 @@
 "at": "2026-12-23",
 "s": "Eggz Productions"
 },
+"2024-02-14_penser-a-demain": {
+"at": "2026-12-23",
+"tm": 1230151
+},
+"2024-02-14_siren": {
+"at": "2026-12-23"
+},
 "2024-02-21_demon-slayer-kimetsu-no-yaiba-en-route-vers-l-entrainement-des-piliers": {
 "at": "2026-12-23",
 "s": "ufotable, Aniplex, Shueisha"
+},
+"2024-02-21_vaaranam-aayiram": {
+"at": "2026-12-23"
 },
 "2024-02-21_walk-up": {
 "at": "2026-12-23",
@@ -13556,6 +15724,9 @@
 "at": "2026-12-23",
 "s": "Les Films du Poisson, CALA Filmproduktion"
 },
+"2024-02-28_joshua-imai-pol-kaka": {
+"at": "2026-12-23"
+},
 "2024-02-28_l-arme-a-gauche": {
 "at": "2026-12-23",
 "s": "Cité Films"
@@ -13563,6 +15734,12 @@
 "2024-02-28_le-titien-l-empire-des-couleurs": {
 "at": "2026-12-23",
 "s": "Beetz Brothers Film Production, Kublai Film, Zeta Group"
+},
+"2024-02-28_mosimann-outside-the-box-a-l-olympia": {
+"at": "2026-12-23"
+},
+"2024-02-28_por": {
+"at": "2026-12-23"
 },
 "2024-02-28_revivre": {
 "at": "2026-12-23",
@@ -13572,6 +15749,12 @@
 "at": "2026-12-23",
 "s": "Karavan Pictures, Throne"
 },
+"2024-03-06_jeremy-ferrari-anesthesie-generale-en-direct-au-cinema": {
+"at": "2026-12-23"
+},
+"2024-03-06_la-force-du-destin-metropolitan-opera": {
+"at": "2026-12-23"
+},
 "2024-03-06_les-carnets-de-siegfried": {
 "at": "2026-12-23",
 "s": "BBC Films, Lipsync Productions, BFI, Emu Films"
@@ -13579,6 +15762,9 @@
 "2024-03-06_lettre-errante": {
 "at": "2026-12-23",
 "s": "Les Films d'Ici"
+},
+"2024-03-06_riviere-de-nuit": {
+"at": "2026-12-23"
 },
 "2024-03-06_shikun": {
 "at": "2026-12-23",
@@ -13588,9 +15774,15 @@
 "at": "2026-12-23",
 "s": "Studio Box, CJ Entertainment"
 },
+"2024-03-13_dans-la-vie-je-me-suis-perdu": {
+"at": "2026-12-23"
+},
 "2024-03-13_dersou-ouzala": {
 "at": "2026-12-23",
 "s": "Daiei Film, Mosfilm"
+},
+"2024-03-13_diogenes": {
+"at": "2026-12-23"
 },
 "2024-03-13_el-bola": {
 "at": "2026-12-23",
@@ -13607,6 +15799,10 @@
 "2024-03-13_la-beaute-du-geste-danse-et-eternite": {
 "at": "2026-12-23",
 "s": "Aloest Productions"
+},
+"2024-03-13_la-france-a-velo-2": {
+"at": "2026-12-23",
+"tm": 1258004
 },
 "2024-03-13_le-voyeur": {
 "at": "2026-12-23",
@@ -13628,13 +15824,43 @@
 "at": "2026-12-23",
 "s": "L'Oeil Nu Production"
 },
+"2024-03-13_yodha": {
+"at": "2026-12-23",
+"s": "Karan Johar, Hiroo Johar, Apoorva Mehta"
+},
+"2024-03-20_blue-summer-a-song-sung-blue": {
+"at": "2026-12-23",
+"s": "The Seventh Art Pictures"
+},
+"2024-03-20_c-est-comment-aujourd-hui": {
+"at": "2026-12-23",
+"tm": 1261666
+},
+"2024-03-20_fanfare": {
+"at": "2026-12-23",
+"s": "La Blogothèque"
+},
+"2024-03-20_la-fille-mal-gardee-opera-de-paris": {
+"at": "2026-12-23"
+},
+"2024-03-20_laissez-moi": {
+"at": "2026-12-23",
+"s": "Paraíso Production, Fox the Fox (BE), GoldenEggProduction",
+"tm": 998625
+},
 "2024-03-20_le-monde-est-a-eux": {
 "at": "2026-12-23",
 "s": "Upside Films"
 },
+"2024-03-20_le-royal-opera-madame-butterfly": {
+"at": "2026-12-23"
+},
 "2024-03-20_les-poussieres": {
 "at": "2026-12-23",
 "s": "Acqua alta"
+},
+"2024-03-20_rebel": {
+"at": "2026-12-23"
 },
 "2024-03-20_romeo-et-juliette-metropolitan-opera": {
 "at": "2026-12-23",
@@ -13644,17 +15870,47 @@
 "at": "2026-12-23",
 "s": "Orisa Produzioni"
 },
+"2024-03-27_alienoid-les-protecteurs-du-futur": {
+"at": "2026-12-23",
+"s": "Caper Film, CJ Entertainment",
+"tm": 601796
+},
 "2024-03-27_boss-engira-baskaran": {
 "at": "2026-12-23",
 "s": "Vasan Visual Ventures, The Show People"
+},
+"2024-03-27_don-quichotte-opera-de-paris-ballet": {
+"at": "2026-12-23"
 },
 "2024-03-27_jour-de-merde": {
 "at": "2026-12-23",
 "s": "La 115e"
 },
+"2024-03-27_l-antilope-d-or-la-renarde-et-le-lievre": {
+"at": "2026-12-23"
+},
+"2024-03-27_l-attaque-du-bloc-d-or": {
+"at": "2026-12-23",
+"tm": 1231674
+},
+"2024-03-27_l-ecole-porteuse": {
+"at": "2026-12-23"
+},
+"2024-03-27_la-flamme-verte": {
+"at": "2026-12-23",
+"s": "Farabi Cinema Foundation"
+},
+"2024-03-27_la-lettre-voyage-au-pays-d-avant-me-too-2": {
+"at": "2026-12-23",
+"s": "Jean-Louis Cros",
+"tm": 1264858
+},
 "2024-03-27_la-theorie-du-boxeur": {
 "at": "2026-12-23",
 "s": "Kamea Meah Films"
+},
+"2024-03-27_les-fees-sorcieres": {
+"at": "2026-12-23"
 },
 "2024-03-27_man-hunt-chasse-a-l-homme": {
 "at": "2026-12-23",
@@ -13668,6 +15924,14 @@
 "at": "2026-12-23",
 "s": "Les Mémoires de l'Histoire"
 },
+"2024-03-27_paysans-sentinelles": {
+"at": "2026-12-23"
+},
+"2024-04-03_de-reves-et-de-parpaings": {
+"at": "2026-12-23",
+"s": "Les Filmeuses",
+"tm": 1266305
+},
 "2024-04-03_dieu-est-une-femme": {
 "at": "2026-12-23",
 "s": "Industrie Films, Upside Films, P.S. Productions"
@@ -13680,9 +15944,25 @@
 "at": "2026-12-23",
 "s": "Les Films de l’œil sauvage"
 },
+"2024-04-03_le-bon-sens": {
+"at": "2026-12-23",
+"s": "Agence Cantarane, Moi Commercial Jamais",
+"tm": 1266295
+},
+"2024-04-03_le-squelette-de-madame-morales": {
+"at": "2026-12-23"
+},
 "2024-04-03_les-explorateurs-l-aventure-fantastique": {
 "at": "2026-12-23",
 "s": "Studio 100, Studio 100 Media, Studio 100 Animation"
+},
+"2024-04-03_non-non-dans-l-espace": {
+"at": "2026-12-23",
+"tm": 1056274
+},
+"2024-04-03_paolo-conte": {
+"at": "2026-12-23",
+"s": "Rai Cinema, Indigo Film, Sudovest Produzioni"
 },
 "2024-04-03_rocancourt-le-film": {
 "at": "2026-12-23",
@@ -13697,16 +15977,41 @@
 "at": "2026-12-23",
 "s": "Les Films du Continent, Set Bet Set Productions"
 },
+"2024-04-10_amours-dechus": {
+"at": "2026-12-23",
+"s": "Pearl City Films"
+},
+"2024-04-10_center-stage": {
+"at": "2026-12-23",
+"s": "Golden Way Films Ltd."
+},
 "2024-04-10_lan-yu": {
 "at": "2026-12-23"
+},
+"2024-04-10_le-namessime": {
+"at": "2026-12-23",
+"s": "Parallaxe Films"
 },
 "2024-04-10_niagara": {
 "at": "2026-12-23",
 "s": "Entract Studios, Chasseurs Films"
 },
+"2024-04-10_nikon-film-festival-2024": {
+"at": "2026-12-23"
+},
 "2024-04-10_par-dela-les-montagnes": {
 "at": "2026-12-23",
 "s": "Nomadis Images, Les Films du Fleuve, Tanit Films"
+},
+"2024-04-10_peppa-au-cinema": {
+"at": "2026-12-23"
+},
+"2024-04-10_romeo": {
+"at": "2026-12-23"
+},
+"2024-04-10_rouge": {
+"at": "2026-12-23",
+"s": "Golden Way Films Ltd., Golden Harvest Company Ltd."
 },
 "2024-04-10_semaine-sainte": {
 "at": "2026-12-23",
@@ -13720,39 +16025,113 @@
 "at": "2026-12-23",
 "s": "Cineland"
 },
+"2024-04-17_l-ile": {
+"at": "2026-12-23"
+},
 "2024-04-17_la-rondine-metropolitan-opera": {
 "at": "2026-12-23",
 "s": "The Metropolitan Opera"
+},
+"2024-04-17_marin-des-montagnes": {
+"at": "2026-12-23",
+"s": "MPM Films"
 },
 "2024-04-17_orso": {
 "at": "2026-12-23",
 "s": "Bruno Mercier",
 "pp": 1
 },
+"2024-04-17_velaiilla-pattadhari": {
+"at": "2026-12-23"
+},
 "2024-04-17_zaman-dark": {
 "at": "2026-12-23",
 "s": "VisioSfeir, Hot Zones Productions, Cinema Group Film Foundation"
+},
+"2024-04-24_bushman": {
+"at": "2026-12-23"
+},
+"2024-04-24_citadel": {
+"at": "2026-12-23",
+"s": "Les Mûres sauvages"
 },
 "2024-04-24_indivision": {
 "at": "2026-12-23",
 "s": "Emmanuel Barrault, Leila Kilani",
 "pp": 1
 },
+"2024-04-24_lakme-opera-comique": {
+"at": "2026-12-23"
+},
+"2024-04-24_le-brame-de-la-licorne": {
+"at": "2026-12-23",
+"s": "Microlumen",
+"tm": 1275253
+},
 "2024-04-24_le-cahier-de-daniele-kahn": {
 "at": "2026-12-23",
 "s": "Anekdota Productions, France Télévisions, Histoire TV"
+},
+"2024-04-24_le-royal-ballet-le-lac-des-cygnes": {
+"at": "2026-12-23",
+"s": "Liam Scarlett"
+},
+"2024-04-24_le-temps-du-voyage": {
+"at": "2026-12-23",
+"s": "Libre Cours",
+"tm": 1260104
+},
+"2024-04-24_macbeth-comedie-francaise": {
+"at": "2026-12-23"
+},
+"2024-04-24_mankatha": {
+"at": "2026-12-23"
+},
+"2024-04-24_marilu-rencontre-avec-une-femme-remarquable": {
+"at": "2026-12-23",
+"s": "Jean-Luc Ormières"
+},
+"2024-04-24_notre-record": {
+"at": "2026-12-23"
+},
+"2024-04-24_occupied-city": {
+"at": "2026-12-23",
+"s": "New Regency Pictures, Film4, A24, Family Affair Films"
 },
 "2024-04-24_que-notre-joie-demeure": {
 "at": "2026-12-23",
 "s": "Hésiode Productions"
 },
+"2024-05-01_aranmanai-4": {
+"at": "2026-12-23",
+"s": "Benzz Media, Avni Cinemax",
+"tm": 1140905
+},
+"2024-05-01_bernard-duvert-l-esprit-souffle-ou-il-veut": {
+"at": "2026-12-23",
+"s": "Les Films du Rhizome",
+"tm": 1282145
+},
+"2024-05-01_hollywood-buddha": {
+"at": "2026-12-23"
+},
 "2024-05-01_john-singer-sargent-mode-glamour": {
 "at": "2026-12-23",
 "s": "Exhibition on Screen (GB)"
 },
+"2024-05-01_karma": {
+"at": "2026-12-23",
+"s": "Philippe Caland"
+},
 "2024-05-01_la-planete-sauvage": {
 "at": "2026-12-23",
 "s": "Argos films, Les Films Armorial, ORTF"
+},
+"2024-05-01_le-gitan": {
+"at": "2026-12-23"
+},
+"2024-05-01_le-royal-opera-carmen-2024": {
+"at": "2026-12-23"
 },
 "2024-05-01_le-silence-de-sibel": {
 "at": "2026-12-23",
@@ -13761,6 +16140,13 @@
 "2024-05-01_malayalee-from-india": {
 "at": "2026-12-23",
 "s": "Magic Frames"
+},
+"2024-05-01_meme-si-tu-vas-sur-la-lune": {
+"at": "2026-12-23",
+"tm": 1256486
+},
+"2024-05-01_nadikar": {
+"at": "2026-12-23"
 },
 "2024-05-08_a-cheval-sur-le-tigre": {
 "at": "2026-12-23",
@@ -13774,6 +16160,12 @@
 "at": "2026-12-23",
 "s": "Panta Cinematografica, Mega Films"
 },
+"2024-05-08_ceremonie-d-ouverture-cannes-2024": {
+"at": "2026-12-23"
+},
+"2024-05-08_ciels-de-legendes-les-coulisses-de-l-aventure": {
+"at": "2026-12-23"
+},
 "2024-05-08_comme-un-lundi": {
 "at": "2026-12-23",
 "s": "CHOCOLATE"
@@ -13786,6 +16178,11 @@
 "at": "2026-12-23",
 "s": "Lux Film"
 },
+"2024-05-08_la-couleur-dans-les-mains": {
+"at": "2026-12-23",
+"s": "B&Films",
+"tm": 1282616
+},
 "2024-05-08_la-traite-des-blanches": {
 "at": "2026-12-23",
 "s": "Excelsa Film, Ponti-De Laurentiis Cinematografica"
@@ -13793,6 +16190,12 @@
 "2024-05-08_le-jardin-qui-bascule": {
 "at": "2026-12-23",
 "s": "O.F.F., Scorpion V"
+},
+"2024-05-08_le-pretre-du-rosaire": {
+"at": "2026-12-23"
+},
+"2024-05-08_madame-butterfly-metropolitan-opera": {
+"at": "2026-12-23"
 },
 "2024-05-08_maris-en-liberte": {
 "at": "2026-12-23",
@@ -13813,6 +16216,9 @@
 "2024-05-15_a-la-legere": {
 "at": "2026-12-23",
 "s": "Les Films du Balibari, France Télévisions, Les Docks du Film"
+},
+"2024-05-15_bliss-acces-live-titoff-showbiz": {
+"at": "2026-12-23"
 },
 "2024-05-15_guruvayoor-ambalanadayil": {
 "at": "2026-12-23",
@@ -13839,6 +16245,10 @@
 "at": "2026-12-23",
 "s": "Kilima Media, Euskal Irrati Telebista (EiTB)"
 },
+"2024-05-22_l-espoir-au-c-ur-du-chaos": {
+"at": "2026-12-23",
+"s": "JTM production"
+},
 "2024-05-22_la-vengeance-du-dragon-noir": {
 "at": "2026-12-23"
 },
@@ -13850,9 +16260,18 @@
 "at": "2026-12-23",
 "s": "Cornelius Films, Maluta Films, Escac Films"
 },
+"2024-05-22_rascal-does-not-dream": {
+"at": "2026-12-23"
+},
 "2024-05-22_thalavan": {
 "at": "2026-12-23",
 "s": "Arun Narayan Productions, London Studios"
+},
+"2024-05-22_turbo": {
+"at": "2026-12-23"
+},
+"2024-05-22_uchronietzsche-parabolique": {
+"at": "2026-12-23"
 },
 "2024-05-29_39-45-elles-n-ont-rien-oublie": {
 "at": "2026-12-23",
@@ -13862,9 +16281,20 @@
 "at": "2026-12-23",
 "s": "Parce Que Films"
 },
+"2024-05-29_axomama-une-histoire-de-pomme-de-terre": {
+"at": "2026-12-23",
+"tm": 1296445
+},
+"2024-05-29_bragow": {
+"at": "2026-12-23"
+},
 "2024-05-29_garudan": {
 "at": "2026-12-23",
 "s": "Lark Studios, Grass Root Film Company"
+},
+"2024-05-29_l-ascension": {
+"at": "2026-12-23",
+"s": "Mosfilm"
 },
 "2024-05-29_l-ennemi-public-n-0": {
 "at": "2026-12-23",
@@ -13886,6 +16316,9 @@
 "at": "2026-12-23",
 "s": "Fono Roma, Les Films Corona"
 },
+"2024-06-05_le-royal-opera-andrea-chenier": {
+"at": "2026-12-23"
+},
 "2024-06-05_munjya": {
 "at": "2026-12-23",
 "s": "Maddock Films"
@@ -13903,17 +16336,75 @@
 "s": "Kartik Singh",
 "pp": 1
 },
+"2024-06-12_crepuscule": {
+"at": "2026-12-23"
+},
+"2024-06-12_kudi-haryane-val-di": {
+"at": "2026-12-23",
+"tm": 1184245
+},
+"2024-06-12_les-passeurs": {
+"at": "2026-12-23",
+"s": "TS Productions"
+},
+"2024-06-12_les-premiers-jours": {
+"at": "2026-12-23",
+"tm": 1128066
+},
+"2024-06-19_caligula-the-ultimate-cut": {
+"at": "2026-12-23"
+},
+"2024-06-19_conversation-la-horde-rone": {
+"at": "2026-12-23"
+},
+"2024-06-19_fairy-tail-100-years-quest-en-route-pour-la-quete-de-100-ans": {
+"at": "2026-12-23"
+},
+"2024-06-19_grrr": {
+"at": "2026-12-23"
+},
 "2024-06-19_l-experience-zola": {
 "at": "2026-12-23",
 "s": "Bellota Films, Stemal Entertainment"
+},
+"2024-06-19_le-vampire-noir": {
+"at": "2026-12-23"
 },
 "2024-06-19_let-s-get-lost": {
 "at": "2026-12-23",
 "s": "Little Bear Productions"
 },
+"2024-06-19_lightning-up-the-stars": {
+"at": "2026-12-23"
+},
+"2024-06-19_maria": {
+"at": "2026-12-23",
+"s": "Fin Août Productions, Tarantula, Orange Studio",
+"tm": 971968
+},
+"2024-06-19_master": {
+"at": "2026-12-23"
+},
+"2024-06-19_michel-sardou-le-concert-au-cinema": {
+"at": "2026-12-23"
+},
 "2024-06-19_natura": {
 "at": "2026-12-23",
 "s": "Furious Films"
+},
+"2024-06-19_nomad": {
+"at": "2026-12-23",
+"s": "Jeffrey Lau"
+},
+"2024-06-19_nouveau-monde": {
+"at": "2026-12-23",
+"s": "120 Prods"
+},
+"2024-06-19_oxbow-movie-night-summer-edition-2": {
+"at": "2026-12-23"
+},
+"2024-06-19_que-la-bete-meure": {
+"at": "2026-12-23"
 },
 "2024-06-19_sinjar-naissance-des-fantomes": {
 "at": "2026-12-23",
@@ -13923,13 +16414,28 @@
 "at": "2026-12-23",
 "s": "V Creations, Gemini Productions"
 },
+"2024-06-19_un-meurtre-pour-rien": {
+"at": "2026-12-23"
+},
 "2024-06-26_jatt-juliet-3": {
 "at": "2026-12-23",
 "s": "Speed Records, Storytime Productions, White Hill Studios"
 },
+"2024-06-26_toofan": {
+"at": "2026-12-23"
+},
 "2024-06-26_vas-tu-renoncer": {
 "at": "2026-12-23",
 "s": "Les Films de la Nuit, Zadig Productions, Centre Pompidou"
+},
+"2024-07-03_les-sept-samourais": {
+"at": "2026-12-23",
+"s": "TOHO",
+"tm": 346
+},
+"2024-07-03_pompo-the-cinephile": {
+"at": "2026-12-23",
+"s": "Motoki Mukaichi"
 },
 "2024-07-03_the-human-surge-3": {
 "at": "2026-12-23",
@@ -13950,6 +16456,13 @@
 "at": "2026-12-23",
 "s": "Excellent Film, Toei Video Company, Daiei Film"
 },
+"2024-07-10_indian-2": {
+"at": "2026-12-23"
+},
+"2024-07-10_l-arbre-a-contes": {
+"at": "2026-12-23",
+"tm": 1300505
+},
 "2024-07-10_l-aventuriere": {
 "at": "2026-12-23",
 "s": "Pedro A. Calderón"
@@ -13959,6 +16472,12 @@
 "s": "Antoine Playoust",
 "pp": 1
 },
+"2024-07-10_napoleon-vu-par-abel-gance-partie-1": {
+"at": "2026-12-23"
+},
+"2024-07-10_napoleon-vu-par-abel-gance-partie-2": {
+"at": "2026-12-23"
+},
 "2024-07-10_partie-de-campagne": {
 "at": "2026-12-23",
 "s": "Panthéon Productions"
@@ -13966,6 +16485,14 @@
 "2024-07-10_prends-moi-dans-tes-bras": {
 "at": "2026-12-23",
 "s": "Producciones Calderón S.A."
+},
+"2024-07-10_saravah": {
+"at": "2026-12-23",
+"s": "Saravah"
+},
+"2024-07-10_sarfira": {
+"at": "2026-12-23",
+"s": "Aruna Bhatia, Jyotika, Vikram Malhotra, Suriya"
 },
 "2024-07-10_victimes-du-peche": {
 "at": "2026-12-23",
@@ -13978,6 +16505,13 @@
 "2024-07-17_les-tricheurs": {
 "at": "2026-12-23",
 "s": "Les Films Primatice"
+},
+"2024-07-17_les-tsiganes-montent-au-ciel": {
+"at": "2026-12-23",
+"s": "Mosfilm"
+},
+"2024-07-17_territoires-animes": {
+"at": "2026-12-23"
 },
 "2024-07-24_angele": {
 "at": "2026-12-23",
@@ -14027,6 +16561,9 @@
 "at": "2026-12-23",
 "s": "Les Films Marcel Pagnol"
 },
+"2024-07-24_teenz": {
+"at": "2026-12-23"
+},
 "2024-07-24_topaze": {
 "at": "2026-12-23",
 "s": "Les Films Marcel Pagnol"
@@ -14034,6 +16571,12 @@
 "2024-07-31_auron-mein-kahan-dum-tha": {
 "at": "2026-12-23",
 "s": "Panorama Studios, Reliance Entertainment, Friday Filmworks"
+},
+"2024-07-31_blackpink-world-tour-born-pink-in-cinemas": {
+"at": "2026-12-23"
+},
+"2024-07-31_boat": {
+"at": "2026-12-23"
 },
 "2024-07-31_creaturas": {
 "at": "2026-12-23",
@@ -14055,6 +16598,10 @@
 "at": "2026-12-23",
 "s": "Lux Film"
 },
+"2024-08-07_errance-sans-retour": {
+"at": "2026-12-23",
+"s": "Mö Films"
+},
 "2024-08-07_les-deux-anglaises-et-le-continent": {
 "at": "2026-12-23",
 "s": "Cinétel, Les Films du Carrosse"
@@ -14075,6 +16622,10 @@
 "at": "2026-12-23",
 "s": "Samuel Bronston Productions, Paramount Pictures"
 },
+"2024-08-14_la-legende-de-l-aigle-chasseur-de-heros": {
+"at": "2026-12-23",
+"s": "Jet Tone Films"
+},
 "2024-08-14_mr-bachchan": {
 "at": "2026-12-23",
 "s": "People Media Factory, T-Series Films"
@@ -14082,6 +16633,10 @@
 "2024-08-14_stree-2": {
 "at": "2026-12-23",
 "s": "Maddock Films, Jio Studios"
+},
+"2024-08-21_chien-enrage": {
+"at": "2026-12-23",
+"s": "Shintoho Company Ltd, Film Art Association, Toho"
 },
 "2024-08-21_le-dernier-bus": {
 "at": "2026-12-23",
@@ -14091,9 +16646,24 @@
 "at": "2026-12-23",
 "s": "AVCO Embassy Pictures, Katzka-Loeb"
 },
+"2024-08-21_les-bas-fonds": {
+"at": "2026-12-23",
+"s": "Toho Company Ltd."
+},
+"2024-08-21_les-salauds-dorment-en-paix": {
+"at": "2026-12-23",
+"s": "Kurosawa Production, Toho"
+},
 "2024-08-21_meme-dans-les-orties": {
 "at": "2026-12-23",
 "s": "Kick a Farce Films"
+},
+"2024-08-21_naruto-boruto-nuit-a-konoha": {
+"at": "2026-12-23"
+},
+"2024-08-21_rodeo": {
+"at": "2026-12-23",
+"s": "Colonelle Films"
 },
 "2024-08-21_vaazhai": {
 "at": "2026-12-23",
@@ -14107,14 +16677,34 @@
 "at": "2026-12-23",
 "s": "Kurosawa Films, Toho"
 },
+"2024-08-28_alienoid-l-affrontement": {
+"at": "2026-12-23",
+"s": "Caper Film",
+"tm": 626412
+},
+"2024-08-28_altair-les-villes-sacrees-au-c-ur-des-religions": {
+"at": "2026-12-23"
+},
+"2024-08-28_camargue-sous-les-sabots": {
+"at": "2026-12-23"
+},
 "2024-08-28_dreaming-walls": {
 "at": "2026-12-23",
 "s": "Martin Scorsese",
 "pp": 1
 },
+"2024-08-28_l-inde-fascinante": {
+"at": "2026-12-23"
+},
 "2024-08-28_la-garconniere": {
 "at": "2026-12-23",
 "s": "The Mirisch Company"
+},
+"2024-08-28_la-rentree-du-select-2024": {
+"at": "2026-12-23"
+},
+"2024-08-28_les-chateaux-du-bonheur": {
+"at": "2026-12-23"
 },
 "2024-08-28_molang-au-cinema": {
 "at": "2026-12-23",
@@ -14136,6 +16726,12 @@
 "2024-08-28_surya-s-saturday": {
 "at": "2026-12-23",
 "s": "DVV Entertainment"
+},
+"2024-08-28_thailande-le-pays-des-hommes-libres": {
+"at": "2026-12-23"
+},
+"2024-08-28_toubib": {
+"at": "2026-12-23"
 },
 "2024-09-04_adieu-philippine": {
 "at": "2026-12-23",
@@ -14170,9 +16766,31 @@
 "at": "2026-12-23",
 "s": "Callipix, Les films du Chef-Lieu"
 },
+"2024-09-04_les-noces-de-figaro-the-royal-opera": {
+"at": "2026-12-23"
+},
+"2024-09-04_rush": {
+"at": "2026-12-23",
+"s": "Marc Jonathan Vian"
+},
+"2024-09-04_sans-mouvement-pas-de-lumiere": {
+"at": "2026-12-23"
+},
+"2024-09-04_the-greatest-of-all-time": {
+"at": "2026-12-23"
+},
+"2024-09-11_ajayante-randam-moshanam": {
+"at": "2026-12-23"
+},
 "2024-09-11_anais-2-chapitres": {
 "at": "2026-12-23",
 "s": "Squawk"
+},
+"2024-09-11_ardaas-sarbat-de-bhalle-di": {
+"at": "2026-12-23"
+},
+"2024-09-11_c-urs-perdus": {
+"at": "2026-12-23"
 },
 "2024-09-11_il-etait-une-fois-l-amerique-hospital": {
 "at": "2026-12-23",
@@ -14194,6 +16812,10 @@
 "at": "2026-12-23",
 "s": "Les Alchimistes"
 },
+"2024-09-11_spondyfight": {
+"at": "2026-12-23",
+"tm": 1354880
+},
 "2024-09-11_tahiti-les-jours-du-retour": {
 "at": "2026-12-23",
 "s": "Sophie Faudel",
@@ -14202,6 +16824,9 @@
 "2024-09-11_usher-rendez-vous-a-paris": {
 "at": "2026-12-23",
 "s": "Arcovision Pictures, Kingdom Films, Laffitte Group Productions"
+},
+"2024-09-18_alice-guy-premiere-femme-realisatrice": {
+"at": "2026-12-23"
 },
 "2024-09-18_ibbani-tabbida-ileyali": {
 "at": "2026-12-23",
@@ -14215,13 +16840,48 @@
 "at": "2026-12-23",
 "s": "Nero Films"
 },
+"2024-09-18_l-usage-du-monde-voyage-entre-nature-et-culture": {
+"at": "2026-12-23",
+"tm": 1357842
+},
 "2024-09-18_la-rue-rouge": {
 "at": "2026-12-23",
 "s": "Diana Productions, Universal Pictures"
 },
+"2024-09-18_le-c-ur-qui-bat": {
+"at": "2026-12-23"
+},
 "2024-09-18_le-grand-vide": {
 "at": "2026-12-23",
 "s": "JD Films"
+},
+"2024-09-18_le-piege": {
+"at": "2026-12-23"
+},
+"2024-09-18_les-aventures-ordinaires": {
+"at": "2026-12-23",
+"tm": 1357844
+},
+"2024-09-18_pat-et-mat-un-dernier-tour-de-vis": {
+"at": "2026-12-23",
+"tm": 1259480
+},
+"2024-09-18_petits-contes-sous-l-ocean": {
+"at": "2026-12-23"
+},
+"2024-09-18_programme-court-metrage-americain": {
+"at": "2026-12-23"
+},
+"2024-09-18_toxicily": {
+"at": "2026-12-23",
+"s": "Elda Productions"
+},
+"2024-09-25_after": {
+"at": "2026-12-23",
+"s": "Salt For Sugar Films, Société Acéphale"
+},
+"2024-09-25_bona": {
+"at": "2026-12-23"
 },
 "2024-09-25_d-est": {
 "at": "2026-12-23",
@@ -14247,6 +16907,13 @@
 "at": "2026-12-23",
 "s": "Goodwill Entertainments"
 },
+"2024-09-25_les-belles-creatures": {
+"at": "2026-12-23",
+"s": "Anton Máni Svansson"
+},
+"2024-09-25_les-maux-de-notre-alimentation": {
+"at": "2026-12-23"
+},
 "2024-09-25_les-rendez-vous-d-anna": {
 "at": "2026-12-23",
 "s": "Paradise Films, Unité Trois, ZDF"
@@ -14254,6 +16921,13 @@
 "2024-09-25_lubber-pandhu": {
 "at": "2026-12-23",
 "s": "Prince Pictures"
+},
+"2024-09-25_ma-sacree-jeunesse": {
+"at": "2026-12-23",
+"s": "12 Hour productions"
+},
+"2024-09-25_moteur-le-reseau-des-festivals-de-cinema-de-rouen": {
+"at": "2026-12-23"
 },
 "2024-09-25_mother-land": {
 "at": "2026-12-23",
@@ -14263,6 +16937,22 @@
 "at": "2026-12-23",
 "s": "ZDF, Paradise Films, Unité Trois"
 },
+"2024-09-25_pandas": {
+"at": "2026-12-23",
+"s": "Warner Bros."
+},
+"2024-09-25_resistances-quartiers-lointains-saison-8": {
+"at": "2026-12-23"
+},
+"2024-09-25_veronique-sanson-hasta-luego-le-concert-au-cinema": {
+"at": "2026-12-23"
+},
+"2024-10-02_coldplay-global-theatrical-listening-event": {
+"at": "2026-12-23"
+},
+"2024-10-02_docs-d-aude-1": {
+"at": "2026-12-23"
+},
 "2024-10-02_la-sirene-a-barbe": {
 "at": "2026-12-23",
 "s": "Perspective Films"
@@ -14271,13 +16961,29 @@
 "at": "2026-12-23",
 "s": "Gastibeltza Filmak, Tentazioa Produkzioak, EiTB"
 },
+"2024-10-02_terremoto": {
+"at": "2026-12-23",
+"s": "Les films de l'autre cougar"
+},
+"2024-10-02_the-metropolitan-opera-les-contes-d-hoffmann": {
+"at": "2026-12-23"
+},
 "2024-10-09_a-l-ombre-de-l-abbaye-de-clairvaux": {
 "at": "2026-12-23",
 "s": "Callysta Productions, Les films du grain de sable, A Vif Cinémas"
 },
+"2024-10-09_a-la-rencontre-d-un-aventurier-breton": {
+"at": "2026-12-23"
+},
+"2024-10-09_bocchi-the-rock-recap-part-1-2": {
+"at": "2026-12-23"
+},
 "2024-10-09_carrie-au-bal-du-diable": {
 "at": "2026-12-23",
 "s": "United Artists"
+},
+"2024-10-09_competition-court-metrage-1-liban-2024": {
+"at": "2026-12-23"
 },
 "2024-10-09_el-topo": {
 "at": "2026-12-23",
@@ -14307,6 +17013,21 @@
 "at": "2026-12-23",
 "s": "Salamanca Cine, VraiVrai FIlms"
 },
+"2024-10-09_matka": {
+"at": "2026-12-23"
+},
+"2024-10-09_mon-petit-halloween": {
+"at": "2026-12-23"
+},
+"2024-10-09_my-hero-academia-you-re-next": {
+"at": "2026-12-23",
+"s": "BONES, TOHO, Yomiuri Telecasting Corporation",
+"tm": 1159311
+},
+"2024-10-09_passion-interrompue": {
+"at": "2026-12-23",
+"tm": 1300021
+},
 "2024-10-09_santa-sangre": {
 "at": "2026-12-23",
 "s": "Produzioni Intersound, Productora Filmica Real"
@@ -14319,13 +17040,37 @@
 "at": "2026-12-23",
 "s": "Lyca Productions"
 },
+"2024-10-16_black": {
+"at": "2026-12-23"
+},
 "2024-10-16_bougainvillea": {
 "at": "2026-12-23",
 "s": "Amal Neerad Productions, Udaya Pictures"
 },
+"2024-10-16_chouette-un-jeu-d-enfants": {
+"at": "2026-12-23"
+},
+"2024-10-16_competition-courts-metrages-1-liban-fflf-2025": {
+"at": "2026-12-23"
+},
+"2024-10-16_competition-courts-metrages-2-liban-fflf-2025": {
+"at": "2026-12-23"
+},
+"2024-10-16_competition-courts-metrages-3-liban-fflf-2025": {
+"at": "2026-12-23"
+},
+"2024-10-16_competition-courts-metrages-4-liban-fflf-2025": {
+"at": "2026-12-23"
+},
+"2024-10-16_competition-courts-metrages-5-liban-fflf-2025": {
+"at": "2026-12-23"
+},
 "2024-10-16_le-sentier-des-absents": {
 "at": "2026-12-23",
 "s": "TAJINE STUDIO"
+},
+"2024-10-16_les-petites-mains": {
+"at": "2026-12-23"
 },
 "2024-10-16_les-violons-du-bal": {
 "at": "2026-12-23",
@@ -14340,14 +17085,52 @@
 "at": "2026-12-23",
 "s": "Les Films du Lierre"
 },
+"2024-10-23_four-letter-words": {
+"at": "2026-12-23",
+"s": "Koorosh Yaraghi"
+},
 "2024-10-23_la-deposition": {
 "at": "2026-12-23",
 "s": "Pierre-Olivier Bardet",
 "pp": 1
 },
+"2024-10-23_prince-of-broadway": {
+"at": "2026-12-23",
+"s": "Cre Film"
+},
+"2024-10-23_sitabaomba-chez-les-zebus-francophones": {
+"at": "2026-12-23",
+"s": "Papang Films, Endemika Films, Niko Films, Diam Production"
+},
+"2024-10-23_souviens-toi-du-futur": {
+"at": "2026-12-23",
+"s": "MK Productions, Galatée Films",
+"tm": 1361324
+},
+"2024-10-23_starlet": {
+"at": "2026-12-23",
+"s": "Cunningham & Maybach Films"
+},
+"2024-10-23_sur-un-air-de-chine": {
+"at": "2026-12-23",
+"s": "Zadig Productions",
+"tm": 1341604
+},
+"2024-10-23_take-out": {
+"at": "2026-12-23",
+"s": "Sean Baker"
+},
 "2024-10-23_whitney-houston-the-concert-for-a-new-south-africa-durban": {
 "at": "2026-12-23",
 "s": "Trafalgar Releasing"
+},
+"2024-10-30_flow-le-chat-qui-n-avait-plus-peur-de-l-eau": {
+"at": "2026-12-23",
+"s": "Sacrebleu Productions, DreamWell, Ciné-Litté, Take Five"
+},
+"2024-10-30_godzilla-minus-one-minus-color": {
+"at": "2026-12-23",
+"s": "Toho"
 },
 "2024-10-30_la-rebellion": {
 "at": "2026-12-23",
@@ -14357,6 +17140,10 @@
 "at": "2026-12-23",
 "s": "Arte France Cinéma, Bayerischer Rundfunk (BR), Österreichischer Rundfunk (ORF), Wega Film"
 },
+"2024-10-30_le-feu-sacre-lumiere-de-la-resurrection-du-christ": {
+"at": "2026-12-23",
+"tm": 1380048
+},
 "2024-10-30_le-repli": {
 "at": "2026-12-23",
 "s": "Drôle de trame"
@@ -14365,13 +17152,37 @@
 "at": "2026-12-23",
 "s": "Wega Film"
 },
+"2024-10-30_lemmings-1-l-arcadie": {
+"at": "2026-12-23"
+},
+"2024-10-30_les-jours": {
+"at": "2026-12-23",
+"s": "Colonelle Films"
+},
 "2024-10-30_lucky-baskhar": {
 "at": "2026-12-23",
 "s": "Sithara Entertainments, Fortune Four Cinemas, Srikara Studios"
 },
+"2024-10-30_organisation-super-insolite-au-cinema": {
+"at": "2026-12-23"
+},
+"2024-10-30_trois-chemins-vers-le-lac": {
+"at": "2026-12-23"
+},
+"2024-11-06_coraline-15eme-anniversaire": {
+"at": "2026-12-23",
+"s": "Henry Selick, Bill Mechanic, Claire Jennings, Mary Sandell"
+},
 "2024-11-06_hiding-saddam-hussein": {
 "at": "2026-12-23",
 "s": "Hene Films, Rudaw Media, TV2 Nord (DK)"
+},
+"2024-11-06_l-uf-et-la-poule": {
+"at": "2026-12-23"
+},
+"2024-11-06_le-mur-qui-nous-separe": {
+"at": "2026-12-23",
+"s": "Kevin Lee"
 },
 "2024-11-06_le-plaisir": {
 "at": "2026-12-23",
@@ -14381,33 +17192,77 @@
 "at": "2026-12-23",
 "s": "Franco London Films, Indusfilms, Rizzoli Film"
 },
+"2024-11-06_oylem": {
+"at": "2026-12-23",
+"s": "Eternity LTD",
+"tm": 1052001
+},
 "2024-11-06_sans-lendemain": {
 "at": "2026-12-23",
 "s": "Ciné-Alliance"
+},
+"2024-11-06_temoins": {
+"at": "2026-12-23"
+},
+"2024-11-06_theret-n-487": {
+"at": "2026-12-23",
+"s": "LFB Productions",
+"tm": 1383533
 },
 "2024-11-06_veer-zaara": {
 "at": "2026-12-23",
 "s": "Yash Raj Films, Veer Zaara Pictures"
 },
+"2024-11-06_voyage-a-gaza": {
+"at": "2026-12-23"
+},
 "2024-11-13_andrea-bocelli-30-the-celebration": {
 "at": "2026-12-23",
 "s": "Mercury Studios, Impact Productions"
+},
+"2024-11-13_bhairathi-ranagal": {
+"at": "2026-12-23",
+"s": "Geetha Shivarajkumar"
 },
 "2024-11-13_e-1027-eileen-gray-et-la-maison-en-bord-de-mer": {
 "at": "2026-12-23",
 "s": "Das Kollektiv, soap factory, SRG SSR"
 },
+"2024-11-13_grand-choral-pour-la-paix": {
+"at": "2026-12-23"
+},
 "2024-11-13_kanguva": {
 "at": "2026-12-23",
 "s": "UV Creations, Studio Green"
+},
+"2024-11-13_les-ours-gloutons-au-pole-nord": {
+"at": "2026-12-23",
+"tm": 1379652
+},
+"2024-11-13_retour-a-la-raison": {
+"at": "2026-12-23",
+"s": "Cinenovo"
 },
 "2024-11-13_se-souvenir-d-une-ville": {
 "at": "2026-12-23",
 "s": "AlterEgo, Alina Film, Pravo Ljudski"
 },
+"2024-11-13_shawn-mendes-for-friends-family-only-a-live-concert-film": {
+"at": "2026-12-23"
+},
+"2024-11-20_au-coeur-de-l-eau-vive": {
+"at": "2026-12-23",
+"s": "Bon Voyage Films"
+},
+"2024-11-20_d-un-pays-lointain": {
+"at": "2026-12-23"
+},
 "2024-11-20_direct-action": {
 "at": "2026-12-23",
 "s": "CASKFILMS, Volte Films, Jeonju International Film Festival"
+},
+"2024-11-20_il-faut-sauver-noel": {
+"at": "2026-12-23"
 },
 "2024-11-20_jouer-et-grandir": {
 "at": "2026-12-23",
@@ -14416,6 +17271,10 @@
 "2024-11-20_la-cavale-des-fous": {
 "at": "2026-12-23",
 "s": "Fidélité Films, France 2 Cinéma, Sofiarp"
+},
+"2024-11-20_les-images-des-ombres": {
+"at": "2026-12-23",
+"s": "Golf Persique Film"
 },
 "2024-11-20_mechanic-rocky": {
 "at": "2026-12-23",
@@ -14429,6 +17288,9 @@
 "at": "2026-12-23",
 "s": "Gaumont International, Productions 2000"
 },
+"2024-11-20_the-metropolitan-opera-tosca-2024": {
+"at": "2026-12-23"
+},
 "2024-11-20_un-nuage-entre-les-dents": {
 "at": "2026-12-23",
 "s": "Les Productions de la Guéville"
@@ -14437,19 +17299,36 @@
 "at": "2026-12-23",
 "s": "Seventh Art Productions"
 },
+"2024-11-27_a-holy-family": {
+"at": "2026-12-23",
+"s": "Stefano Centini, Jean-Laurent Csinidis"
+},
 "2024-11-27_arlempdes-la-legende-du-premier-chateau-de-la-loire": {
 "at": "2026-12-23",
 "s": "Marina Golenko, Titouan Monnier",
 "pp": 1
 },
+"2024-11-27_film-officiel-24-heures-du-mans-2024": {
+"at": "2026-12-23"
+},
+"2024-11-27_karan-arjun": {
+"at": "2026-12-23",
+"s": "Rakesh Roshan"
+},
 "2024-11-27_krishnamurti-la-revolution-du-silence": {
 "at": "2026-12-23",
 "s": "Mäya Films"
+},
+"2024-11-27_la-reine-des-neiges-l-histoire-oubliee": {
+"at": "2026-12-23"
 },
 "2024-11-27_le-terroriste": {
 "at": "2026-12-23",
 "s": "Tullio Kezich, Alberto Soffientini",
 "pp": 1
+},
+"2024-11-27_miss-you": {
+"at": "2026-12-23"
 },
 "2024-11-27_nelly-nadine": {
 "at": "2026-12-23",
@@ -14463,6 +17342,9 @@
 "at": "2026-12-23",
 "s": "Otto Preminger Films"
 },
+"2024-11-27_zebra": {
+"at": "2026-12-23"
+},
 "2024-12-04_chaussure-a-son-pied": {
 "at": "2026-12-23",
 "s": "London Films Productions, British Lion Films"
@@ -14471,6 +17353,10 @@
 "at": "2026-12-23",
 "s": "Ealing Studios, The Rank Organisation"
 },
+"2024-12-04_l-esprit-de-l-arcouest-raconte-par-helene-langevin-joliot": {
+"at": "2026-12-23",
+"s": "Rennes en Sciences"
+},
 "2024-12-04_l-homme-au-complet-blanc": {
 "at": "2026-12-23",
 "s": "The Rank Organisation, Ealing Studios"
@@ -14478,6 +17364,9 @@
 "2024-12-04_la-vie-des-hommes-infames": {
 "at": "2026-12-23",
 "s": "Shellac Sud, Pictanovo, CNC"
+},
+"2024-12-04_le-conte-des-contes-les-films-de-youri-norstein": {
+"at": "2026-12-23"
 },
 "2024-12-04_multitude-le-film": {
 "at": "2026-12-23",
@@ -14495,9 +17384,16 @@
 "at": "2026-12-23",
 "s": "Wheel Productions, United Artists"
 },
+"2024-12-04_sans-rien-savoir-d-elle": {
+"at": "2026-12-23",
+"s": "Rizzoli Film S.p.a."
+},
 "2024-12-04_solo-leveling-reawakening": {
 "at": "2026-12-23",
 "s": "Aniplex, A-1 Pictures"
+},
+"2024-12-04_sorgavaasal": {
+"at": "2026-12-23"
 },
 "2024-12-04_tueurs-de-dames": {
 "at": "2026-12-23",
@@ -14514,6 +17410,17 @@
 "2024-12-11_au-nom-du-pape-roi": {
 "at": "2026-12-23",
 "s": "Juppiter Generale Cinematografica"
+},
+"2024-12-11_casse-noisette-the-royal-ballet": {
+"at": "2026-12-23",
+"s": "Peter Wright"
+},
+"2024-12-11_chandramukhi": {
+"at": "2026-12-23"
+},
+"2024-12-11_daft-punk-leiji-matsumoto-s-interstella-5555-the-5tory-of-the-5ecret-5tar-5ystem": {
+"at": "2026-12-23",
+"s": "Thomas Bangalter, Guy-Manuel de Homem-Christo, Hiroyuki Sakurada"
 },
 "2024-12-11_femmes-entre-elles": {
 "at": "2026-12-23",
@@ -14555,9 +17462,16 @@
 "at": "2026-12-23",
 "s": "Vides Cinematografica, Cinematografica Associati, Intermondia Films"
 },
+"2024-12-11_otto-preminger-anatomie-d-un-realisateur": {
+"at": "2026-12-23",
+"s": "Österreichischer Rundfunk (ORF)"
+},
 "2024-12-11_pain-amour-et-fantaisie": {
 "at": "2026-12-23",
 "s": "Titanus"
+},
+"2024-12-11_soodhu-kavvum-2-naatum-naatu-makkalum": {
+"at": "2026-12-23"
 },
 "2024-12-18_au-c-ur-des-volcans-requiem-pour-katia-et-maurice-krafft": {
 "at": "2026-12-23",
@@ -14571,9 +17485,23 @@
 "at": "2026-12-23",
 "s": "Magic Frames, Vilasini Cinemas"
 },
+"2024-12-18_mon-beau-sapin": {
+"at": "2026-12-23",
+"tm": 1384668
+},
 "2024-12-18_rifle-club": {
 "at": "2026-12-23",
 "s": "OPM Dream Mill Cinemas, TRU Stories Entertainment"
+},
+"2024-12-18_the-unspoken-heart": {
+"at": "2026-12-23",
+"tm": 1408476
+},
+"2024-12-18_ui": {
+"at": "2026-12-23"
+},
+"2024-12-18_viduthalai-part-2": {
+"at": "2026-12-23"
 },
 "2024-12-25_baby-john": {
 "at": "2026-12-23",
@@ -14587,9 +17515,26 @@
 "at": "2026-12-23",
 "s": "Aashirvad Cinemas, The Raviz"
 },
+"2024-12-25_domas-le-reveur": {
+"at": "2026-12-23",
+"s": "Lietuvos Kinostudija"
+},
+"2024-12-25_surface-of-blood": {
+"at": "2026-12-23",
+"s": "Dark River Studios"
+},
+"2025-01-01_la-source": {
+"at": "2026-12-23",
+"s": "Sarra Ben Hassen, Annick Blanc, Nadim Cheikhrouha, Maria Gracia Turgeon"
+},
 "2025-01-01_les-enchaines": {
 "at": "2026-12-23",
 "s": "RKO Radio Pictures, Vanguard Films"
+},
+"2025-01-01_mika-ex-machina": {
+"at": "2026-12-23",
+"s": "Les Films de la Transe, Galatée Films, Allons Voir",
+"tm": 1281204
 },
 "2025-01-01_pyramiden": {
 "at": "2026-12-23",
@@ -14603,13 +17548,27 @@
 "at": "2026-12-23",
 "s": "Selznick International Pictures"
 },
+"2025-01-01_rouge-la-couleur-qui-annonce-le-journal": {
+"at": "2026-12-23"
+},
 "2025-01-01_totto-chan-la-petite-fille-a-la-fenetre": {
 "at": "2026-12-23",
 "s": "Shin-Ei Animation, TOHO, Totto-chan Production Committee"
 },
+"2025-01-08_bernie": {
+"at": "2026-12-23",
+"s": "Wind Dancer Productions, Deep Freeze Production, Horsethief Pictures, Mandalay Vision"
+},
+"2025-01-08_game-changer": {
+"at": "2026-12-23",
+"s": "Dil Raju"
+},
 "2025-01-08_gosses-de-tokyo": {
 "at": "2026-12-23",
 "s": "Shochiku Films Ltd."
+},
+"2025-01-08_identity": {
+"at": "2026-12-23"
 },
 "2025-01-08_kadhalikka-neramillai": {
 "at": "2026-12-23",
@@ -14622,6 +17581,9 @@
 "2025-01-08_la-clepsydre": {
 "at": "2026-12-23",
 "s": "Zespół Filmowy \"Silesia\""
+},
+"2025-01-08_nesippaya": {
+"at": "2026-12-23"
 },
 "2025-01-08_rekhachithram": {
 "at": "2026-12-23",
@@ -14639,6 +17601,23 @@
 "at": "2026-12-23",
 "s": "Codo Cinéma"
 },
+"2025-01-15_azaad": {
+"at": "2026-12-23"
+},
+"2025-01-15_bogre-le-christianisme-cathare-dans-l-europe-medievale": {
+"at": "2026-12-23"
+},
+"2025-01-15_crois-pas-qu-on-dort": {
+"at": "2026-12-23",
+"tm": 1380467
+},
+"2025-01-15_dreamland": {
+"at": "2026-12-23"
+},
+"2025-01-15_la-cour": {
+"at": "2026-12-23",
+"s": "Zadig Productions"
+},
 "2025-01-15_le-pavillon-d-or": {
 "at": "2026-12-23",
 "s": "Masaichi Nagata"
@@ -14646,6 +17625,12 @@
 "2025-01-15_le-sang-a-la-tete": {
 "at": "2026-12-23",
 "s": "Les Films Fernand Rivers"
+},
+"2025-01-15_les-contes-d-hoffmann-the-royal-opera": {
+"at": "2026-12-23"
+},
+"2025-01-15_les-extraordinaires-aventures-de-morph": {
+"at": "2026-12-23"
 },
 "2025-01-15_les-hommes-de-ma-mere": {
 "at": "2026-12-23",
@@ -14675,13 +17660,56 @@
 "at": "2026-12-23",
 "s": "Mammootty Kampany"
 },
+"2025-01-22_sankrathiki-vasthunam": {
+"at": "2026-12-23"
+},
+"2025-01-22_shimoni": {
+"at": "2026-12-23",
+"s": "Inpost Production"
+},
+"2025-01-22_the-metropolitan-opera-aida-2025": {
+"at": "2026-12-23",
+"s": "Michael Mayer"
+},
+"2025-01-22_transmettre": {
+"at": "2026-12-23"
+},
+"2025-01-29_apprendre": {
+"at": "2026-12-23",
+"s": "Les Films Hatari"
+},
+"2025-01-29_en-sortant-de-l-ecole-a-nous-le-monde": {
+"at": "2026-12-23",
+"tm": 1401163
+},
+"2025-01-29_g-i-dle-world-tour-idol-in-cinema": {
+"at": "2026-12-23",
+"s": "David Tu Sun Song"
+},
 "2025-01-29_itoiz-summer-sessions": {
 "at": "2026-12-23",
 "s": "Doxa Producciones"
 },
+"2025-01-29_jacques": {
+"at": "2026-12-23",
+"s": "Lysandre Leduc-Boudreau, Audrey-Ann Dupuis-Pierre",
+"tm": 1087610
+},
 "2025-01-29_jour-d-eclipse": {
 "at": "2026-12-23",
 "s": "Collection Opus, Odd Bird Films"
+},
+"2025-01-29_kudumbasthan": {
+"at": "2026-12-23"
+},
+"2025-01-29_la-maison-et-le-monde": {
+"at": "2026-12-23",
+"s": "National Film Development Corporation of India",
+"tm": 42092
+},
+"2025-01-29_la-mer-et-ses-vagues": {
+"at": "2026-12-23",
+"s": "Kafard films"
 },
 "2025-01-29_le-choix-du-pianiste": {
 "at": "2026-12-23",
@@ -14695,6 +17723,25 @@
 "at": "2026-12-23",
 "s": "U-NEXT, TV Man Union, Aeon Entertainment"
 },
+"2025-01-29_nct-dream-mystery-lab-dream-scape": {
+"at": "2026-12-23"
+},
+"2025-01-29_watter-par-la-force-du-vent": {
+"at": "2026-12-23"
+},
+"2025-02-05_beurk": {
+"at": "2026-12-23"
+},
+"2025-02-05_crazy-family": {
+"at": "2026-12-23",
+"s": "Directors Company, Art Theatre Guild"
+},
+"2025-02-05_ichi-the-killer": {
+"at": "2026-12-23"
+},
+"2025-02-05_iu-concert-the-winning": {
+"at": "2026-12-23"
+},
 "2025-02-05_l-homme-de-la-rue": {
 "at": "2026-12-23",
 "s": "Frank Capra Productions"
@@ -14703,6 +17750,9 @@
 "at": "2026-12-23",
 "s": "Aruac Filmes, Hutukara Associação Yanomami, Stemal Entertainment"
 },
+"2025-02-05_la-flute-enchantee-theatre-des-champs-elysees": {
+"at": "2026-12-23"
+},
 "2025-02-05_la-pampa": {
 "at": "2026-12-23",
 "s": "Agat Films & Cie / Ex Nihilo"
@@ -14710,6 +17760,10 @@
 "2025-02-05_la-peine": {
 "at": "2026-12-23",
 "s": "Citizen Films, Industrie Films"
+},
+"2025-02-05_la-vengeance-de-la-sirene": {
+"at": "2026-12-23",
+"s": "Art Theatre Guild, Directors Company"
 },
 "2025-02-05_le-miroir-aux-alouettes": {
 "at": "2026-12-23",
@@ -14728,17 +17782,39 @@
 "at": "2026-12-23",
 "s": "Wildside, Vision Distribution, RAI Cinema"
 },
+"2025-02-05_ponman": {
+"at": "2026-12-23"
+},
+"2025-02-05_pororo-et-le-dragon-geant": {
+"at": "2026-12-23"
+},
 "2025-02-05_the-flats": {
 "at": "2026-12-23",
 "s": "Films de Force Majeure, Thank You & Good Night Productions, Planet Korda Pictures"
+},
+"2025-02-12_ca-plane-pour-moi": {
+"at": "2026-12-23"
 },
 "2025-02-12_dinasari": {
 "at": "2026-12-23",
 "s": "Cynthia Production House"
 },
+"2025-02-12_geniales": {
+"at": "2026-12-23",
+"tm": 1397402
+},
 "2025-02-12_il-etait-une-fois-dans-l-ouest": {
 "at": "2026-12-23",
 "s": "Paramount Pictures, Rafran Cinematografica, San Marco"
+},
+"2025-02-12_le-dernier-souffle": {
+"at": "2026-12-23",
+"s": "KG Productions",
+"tm": 1271981
+},
+"2025-02-12_les-damnes": {
+"at": "2026-12-23",
+"s": "Shellac Sud, Okta Film, Michigan Films, Rai Cinema"
 },
 "2025-02-12_les-oublies-de-la-belle-etoile": {
 "at": "2026-12-23",
@@ -14747,6 +17823,12 @@
 "2025-02-12_painkili": {
 "at": "2026-12-23",
 "s": "Fahadh Faasil and Friends Private Limited, Urban Animal"
+},
+"2025-02-12_petite-frousse": {
+"at": "2026-12-23"
+},
+"2025-02-19_break-of-dawn": {
+"at": "2026-12-23"
 },
 "2025-02-19_brian-jones-et-les-rolling-stones": {
 "at": "2026-12-23",
@@ -14781,9 +17863,19 @@
 "at": "2026-12-23",
 "s": "Vels Film International, Wide Angle Media"
 },
+"2025-02-26_cronos": {
+"at": "2026-12-23",
+"s": "Fondo de Fomento a la Calidad Cinematografica, Iguana Producciones, Instituto Mexicano de Cinematografia, Universidad de Guadalajara"
+},
 "2025-02-26_david-golder": {
 "at": "2026-12-23",
 "s": "Les Films Marcel Vandal et Charles Delac"
+},
+"2025-02-26_georges-de-la-tour-l-ombre-et-la-flamme": {
+"at": "2026-12-23"
+},
+"2025-02-26_ive-the-1st-world-tour-in-cinema": {
+"at": "2026-12-23"
 },
 "2025-02-26_l-enigme-velazquez": {
 "at": "2026-12-23",
@@ -14793,9 +17885,16 @@
 "at": "2026-12-23",
 "s": "Les Films Marcel Vandal et Charles Delac"
 },
+"2025-02-26_le-lac-des-cygnes-the-royal-ballet": {
+"at": "2026-12-23"
+},
 "2025-02-26_les-cinq-gentlemen-maudits": {
 "at": "2026-12-23",
 "s": "Les Films Marcel Vandel et Charles Delac"
+},
+"2025-02-26_parcs-paradoxes-voyage-americain": {
+"at": "2026-12-23",
+"s": "France THM Production, Les Films Flamingo"
 },
 "2025-02-26_pepe-le-moko": {
 "at": "2026-12-23",
@@ -14805,9 +17904,35 @@
 "at": "2026-12-23",
 "s": "Les Films Marcel Vandal et Charles Delac, Département de la Charente, Cinémathèque de Toulouse"
 },
+"2025-02-26_to-the-north": {
+"at": "2026-12-23",
+"s": "deFilm"
+},
+"2025-02-26_vaterland": {
+"at": "2026-12-23",
+"s": "Hamlet FabriK"
+},
+"2025-03-05_anna": {
+"at": "2026-12-23",
+"s": "Eurofilm, Rai Cinema"
+},
+"2025-03-05_coexistencia-sur-les-traces-des-pumas": {
+"at": "2026-12-23",
+"tm": 1485140
+},
+"2025-03-05_dragon-ball-z-battle-of-gods-extended-cut": {
+"at": "2026-12-23",
+"s": "Gyarmath Bogdan"
+},
 "2025-03-05_eject": {
 "at": "2026-12-23",
 "s": "Thaumatrope Film Association"
+},
+"2025-03-05_kingston": {
+"at": "2026-12-23"
+},
+"2025-03-05_les-derniers-maitres-de-la-faux": {
+"at": "2026-12-23"
 },
 "2025-03-05_peaches-goes-bananas": {
 "at": "2026-12-23",
@@ -14821,6 +17946,17 @@
 "at": "2026-12-23",
 "s": "ACPAV"
 },
+"2025-03-05_zone-rouge": {
+"at": "2026-12-23",
+"s": "Les Films de la Main Heureuse"
+},
+"2025-03-12_avishai-cohen-a-l-olympia": {
+"at": "2026-12-23"
+},
+"2025-03-12_boat-people": {
+"at": "2026-12-23",
+"s": "Meng Xie"
+},
 "2025-03-12_jeunesse-imaginaire": {
 "at": "2026-12-23",
 "s": "Manifest Film"
@@ -14829,6 +17965,9 @@
 "at": "2026-12-23",
 "s": "Ringo Media, Generalitat de Catalunya - Departament de Cultura, ICEC"
 },
+"2025-03-12_l-aube-de-l-impressionnisme-paris-1874": {
+"at": "2026-12-23"
+},
 "2025-03-12_le-soleil-se-levera": {
 "at": "2026-12-23",
 "s": "Rosebud Entertainment Pictures, Wattson"
@@ -14836,6 +17975,20 @@
 "2025-03-12_les-loups": {
 "at": "2026-12-23",
 "s": "Ecce Films, Vivarium Studio"
+},
+"2025-03-12_love-in-a-fallen-city": {
+"at": "2026-12-23",
+"s": "Shaw Brothers"
+},
+"2025-03-12_the-metropolitan-opera-fidelio": {
+"at": "2026-12-23",
+"s": "Jürgen Flimm"
+},
+"2025-03-12_women": {
+"at": "2026-12-23"
+},
+"2025-03-19_argoat": {
+"at": "2026-12-23"
 },
 "2025-03-19_gilda": {
 "at": "2026-12-23",
@@ -14848,6 +18001,10 @@
 "2025-03-19_j-ai-vu-trois-lumieres-noires": {
 "at": "2026-12-23",
 "s": "Dublin Films, Autentika Films, malacosaCINE"
+},
+"2025-03-19_l-echappee-belle": {
+"at": "2026-12-23",
+"s": "Tentativa Films (II)"
 },
 "2025-03-19_le-violent": {
 "at": "2026-12-23",
@@ -14865,6 +18022,10 @@
 "at": "2026-12-23",
 "s": "Bibury Animation Studios"
 },
+"2025-03-26_au-fil-de-l-eau": {
+"at": "2026-12-23",
+"tm": 1446578
+},
 "2025-03-26_covas-do-barroso-chronique-d-une-lutte-collective": {
 "at": "2026-12-23",
 "s": "Bam Bam Cinema, La Pobladora Cine"
@@ -14873,6 +18034,11 @@
 "at": "2026-12-23",
 "s": "Philippe Diaz, Beth Portello",
 "pp": 1
+},
+"2025-03-26_imagine-dragons-live-from-the-hollywood-bowl-with-the-l-a-film-orchestra": {
+"at": "2026-12-23",
+"s": "Ben Walter",
+"tm": 1429460
 },
 "2025-03-26_las-demas": {
 "at": "2026-12-23",
@@ -14898,6 +18064,9 @@
 "at": "2026-12-23",
 "s": "Sommerhaus Filmproduktion, Madants, Getaway Films"
 },
+"2025-03-26_nous": {
+"at": "2026-12-23"
+},
 "2025-03-26_on-en-parle-patrick-bruel-le-concert-au-cinema": {
 "at": "2026-12-23",
 "s": "14 Productions"
@@ -14910,6 +18079,17 @@
 "at": "2026-12-23",
 "s": "Passé Simple"
 },
+"2025-03-26_sans-retour": {
+"at": "2026-12-23",
+"s": "EMI Films Ltd., Cinema Group"
+},
+"2025-03-26_sikandar": {
+"at": "2026-12-23"
+},
+"2025-03-26_some-rain-must-fall": {
+"at": "2026-12-23",
+"s": "Jeremy Chua, Fan Lin, Mike Goodridge, Alex C. Lo"
+},
 "2025-04-02_a-l-americaine": {
 "at": "2026-12-23"
 },
@@ -14917,9 +18097,18 @@
 "at": "2026-12-23",
 "s": "British International Pictures"
 },
+"2025-04-02_borbaad": {
+"at": "2026-12-23"
+},
 "2025-04-02_chantage": {
 "at": "2026-12-23",
 "s": "British International Pictures"
+},
+"2025-04-02_colargol-et-le-cirque-pimoulu": {
+"at": "2026-12-23"
+},
+"2025-04-02_democratie-s": {
+"at": "2026-12-23"
 },
 "2025-04-02_hyacinthe": {
 "at": "2026-12-23",
@@ -14945,6 +18134,9 @@
 "at": "2026-12-23",
 "s": "British International Pictures"
 },
+"2025-04-02_shaka-ponk-the-final-fucked-up-tour-le-final-au-cinema": {
+"at": "2026-12-23"
+},
 "2025-04-02_the-manxman": {
 "at": "2026-12-23",
 "s": "British International Pictures"
@@ -14952,21 +18144,71 @@
 "2025-04-02_the-skin-game": {
 "at": "2026-12-23"
 },
+"2025-04-02_un-pincement-au-c-ur": {
+"at": "2026-12-23",
+"s": "bathysphere"
+},
 "2025-04-02_wet-monday": {
 "at": "2026-12-23",
 "s": "Lava Films, EC1 Łódź, Alexandra Film"
+},
+"2025-04-09_alappuzha-gymkhana": {
+"at": "2026-12-23"
+},
+"2025-04-09_bazooka": {
+"at": "2026-12-23"
+},
+"2025-04-09_her-story": {
+"at": "2026-12-23",
+"s": "Wu Ting Ting, Ying Ye"
+},
+"2025-04-09_inside-the-dream-dior": {
+"at": "2026-12-23",
+"tm": 1232236
+},
+"2025-04-09_jaat": {
+"at": "2026-12-23"
+},
+"2025-04-09_jack": {
+"at": "2026-12-23"
+},
+"2025-04-09_l-histoire-du-soldat": {
+"at": "2026-12-23",
+"s": "R.O. Blechman"
+},
+"2025-04-09_les-guerres-de-christine-s": {
+"at": "2026-12-23",
+"s": "Les films du Toucan",
+"tm": 1097672
+},
+"2025-04-09_masha-et-michka-au-cinema-parc-des-merveilles-et-autres-aventures": {
+"at": "2026-12-23"
 },
 "2025-04-09_moon-le-panda": {
 "at": "2026-12-23",
 "s": "Mai Juin Productions, Gaumont"
 },
+"2025-04-09_opera-de-paris-la-belle-au-bois-dormant-2025": {
+"at": "2026-12-23",
+"tm": 1458681
+},
+"2025-04-09_smain-deconne-finement": {
+"at": "2026-12-23"
+},
 "2025-04-16_akaal-the-unconquered": {
 "at": "2026-12-23",
 "s": "Dharma Productions, Humble Motion Pictures"
 },
+"2025-04-16_animo-rigolo": {
+"at": "2026-12-23",
+"tm": 1443589
+},
 "2025-04-16_ceci-n-est-pas-une-guerre": {
 "at": "2026-12-23",
 "s": "La Luna Productions, Les films d’en Face"
+},
+"2025-04-16_charlot-sportif": {
+"at": "2026-12-23"
 },
 "2025-04-16_dimanches": {
 "at": "2026-12-23",
@@ -14979,6 +18221,13 @@
 "2025-04-16_kesari-chapter-2": {
 "at": "2026-12-23",
 "s": "Prudent Village, Cape of Good Films, Leo Media Collective"
+},
+"2025-04-16_kumva-ce-qui-vient-du-silence": {
+"at": "2026-12-23"
+},
+"2025-04-16_la-fin-des-slows": {
+"at": "2026-12-23",
+"tm": 1470689
 },
 "2025-04-16_le-tresor-perdu-2-les-reliques-de-sainte-anne": {
 "at": "2026-12-23",
@@ -14996,6 +18245,15 @@
 "at": "2026-12-23",
 "s": "Shakey Pictures"
 },
+"2025-04-16_sachein": {
+"at": "2026-12-23",
+"s": "V. Creations"
+},
+"2025-04-16_toxic": {
+"at": "2026-12-23",
+"s": "Akis Bado",
+"tm": 1315091
+},
 "2025-04-23_alterlove": {
 "at": "2026-12-23",
 "s": "Tizza Finance, Annexe 3"
@@ -15004,17 +18262,60 @@
 "at": "2026-12-23",
 "s": "Le Pélerin, CNEWS, AFC"
 },
+"2025-04-23_change-your-game": {
+"at": "2026-12-23"
+},
+"2025-04-23_copiapo": {
+"at": "2026-12-23",
+"tm": 1437485
+},
 "2025-04-23_historia-de-pastores": {
 "at": "2026-12-23",
 "s": "Películas Maria, Elías Querejeta Zine Eskola"
+},
+"2025-04-23_le-temps-des-ogres": {
+"at": "2026-12-23",
+"s": "No Border"
 },
 "2025-04-23_maranamass": {
 "at": "2026-12-23",
 "s": "Tovino Thomas Productions, World Wide Films"
 },
+"2025-04-23_mexico-86": {
+"at": "2026-12-23",
+"s": "Need Productions, Tripode Productions, Menuetto",
+"tm": 1174027
+},
+"2025-04-23_ne-zha-2": {
+"at": "2026-12-23",
+"s": "Wenzhang Liu, Wang Jing"
+},
+"2025-04-23_pink-floyd-at-pompeii-mcmlxxii": {
+"at": "2026-12-23"
+},
+"2025-04-23_promesse": {
+"at": "2026-12-23",
+"s": "Clarisse Tupin"
+},
+"2025-04-23_star-wars-episode-iii-la-revanche-des-sith": {
+"at": "2026-12-23",
+"s": "Lucasfilm Ltd.",
+"tm": 1895
+},
+"2025-04-23_sumo": {
+"at": "2026-12-23"
+},
 "2025-04-23_tasio": {
 "at": "2026-12-23",
 "s": "Elías Querejeta PC, TVE"
+},
+"2025-04-23_the-metropolitan-opera-les-noces-de-figaro": {
+"at": "2026-12-23",
+"s": "Richard Eyre"
+},
+"2025-04-23_un-pas-de-cote": {
+"at": "2026-12-23",
+"tm": 1358875
 },
 "2025-04-30_agnyathavasi": {
 "at": "2026-12-23",
@@ -15027,6 +18328,9 @@
 "2025-04-30_coursier-de-nuit": {
 "at": "2026-12-23",
 "s": "Telfaz11, Muvi Studios"
+},
+"2025-04-30_dheena": {
+"at": "2026-12-23"
 },
 "2025-04-30_l-arbre-de-l-authenticite": {
 "at": "2026-12-23",
@@ -15061,13 +18365,35 @@
 "at": "2026-12-23",
 "s": "Triptyque Films"
 },
+"2025-05-07_alors-on-chante": {
+"at": "2026-12-23"
+},
+"2025-05-07_ariodante": {
+"at": "2026-12-23"
+},
 "2025-05-07_bjork-cornucopia": {
 "at": "2026-12-23",
 "s": "Snowstorm Productions, Level Forward, S101 Films"
 },
+"2025-05-07_bonjour-l-ete": {
+"at": "2026-12-23"
+},
 "2025-05-07_ingeborg-bachmann": {
 "at": "2026-12-23",
 "s": "tellfilm, Amour Fou Vienna, Heimatfilm"
+},
+"2025-05-07_l-amie": {
+"at": "2026-12-23"
+},
+"2025-05-07_leila-et-les-loups": {
+"at": "2026-12-23",
+"s": "Heiny Srour"
+},
+"2025-05-07_les-chemins-de-l-empathie": {
+"at": "2026-12-23"
+},
+"2025-05-07_les-femmes-et-les-enfants-d-abord": {
+"at": "2026-12-23"
 },
 "2025-05-07_soudan-souviens-toi": {
 "at": "2026-12-23",
@@ -15089,9 +18415,25 @@
 "at": "2026-12-23",
 "s": "La Charito Films, Alhena Production, Apocalipsis Producciones"
 },
+"2025-05-14_ateez-world-tour-towards-the-light-will-to-power-in-cinemas": {
+"at": "2026-12-23",
+"s": "David Tu Sun Song"
+},
+"2025-05-14_devil-s-double-next-level": {
+"at": "2026-12-23"
+},
 "2025-05-14_drift-ascension": {
 "at": "2026-12-23",
 "s": "Bagan Films"
+},
+"2025-05-14_ferrari-tsamere-lecaplain-le-trio-en-direct-au-cinema": {
+"at": "2026-12-23"
+},
+"2025-05-14_la-walkyrie-the-royal-opera": {
+"at": "2026-12-23"
+},
+"2025-05-14_maaman": {
+"at": "2026-12-23"
 },
 "2025-05-14_milli-vanilli-de-la-gloire-au-cauchemar": {
 "at": "2026-12-23",
@@ -15101,6 +18443,9 @@
 "at": "2026-12-23",
 "s": "Magic Frames"
 },
+"2025-05-14_r-e-m": {
+"at": "2026-12-23"
+},
 "2025-05-14_renaud-le-concert-culte-a-la-cigale": {
 "at": "2026-12-23",
 "s": "MALONITO MUSIC"
@@ -15108,6 +18453,21 @@
 "2025-05-14_se-souvenir-des-tournesols": {
 "at": "2026-12-23",
 "s": "Veo Productions"
+},
+"2025-05-14_the-metropolitan-opera-salome": {
+"at": "2026-12-23"
+},
+"2025-05-21_ace": {
+"at": "2026-12-23",
+"s": "Aarumugakumar"
+},
+"2025-05-21_ballet-to-broadway-the-royal-ballet": {
+"at": "2026-12-23",
+"tm": 1307019
+},
+"2025-05-21_lazare-silbermann": {
+"at": "2026-12-23",
+"s": "Les films du Carry"
 },
 "2025-05-21_le-sang-d-un-poete": {
 "at": "2026-12-23",
@@ -15129,14 +18489,40 @@
 "at": "2026-12-23",
 "s": "Soprofilms, TF1 Films Production, Flach Film"
 },
+"2025-05-21_trou-salopard": {
+"at": "2026-12-23",
+"tm": 1474495
+},
+"2025-05-28_j-hope-tour-hope-on-the-stage-in-japan-live-viewing": {
+"at": "2026-12-23"
+},
+"2025-05-28_khaleja": {
+"at": "2026-12-23"
+},
+"2025-05-28_l-ultime-braquage": {
+"at": "2026-12-23",
+"s": "Zentropa Entertainments, Film i Väst, Zentropa International Sweden",
+"tm": 1261050
+},
+"2025-05-28_le-barbier-de-seville-metropolitan-opera": {
+"at": "2026-12-23",
+"s": "Bartlett Sher"
+},
 "2025-05-28_monsieur-constant": {
 "at": "2026-12-23",
 "s": "Thierry Pélissier",
 "pp": 1
 },
+"2025-05-28_peppa-rencontre-le-bebe-au-cinema": {
+"at": "2026-12-23"
+},
 "2025-05-28_saunkan-saunkanay-2": {
 "at": "2026-12-23",
 "s": "Dreamiyata Entertainment PVT LTD, Naad SStudios"
+},
+"2025-05-28_shimla-une-fugue-des-temps-modernes": {
+"at": "2026-12-23",
+"tm": 1488926
 },
 "2025-06-04_3eme-il": {
 "at": "2026-12-23",
@@ -15158,9 +18544,17 @@
 "at": "2026-12-23",
 "s": "WestEnd Films, CAA Media Finance, 14 Sunset"
 },
+"2025-06-04_horizonte": {
+"at": "2026-12-23",
+"s": "Ciné-Sud Promotion, Inercia Películas"
+},
 "2025-06-04_housefull-5": {
 "at": "2026-12-23",
 "s": "Nadiadwala Grandson Entertainment, Pen Studios, Apple & Burberry Pictures"
+},
+"2025-06-04_jardin-d-ete-the-friends": {
+"at": "2026-12-23",
+"s": "Yomiuri Telecasting Corporation"
 },
 "2025-06-04_l-ete-de-joe-liz-et-richard": {
 "at": "2026-12-23",
@@ -15181,6 +18575,10 @@
 "2025-06-11_adalen-31": {
 "at": "2026-12-23",
 "s": "SF Studios"
+},
+"2025-06-11_d-abdul-a-leila": {
+"at": "2026-12-23",
+"s": "Dérives Productions, Volte"
 },
 "2025-06-11_elvira-madigan": {
 "at": "2026-12-23",
@@ -15214,6 +18612,10 @@
 "at": "2026-12-23",
 "s": "Europa Film"
 },
+"2025-06-11_le-retour-du-gendarme-de-abobo": {
+"at": "2026-12-23",
+"s": "Maimouna Coulibaly, Bernard Stroiazzo, Anton Vassil"
+},
 "2025-06-11_les-dieux-de-la-peste": {
 "at": "2026-12-23",
 "s": "Rainer Werner Fassbinder, Michael Fengler"
@@ -15230,6 +18632,9 @@
 "at": "2026-12-23",
 "s": "Tango Film, Filmverlag der Autoren"
 },
+"2025-06-18_ado-special-live-shinzou": {
+"at": "2026-12-23"
+},
 "2025-06-18_dakar-chronicles": {
 "at": "2026-12-23",
 "s": "Red Bull Studios, Ciné+, The Red Ceiling"
@@ -15237,6 +18642,10 @@
 "2025-06-18_darling-cherie": {
 "at": "2026-12-23",
 "s": "Vic Films Productions, Joseph Janni Production"
+},
+"2025-06-18_havana-libre": {
+"at": "2026-12-23",
+"tm": 799064
 },
 "2025-06-18_kuberaa": {
 "at": "2026-12-23",
@@ -15255,9 +18664,16 @@
 "s": "Georges Bermann",
 "pp": 1
 },
+"2025-06-18_opera-de-paris-madame-butterfly-2025": {
+"at": "2026-12-23",
+"s": "Robert Wilson (I)"
+},
 "2025-06-18_ronth": {
 "at": "2026-12-23",
 "s": "Junglee Pictures, Festival Cinemas"
+},
+"2025-06-18_sundelbolong": {
+"at": "2026-12-23"
 },
 "2025-06-18_suzzanna-the-queen-of-black-magic": {
 "at": "2026-12-23",
@@ -15267,13 +18683,29 @@
 "at": "2026-12-23",
 "s": "BosBros, Phanta Animation, Eyeworks"
 },
+"2025-06-18_un-reve-plus-long-que-la-nuit": {
+"at": "2026-12-23",
+"s": "Auditel"
+},
+"2025-06-18_une-chronique-americaine": {
+"at": "2026-12-23",
+"s": "Apatom, Acqua Alta",
+"tm": 1265277
+},
 "2025-06-18_voyage-au-bord-de-la-guerre": {
 "at": "2026-12-23",
 "s": "Bathysphere Productions"
 },
+"2025-06-25_dna": {
+"at": "2026-12-23"
+},
 "2025-06-25_flash-drive": {
 "at": "2026-12-23",
 "s": "Bimpa Production, Bona Productions"
+},
+"2025-06-25_jaspal": {
+"at": "2026-12-23",
+"s": "Tigre Film"
 },
 "2025-06-25_kannappa": {
 "at": "2026-12-23",
@@ -15299,6 +18731,11 @@
 "at": "2026-12-23",
 "s": "B-Reel Films, Triart Film AB, Film i Skåne"
 },
+"2025-07-02_la-trilogie-d-oslo-reves": {
+"at": "2026-12-23",
+"s": "Motlys, Oslo Filmfond, Viaplay Group",
+"tm": 1228682
+},
 "2025-07-02_le-bonheur-est-une-bete-sauvage": {
 "at": "2026-12-23",
 "s": "Mitiki"
@@ -15314,6 +18751,9 @@
 "2025-07-09_arnon-un-eleve-modele": {
 "at": "2026-12-23",
 "s": "Minimal Animal, Purin Pictures, Giraffe Pictures"
+},
+"2025-07-09_freedom": {
+"at": "2026-12-23"
 },
 "2025-07-09_juste-avant-la-nuit": {
 "at": "2026-12-23",
@@ -15359,6 +18799,9 @@
 "at": "2026-12-23",
 "s": "Romeo Pictures, Vishnu Vishal Studioz, D Company"
 },
+"2025-07-09_petit-ours-brun-fete-son-anniversaire-au-cinema": {
+"at": "2026-12-23"
+},
 "2025-07-09_pusher": {
 "at": "2026-12-23",
 "s": "Balboa Entertainment"
@@ -15371,6 +18814,9 @@
 "at": "2026-12-23",
 "s": "Les Films La Boétie, Rizzoli Film"
 },
+"2025-07-16_confusion-chez-confucius": {
+"at": "2026-12-23"
+},
 "2025-07-16_germaine-acogny-l-essence-de-la-danse": {
 "at": "2026-12-23",
 "s": "CALA Filmproduktion"
@@ -15378,6 +18824,10 @@
 "2025-07-16_koute-vwa": {
 "at": "2026-12-23",
 "s": "Twenty Nine Studio & Production, Spectre Productions, Atelier Graphoui"
+},
+"2025-07-16_mahjong": {
+"at": "2026-12-23",
+"s": "AtomFilms"
 },
 "2025-07-16_sarbala-ji": {
 "at": "2026-12-23",
@@ -15387,25 +18837,56 @@
 "at": "2026-12-23",
 "s": "Animācijas brigāde"
 },
+"2025-07-16_soothravakyam": {
+"at": "2026-12-23"
+},
+"2025-07-16_summer-wars": {
+"at": "2026-12-23",
+"s": "Madhouse, Nippon Television Network Corporation, KADOKAWA Shoten",
+"tm": 28874
+},
 "2025-07-16_tanvi-the-great": {
 "at": "2026-12-23",
 "s": "Anupam Kher Studio, National Film Development Corporation of India, Lower Middle Class"
+},
+"2025-07-23_frantz-fanon": {
+"at": "2026-12-23",
+"s": "Abdenour Zahzah"
 },
 "2025-07-23_hari-hara-veera-mallu-part-1": {
 "at": "2026-12-23",
 "s": "Mega Surya Productions"
 },
+"2025-07-23_la-dame-de-constantinople": {
+"at": "2026-12-23"
+},
+"2025-07-23_la-fete-de-maria": {
+"at": "2026-12-23"
+},
+"2025-07-23_maareesan": {
+"at": "2026-12-23"
+},
 "2025-07-23_my-father-s-son": {
 "at": "2026-12-23",
 "s": "Jello Effects Films, Mi Xiao Mi, CG Cinéma"
+},
+"2025-07-23_peut-etre-demain": {
+"at": "2026-12-23"
 },
 "2025-07-23_pooja-sir": {
 "at": "2026-12-23",
 "s": "Aadi Films, Tannhauser Gate, Aadi Productions"
 },
+"2025-07-23_roger-waters-this-is-not-a-drill-le-concert-de-prague-2025": {
+"at": "2026-12-23"
+},
 "2025-07-30_bts-army-forever-we-are-young": {
 "at": "2026-12-23",
 "s": "Dynamite Films"
+},
+"2025-07-30_chal-mera-putt-4": {
+"at": "2026-12-23",
+"tm": 1421550
 },
 "2025-07-30_cigalon": {
 "at": "2026-12-23",
@@ -15459,9 +18940,18 @@
 "at": "2026-12-23",
 "s": "Hombale Films, Kleem Productions"
 },
+"2025-08-06_runseokjin-ep-tour-in-amsterdam-live-viewing": {
+"at": "2026-12-23"
+},
 "2025-08-06_slow": {
 "at": "2026-12-23",
 "s": "Frida Films, Garagefilm International, M-Films"
+},
+"2025-08-06_some-like-it-classic": {
+"at": "2026-12-23"
+},
+"2025-08-06_su-from-so": {
+"at": "2026-12-23"
 },
 "2025-08-06_tu-ne-sauras-jamais": {
 "at": "2026-12-23",
@@ -15483,9 +18973,24 @@
 "at": "2026-12-23",
 "s": "Qultr Motion Pictures"
 },
+"2025-08-20_l-attaque-des-titans-le-rugissement-de-l-eveil": {
+"at": "2026-12-23"
+},
 "2025-08-20_last-shadow-at-first-light": {
 "at": "2026-12-23",
 "s": "Purin Pictures, Singapore Film Commission, Slovenian Film Center"
+},
+"2025-08-20_le-silence-autour-de-christine-m": {
+"at": "2026-12-23",
+"s": "Sigma Film Productions"
+},
+"2025-08-20_miroirs-brises": {
+"at": "2026-12-23",
+"s": "Sigma Film Productions"
+},
+"2025-08-20_princesse-mononoke": {
+"at": "2026-12-23",
+"s": "Nippon, Dentsu, Tokuma Shoten"
 },
 "2025-08-20_sous-tension": {
 "at": "2026-12-23",
@@ -15498,6 +19003,11 @@
 "2025-08-27_bluey-au-cinema-aventures-en-famille": {
 "at": "2026-12-23",
 "s": "Ludo Studio, BBC Studios"
+},
+"2025-08-27_bonjour-la-langue-impromptu": {
+"at": "2026-12-23",
+"s": "Dialectik",
+"tm": 1102145
 },
 "2025-08-27_deep-sky": {
 "at": "2026-12-23",
@@ -15518,6 +19028,9 @@
 "at": "2026-12-23",
 "s": "Daiei Studios"
 },
+"2025-08-27_la-femme-du-docteur-hanaoka": {
+"at": "2026-12-23"
+},
 "2025-08-27_le-sang-et-la-boue": {
 "at": "2026-12-23",
 "s": "Valdés, Pallas Film"
@@ -15534,17 +19047,52 @@
 "at": "2026-12-23",
 "s": "Daiei Studios"
 },
+"2025-08-27_prince-sign-o-the-times-pathe-live": {
+"at": "2026-12-23",
+"s": "Robert Cavallo, Steven Fargnoli, Joseph Ruffalo"
+},
+"2025-08-27_randonnee": {
+"at": "2026-12-23"
+},
 "2025-08-27_tatouage": {
 "at": "2026-12-23",
 "s": "Daiei"
+},
+"2025-09-03_baaghi-4": {
+"at": "2026-12-23"
+},
+"2025-09-03_chroniques-d-haifa-histoires-palestiniennes": {
+"at": "2026-12-23"
+},
+"2025-09-03_entre-le-ciel-et-l-enfer": {
+"at": "2026-12-23",
+"s": "Kurosawa Production, Toho"
+},
+"2025-09-03_histoires-ordinaires-et-extraordinaires": {
+"at": "2026-12-23"
+},
+"2025-09-03_la-casa": {
+"at": "2026-12-23",
+"s": "The Jokers"
+},
+"2025-09-03_le-croquemidor": {
+"at": "2026-12-23",
+"s": "SMV FILMS"
 },
 "2025-09-03_ni-dieux-ni-maitres": {
 "at": "2026-12-23",
 "s": "Ran Entertainment, De Pure Fiction, Logical Pictures"
 },
+"2025-09-03_terminal": {
+"at": "2026-12-23",
+"s": "Digital Nak"
+},
 "2025-09-10_aabeer-gulaal": {
 "at": "2026-12-23",
 "s": "India Stories, A Richer Lens, Aarjay Pictures"
+},
+"2025-09-10_esprit-libre-une-autre-viticulture-est-possible": {
+"at": "2026-12-23"
 },
 "2025-09-10_eve": {
 "at": "2026-12-23",
@@ -15558,6 +19106,9 @@
 "at": "2026-12-23",
 "s": "Abélart Productions"
 },
+"2025-09-10_mirai": {
+"at": "2026-12-23"
+},
 "2025-09-10_shaun-le-mouton-la-ferme-en-folie": {
 "at": "2026-12-23",
 "s": "Aardman"
@@ -15570,9 +19121,29 @@
 "at": "2026-12-23",
 "s": "Serpent Films"
 },
+"2025-09-17_demon-slayer-kimetsu-no-yaiba-la-forteresse-infinie-film-1": {
+"at": "2026-12-23",
+"s": "Crunchyroll"
+},
+"2025-09-17_kiss": {
+"at": "2026-12-23"
+},
+"2025-09-17_lapo-chape": {
+"at": "2026-12-23",
+"tm": 1642751
+},
+"2025-09-17_le-brionnais-au-c-ur-du-roman": {
+"at": "2026-12-23"
+},
+"2025-09-17_le-plafond": {
+"at": "2026-12-23"
+},
 "2025-09-17_mary-anning": {
 "at": "2026-12-23",
 "s": "Nadasdy Film"
+},
+"2025-09-17_mirage": {
+"at": "2026-12-23"
 },
 "2025-09-17_quelque-chose-d-autre": {
 "at": "2026-12-23"
@@ -15581,25 +19152,89 @@
 "at": "2026-12-23",
 "s": "Annai Film Production"
 },
+"2025-09-17_totally-f-ed-up": {
+"at": "2026-12-23",
+"s": "Muscle + Hate Studios, Blurco, Desperate Pictures"
+},
+"2025-09-17_un-sac-de-puces": {
+"at": "2026-12-23"
+},
+"2025-09-17_wu-tang-experience": {
+"at": "2026-12-23"
+},
 "2025-09-24_alexandre-desplat-le-concert-symphonique-au-cinema": {
 "at": "2026-12-23",
 "s": "Pathé Live"
+},
+"2025-09-24_ana-machi-ana": {
+"at": "2026-12-23"
+},
+"2025-09-24_bts-2017-live-trilogy-episode-iii-the-wings-tour-the-final-remastered": {
+"at": "2026-12-23",
+"s": "Yoon Hye Joon"
+},
+"2025-09-24_de-l-or-sous-la-cendre": {
+"at": "2026-12-23"
+},
+"2025-09-24_kushi": {
+"at": "2026-12-23",
+"s": "A.M Rathnam"
+},
+"2025-09-24_la-lame-diabolique": {
+"at": "2026-12-23",
+"s": "Daiei"
 },
 "2025-09-24_le-jour-ou-le-titanic-a-coule": {
 "at": "2026-12-23",
 "s": "Silverbelt Films"
 },
+"2025-09-24_le-sabre": {
+"at": "2026-12-23",
+"s": "Daiei Studios"
+},
 "2025-09-24_quand-souffle-le-vent": {
 "at": "2026-12-23",
 "s": "TVC London, Film Four International, Meltdown Productions, British Screen Productions"
+},
+"2025-09-24_sans-famille": {
+"at": "2026-12-23",
+"tm": 1556136
 },
 "2025-09-24_thandakaaranyam": {
 "at": "2026-12-23",
 "s": "Neelam Productions"
 },
+"2025-09-24_tkt": {
+"at": "2026-12-23",
+"s": "Beluga Tree, Caviar"
+},
+"2025-09-24_tuer": {
+"at": "2026-12-23",
+"s": "Daiei Studios"
+},
 "2025-09-24_twst-things-we-said-today": {
 "at": "2026-12-23",
 "s": "Les Films du Camélia, Modern Electric Pictures, Tangaj Production"
+},
+"2025-09-24_un-nouveau-regard": {
+"at": "2026-12-23",
+"s": "Robin Aguesse",
+"tm": 1746404
+},
+"2025-09-24_zatoichi-le-masseur-aveugle": {
+"at": "2026-12-23",
+"s": "Daiei Motion Picture Co. Ltd."
+},
+"2025-10-01_bts-2019-world-tour-love-yourself-speak-yourself-london-remastered": {
+"at": "2026-12-23",
+"s": "Yoon Hye Joon"
+},
+"2025-10-01_bts-2021-muster-sowoozoo-remastered": {
+"at": "2026-12-23",
+"s": "Yoon Hye Joon"
+},
+"2025-10-01_dans-l-atelier-de-lucas-harari": {
+"at": "2026-12-23"
 },
 "2025-10-01_halmeoni": {
 "at": "2026-12-23",
@@ -15618,6 +19253,15 @@
 "at": "2026-12-23",
 "s": "Miyu Productions, Doghouse Films, Embuscade Films"
 },
+"2025-10-01_les-quatre-autels": {
+"at": "2026-12-23",
+"tm": 1200846
+},
+"2025-10-01_may-day": {
+"at": "2026-12-23",
+"s": "Superbytimai",
+"tm": 1615741
+},
 "2025-10-01_nikka-zaildar-4": {
 "at": "2026-12-23",
 "s": "White Hill Studios"
@@ -15625,6 +19269,16 @@
 "2025-10-01_stups": {
 "at": "2026-12-23",
 "s": "UNITÉ, ARTE"
+},
+"2025-10-01_taylor-swift-the-official-release-party-of-a-showgirl": {
+"at": "2026-12-23"
+},
+"2025-10-01_tosca-the-royal-opera": {
+"at": "2026-12-23",
+"tm": 1482356
+},
+"2025-10-01_une-belle-rencontre-loire-en-forez": {
+"at": "2026-12-23"
 },
 "2025-10-08_alger": {
 "at": "2026-12-23",
@@ -15634,6 +19288,15 @@
 "at": "2026-12-23",
 "s": "E4 Experiments, Imagin Cinemas, Marley State of Mind"
 },
+"2025-10-08_detours": {
+"at": "2026-12-23",
+"s": "Envie de Tempête Productions",
+"tm": 1305232
+},
+"2025-10-08_egoist": {
+"at": "2026-12-23",
+"s": "Yoshi Kino"
+},
 "2025-10-08_gatsby-le-magnifique": {
 "at": "2026-12-23",
 "s": "Paramount Pictures"
@@ -15641,6 +19304,20 @@
 "2025-10-08_glaciers-d-arctique-etat-des-lieux": {
 "at": "2026-12-23",
 "s": "Cosmonaut 391"
+},
+"2025-10-08_hors-service": {
+"at": "2026-12-23",
+"tm": 1383053
+},
+"2025-10-08_iles-etait-une-fois-les-caraibes": {
+"at": "2026-12-23"
+},
+"2025-10-08_jusqu-au-bout-du-monde": {
+"at": "2026-12-23"
+},
+"2025-10-08_l-invasion": {
+"at": "2026-12-23",
+"s": "Atoms & Void, Arte France Cinéma"
 },
 "2025-10-08_la-ferme-des-animaux": {
 "at": "2026-12-23",
@@ -15651,6 +19328,10 @@
 "s": "Mickey Sra, Sunpreet Singh, Preet Inder Singh",
 "pp": 1
 },
+"2025-10-08_vous-n-etes-pas-seuls": {
+"at": "2026-12-23",
+"s": "La Boîte à Fanny"
+},
 "2025-10-15_bison-kaalamaadan": {
 "at": "2026-12-23",
 "s": "Neelam Productions, Applause Entertainment"
@@ -15659,6 +19340,24 @@
 "at": "2026-12-23",
 "s": "Murad Ali",
 "pp": 1
+},
+"2025-10-15_derriere-nos-regards": {
+"at": "2026-12-23"
+},
+"2025-10-15_diesel": {
+"at": "2026-12-23"
+},
+"2025-10-15_dracula": {
+"at": "2026-12-23",
+"s": "Alexandru Teodorescu, Alex Teodorescu, Rodrigo Teixeira"
+},
+"2025-10-15_dude": {
+"at": "2026-12-23"
+},
+"2025-10-15_et-la-vie-va": {
+"at": "2026-12-23",
+"s": "Films en Quête, TS Productions",
+"tm": 1536078
 },
 "2025-10-15_jack-et-nancy-les-plus-belles-histoires-de-quentin-blake": {
 "at": "2026-12-23",
@@ -15672,13 +19371,33 @@
 "at": "2026-12-23",
 "s": "The Metropolitan Opera"
 },
+"2025-10-15_le-dernier-compromis": {
+"at": "2026-12-23",
+"tm": 1548512
+},
 "2025-10-15_lenny": {
 "at": "2026-12-23",
 "s": "Marvin Worth Productions"
 },
+"2025-10-15_mithra-mandali": {
+"at": "2026-12-23"
+},
+"2025-10-15_nuages-flottants": {
+"at": "2026-12-23",
+"s": "Toho"
+},
+"2025-10-15_sam-le-pompier-nouvelle-caserne-grandes-aventures": {
+"at": "2026-12-23"
+},
+"2025-10-15_silhouette": {
+"at": "2026-12-23"
+},
 "2025-10-15_une-journee-particuliere": {
 "at": "2026-12-23",
 "s": "C. C. Champion, Canafox Films"
+},
+"2025-10-22_dora-au-royaume-magique-des-sirenes": {
+"at": "2026-12-23"
 },
 "2025-10-22_godday-godday-chaa-2": {
 "at": "2026-12-23",
@@ -15687,6 +19406,10 @@
 "2025-10-22_klara-demenage": {
 "at": "2026-12-23",
 "s": "Poste Restante"
+},
+"2025-10-22_little-brother": {
+"at": "2026-12-23",
+"s": "Circa 1888, Made By Limbo, 19 Twelve Films"
 },
 "2025-10-22_mitski-the-land": {
 "at": "2026-12-23",
@@ -15707,6 +19430,22 @@
 "at": "2026-12-23",
 "s": "Jio Studios, Maddock Films, Saregama Productions"
 },
+"2025-10-29_comme-entendre-a-travers-une-feuille-de-metal": {
+"at": "2026-12-23",
+"tm": 1282128
+},
+"2025-10-29_dil-se": {
+"at": "2026-12-23"
+},
+"2025-10-29_ikk-kudi": {
+"at": "2026-12-23"
+},
+"2025-10-29_jul-le-concert-du-stade-de-france-au-cinema": {
+"at": "2026-12-23"
+},
+"2025-10-29_kabhi-haan-kabhi-naa": {
+"at": "2026-12-23"
+},
 "2025-10-29_la-force-du-destin": {
 "at": "2026-12-23",
 "s": "Federation Studios, MDE Films"
@@ -15714,6 +19453,13 @@
 "2025-10-29_la-legende-de-baahubali-l-epopee-version-director-s-cut": {
 "at": "2026-12-23",
 "s": "Arka Media Works"
+},
+"2025-10-29_les-burgers-sanglants": {
+"at": "2026-12-23",
+"s": "Fabien Giurgiu"
+},
+"2025-10-29_les-moodz-au-cinema": {
+"at": "2026-12-23"
 },
 "2025-10-29_main-hoon-na": {
 "at": "2026-12-23",
@@ -15738,6 +19484,10 @@
 "2025-11-05_deux-procureurs": {
 "at": "2026-12-23",
 "s": "SBS Productions, Atoms & Void, LOOKSfilm"
+},
+"2025-11-05_france-une-histoire-d-amour": {
+"at": "2026-12-23",
+"s": "HOPE Production"
 },
 "2025-11-05_hotel-de-france": {
 "at": "2026-12-23",
@@ -15768,6 +19518,10 @@
 "s": "Marie-Noëlle George, Eugenia Mumenthaler, David Epiney",
 "pp": 1
 },
+"2025-11-05_nuit-obscure-au-revoir-ici-n-importe-ou": {
+"at": "2026-12-23",
+"s": "Noir production"
+},
 "2025-11-05_quadrille": {
 "at": "2026-12-23",
 "s": "Les Films Modernes, Productions Emile Natan"
@@ -15776,6 +19530,10 @@
 "at": "2026-12-23",
 "s": "Cinéas"
 },
+"2025-11-05_robotia": {
+"at": "2026-12-23",
+"s": "Nicolas Jouvin, Ricardo Ramón"
+},
 "2025-11-05_semer-et-recolter": {
 "at": "2026-12-23",
 "s": "Les Films d'Avalon"
@@ -15783,6 +19541,13 @@
 "2025-11-05_si-versailles-m-etait-conte": {
 "at": "2026-12-23",
 "s": "Cocinex"
+},
+"2025-11-12_call-of-duty-black-ops-7-le-replacer": {
+"at": "2026-12-23",
+"s": "Paul Esteves"
+},
+"2025-11-12_caravage": {
+"at": "2026-12-23"
 },
 "2025-11-12_de-de-pyaar-de-2": {
 "at": "2026-12-23",
@@ -15795,6 +19560,22 @@
 "2025-11-12_devant-contrechamp-de-la-retention": {
 "at": "2026-12-23",
 "s": "ISKRA, Proarti, Banksy Modeste Collection"
+},
+"2025-11-12_giselle-opera-de-paris": {
+"at": "2026-12-23"
+},
+"2025-11-12_j-hope-tour-hope-on-the-stage-the-movie": {
+"at": "2026-12-23"
+},
+"2025-11-12_l-etrange-obsession": {
+"at": "2026-12-23"
+},
+"2025-11-12_la-nuit-de-la-glisse-2025": {
+"at": "2026-12-23"
+},
+"2025-11-12_la-voix-du-glacier-blanc": {
+"at": "2026-12-23",
+"s": "Pictura Films"
 },
 "2025-11-12_mary-j-blige-for-my-fans": {
 "at": "2026-12-23",
@@ -15833,7 +19614,19 @@
 "s": "Ziad Touma",
 "pp": 1
 },
+"2025-11-19_les-ailes-de-l-espoir": {
+"at": "2026-12-23"
+},
 "2025-11-19_les-ascensions-de-werner-herzog": {
+"at": "2026-12-23"
+},
+"2025-11-19_mask": {
+"at": "2026-12-23"
+},
+"2025-11-19_pokemon-au-cinema": {
+"at": "2026-12-23"
+},
+"2025-11-19_premieres-neiges": {
 "at": "2026-12-23"
 },
 "2025-11-19_thelma-du-pays-des-glaces": {
@@ -15852,9 +19645,21 @@
 "at": "2026-12-23",
 "s": "MÖ Films"
 },
+"2025-11-26_concert-de-noel-2025-d-andre-rieu-joyeux-noel": {
+"at": "2026-12-23"
+},
 "2025-11-26_dis-pas-de-betises": {
 "at": "2026-12-23",
 "s": "No Yelling Productions, 9 muZ Productions, Microclimat Films"
+},
+"2025-11-26_homelessly-in-love": {
+"at": "2026-12-23",
+"s": "Politie Production",
+"tm": 1220924
+},
+"2025-11-26_la-petite-fanfare-de-noel": {
+"at": "2026-12-23",
+"tm": 1587905
 },
 "2025-11-26_renaitre": {
 "at": "2026-12-23",
@@ -15868,6 +19673,9 @@
 "at": "2026-12-23",
 "s": "Local Films, Anna Sanders Films, Normandie Images"
 },
+"2025-11-26_seventeen-world-tour-new-in-japan-live-viewing": {
+"at": "2026-12-23"
+},
 "2025-11-26_the-killer": {
 "at": "2026-12-23",
 "s": "Magnum Films, Film Workshop, Golden Princess Film Production"
@@ -15880,13 +19688,32 @@
 "at": "2026-12-23",
 "s": "14 Reels Entertainment"
 },
+"2025-12-03_billy": {
+"at": "2026-12-23",
+"s": "Lawrence Côté-Collins, Vuk Stojanovic"
+},
 "2025-12-03_cabo-negro": {
 "at": "2026-12-23",
 "s": "Barney Production, Mont Fleuri Production, Sihamou"
 },
+"2025-12-03_il-a-suffi-d-une-nuit": {
+"at": "2026-12-23",
+"s": "ISKRA"
+},
+"2025-12-03_je-suis-l-immaculee-conception": {
+"at": "2026-12-23",
+"s": "Anna Kondrat, Marek Trojak, Michał Kondrat"
+},
 "2025-12-03_kalamkaval": {
 "at": "2026-12-23",
 "s": "Mammootty Kampany"
+},
+"2025-12-03_l-oeuf-de-l-ange": {
+"at": "2026-12-23",
+"s": "Hiroshi Hasegawa, Masato Kobayashi, Toshio Suzuki"
+},
+"2025-12-03_monsta-x-connect-x-in-cinemas": {
+"at": "2026-12-23"
 },
 "2025-12-03_some-nights-i-feel-like-walking": {
 "at": "2026-12-23",
@@ -15896,6 +19723,9 @@
 "at": "2026-12-23",
 "s": "Corpus Films"
 },
+"2025-12-03_tayc-x-red-bull-symphonic-dernier-accord": {
+"at": "2026-12-23"
+},
 "2025-12-03_the-world-of-hans-zimmer-a-new-dimension": {
 "at": "2026-12-23",
 "s": "Kinescope Film"
@@ -15903,6 +19733,14 @@
 "2025-12-10_alice-par-ci-par-la": {
 "at": "2026-12-23",
 "s": "Luna Film"
+},
+"2025-12-10_andrea-chenier-metropolitan-opera": {
+"at": "2026-12-23",
+"s": "Nicolas Joël",
+"tm": 1479647
+},
+"2025-12-10_casse-noisette-opera-de-paris": {
+"at": "2026-12-23"
 },
 "2025-12-10_feux-dans-la-plaine": {
 "at": "2026-12-23",
@@ -15912,17 +19750,39 @@
 "at": "2026-12-23",
 "s": "Grande Ourse Films, Kwassa Films, BIND"
 },
+"2025-12-10_histoires-de-fantomes-chinois-2": {
+"at": "2026-12-23",
+"s": "Tsui Hark"
+},
+"2025-12-10_histoires-de-fantomes-chinois-3": {
+"at": "2026-12-23",
+"s": "Tsui Hark"
+},
 "2025-12-10_kis-kisko-pyaar-karoon-2": {
 "at": "2026-12-23",
 "s": "Venus Worldwide Entertainment Pvt Ltd, Abbas Mustan Film Productions Pvt Ltd, Star Studios"
+},
+"2025-12-10_la-piscine": {
+"at": "2026-12-23"
+},
+"2025-12-10_la-vie-s-ecoule-silencieusement": {
+"at": "2026-12-23"
 },
 "2025-12-10_mana-shankaravaraprasad-garu": {
 "at": "2026-12-23",
 "s": "Shine Screens, Gold Box Entertainment"
 },
+"2025-12-10_rolling-stones-at-the-max": {
+"at": "2026-12-23",
+"s": "Promotour USA, BCLF"
+},
 "2025-12-10_sholay": {
 "at": "2026-12-23",
 "s": "Sippy Films Pvt. Ltd. [in]"
+},
+"2025-12-17_jone-sometimes": {
+"at": "2026-12-23",
+"s": "Sergi Casamitjana, Aintza Serra, David Pérez Sañudo"
 },
 "2025-12-17_kogis-ensemble-pour-soigner-la-terre": {
 "at": "2026-12-23",
@@ -15940,6 +19800,9 @@
 "at": "2026-12-23",
 "s": "ONF | NFB, Urban Factory, micro_scope"
 },
+"2025-12-17_the-devil": {
+"at": "2026-12-23"
+},
 "2025-12-17_victoire-et-le-secret-des-terres-de-meuse": {
 "at": "2026-12-23",
 "s": "Placieux Production"
@@ -15948,9 +19811,17 @@
 "at": "2026-12-23",
 "s": "United Artists, The Mirisch Company, Geoffrey Productions"
 },
+"2025-12-24_libertalia": {
+"at": "2026-12-23",
+"s": "bathysphere"
+},
 "2025-12-24_mariage-royal": {
 "at": "2026-12-23",
 "s": "Metro-Goldwyn-Mayer"
+},
+"2025-12-24_mountain-adventure-au-dela-des-frontieres": {
+"at": "2026-12-23",
+"s": "David Gross, Robert Kresser, Nick Robinson, Tim Maddocks"
 },
 "2025-12-24_retta-thala": {
 "at": "2026-12-23",
@@ -16038,6 +19909,11 @@
 "2026-01-18_rusalka": {
 "at": "2026-12-23"
 },
+"2026-01-21_christy-and-his-brother": {
+"at": "2026-12-23",
+"s": "Wayward Films, Fís Éireann/Screen Ireland, Sleeper Films",
+"tm": 1290242
+},
 "2026-01-21_diamanti": {
 "at": "2026-12-23",
 "s": "Greenboo Production, Faros Film, Vision Distribution"
@@ -16063,6 +19939,10 @@
 "2026-01-21_nari-nari-naduma-murari": {
 "at": "2026-12-23",
 "s": "Sunkara Ramabrahmam"
+},
+"2026-01-21_olivia": {
+"at": "2026-12-23",
+"s": "Cornelius Films, Bígaro Films, Citoplasmas Stop Motion, Kinetic Armatures"
 },
 "2026-01-21_une-page-apres-l-autre": {
 "at": "2026-12-23",
@@ -16619,6 +20499,11 @@
 "at": "2026-12-23",
 "s": "AS CINEMA"
 },
+"2026-05-14_yu-gi-oh-the-dark-side-of-dimensions": {
+"at": "2026-12-23",
+"s": "Gallop, NAS, Toei Company",
+"tm": 366170
+},
 "2026-05-20_leaving-las-vegas": {
 "at": "2026-12-23",
 "s": "Lumieres Pictures, Initial Productions"
@@ -16680,6 +20565,10 @@
 "2026-05-30_le-dernier-reve-de-frida-et-diego-metropolitan-opera": {
 "at": "2026-12-23",
 "s": "Deborah Colker"
+},
+"2026-06-03_bait": {
+"at": "2026-12-23",
+"s": "Kate Byers"
 },
 "2026-06-03_bye-bye-bresil": {
 "at": "2026-12-23",
@@ -16753,6 +20642,11 @@
 "2026-06-10_ma-famille-cherie": {
 "at": "2026-12-23",
 "s": "Ava Studios Paris, Tournellovision, Ici et Là Productions"
+},
+"2026-06-10_sur-mes-levres": {
+"at": "2026-12-23",
+"s": "Ciné B, France 2 Cinéma, Pathé Image",
+"tm": 6173
 },
 "2026-06-10_the-party": {
 "at": "2026-12-23",
@@ -17199,6 +21093,11 @@
 "at": "2026-12-23",
 "s": "Central Motion Picture Corporation"
 },
+"2026-09-09_vive-l-amour": {
+"at": "2026-12-23",
+"s": "Central Motion Picture Corporation",
+"tm": 11985
+},
 "2026-09-10_mandaadi": {
 "at": "2026-12-23"
 },
@@ -17372,6 +21271,11 @@
 "2026-09-30_kadar-the-sons-of-the-lord": {
 "at": "2026-12-23",
 "s": "Reach Up, Rum Pictures"
+},
+"2026-09-30_kraken": {
+"at": "2026-12-23",
+"s": "Marvelous Productions, Riggins Films, N9ne Studio",
+"tm": 1571766
 },
 "2026-09-30_l-idee-qu-on-s-en-faisait": {
 "at": "2026-12-23",
@@ -17725,6 +21629,11 @@
 },
 "2026-11-11_centenaires": {
 "at": "2026-12-23"
+},
+"2026-11-11_demain-est-un-autre-jour": {
+"at": "2026-12-23",
+"s": "Ross Hunter",
+"tm": 37637
 },
 "2026-11-11_dune": {
 "at": "2026-12-23",
