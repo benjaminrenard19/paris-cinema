@@ -51,6 +51,7 @@ IMG = "https://image.tmdb.org/t/p/"
 FIRST_YEAR = 1930
 MIN_VOTES = 5
 PLATFORMS_ONLY_BEFORE = 1980  # older films: only the ones on a French platform
+NOT_ALONE = {"ctx"}           # Cultpix (exploitation and erotic films): not enough by itself for an older film
 LIST_CAP = 10_000  # TMDB stops a list at 500 pages of 20
 WORKERS = 8        # TMDB allows about 50 requests a second; we stay well under
 
@@ -228,6 +229,11 @@ def in_france(f):
     return home.match(f, KNOWN) is not None
 
 
+def old_kept(f):
+    """An older film stays if it can be rented or bought, or is on a platform other than the NOT_ALONE ones."""
+    return bool(f.get("rb") or set(f.get("w", []) + f.get("f", [])) - NOT_ALONE)
+
+
 def fetch_year(year, platforms):
     old = year < PLATFORMS_ONLY_BEFORE
     films = {} if old else {m["id"]: m for m in discover(year, **{"vote_count.gte": MIN_VOTES})}
@@ -261,7 +267,7 @@ def fetch_year(year, platforms):
         if f["o"] == f["t"]:
             f["o"] = None
         f = {k: v for k, v in f.items() if v not in (None, "", [])}
-        if (f.get("w") or f.get("f") or f.get("rb")) if old else in_france(f):
+        if old_kept(f) if old else in_france(f):
             out.append(f)
     return {"year": year, "fetchedAt": datetime.date.today().isoformat(), "total": len(out), "films": out}
 
