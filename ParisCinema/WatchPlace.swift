@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - At the cinema or at home
 // Films you watched or want to watch out of cinemas (Netflix, Prime Video, a DVD…), kept apart from cinema
-// films or merged with them (Settings › Cinema and home films). When apart, a 📺 button at the top left of
+// films or merged with them (Settings › Films and ratings). When apart, a 📺 button at the top left of
 // My films, OTW and the Hall of Fame goes from all films to cinema only to home only.
 
 enum WatchPlace: String, CaseIterable, Identifiable {
@@ -156,7 +156,7 @@ struct HomeSignQuestion: View {
                 answer(String(localized: "No, cinema only"), !home && !total) { home = false; total = false }
             }
             if wanted { HomeSignColour() }
-            Text("You can change it any time in Settings › Film count.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text("You can change it any time in Settings › Colours and stage › Film count.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
     }
 

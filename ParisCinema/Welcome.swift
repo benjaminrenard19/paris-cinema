@@ -36,7 +36,7 @@ struct WelcomeView: View {
                 case 5: SeenSoFarPicker()
                 case 6: List {
                     Section {
-                        Text("The icon can change with the calendar. Tap an icon to see it larger, tick the groups you'd like. Leave them all unticked to keep the usual icon; you can change your mind in Settings › Colours › App icon.")
+                        Text("The icon can change with the calendar. Tap an icon to see it larger, tick the groups you'd like. Leave them all unticked to keep the usual icon; you can change your mind in Settings › Colours and stage › App icon.")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                     IconGroupPicker(shown: $shownIcon)

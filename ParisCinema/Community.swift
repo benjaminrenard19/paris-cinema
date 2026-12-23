@@ -437,7 +437,7 @@ struct CommunityLine: View {
     }
 }
 
-/// My profile › Sloth Cinema users' ratings (only once Firebase is set up).
+/// Settings › Users' ratings (only once Firebase is set up).
 struct CommunitySettings: View {
     @Environment(Store.self) private var store
     @AppStorage("communityShow") private var show = true
@@ -455,8 +455,6 @@ struct CommunitySettings: View {
                     LabeledContent("Last update", value: d.formatted(date: .omitted, time: .shortened))
                 }
                 if let p = c.problem { Text(p).font(.footnote).foregroundStyle(.secondary) }
-            } header: {
-                Text("Sloth Cinema users' ratings")
             } footer: {
                 Text("Your stars are shared without your name, and the average of everyone's shows on each film, as a sort order and in your year recap. Hide them, or stop sharing, at any time.")
             }

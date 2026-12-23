@@ -6,7 +6,7 @@ struct StageHeader: View {
     let name: String
     /// Films seen this year at the cinema, written large at the back of the stage (nil: not shown).
     var cinemaCount: Int? = nil
-    /// Films watched this year at home only: on their own sign, or in the total (Settings › Film count).
+    /// Films watched this year at home only: on their own sign, or in the total (Settings › Colours and stage › Film count).
     var homeCount = 0
     /// The Films page: in December the back of the stage becomes an advent calendar you can open.
     var advent = false

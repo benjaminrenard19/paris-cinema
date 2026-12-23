@@ -43,9 +43,9 @@ extension Store {
         setHistory(file.films)
     }
 
-    /// The older films line in Settings › Refresh.
+    /// The older films line in Settings › Film catalogue.
     var historySummary: String {
-        guard Store.historyOn else { return String(localized: "Films since 2015: off (Settings › Films since 2015).") }
+        guard Store.historyOn else { return String(localized: "Films since 2015: off.") }
         guard !history.isEmpty else { return String(localized: "Films since 2015: downloading…") }
         return String(localized: "+ \(history.count) older films, released since 2015: in search, imports and your watched films, not in the weeks.")
     }
@@ -69,11 +69,10 @@ extension Store {
 
 }
 
-/// Settings › Film history.
+/// Settings › Film catalogue.
 struct HistorySettings: View {
     @Environment(Store.self) private var store
     @AppStorage("historyOn") private var historyOn = true
-    @AppStorage("importCinema") private var importCinema = ""
 
     var body: some View {
         Section {
@@ -84,17 +83,10 @@ struct HistorySettings: View {
             if historyOn {
                 LabeledContent("Older films", value: store.history.isEmpty ? String(localized: "Downloading…") : "\(store.history.count)")
             }
-            Picker("Cinema for imported films", selection: $importCinema) {
-                Text("None").tag("")
-                ForEach(store.allCinemas.map(\.name).sorted { a, b in
-                    let ma = store.isPreferred(a), mb = store.isPreferred(b)
-                    return ma != mb ? ma : a.localizedCaseInsensitiveCompare(b) == .orderedAscending
-                }, id: \.self) { n in Text(n).tag(n) }
-            }
         } header: {
             Text("Film history")
         } footer: {
-            Text("Every film released in France from 2015 to 2025, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year. Imported films get no cinema unless you pick one here; you can set it on each film's page.")
+            Text("Every film released in France from 2015 to 2025, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year.")
         }
     }
 }

@@ -95,7 +95,7 @@ struct ContentView: View {
     @AppStorage("guessIntroShown") private var guessIntroShown = false
     /// What's new since the last update (WhatsNew.swift), shown once the first-launch screens are done.
     @State private var whatsNew: [WhatsNewItem] = []
-    /// Settings › App icon, opened from its What's new note.
+    /// Settings › Colours and stage › App icon, opened from its What's new note.
     @State private var showIcons = false
 
     /// First the welcome (name, cinemas, versions, sorting), then the tutorial.

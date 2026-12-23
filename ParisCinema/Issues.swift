@@ -59,24 +59,6 @@ extension Community {
 }
 
 /// Settings › Report an issue.
-struct IssueSettings: View {
-    var body: some View {
-        if FirebaseConfig.isSet {
-            Section {
-                NavigationLink {
-                    IssueForm()
-                } label: {
-                    Label("Report an issue", systemImage: "flag")
-                }
-            } header: {
-                Text("Help")
-            } footer: {
-                Text("A wrong time, a missing session, a bug or an idea: tell us and we'll fix it.")
-            }
-        }
-    }
-}
-
 struct IssueForm: View {
     @Environment(\.dismiss) private var dismiss
     @State private var category: IssueCategory = .showtimes

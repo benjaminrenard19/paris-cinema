@@ -263,8 +263,8 @@
           "emoji": "🎪",
           "notes": ["2026-12-film-count", "2026-12-new-stages", "2026-12-home-sign"],
           "added": "2026-12-23",
-          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. Its scenery follows the seasons and the time of day, and it dresses up for Halloween, Christmas and its advent calendar, New Year, Valentine's, Cannes, the Fête du Cinéma, 14 July and your birthday. A lit sign counts the films you've seen at the cinema this year, with a smaller one for home. Settings › Film count hides the home sign, changes its colour or adds everything up." },
-          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Son décor suit les saisons et l’heure, et elle se pare pour Halloween, Noël et son calendrier de l’Avent, le Nouvel An, la Saint-Valentin, Cannes, la Fête du Cinéma, le 14 Juillet et votre anniversaire. Un panneau lumineux compte vos films vus au cinéma cette année, avec un plus petit pour la maison. Réglages › Nombre de films permet de masquer celui de la maison, de changer sa couleur ou de tout additionner." }
+          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. Its scenery follows the seasons and the time of day, and it dresses up for Halloween, Christmas and its advent calendar, New Year, Valentine's, Cannes, the Fête du Cinéma, 14 July and your birthday. A lit sign counts the films you've seen at the cinema this year, with a smaller one for home. Settings › Colours and stage › Film count hides the home sign, changes its colour or adds everything up." },
+          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Son décor suit les saisons et l’heure, et elle se pare pour Halloween, Noël et son calendrier de l’Avent, le Nouvel An, la Saint-Valentin, Cannes, la Fête du Cinéma, le 14 Juillet et votre anniversaire. Un panneau lumineux compte vos films vus au cinéma cette année, avec un plus petit pour la maison. Réglages › Couleurs et scène › Nombre de films permet de masquer celui de la maison, de changer sa couleur ou de tout additionner." }
         }
       ]
     },
@@ -288,6 +288,14 @@
           "added": "2026-12-17",
           "en": { "title": "Colours and icon", "text": "Pick your colour, light or dark. The sloth on your home screen can dress up for the seasons, Paris moments and awards nights." },
           "fr": { "title": "Couleurs et icône", "text": "Choisissez votre couleur, clair ou sombre. Le paresseux de votre écran d’accueil peut se déguiser selon les saisons, les moments parisiens et les soirées de cérémonie." }
+        },
+        {
+          "id": "settings",
+          "emoji": "⚙️",
+          "notes": ["2026-12-settings-pages"],
+          "added": "2026-12-23",
+          "en": { "title": "Settings by subject", "text": "The gear opens a short list, one page per subject: films and ratings, colours and stage, notifications, calendar, backup… Each line says what's inside, and the search bar finds any setting." },
+          "fr": { "title": "Des Réglages par sujet", "text": "L’engrenage ouvre une courte liste, une page par sujet : films et notes, couleurs et scène, notifications, calendrier, sauvegarde… Chaque ligne dit ce qu’elle contient, et la barre de recherche trouve n’importe quel réglage." }
         },
         {
           "id": "backup",

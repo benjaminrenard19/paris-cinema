@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-settings-pages",
+   "date": "2026-12-23",
+   "emoji": "⚙️",
+   "en": {
+    "title": "Shorter Settings",
+    "text": "No more endless scrolling: Settings now opens on a short list, with one page per subject. Films and ratings, Colours and stage, Notifications, Calendar, Backup and import… Each line says what's inside, and the search bar finds any setting."
+   },
+   "fr": {
+    "title": "Des Réglages plus courts",
+    "text": "Fini le long défilement : les Réglages s’ouvrent sur une courte liste, avec une page par sujet. Films et notes, Couleurs et scène, Notifications, Calendrier, Sauvegarde et import… Chaque ligne dit ce qu’elle contient, et la barre de recherche trouve n’importe quel réglage."
+   },
+   "image": "WhatsNew-settings"
+  },
+  {
    "id": "2026-12-home-sign",
    "date": "2026-12-23",
    "emoji": "🛋️",
@@ -77,11 +91,11 @@
    "emoji": "🔢",
    "en": {
     "title": "Cinema films, home films",
-    "text": "The number on the stage now only counts films you've seen at the cinema this year. Films watched at home have their own small sign. Prefer one grand total? Settings › Film count."
+    "text": "The number on the stage now only counts films you've seen at the cinema this year. Films watched at home have their own small sign. Prefer one grand total? Settings › Colours and stage › Film count."
    },
    "fr": {
     "title": "Films au cinéma, films à la maison",
-    "text": "Le nombre sur la scène ne compte plus que les films vus au cinéma cette année. Les films vus à la maison ont leur propre petit panneau. Vous préférez un seul total ? Réglages › Nombre de films."
+    "text": "Le nombre sur la scène ne compte plus que les films vus au cinéma cette année. Les films vus à la maison ont leur propre petit panneau. Vous préférez un seul total ? Réglages › Couleurs et scène › Nombre de films."
    },
    "image": "WhatsNew-count"
   },

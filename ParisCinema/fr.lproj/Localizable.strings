@@ -668,7 +668,7 @@
 "Cinema for imported films" = "Cinéma des films importés";
 "None" = "Aucun";
 "Not set" = "Non renseigné";
-"Every film released in France from 2015 to 2025, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year. Imported films get no cinema unless you pick one here; you can set it on each film's page." = "Tous les films sortis en France de 2015 à 2025, avec affiches et notes. Ils servent à la recherche, aux imports et à vos films vus. La page Films reste sur cette année. Les films importés n'ont pas de cinéma, sauf si vous en choisissez un ici ; vous pouvez le renseigner sur la page de chaque film.";
+"Every film released in France from 2015 to 2025, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year." = "Tous les films sortis en France de 2015 à 2025, avec affiches et notes. Ils servent à la recherche, aux imports et à vos films vus. La page Films reste sur cette année.";
 "Not in cinemas now. Released %@." = "Plus au cinéma. Sorti le %@.";
 "Since 2015 · not in cinemas now" = "Depuis 2015 · plus au cinéma";
 "The 60 most recent. Add a word to narrow it down." = "Les 60 plus récents. Ajoutez un mot pour affiner.";
@@ -706,7 +706,7 @@
 "Replace the other plans" = "Remplacer les autres séances";
 "Keep both" = "Garder les deux";
 "%@ at %@ overlaps %@ at %@, already in your week." = "%1$@ à %2$@ chevauche %3$@ à %4$@, déjà dans votre semaine.";
-"Films since 2015: off (Settings › Films since 2015)." = "Films depuis 2015 : désactivés (Réglages › Films depuis 2015).";
+"Films since 2015: off." = "Films depuis 2015 : désactivés.";
 "Films since 2015: downloading…" = "Films depuis 2015 : téléchargement…";
 "+ %lld older films, released since 2015: in search, imports and your watched films, not in the weeks." = "+ %lld films plus anciens, sortis depuis 2015 : dans la recherche, les imports et vos films vus, pas dans les semaines.";
 "Out around %@" = "Sortie vers %@";
@@ -1609,7 +1609,7 @@
 "Do you want a sign for the films you watch at home?" = "Voulez-vous un panneau pour les films vus à la maison ?";
 "Yes, show it" = "Oui, l’afficher";
 "No, cinema only" = "Non, cinéma seul";
-"You can change it any time in Settings › Film count." = "Vous pouvez changer d’avis dans Réglages › Nombre de films.";
+"You can change it any time in Settings › Colours and stage › Film count." = "Vous pouvez changer d’avis dans Réglages › Couleurs et scène › Nombre de films.";
 "Your film signs" = "Vos panneaux";
 "One number for all your films of the year, at the cinema and at home." = "Un seul nombre pour tous vos films de l’année, au cinéma et à la maison.";
 "The main number only counts films seen at the cinema this year. Films watched at home have their own, smaller count." = "Le nombre principal ne compte que les films vus au cinéma cette année. Les films vus à la maison ont leur propre compteur, plus petit.";
@@ -1665,7 +1665,7 @@
 "Your colour" = "Votre couleur";
 "Follows the calendar" = "Suit le calendrier";
 "The colour of buttons, the stage curtains, your stats and the app icon. The icon can also change with the seasons, Paris moments and awards season." = "La couleur des boutons, des rideaux de la scène, de vos stats et de l’icône de l’app. L’icône peut aussi changer avec les saisons, les moments parisiens et la saison des prix.";
-"The icon can change with the calendar. Tap an icon to see it larger, tick the groups you'd like. Leave them all unticked to keep the usual icon; you can change your mind in Settings › Colours › App icon." = "L’icône peut changer avec le calendrier. Touchez une icône pour la voir en grand, cochez les groupes qui vous plaisent. Laissez tout décoché pour garder l’icône habituelle ; vous pourrez changer d’avis dans Réglages › Couleurs › Icône de l’app.";
+"The icon can change with the calendar. Tap an icon to see it larger, tick the groups you'd like. Leave them all unticked to keep the usual icon; you can change your mind in Settings › Colours and stage › App icon." = "L’icône peut changer avec le calendrier. Touchez une icône pour la voir en grand, cochez les groupes qui vous plaisent. Laissez tout décoché pour garder l’icône habituelle ; vous pourrez changer d’avis dans Réglages › Couleurs et scène › Icône de l’app.";
 "Your app icon" = "Votre icône d’app";
 
 /* Private tournaments */
@@ -2056,3 +2056,26 @@
 "Films seen in this period. Tap a name for all their films." = "Films vus sur cette période. Touchez un nom pour voir tous ses films.";
 "This year in cinemas" = "Cette année au cinéma";
 "Producer" = "Producteur";
+
+/* Settings, one page per subject */
+"Films and ratings" = "Films et notes";
+"VO or VF, seen films, home films, stars" = "VO ou VF, films vus, films à la maison, étoiles";
+"Colours and stage" = "Couleurs et scène";
+"Light or dark, app icon, film count" = "Clair ou sombre, icône, nombre de films";
+"Weekly releases, your cinemas" = "Sorties de la semaine, vos cinémas";
+"Your plans in your calendar" = "Vos séances dans votre calendrier";
+"On" = "Oui";
+"Users' ratings" = "Notes des utilisateurs";
+"Show everyone's, share yours" = "Voir celles des autres, partager les vôtres";
+"Backup and import" = "Sauvegarde et import";
+"Save, restore or share your lists" = "Sauvegarder, restaurer, partager vos listes";
+"A cloud backup is ready to restore" = "Une sauvegarde du cloud est prête à restaurer";
+"Film catalogue" = "Catalogue de films";
+"Check for new times, films since 2015" = "Nouveaux horaires, films depuis 2015";
+"About" = "À propos";
+"Tour, language, share the app" = "Visite, langue, partager l’app";
+"Import films" = "Importer des films";
+"Imported films get no cinema unless you pick one here; you can set it on each film's page." = "Les films importés n’ont pas de cinéma, sauf si vous en choisissez un ici ; vous pouvez le renseigner sur la page de chaque film.";
+"To install the app on a friend's iPhone without a Mac, Apple requires TestFlight or the App Store, which need a paid Apple Developer account (99 € a year). Until then, the link opens Sloth Cinema in the browser." = "Pour installer l’app sur l’iPhone d’un ami sans Mac, Apple impose TestFlight ou l’App Store, qui demandent un compte Apple Developer payant (99 € par an). En attendant, le lien ouvre Sloth Cinema dans le navigateur.";
+"Find a setting" = "Chercher un réglage";
+"No setting found for “%@”" = "Aucun réglage trouvé pour « %@ »";

@@ -305,7 +305,7 @@ extension Store {
     }
 }
 
-/// My profile › Backup.
+/// Settings › Backup and import.
 struct BackupSettings: View {
     @Environment(Store.self) private var store
     @State private var file: URL?

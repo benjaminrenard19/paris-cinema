@@ -660,8 +660,6 @@ struct NotificationSettings: View {
                 Label("See this week's releases", systemImage: "play.rectangle.on.rectangle")
             }
             .fullScreenCover(item: $preview) { t in ReleasesSlideshowView(week: t.id).environment(store) }
-        } header: {
-            Text("Notifications")
         } footer: {
             Text("A slideshow of the posters out on Wednesday. Turn it off to hear only about your cinemas.")
         }

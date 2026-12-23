@@ -556,7 +556,7 @@ struct VideoImportView: View {
                     store.setSeen(f, rating: r.rating, on: old.d)
                 } else {
                     store.setSeen(f, rating: r.rating, on: day(for: r))
-                    // Imported films get no cinema, unless you chose one in Settings › Film history.
+                    // Imported films get no cinema, unless you chose one in Settings › Backup and import › Import films.
                     if store.seen[id]?.cn == nil, let c = UserDefaults.standard.string(forKey: "importCinema"), !c.isEmpty {
                         store.setSeenCinema(id, c)
                     }

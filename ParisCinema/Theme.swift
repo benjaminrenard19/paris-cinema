@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import Observation
 
-/// The app's colour (Sloth red by default) and light or dark appearance, chosen in Settings › Colours.
+/// The app's colour (Sloth red by default) and light or dark appearance, chosen in Settings › Colours and stage.
 @Observable
 final class Theme {
     static let shared = Theme()
@@ -25,7 +25,7 @@ final class Theme {
 
     /// The app icon follows the colour, a moment after the last change (the colour wheel sends many),
     /// since iOS shows a short notice each time the icon changes. A calendar icon you ticked in
-    /// Settings › App icon (EventIcons.swift) comes first while its dates last.
+    /// Settings › Colours and stage › App icon (EventIcons.swift) comes first while its dates last.
     func scheduleIcon() {
         iconTask?.cancel()
         let colourIcon = Theme.iconName(for: hex)
@@ -107,7 +107,7 @@ final class Theme {
 }
 
 extension Color {
-    /// The colour chosen in Settings › Colours.
+    /// The colour chosen in Settings › Colours and stage.
     static var theme: Color { Theme.shared.color }
 
     /// The colour for text, icons and system buttons: in dark mode, a brighter shade of the same colour

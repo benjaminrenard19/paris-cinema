@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Calendar icons: the app icon can follow the seasons, Paris moments and awards season
 //
-// Settings › App icon has one tick per group. None is ticked at first, which keeps the icon of your colour
+// Settings › Colours and stage › App icon has one tick per group. None is ticked at first, which keeps the icon of your colour
 // (Theme.iconName). With a group ticked, Theme.scheduleIcon puts on that group's icon while its dates last:
 // awards first, then Paris moments, then the season. iOS changes an icon only while the app is open, and
 // shows a short notice each time, so the change happens the first time you open the app in a new period.
@@ -228,7 +228,7 @@ struct IconPreviewSheet: View {
     }
 }
 
-/// Settings › App icon.
+/// Settings › Colours and stage › App icon.
 struct AppIconSettingsView: View {
     @State private var shown: EventIcon?
 
