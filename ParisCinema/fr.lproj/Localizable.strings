@@ -1731,7 +1731,8 @@
 "TMDB rating out of 10, from its users' votes (stars out of 5). IMDb has none for this film." = "Note TMDB sur 10, d’après les votes de ses utilisateurs (étoiles sur 5). IMDb n’en a pas pour ce film.";
 "1 vote" = "1 vote";
 "%@ votes" = "%@ votes";
-"%@: %@ out of 10, %@ votes" = "%1$@ : %2$@ sur 10, %3$@ votes";
+"%@: %@ out of 10, %@" = "%1$@ : %2$@ sur 10, %3$@";
+"Where to rent or buy it, on TMDB" = "Où le louer ou l’acheter, sur TMDB";
 "Not in cinemas now. Released in %@." = "Plus en salles. Sorti en %@.";
 "Released in %@" = "Sorti en %@";
 "Ratings and reviews on IMDb" = "Notes et critiques sur IMDb";

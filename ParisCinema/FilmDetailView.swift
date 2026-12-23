@@ -273,7 +273,7 @@ struct FilmDetailView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "\(source): \(String(format: "%.1f", score)) out of 10, \(Self.votes(votes)) votes"))
+        .accessibilityLabel(String(localized: "\(source): \(String(format: "%.1f", score)) out of 10, \(votes == 1 ? String(localized: "1 vote") : String(localized: "\(Self.votes(votes)) votes"))"))
     }
 
     private func onlineLine(_ source: String, _ score: Double, votes: Int) -> some View {

@@ -521,7 +521,10 @@ struct WhereToWatchSection: View {
         let entry = providers.entries[film.id]
         Section {
             if let entry {
-                if entry.offers.isEmpty {
+                if entry.offers.isEmpty, entry.page == nil, let h = store.homeById[film.id], !h.platforms.isEmpty || h.rb == 1 {
+                    // JustWatch's search didn't find it under this title: this week's list knows where it is
+                    weekly
+                } else if entry.offers.isEmpty {
                     Label("Not on a French platform right now.", systemImage: "tv.slash")
                         .font(.subheadline).foregroundStyle(.secondary)
                 } else {
@@ -546,21 +549,7 @@ struct WhereToWatchSection: View {
                 }
             } else if providers.failed.contains(film.id) {
                 // No answer from JustWatch now: the platforms from this week's list, when the film is in it
-                if let h = store.homeById[film.id], !h.platforms.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Subscription or free, this week").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 10) {
-                                ForEach(h.platforms, id: \.self) { code in
-                                    let p = store.homePackages[code]
-                                    chip(StreamOffer(name: p?.name ?? code, type: (h.w ?? []).contains(code) ? "sub" : "free",
-                                                     url: h.page?.absoluteString, icon: p?.iconURL?.absoluteString))
-                                }
-                            }
-                        }
-                    }
-                    .padding(.vertical, 2)
-                }
+                weekly
                 Button { Task { await providers.load(film) } } label: {
                     Label("Couldn't reach JustWatch. Try again", systemImage: "arrow.clockwise")
                 }
@@ -576,6 +565,28 @@ struct WhereToWatchSection: View {
             Text("Streaming, rental and purchase in France, from JustWatch.")
         }
         .task(id: film.id) { await providers.load(film) }
+    }
+
+    /// Where this week's list (data/home-films.json) has the film.
+    @ViewBuilder private var weekly: some View {
+        if let h = store.homeById[film.id], !h.platforms.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Subscription or free, this week").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(h.platforms, id: \.self) { code in
+                            let p = store.homePackages[code]
+                            chip(StreamOffer(name: p?.name ?? code, type: (h.w ?? []).contains(code) ? "sub" : "free",
+                                             url: h.page?.absoluteString, icon: p?.iconURL?.absoluteString))
+                        }
+                    }
+                }
+            }
+            .padding(.vertical, 2)
+        } else if let h = store.homeById[film.id], h.rb == 1 {
+            Label("To rent or buy", systemImage: "tv").font(.subheadline).foregroundStyle(.secondary)
+            if let u = h.page { Link(destination: u) { Label("Where to rent or buy it, on TMDB", systemImage: "arrow.up.right.square") }.font(.subheadline) }
+        }
     }
 
     private func chip(_ o: StreamOffer) -> some View {
