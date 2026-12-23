@@ -5,6 +5,11 @@ import SwiftUI
 //   Together: one shared board. A guess from any of you counts, and once the film is found (or one of you
 //   gives up) the day is done for everyone. A shared game earns no leaderboard points and stays out of the
 //   Sloth Cinema rankings, so playing as a group is never a way to climb them.
+//     Live: anyone guesses, any time. Turn by turn: one guess each in turn, starting with whoever the player
+//     inviting chose; the order is worked out the same way on every phone (turnOrder). If the one chosen
+//     to start doesn't join, the next in the order starts.
+//   While the app is open, a film a friend adds to a shared board is announced: on the board itself when
+//   it's on screen, otherwise with a notification (announce).
 //   Race: you each play your own game of the same day (your real one, points included) and see the others'
 //   tries live. Whoever finds it in fewer tries wins, then whoever used fewer clues, then whoever found it first.
 //
@@ -19,7 +24,9 @@ import SwiftUI
 //                ts: server time it was created (the 60 seconds count from it),
 //                j: {uid: true joined / false said no} (within 60 s), v: {uid: true / false} (the vote, within 90 s),
 //                n/a: {uid: name / animal},
-//                g: {push key: {u, f: film id, ts}} (together), e: {w: false, u, ts} (together, gave up),
+//                f: uid of who starts (together, turn by turn only),
+//                g: {push key: {u, f: film id, ts}} (together; turn by turn the keys are t000, t001…, so a turn
+//                can only be taken once), e: {w: false, u, ts} (together, gave up),
 //                r: {uid: {t: tries, w: found, h: clues, at: when it ended}} (race)}
 //   Only the people in it can read it. Each friend hears of it through a "d" note in their mailbox,
 //   and every player through another one when someone finishes. While the app is open the mailbox
@@ -37,13 +44,26 @@ struct DuoRef: Codable, Identifiable, Hashable {
     var names: [String: String]
     var animals: [String: String]
     var created: Date
+    /// Together, turn by turn: who starts. nil when it's live.
+    var first: String? = nil
     var isTeam: Bool { mode == "team" }
+    var isTurns: Bool { isTeam && first != nil }
     var everyone: [String] { [owner] + invited }
 }
 
 struct DuoGuess: Hashable {
     let user: String
     let film: String
+}
+
+/// A film a friend just added, shown on the board for a few seconds.
+struct DuoNews: Identifiable, Equatable {
+    let id = UUID()
+    let duo: String
+    let film: GuessFilm?
+    let title: String
+    let body: String
+    static func == (a: DuoNews, b: DuoNews) -> Bool { a.id == b.id }
 }
 
 struct DuoRacer: Hashable {
@@ -132,6 +152,16 @@ final class FilmDuos {
     /// Moves on every read while a screen watches: the phases depend on the time.
     var clock = Date()
 
+    /// The film a friend just added to the board on screen.
+    var news: DuoNews?
+    /// The game together whose board is on screen.
+    @ObservationIgnored var onBoard: String?
+    /// Films already announced (or yours), by game: a game starts being followed when you start or join it.
+    @ObservationIgnored private var known: [String: Set<String>] = [:] {
+        didSet { if known != oldValue { UserDefaults.standard.set(known.mapValues { Array($0) }, forKey: knownKey) } }
+    }
+    @ObservationIgnored private let knownKey = "filmDuosKnown"
+
     @ObservationIgnored private var pushing: [String: Task<Void, Never>] = [:]
     @ObservationIgnored private var raced = Set<String>()
     @ObservationIgnored private var named = Set<String>()
@@ -144,6 +174,9 @@ final class FilmDuos {
             let oldest = D.addDays(D.today, -60)
             duos = list.filter { $0.day >= oldest }
         }
+        let kept = Set(duos.map(\.id))
+        known = (UserDefaults.standard.dictionary(forKey: knownKey) as? [String: [String]] ?? [:])
+            .filter { kept.contains($0.key) }.mapValues { Set($0) }
         #if DEBUG
         if demo {
             duos = []
@@ -160,7 +193,8 @@ final class FilmDuos {
     /// SLOTH_DEMO_DUO=1: no server; made-up friends play along. Camille joins after 3 seconds and Léo after 6;
     /// Inès never answers (SLOTH_DEMO_DUO_ALL=1: she joins after 9). In the vote they all say yes
     /// (SLOTH_DEMO_DUO_NO=1: Léo says no). SLOTH_DEMO_DUO_INVITE=race or team: Camille invites you,
-    /// Léo and Inès 5 seconds after launch (SLOTH_DEMO_DUO_INVITE_AFTER: that many seconds).
+    /// Léo and Inès 5 seconds after launch (SLOTH_DEMO_DUO_INVITE_AFTER: that many seconds);
+    /// SLOTH_DEMO_DUO_TURNS=1: that invitation is turn by turn and Léo starts.
     var demo: Bool { env("SLOTH_DEMO_DUO") == "1" }
     private func env(_ k: String) -> String? { ProcessInfo.processInfo.environment[k] }
     static let demoFriends = [("demoFriendCamille01", "Camille", "🦊"), ("demoFriendLeo00001", "Léo", "🐻"),
@@ -193,10 +227,11 @@ final class FilmDuos {
         if ref.isTeam {
             // In turn; the fourth of theirs is the film
             guard s.won(answer: answer.id) == nil else { return }
+            if ref.isTurns, turn(ref) == me { return }
             let theirs = s.guesses.filter { $0.user != me }.count
             let film = theirs >= 3 ? answer.id
                 : Guess.shared.catalog?.films.filter { f in f.id != answer.id && !s.guesses.contains { $0.film == f.id } && f.p > 60 }.randomElement()?.id
-            if let film { s.guesses.append(DuoGuess(user: bots[theirs % bots.count], film: film)) }
+            if let film { s.guesses.append(DuoGuess(user: turn(ref) ?? bots[theirs % bots.count], film: film)) }
         } else {
             // A try each every other tick: Inès finds it on her 3rd, Camille her 5th, Léo his 7th
             let goal = ["demoFriendInes0001": 3, "demoFriendCamille01": 5, "demoFriendLeo00001": 7]
@@ -218,7 +253,8 @@ final class FilmDuos {
         // The latest day you haven't finished, so you can join
         let day = (0..<30).map { D.addDays(D.today, -$0) }.first { !Guess.shared.game($0).finished && Guess.shared.answer($0) != nil } ?? D.today
         let ref = DuoRef(id: "demoInvite" + UUID().uuidString.prefix(8), day: day, mode: mode, owner: "demoFriendCamille01",
-                         invited: [me, "demoFriendLeo00001", "demoFriendInes0001"], names: [:], animals: [:], created: Date())
+                         invited: [me, "demoFriendLeo00001", "demoFriendInes0001"], names: [:], animals: [:], created: Date(),
+                         first: mode == "team" && env("SLOTH_DEMO_DUO_TURNS") == "1" ? "demoFriendLeo00001" : nil)
         duos.append(ref)
         states[ref.id] = DuoState(created: ref.created)
         notifyInvite(ref, key: ref.id)
@@ -317,7 +353,8 @@ final class FilmDuos {
     // MARK: Starting one
 
     /// Creates the game, then leaves each friend a note. nil when the server couldn't be reached.
-    func start(with friends: [Friend], mode: String, day: String) async -> DuoRef? {
+    /// first: who starts, for a game together turn by turn (nil: live).
+    func start(with friends: [Friend], mode: String, day: String, first: String? = nil) async -> DuoRef? {
         let hub = FriendsHub.shared
         let picked = Array(friends.prefix(Self.maxFriends))
         guard !picked.isEmpty else { return nil }
@@ -329,8 +366,9 @@ final class FilmDuos {
         #if DEBUG
         if demo {
             let ref = DuoRef(id: "demo" + UUID().uuidString.prefix(12), day: day, mode: mode, owner: myId ?? "demoMe",
-                             invited: picked.map(\.id), names: names, animals: animals, created: Date())
+                             invited: picked.map(\.id), names: names, animals: animals, created: Date(), first: first)
             duos.append(ref)
+            known[ref.id] = []
             states[ref.id] = DuoState(created: ref.created)
             clock = Date()
             return ref
@@ -345,15 +383,19 @@ final class FilmDuos {
             if !n.isEmpty { docNames[f.id] = String(n.prefix(24)) }
             docAnimals[f.id] = String(f.animal.prefix(16))
         }
-        let doc: [String: Any] = ["o": me, "p": Dictionary(uniqueKeysWithValues: picked.map { ($0.id, true) }), "d": day, "m": mode,
+        // You may only have got your id just now: then "you" is whoever isn't one of the friends picked
+        let starter = mode == "team" ? first.map { f in picked.contains { $0.id == f } ? f : me } : nil
+        var doc: [String: Any] = ["o": me, "p": Dictionary(uniqueKeysWithValues: picked.map { ($0.id, true) }), "d": day, "m": mode,
                                   "n": docNames, "a": docAnimals, "ts": [".sv": "timestamp"]]
+        if let starter { doc["f"] = starter }
         guard await Community.shared.write("duos/" + id, .put, doc) else {
             problem = String(localized: "Couldn't reach Sloth Cinema. Check your connection.")
             return nil
         }
         problem = nil
-        let ref = DuoRef(id: id, day: day, mode: mode, owner: me, invited: picked.map(\.id), names: names, animals: animals, created: Date())
+        let ref = DuoRef(id: id, day: day, mode: mode, owner: me, invited: picked.map(\.id), names: names, animals: animals, created: Date(), first: starter)
         duos.append(ref)
+        known[id] = []
         named.insert(id)
         await refresh(ref)
         for f in picked {
@@ -366,6 +408,7 @@ final class FilmDuos {
     /// An invited friend: in, or not this time. false when it couldn't be sent (too late, or no connection).
     func answer(_ ref: DuoRef, join: Bool) async -> Bool {
         guard let me = myId else { return false }
+        if join, known[ref.id] == nil { known[ref.id] = [] }
         #if DEBUG
         if demo { states[ref.id, default: DuoState(created: ref.created)].answers[me] = join; clock = Date(); return true }
         #endif
@@ -404,11 +447,57 @@ final class FilmDuos {
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(5))
             #if DEBUG
-            if demo { demoInvite(); continue }
+            if demo { demoInvite(); await follow(); continue }
             #endif
-            guard UIApplication.shared.applicationState == .active, FirebaseConfig.isSet,
-                  !FriendsHub.shared.friends.isEmpty else { continue }
-            await FriendsHub.shared.checkMail()
+            guard UIApplication.shared.applicationState == .active, FirebaseConfig.isSet else { continue }
+            if !FriendsHub.shared.friends.isEmpty { await FriendsHub.shared.checkMail() }
+            await follow()
+        }
+    }
+
+    /// The games together you're in that are still on (a week at most), so a film a friend adds is announced
+    /// wherever you are in the app. The board on screen reads its own.
+    private func follow() async {
+        let recent = Date().addingTimeInterval(-7 * 86_400)
+        for ref in duos where ref.isTeam && ref.created > recent && known[ref.id] != nil && ref.id != onBoard {
+            if states[ref.id] != nil {
+                if !deciding(ref) && !playing(ref) { continue }
+                if let answer = Guess.shared.answer(ref.day), state(ref).won(answer: answer.id) != nil { continue }
+            }
+            await refresh(ref)
+            clock = Date()
+            settle(ref)
+        }
+    }
+
+    /// Films friends added to a shared board since last time: on the board when it's on screen, otherwise
+    /// a notification. Nothing once the game is over: that has its own.
+    private func announce(_ ref: DuoRef) {
+        guard ref.isTeam, let me = myId, let before = known[ref.id] else { return }
+        let s = state(ref)
+        let fresh = s.guesses.filter { !before.contains($0.film) }
+        guard !fresh.isEmpty else { return }
+        known[ref.id] = before.union(fresh.map(\.film))
+        let theirs = fresh.filter { $0.user != me }
+        guard let last = theirs.last, let answer = Guess.shared.answer(ref.day), s.won(answer: answer.id) == nil else { return }
+        clock = Date()
+        let film = Guess.shared.byId[last.film]
+        let who = name(last.user, in: ref), what = film?.title ?? String(localized: "a film")
+        let title = theirs.count == 1 ? String(localized: "🎬 \(who) tried \(what)")
+                                      : String(localized: "🎬 \(theirs.count) new films on your board")
+        var lines: [String] = []
+        if theirs.count > 1 { lines.append(String(localized: "Latest: \(what), by \(who).")) }
+        if let t = turn(ref) {
+            lines.append(t == me ? String(localized: "It's your turn.") : String(localized: "Next: \(name(t, in: ref))."))
+        } else {
+            lines.append(String(localized: "Tries between you: \(s.guesses.count)."))
+        }
+        let body = lines.joined(separator: " ")
+        if onBoard == ref.id {
+            news = DuoNews(duo: ref.id, film: film, title: title, body: body)
+        } else {
+            // One per game: the latest replaces the one before
+            Notifier.shared.notifyNow(id: "duo-film-" + ref.id, title: title, body: body, info: ["type": "duo", "value": ref.id])
         }
     }
 
@@ -450,7 +539,8 @@ final class FilmDuos {
         if !n.isEmpty { names[from] = n }
         animals[from] = a
         let ref = DuoRef(id: id, day: day, mode: mode, owner: from, invited: invited.keys.sorted(),
-                         names: names, animals: animals, created: s.created ?? Date())
+                         names: names, animals: animals, created: s.created ?? Date(),
+                         first: mode == "team" ? doc["f"] as? String : nil)
         duos.append(ref)
         states[id] = s
         clock = Date()
@@ -473,7 +563,8 @@ final class FilmDuos {
                              : String(localized: "🏁 \(who) challenges you to a race")
         }
         Notifier.shared.notifyNow(id: "duo-" + key, title: title,
-                                  body: String(localized: "\(when): join in the next 60 seconds."),
+                                  body: ref.isTurns ? String(localized: "\(when), turn by turn: join in the next 60 seconds.")
+                                                    : String(localized: "\(when): join in the next 60 seconds."),
                                   info: ["type": "duo", "value": ref.id])
     }
 
@@ -481,11 +572,12 @@ final class FilmDuos {
 
     func refresh(_ ref: DuoRef) async {
         #if DEBUG
-        if demo { demoStep(ref); return }
+        if demo { demoStep(ref); announce(ref); return }
         #endif
         guard case .data(let doc) = await Community.shared.read("duos/" + ref.id), !doc.isEmpty else { return }
         let s = DuoState.parse(doc)
         if states[ref.id] != s { states[ref.id] = s }
+        announce(ref)
         // Your name and animal as you set them, once, for the players who don't have you as a friend
         if let me = myId, !named.contains(ref.id) {
             named.insert(ref.id)
@@ -539,6 +631,22 @@ final class FilmDuos {
         }
     }
 
+    // MARK: Turn by turn
+
+    /// The players in the order they guess: the one chosen to start, then the others by id, the same on every phone.
+    func turnOrder(_ ref: DuoRef) -> [String] {
+        guard ref.isTurns, let first = ref.first else { return [] }
+        let playing = players(ref)
+        return ([first] + ref.everyone.filter { $0 != first }.sorted()).filter { playing.contains($0) }
+    }
+
+    /// Whose turn it is; nil when the game is live, not on yet, or over.
+    func turn(_ ref: DuoRef) -> String? {
+        let order = turnOrder(ref), s = state(ref)
+        guard !order.isEmpty, let answer = Guess.shared.answer(ref.day), s.won(answer: answer.id) == nil else { return nil }
+        return order[s.guesses.count % order.count]
+    }
+
     // MARK: Together
 
     /// Adds a guess to the shared board; true when it's the film.
@@ -547,13 +655,34 @@ final class FilmDuos {
         guard let me = myId, playing(ref), let answer = Guess.shared.answer(ref.day) else { return false }
         var s = state(ref)
         guard s.won(answer: answer.id) == nil, !s.guesses.contains(where: { $0.film == film.id }) else { return false }
+        guard !ref.isTurns || turn(ref) == me else { return false }
+        let before = s
+        problem = nil
         s.guesses.append(DuoGuess(user: me, film: film.id))
         states[ref.id] = s
         let found = film.id == answer.id
         #if DEBUG
         if demo { checkTeamEnd(ref); return found }
         #endif
-        _ = await Community.shared.post("duos/\(ref.id)/g", ["f": film.id, "ts": [".sv": "timestamp"]])
+        if ref.isTurns {
+            // The turn's own place on the board, which the server lets nobody write twice
+            let place = String(format: "t%03d", before.guesses.count)
+            guard await Community.shared.write("duos/\(ref.id)/g/\(place)", .put,
+                                               ["u": me, "f": film.id, "ts": [".sv": "timestamp"]]) else {
+                states[ref.id] = before
+                await refresh(ref)
+                // It may have arrived even so (only the answer got lost)
+                if state(ref).guesses.contains(where: { $0.film == film.id }) {
+                    checkTeamEnd(ref)
+                    if found { await mailOthers(ref, ["m": "found", "s": min(state(ref).board(answer: answer.id).count, 50)]) }
+                    return found
+                }
+                problem = String(localized: "Your guess didn't go through. Try again.")
+                return false
+            }
+        } else {
+            _ = await Community.shared.post("duos/\(ref.id)/g", ["f": film.id, "ts": [".sv": "timestamp"]])
+        }
         await refresh(ref)
         checkTeamEnd(ref)
         if found {
@@ -702,6 +831,10 @@ struct FilmDuoStartView: View {
     @State private var mode = "race"
     @State private var picked: [String] = []
     @State private var sending = false
+    /// Together: "live" or "turns".
+    @State private var pace = "live"
+    /// Turn by turn: the friend who starts, nil for you.
+    @State private var first: String?
 
     private var hub: FriendsHub { FriendsHub.shared }
     private var duos: FilmDuos { FilmDuos.shared }
@@ -731,6 +864,27 @@ struct FilmDuoStartView: View {
                     Text(mode == "race"
                          ? "Everyone plays their own game of the same film and sees the others' tries live. Fewer tries wins, then fewer clues, then whoever found it first. Your points count as usual."
                          : "One board for everyone: a guess from any of you counts. Once the film is found, the day is done for all of you. A game together earns no leaderboard points.")
+                }
+                if mode == "team" {
+                    Section {
+                        Picker("Pace", selection: $pace) {
+                            Text("⚡️ Live").tag("live")
+                            Text("🔁 Turn by turn").tag("turns")
+                        }
+                        .pickerStyle(.segmented)
+                        if pace == "turns" {
+                            Picker("Who starts", selection: $first) {
+                                Text("\(hub.myAnimal) You").tag(String?.none)
+                                ForEach(hub.friends.filter { picked.contains($0.id) }) { f in
+                                    Text(verbatim: "\(hub.animal(f)) \(hub.displayName(f))").tag(String?.some(f.id))
+                                }
+                            }
+                        }
+                    } footer: {
+                        Text(pace == "live"
+                             ? "Anyone can guess at any time."
+                             : "One guess each, in turn: the game waits for whoever's turn it is. Pick your friends below, then choose who starts.")
+                    }
                 }
                 Section {
                     if hub.friends.isEmpty {
@@ -799,6 +953,9 @@ struct FilmDuoStartView: View {
                     }
                 }
             }
+            .onChange(of: picked) { _, now in
+                if let f = first, !now.contains(f) { first = nil }
+            }
             .onChange(of: mode) { _, _ in
                 picked.removeAll { id in hub.friends.first { $0.id == id }.map(busy) ?? true }
             }
@@ -817,7 +974,8 @@ struct FilmDuoStartView: View {
         guard !friends.isEmpty else { return }
         sending = true
         Task {
-            let ref = await duos.start(with: friends, mode: mode, day: day)
+            let starter = mode == "team" && pace == "turns" ? first ?? duos.myId ?? "me" : nil
+            let ref = await duos.start(with: friends, mode: mode, day: day, first: starter)
             sending = false
             if let ref {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -948,6 +1106,7 @@ struct FilmDuoStrip: View {
         let answer = Guess.shared.answer(day)
         let won = answer.flatMap { s.won(answer: $0.id) }
         let count = answer.map { s.board(answer: $0.id).count } ?? s.guesses.count
+        let turn = duos.turn(ref)
         return Button { open(ref) } label: {
             HStack(spacing: 12) {
                 Text("🤝").font(.title2)
@@ -955,6 +1114,7 @@ struct FilmDuoStrip: View {
                     Text(title).font(.subheadline.weight(.bold)).foregroundStyle(Color.primary).lineLimit(2)
                     Text(won == true ? String(localized: "Found together in \(count) tries")
                          : won == false ? String(localized: "Gave up")
+                         : turn != nil ? (turn == duos.myId ? String(localized: "🔁 It's your turn") : String(localized: "🔁 Waiting for \(duos.name(turn ?? "", in: ref))"))
                          : count == 0 ? String(localized: "No guess yet: make the first one")
                          : String(localized: "\(count) guesses between you"))
                         .font(.caption).foregroundStyle(.secondary)
@@ -1030,6 +1190,10 @@ struct FilmDuoScreen: View {
                         .font(.title2.weight(.bold))
                     Text(ref.owner == me ? String(localized: "You started it") : String(localized: "Started by \(duos.name(ref.owner, in: ref))"))
                         .font(.subheadline).foregroundStyle(.secondary)
+                    if ref.isTurns, let first = ref.first {
+                        Text(first == me ? String(localized: "🔁 Turn by turn: you start") : String(localized: "🔁 Turn by turn: \(duos.name(first, in: ref)) starts"))
+                            .font(.subheadline.weight(.semibold))
+                    }
                 }
                 banner(phase, me: me, s: s)
                 VStack(spacing: 0) {
@@ -1182,7 +1346,8 @@ struct FilmDuoBoard: View {
                     Text(ref.day == D.today ? String(localized: "Today's film") : D.fmtCap(ref.day, "EEEE d MMMM yyyy"))
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
                     Text("🤝 Together with \(duos.company(ref))").font(.title2.weight(.bold))
-                    Text("Every guess shows up on everyone's phone. Find it between you in as few tries as you can.")
+                    Text(ref.isTurns ? "One guess each, in turn. Find it between you in as few tries as you can."
+                                     : "Every guess shows up on everyone's phone. Find it between you in as few tries as you can.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 if let answer {
@@ -1191,8 +1356,15 @@ struct FilmDuoBoard: View {
                     if let won = s.won(answer: answer.id) {
                         result(won: won, answer: answer, board: board, gaveUp: s.gaveUp)
                     } else {
-                        GuessSearchBox(text: $text, excluding: board.map(\.film), nextTry: board.count + 1,
-                                       shake: shake, typing: $typing) { submit($0) }
+                        let turn = duos.turn(ref)
+                        if let turn { turns(turn) }
+                        if turn == nil || turn == duos.myId {
+                            GuessSearchBox(text: $text, excluding: board.map(\.film), nextTry: board.count + 1,
+                                           shake: shake, typing: $typing) { submit($0) }
+                        }
+                        if let p = duos.problem {
+                            Text(p).font(.footnote).foregroundStyle(.red)
+                        }
                         if !films.isEmpty {
                             GuessKnowledgeCard(knowledge: GuessKnowledge(guesses: films, answer: answer,
                                                                          lastYear: Int(ref.day.prefix(4)) ?? 2026))
@@ -1210,7 +1382,8 @@ struct FilmDuoBoard: View {
                             }
                         }
                     }
-                    if s.won(answer: answer.id) == nil, !board.isEmpty {
+                    // Turn by turn, from the start: the player everyone waits for may never come back
+                    if s.won(answer: answer.id) == nil, !board.isEmpty || ref.isTurns {
                         Button(role: .destructive) { confirmGiveUp = true } label: {
                             Label("Give up and see the film", systemImage: "flag").frame(maxWidth: .infinity)
                         }
@@ -1224,11 +1397,68 @@ struct FilmDuoBoard: View {
             .padding()
         }
         .scrollDismissesKeyboard(.interactively)
+        .overlay(alignment: .top) { newsBanner }
+        .animation(.spring(duration: 0.35), value: duos.news)
+        .onAppear { duos.onBoard = ref.id; duos.news = nil; duos.problem = nil }
+        .onDisappear { if duos.onBoard == ref.id { duos.onBoard = nil } }
+        .task(id: duos.news?.id) {
+            guard let n = duos.news, n.duo == ref.id else { return }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            AccessibilityNotification.Announcement(n.title + ". " + n.body).post()
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled, duos.news?.id == n.id { duos.news = nil }
+        }
         .confirmationDialog("Give up?", isPresented: $confirmGiveUp, titleVisibility: .visible) {
             Button("Give up and see the film", role: .destructive) { Task { await duos.giveUp(ref) } }
         } message: {
             Text("The game counts as not found, for all of you.")
         }
+    }
+
+    /// The film a friend just added, for a few seconds. A tap puts it away.
+    @ViewBuilder private var newsBanner: some View {
+        if let n = duos.news, n.duo == ref.id {
+            Button { duos.news = nil } label: {
+                HStack(spacing: 12) {
+                    if let f = n.film { PosterTile(title: f.title, cat: .O, width: 34, url: f.i, year: String(f.y), orig: f.e) }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(n.title).font(.subheadline.weight(.bold)).foregroundStyle(Color.primary).lineLimit(2)
+                        Text(n.body).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .multilineTextAlignment(.leading)
+                .padding(12)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal).padding(.top, 6)
+            .transition(.move(edge: .top).combined(with: .opacity))
+        }
+    }
+
+    /// Turn by turn: whose turn it is, and the order.
+    private func turns(_ turn: String) -> some View {
+        let mine = turn == duos.myId
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(mine ? String(localized: "🔁 It's your turn") : String(localized: "⏳ Waiting for \(duos.name(turn, in: ref)) to guess"))
+                .font(.headline)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Array(duos.turnOrder(ref).enumerated()), id: \.element) { i, uid in
+                        if i > 0 { Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(.tertiary) }
+                        Text("\(duos.animal(uid, in: ref)) \(duos.name(uid, in: ref))")
+                            .font(.caption.weight(uid == turn ? .bold : .regular))
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(uid == turn ? Color.theme.opacity(0.2) : Color(.tertiarySystemFill), in: Capsule())
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background((mine ? Color.green : Color.yellow).opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
     }
 
     private func result(won: Bool, answer: GuessFilm, board: [DuoGuess], gaveUp: String?) -> some View {

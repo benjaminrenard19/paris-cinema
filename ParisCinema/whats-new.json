@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-turn-by-turn",
+   "date": "2026-12-23",
+   "emoji": "🔁",
+   "en": {
+    "title": "Together, turn by turn",
+    "text": "Finding the film of the day together? Choose Live, where anyone guesses at any time, or Turn by turn: one guess each, the game waits for whoever's turn it is, and you choose who starts. And when a friend adds a film to your board, the app tells you, wherever you are in it."
+   },
+   "fr": {
+    "title": "Ensemble, chacun son tour",
+    "text": "Vous cherchez le film du jour ensemble ? Choisissez En direct, où chacun propose un film à tout moment, ou Chacun son tour : un essai chacun, la partie attend celui dont c’est le tour, et vous choisissez qui commence. Et quand un ami ajoute un film au tableau, l’app vous prévient, où que vous soyez dedans."
+   },
+   "image": "WhatsNew-turns"
+  },
+  {
    "id": "2026-12-actor-faces",
    "date": "2026-12-23",
    "emoji": "🎭",

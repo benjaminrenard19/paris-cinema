@@ -206,7 +206,13 @@ extension Store {
             Task { @MainActor [self] in
                 for attempt in 0..<12 {
                     if let ref = FilmDuos.shared.duos.first(where: { $0.id == id }) {
-                        if !ref.isTeam && FilmDuos.shared.playing(ref) { openGuess = EditTarget(id: ref.day) } else { openDuo = EditTarget(id: ref.id) }
+                        if !ref.isTeam && FilmDuos.shared.playing(ref) { openGuess = EditTarget(id: ref.day); return }
+                        if openGuess != nil {
+                            // The film of the day is on screen (it covers everything): close it first
+                            openGuess = nil
+                            try? await Task.sleep(for: .milliseconds(700))
+                        }
+                        openDuo = EditTarget(id: ref.id)
                         return
                     }
                     if attempt % 2 == 0 { await FriendsHub.shared.checkMail() }
