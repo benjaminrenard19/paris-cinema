@@ -154,7 +154,12 @@ def allocine(films):
         directors, hit = {fold(d) for d in re.split(r"[,/]", f["d"] or "")} - {""}, None
         names = [t for t in dict.fromkeys((f["t"], f["o"])) if t and re.search(r"[A-Za-z]", t)] if directors else []
         for name in names:
-            page = get("https://www.allocine.fr/rechercher/movie/?q=" + urllib.parse.quote(name))
+            try:
+                page = get("https://www.allocine.fr/rechercher/movie/?q=" + urllib.parse.quote(name))
+            except urllib.error.HTTPError as ex:
+                if ex.code != 400:  # 400: a title it can't search, such as one partly in Bengali
+                    raise
+                page = ""
             for card in page.split('<div class="card entity-card')[1:]:
                 pic = re.search(r'thumbnail-img[^>]*src="(https://[^"]*acsta\.net/[^"]+)"', card)
                 title = re.search(r'meta-title-link">(.*?)</span>', card, re.S)
@@ -308,8 +313,10 @@ def apply():
         n = fill(d["films"])
         if n and "digest" in d:  # the app only takes this list when its date is newer (same as build.py)
             body = {k: d[k] for k in ("format", "films", "showtimes", "cinemas", "boxoffice")}
-            d["digest"] = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-            d["exportedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            digest = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            if digest != d["digest"]:
+                d["digest"] = digest
+                d["exportedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         write(DATA / name, d)
         if name == "paris-cinema.json":
             write(ROOT / "ParisCinema" / name, d)  # the copy inside the app
