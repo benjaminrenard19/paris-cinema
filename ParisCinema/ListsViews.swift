@@ -497,6 +497,8 @@ struct DataView: View {
                          : String(localized: "Films watched at home and at the cinema are shown together, and OTW at home comes after your cinema OTW."))
                 }
 
+                StageCountSettings()
+
                 Section {
                     RatingModeChoice()
                 } header: {

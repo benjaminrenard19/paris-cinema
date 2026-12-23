@@ -171,7 +171,7 @@ struct WeeksView: View {
                 if query.isEmpty {
                     // Above the fold: scroll up to see the stage and the week.
                     Section {
-                        StageHeader(name: userName, count: store.seenThisYear, advent: true)
+                        StageHeader(name: userName, cinemaCount: store.seenThisYear.cinema, homeCount: store.seenThisYear.home, advent: true)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
                     }

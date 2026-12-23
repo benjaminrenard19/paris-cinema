@@ -6,6 +6,8 @@ import SwiftUI
 /// from behind one curtain and go off behind the other. Your films this year are carved on the big tombstone.
 struct HalloweenGraveyard: View {
     var count: Int? = nil
+    /// Films watched at home, on a smaller grave (0: a plain one).
+    var home = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
@@ -19,7 +21,9 @@ struct HalloweenGraveyard: View {
                 tree(&ctx, CGPoint(x: w * 0.25, y: h * 0.9), h * 0.15, lean: 0.12)
                 tree(&ctx, CGPoint(x: w * 0.76, y: h * 0.9), h * 0.17, lean: -0.14)
                 ground(&ctx, w, h)
-                grave(&ctx, CGPoint(x: w * 0.335, y: h * 0.885), CGSize(width: 22, height: 27), tilt: -0.1)
+                // The home count goes on the left: your animal may be sitting on the right
+                if home > 0 { homeGrave(&ctx, CGPoint(x: w * 0.32, y: h * 0.89)) }
+                else { grave(&ctx, CGPoint(x: w * 0.335, y: h * 0.885), CGSize(width: 22, height: 27), tilt: -0.1) }
                 grave(&ctx, CGPoint(x: w * 0.67, y: h * 0.89), CGSize(width: 20, height: 24), tilt: 0.13)
                 carved(&ctx, CGPoint(x: w * 0.5, y: h * 0.9), CGSize(width: 66, height: h * 0.22))
                 hand(&ctx, CGPoint(x: w * 0.4, y: h * 0.94), t)
@@ -128,6 +132,15 @@ struct HalloweenGraveyard: View {
         c.translateBy(x: foot.x, y: foot.y); c.rotate(by: .radians(tilt))
         Self.stone(&c, size)
         c.draw(Text("RIP").font(.system(size: 7, weight: .heavy, design: .serif)).foregroundStyle(.black.opacity(0.6)), at: CGPoint(x: 0, y: -size.height * 0.5))
+    }
+
+    private func homeGrave(_ ctx: inout GraphicsContext, _ foot: CGPoint) {
+        var c = ctx
+        let size = CGSize(width: 38, height: 34), ink = Color(hex: 0x1B1822)
+        c.translateBy(x: foot.x, y: foot.y); c.rotate(by: .radians(-0.08))
+        Self.stone(&c, size)
+        c.draw(Text(verbatim: String(home)).font(.system(size: 14, weight: .black, design: .serif)).foregroundStyle(ink), at: CGPoint(x: 0, y: -size.height * 0.62))
+        c.draw(Text("Home").font(.system(size: 7, weight: .bold, design: .serif)).foregroundStyle(ink), at: CGPoint(x: 0, y: -size.height * 0.25))
     }
 
     private func carved(_ ctx: inout GraphicsContext, _ foot: CGPoint, _ size: CGSize) {

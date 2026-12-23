@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-film-count",
+   "date": "2026-12-23",
+   "emoji": "🔢",
+   "en": {
+    "title": "Cinema films, home films",
+    "text": "The number on the stage now only counts films you've seen at the cinema this year. Films watched at home have their own small sign. Prefer one grand total? Settings › Film count."
+   },
+   "fr": {
+    "title": "Films au cinéma, films à la maison",
+    "text": "Le nombre sur la scène ne compte plus que les films vus au cinéma cette année. Les films vus à la maison ont leur propre petit panneau. Vous préférez un seul total ? Réglages › Nombre de films."
+   },
+   "image": "WhatsNew-count"
+  },
+  {
    "id": "2026-12-search-everything",
    "date": "2026-12-23",
    "emoji": "🔎",

@@ -4,8 +4,10 @@ import SwiftUI
 /// a sloth hanging from the curtain rod, and your name.
 struct StageHeader: View {
     let name: String
-    /// Films seen this year, written large at the back of the stage (nil: not shown).
-    var count: Int? = nil
+    /// Films seen this year at the cinema, written large at the back of the stage (nil: not shown).
+    var cinemaCount: Int? = nil
+    /// Films watched this year at home only: on their own sign, or in the total (Settings › Film count).
+    var homeCount = 0
     /// The Films page: in December the back of the stage becomes an advent calendar you can open.
     var advent = false
     @AppStorage("adventOpened") private var adventOpened = ""
@@ -17,7 +19,15 @@ struct StageHeader: View {
     @AppStorage("animalOnStage") private var animalOnStage = true
     @AppStorage("animalPose") private var pose = "rod"
     @AppStorage("stageCount") private var showCount = true
+    @AppStorage(StageCount.homeKey) private var showHome = true
+    @AppStorage(StageCount.totalKey) private var grandTotal = false
     @AppStorage("birthday") private var birthday = ""
+
+    /// The main number: cinema films, plus home films when the grand total is ticked.
+    private var count: Int? { cinemaCount.map { grandTotal ? $0 + homeCount : $0 } }
+
+    /// The second number, films watched at home; 0 when there's nothing to show.
+    private var home: Int { showCount && showHome && !grandTotal ? homeCount : 0 }
 
     private var mood: StageMood { StageMood.now(birthday: birthday) }
 
@@ -81,15 +91,30 @@ struct StageHeader: View {
                     AwardsWall(ceremony: a.ceremony, today: a.door, opened: Awards.shared.opened[a.ceremony.key] ?? [])
                         .frame(width: w * 0.5, height: h * 0.37)
                         .position(x: w / 2, y: h * 0.425)
-                } else if !halloween, showCount, let n = count, n > 0 {
+                } else if !halloween, showCount, let n = count, n + home > 0 {
                     // Your films this year, large and faint at the back of the stage.
-                    VStack(spacing: -6) {
-                        Text(verbatim: String(n))
-                            .font(.system(size: 92, weight: .black, design: .rounded))
-                            .monospacedDigit()
-                        Text("films in \(String(D.today.prefix(4)))")
-                            .font(.system(size: 10, weight: .bold)).textCase(.uppercase).tracking(2)
+                    HStack(alignment: .top, spacing: 10) {
+                        VStack(spacing: -6) {
+                            Text(verbatim: String(n))
+                                .font(.system(size: 92, weight: .black, design: .rounded))
+                                .monospacedDigit()
+                            Text("films in \(String(D.today.prefix(4)))")
+                                .font(.system(size: 10, weight: .bold)).textCase(.uppercase).tracking(2)
+                        }
+                        // Films watched at home, smaller, beside it and above your name
+                        if home > 0 {
+                            VStack(spacing: -2) {
+                                Text(verbatim: String(home))
+                                    .font(.system(size: 40, weight: .black, design: .rounded))
+                                    .monospacedDigit()
+                                Text("Home")
+                                    .font(.system(size: 10, weight: .bold)).textCase(.uppercase).tracking(2)
+                            }
+                            .foregroundStyle(Color(hex: 0xE8B931).opacity(0.3))
+                            .padding(.top, 10)
+                        }
                     }
+                    .lineLimit(1).fixedSize()
                     .foregroundStyle(Color(hex: 0xE8B931).opacity(0.13))
                     .position(x: w / 2, y: h * 0.47)
                 }
@@ -101,7 +126,7 @@ struct StageHeader: View {
                 }
                 if let a = awards { AwardsBoards(cesar: a.ceremony.isCesar) }
                 // Halloween: behind the curtains, so that the zombies come out from one and go off behind the other
-                if halloween { HalloweenGraveyard(count: showCount ? count : nil) }
+                if halloween { HalloweenGraveyard(count: showCount ? count : nil, home: home) }
                 // Curtains, drawn back on each side.
                 HStack(spacing: 0) {
                     Curtain(left: true).fill(curtainFill(theme)).frame(width: w * 0.25)
@@ -161,9 +186,11 @@ struct StageHeader: View {
                     AwardsMarquee(ceremony: a.ceremony, door: a.door)
                         .position(x: w * 0.86, y: h * 0.9 - 22)
                 }
-                if adventDay != nil, showCount, let n = count, n > 0 {
-                    FilmMarquee(count: n)
-                        .position(x: w * 0.87, y: h * 0.9 - 24)
+                if adventDay != nil, showCount, let n = count, n + home > 0 {
+                    // (its foot stays on the snow, with or without the home sign)
+                    FilmMarquee(count: n, home: home)
+                        .frame(height: 100, alignment: .bottom)
+                        .position(x: w * 0.87, y: h * 0.9 + 2 - 50)
                 }
                 // The season (or your birthday) on stage.
                 if halloween {

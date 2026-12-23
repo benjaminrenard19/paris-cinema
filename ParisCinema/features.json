@@ -252,8 +252,10 @@
         {
           "id": "stage",
           "emoji": "🎪",
-          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. It changes with the seasons, Halloween, Christmas and its advent calendar, your birthday and your milestones." },
-          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Elle change avec les saisons, Halloween, Noël et son calendrier de l’Avent, votre anniversaire et vos étapes." }
+          "notes": ["2026-12-film-count"],
+          "added": "2026-12-23",
+          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. It changes with the seasons, Halloween, Christmas and its advent calendar, your birthday and your milestones. It counts the films you've seen at the cinema this year, with a separate, smaller count for home. Settings › Film count can add them up instead." },
+          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Elle change avec les saisons, Halloween, Noël et son calendrier de l’Avent, votre anniversaire et vos étapes. Elle compte vos films vus au cinéma cette année, avec un compteur à part, plus petit, pour la maison. Réglages › Nombre de films permet de les additionner." }
         }
       ]
     },

@@ -54,15 +54,27 @@ enum Milestones {
 }
 
 extension Store {
-    var seenThisYear: Int {
+    /// Films of this year, each counted once: at the cinema (at least one viewing there this year), or only at home.
+    var seenThisYear: (cinema: Int, home: Int) {
         let y = String(D.today.prefix(4))
-        return seen.values.filter { $0.d.hasPrefix(y) }.count
+        var cinema = 0, home = 0
+        for (id, s) in seen where s.d.hasPrefix(y) {
+            let again = (s.ag ?? []).contains { $0.d.hasPrefix(y) && ($0.hm == false || !($0.cn ?? "").isEmpty) }
+            if again || !atHome(id) { cinema += 1 } else { home += 1 }
+        }
+        return (cinema, home)
+    }
+
+    /// The number on the stage: cinema films only, or every film when the grand total is ticked in Settings.
+    var stageFilmCount: Int {
+        let n = seenThisYear
+        return StageCount.grandTotal ? n.cinema + n.home : n.cinema
     }
 
     /// After a film is marked as seen: the highest milestone just reached, once.
     func checkMilestones() {
         let year = Int(D.today.prefix(4)) ?? 2026
-        let n = seenThisYear, all = seen.count
+        let n = stageFilmCount, all = seen.count
         var done = Milestones.done
         var reached: [Milestone] = []
         for m in Milestones.yearly where n >= m && !done.contains("\(year)-\(m)") {

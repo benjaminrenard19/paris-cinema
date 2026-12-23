@@ -55,6 +55,40 @@ enum PlaceLists {
     static let key = "placeListsApart"
 }
 
+/// The film count on the stage: cinema films, with home films on a sign of their own, or one grand total.
+enum StageCount {
+    /// true: a second sign for the films watched at home.
+    static let homeKey = "stageCountHome"
+    /// true: a single number, cinema and home together.
+    static let totalKey = "stageCountTotal"
+    static var grandTotal: Bool { UserDefaults.standard.bool(forKey: totalKey) }
+}
+
+/// Settings: what the film count on the stage includes.
+struct StageCountSettings: View {
+    @AppStorage("stageCount") private var show = true
+    @AppStorage(StageCount.homeKey) private var home = true
+    @AppStorage(StageCount.totalKey) private var total = false
+
+    var body: some View {
+        Section {
+            Toggle("My film count on the stage", isOn: $show.animation())
+            if show {
+                Toggle("Add home films to the total", isOn: $total.animation())
+                if !total { Toggle("Separate count for home films", isOn: $home) }
+            }
+        } header: {
+            Text("Film count")
+        } footer: {
+            if show {
+                Text(total ? String(localized: "One number for all your films of the year, at the cinema and at home.")
+                     : home ? String(localized: "The main number only counts films seen at the cinema this year. Films watched at home have their own, smaller count.")
+                     : String(localized: "Only films seen at the cinema this year are counted."))
+            }
+        }
+    }
+}
+
 /// The 📺 button: each tap goes to the next of all, cinema only and home only.
 struct PlaceButton: View {
     @Binding var raw: String

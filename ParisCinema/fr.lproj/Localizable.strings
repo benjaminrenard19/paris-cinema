@@ -1572,6 +1572,15 @@
 "The 📺 button at the top left of My films, OTW and the Hall of Fame goes from all films to cinema only, then home only. OTW at home lists films to watch out of cinemas." = "Le bouton 📺 en haut à gauche de Mes films, OTW et du Hall of Fame passe de tous les films au cinéma seulement, puis à la maison seulement. OTW à la maison liste les films à voir hors des salles.";
 "Films watched at home and at the cinema are shown together, and OTW at home comes after your cinema OTW." = "Les films vus à la maison et au cinéma sont montrés ensemble, et OTW à la maison suit votre OTW cinéma.";
 
+/* Film count on the stage (WatchPlace.swift) */
+"Film count" = "Nombre de films";
+"My film count on the stage" = "Mon nombre de films sur la scène";
+"Add home films to the total" = "Ajouter les films vus à la maison au total";
+"Separate count for home films" = "Compteur à part pour la maison";
+"One number for all your films of the year, at the cinema and at home." = "Un seul nombre pour tous vos films de l’année, au cinéma et à la maison.";
+"The main number only counts films seen at the cinema this year. Films watched at home have their own, smaller count." = "Le nombre principal ne compte que les films vus au cinéma cette année. Les films vus à la maison ont leur propre compteur, plus petit.";
+"Only films seen at the cinema this year are counted." = "Seuls les films vus au cinéma cette année sont comptés.";
+
 /* The red-carpet arrival on nomination day (AwardsPremiere.swift) */
 "Skip" = "Passer";
 "The nominees are…" = "Les nommés sont…";

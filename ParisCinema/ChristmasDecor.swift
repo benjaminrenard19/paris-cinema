@@ -501,6 +501,8 @@ struct FlyingSleigh: View {
 /// Each year from 2015 to 2040 has its own colour.
 struct FilmMarquee: View {
     let count: Int
+    /// Films watched at home, on a second sign under the first (0: no sign).
+    var home = 0
     var year = Int(D.today.prefix(4)) ?? 2026
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -545,11 +547,40 @@ struct FilmMarquee: View {
             }
             .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(tint, lineWidth: 1.3))
             .overlay(bulbs)
+            if home > 0 {
+                post.frame(width: 3, height: 5)
+                homeSign
+            }
             // The post
-            Rectangle().fill(LinearGradient(colors: [Color(hex: 0xB8871A), Color(hex: 0x6B4E10)], startPoint: .leading, endPoint: .trailing))
-                .frame(width: 3, height: 10)
+            post.frame(width: 3, height: 10)
         }
         .accessibilityHidden(true)
+    }
+
+    private var post: some View {
+        Rectangle().fill(LinearGradient(colors: [Color(hex: 0xB8871A), Color(hex: 0x6B4E10)], startPoint: .leading, endPoint: .trailing))
+    }
+
+    /// Lamp-lit orange, a sofa and the films watched at home.
+    private var homeSign: some View {
+        let lamp = Color(hex: 0xFFB45C)
+        return HStack(spacing: 4) {
+            Image(systemName: "sofa.fill").font(.system(size: 9)).foregroundStyle(lamp)
+            VStack(spacing: -1) {
+                Text(verbatim: String(home))
+                    .font(.system(size: 12, weight: .black, design: .serif)).monospacedDigit()
+                    .foregroundStyle(.white)
+                Text("Home").font(.system(size: 5, weight: .bold)).textCase(.uppercase).tracking(0.8)
+                    .foregroundStyle(.white.opacity(0.75))
+            }
+        }
+        .lineLimit(1).minimumScaleFactor(0.6)
+        .frame(width: 54, height: 25)
+        .background {
+            RoundedRectangle(cornerRadius: 5).fill(Color(hex: 0x140A06))
+            RoundedRectangle(cornerRadius: 5).fill(lamp.opacity(0.16))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(lamp, lineWidth: 1.2))
     }
 
     private var bulbs: some View {
