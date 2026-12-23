@@ -32,6 +32,13 @@ OUT = DATA / "voices.json"
 MAIN = 5
 RETRY, RECENT = 90, 7  # days
 WORKERS = 12
+# Put right by hand, where one actor has several characters and the pages mix them up:
+# {film id: [[character, English name, original voice, French voice]]}
+FIXED = {
+    "jw21319": [["Titi", "Tweety", "Joe Alaskey", "Patricia Legrand"], ["Mémé", "Granny", "June Foray", "Barbara Tissier"],
+                ["Sylvestre", "Sylvester", "Joe Alaskey", "Patrick Préjean"], ["Aoogah", "", "T'Keyah Crystal Keymah", "Barbara Tissier"],
+                ["Colonel Rimfire", "", "Joe Alaskey", "Pascal Renwick"]],  # Titi et le Tour du monde en 80 chats
+}
 
 
 def save(path, d):
@@ -366,6 +373,9 @@ def shown(cache):
             film = [[role, "", "", name, ""] for name, role, _ in french[:MAIN]]
         if film:
             out[i] = [[c[:1].upper() + c[1:], e, o, f, p] for c, e, o, f, p in film]
+        if i in FIXED:
+            faces = {fold(r[0]): r[1] for r in cast}
+            out[i] = [[*r, faces.get(fold(r[2]), "")] for r in FIXED[i]]
     return out
 
 
