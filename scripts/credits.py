@@ -11,7 +11,9 @@ data/casts.json stays apart: it only has the well-known actors, for the stats.
 data/credits.json, each role with its own names, one a line in a single text, and on the same line of "f" the places of
 their films in "films" (texts, not lists: the app reads them many times faster):
   {"format": 1, "built", "films": [film id], "actor": {"n": "name\\nname", "f": "3 17\\n5"}, "director", "producer", "studio"}
-Two people with the same name are two entries. What TMDB answered stays in data/credits-tmdb.jsonl (not in git: a full
+Two people with the same name are two entries. Directors and producers also have "w", who they are, so that one person's
+roles go together and not a namesake's: names are numbered through actor, director, producer, and each line has the number
+of the same person in an earlier role, or nothing. What TMDB answered stays in data/credits-tmdb.jsonl (not in git: a full
 run makes it again in an hour or two), one film a line, so a run that is stopped goes on where it was.
 """
 import concurrent.futures
@@ -108,6 +110,7 @@ def build():
         sys.exit("Nothing read yet: run without --build first")
     ids = sorted(i for i in have if i in known)
     file = {"format": 1, "built": datetime.datetime.now().strftime("%Y-%m-%dT%H:%M"), "films": ids}
+    numbers, first = {}, 0  # TMDB's person: their number in the first role they have
     for role in ROLES:
         people = {}
         for n, i in enumerate(ids):
@@ -117,6 +120,12 @@ def build():
                     who[1].append(n)
         file[role] = {"n": "\n".join(name for name, _ in people.values()),
                       "f": "\n".join(" ".join(map(str, f)) for _, f in people.values())}
+        if role in ("director", "producer"):
+            file[role]["w"] = "\n".join(str(numbers.get(pid, "")) for pid in people)
+        if role != "studio":  # the studios have numbers of their own
+            for n, pid in enumerate(people):
+                numbers.setdefault(pid, first + n)
+            first += len(people)
         print(role, len(people), "names,", sum(len(f) for _, f in people.values()), "credits")
     part = OUT.with_suffix(".part")  # never half a file
     part.write_text(json.dumps(file, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

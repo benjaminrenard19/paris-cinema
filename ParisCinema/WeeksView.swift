@@ -123,6 +123,9 @@ struct WeeksView: View {
     /// How many films each part of the results shows ("Show more" adds a page).
     @State private var shown = WeeksView.page
     private static let page = 150
+    /// The people found: the first ones, then all of them on demand.
+    @State private var allPeople = false
+    private static let fewPeople = 3
     @State private var slideshow: EditTarget?
 
     /// "now": every film with sessions this week; "week": releases of one week.
@@ -159,6 +162,23 @@ struct WeeksView: View {
     private func moreButton(_ count: Int) -> some View {
         if count > shown {
             Button(String(localized: "Show more (\(count - shown) left)")) { shown += Self.page }
+        }
+    }
+
+    /// The people the search finds, above their films: each opens their page.
+    @ViewBuilder
+    private var peopleFound: some View {
+        // One more row isn't worth a button
+        let short = !allPeople && found.people.count > Self.fewPeople + 1
+        if !found.people.isEmpty {
+            Section("People") {
+                ForEach(short ? Array(found.people.prefix(Self.fewPeople)) : found.people) { p in
+                    NavigationLink { PersonView(name: p.name, role: p.role, namesake: p.namesake) } label: { PersonFoundRow(person: p) }
+                }
+                if short {
+                    Button("Show \(found.people.count - Self.fewPeople) more") { withAnimation { allPeople = true } }
+                }
+            }
         }
     }
 
@@ -230,6 +250,7 @@ struct WeeksView: View {
                     } else if all.isEmpty && found.older.isEmpty && found.home.isEmpty {
                         Section { Text("No film found").foregroundStyle(.secondary) }
                     }
+                    peopleFound
                     if !all.isEmpty {
                         Section(String(localized: "This year in cinemas") + " · \(all.count)") {
                             ForEach(results.prefix(shown)) { f in
@@ -258,6 +279,7 @@ struct WeeksView: View {
             }
             .onChange(of: query) { _, q in
                 shown = Self.page
+                allPeople = false
                 if q.isEmpty { showSeenResults = false }
             }
             .task(id: SearchKey(query: query, films: store.index.count, credits: store.credits.built)) {

@@ -2,8 +2,20 @@ import SwiftUI
 
 // MARK: - Actors and directors: all their films that the app knows
 
-enum PersonRole: String, Hashable {
+enum PersonRole: String, Hashable, CaseIterable, Sendable {
     case actor, director, producer
+
+    /// What they did, short enough for the switch on their page.
+    var work: String {
+        switch self {
+        case .actor: return String(localized: "Acting")
+        case .director: return String(localized: "Directing")
+        case .producer: return String(localized: "Producing")
+        }
+    }
+
+    /// Which role someone is known for: a director also plays small parts and produces a lot.
+    var weight: Int { self == .director ? 6 : self == .actor ? 3 : 1 }
 
     var title: String {
         switch self {
@@ -32,8 +44,9 @@ extension Store {
         return score
     }
 
-    /// Every film with this person, best known first.
-    func films(with name: String, as role: PersonRole) -> [Film] {
+    /// Every film with this person, best known first. `namesake`: 1, 2… for the others with that name.
+    /// `among`: the listings to look in, when they're known; else all of them.
+    func films(with name: String, as role: PersonRole, namesake: Int = 0, among: [Film]? = nil) -> [Film] {
         let key = name.folded
         func listed(_ f: Film) -> Bool {
             // "Two People (Their Company)": anyone named there
@@ -47,11 +60,16 @@ extension Store {
             all = index.values.filter { cast.contains($0.id) || listed($0) }
         } else {
             // The credits, and the films they don't have (this week's new ones), but not a namesake's
-            let (theirs, namesakes) = credits.films(of: name, as: role)
+            let (theirs, namesakes) = credits.films(of: name, as: role, namesake: namesake)
             all = theirs.compactMap { index[$0] }
-                + (films + history).filter { !theirs.contains($0.id) && !namesakes.contains($0.id) && listed($0) }.compactMap { index[$0.id] }
+                + (namesake > 0 ? [] : among ?? films + history).filter { !theirs.contains($0.id) && !namesakes.contains($0.id) && listed($0) }.compactMap { index[$0.id] }
         }
-        return once(all).map { ($0, homeById[$0.id]?.v ?? 0, fame($0)) }
+        // How many people rated a film is only known in the catalogue: a film back in cinemas takes its copy's
+        let copies = Dictionary(grouping: all) { $0.title.lettersOnly }
+        func votes(_ f: Film) -> Int {
+            homeById[f.id]?.v ?? (copies[f.title.lettersOnly] ?? []).filter { same($0, f) }.compactMap { homeById[$0.id]?.v }.max() ?? 0
+        }
+        return once(all).map { ($0, votes($0), fame($0)) }
             .sorted { a, b in (a.1, a.2, a.0.date) > (b.1, b.2, b.0.date) }.map(\.0)
     }
 
@@ -170,6 +188,10 @@ struct PersonView: View {
     @Environment(Store.self) private var store
     let name: String
     let role: PersonRole
+    var namesake = 0
+    /// Another of their roles, picked at the top of the page.
+    @State private var picked: PersonRole?
+    @State private var roles: [PersonFound] = []
     @State private var films: [Film]?
     @State private var newest = false
 
@@ -178,6 +200,12 @@ struct PersonView: View {
         let list = newest ? known.sorted { ($0.firstYear, $0.date) > ($1.firstYear, $1.date) } : known
         let seenCount = known.filter { store.seen[$0.id] != nil }.count
         List {
+            if roles.count > 1 {
+                Picker("Role", selection: Binding { picked ?? role } set: { picked = $0 }) {
+                    ForEach(roles) { Text($0.role.work).tag($0.role) }
+                }
+                .pickerStyle(.segmented)
+            }
             if known.count > 1 {
                 Picker("Sort", selection: $newest) {
                     Text("Best known").tag(false)
@@ -187,7 +215,8 @@ struct PersonView: View {
             }
             Section {
                 ForEach(list) { f in
-                    NavigationLink(value: f.id) {
+                    // Not `value:`: this page is opened as a view, and a film pushed by value would go under it
+                    NavigationLink { FilmDetailView(id: f.id) } label: {
                         HStack(spacing: 12) {
                             PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                             VStack(alignment: .leading, spacing: 3) {
@@ -221,7 +250,32 @@ struct PersonView: View {
         }
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: store.credits.built) { films = store.films(with: name, as: role) }
+        .task(id: [store.credits.built, (picked ?? role).rawValue]) {
+            roles = store.credits.roles(of: name, as: role, namesake: namesake)
+            let now = roles.first { $0.role == picked }
+            films = store.films(with: name, as: now?.role ?? role, namesake: now?.namesake ?? namesake)
+        }
+    }
+}
+
+/// Someone in the search results: their photo, what they do, how many films, and one to tell them by.
+struct PersonFoundRow: View {
+    @Environment(Store.self) private var store
+    let person: PersonFound
+
+    var body: some View {
+        HStack(spacing: 12) {
+            CreditPhoto(credit: Credit(name: person.name, face: person.face))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(person.name).font(.headline)
+                Text(person.role.title + " · " + (person.films == 1 ? String(localized: "1 film") : String(localized: "\(person.films) films")))
+                    .font(.subheadline).foregroundStyle(.secondary)
+                if let t = person.knownFor { Text(t).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(String(localized: "Shows all their films"))
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + 56 }
     }
 }
 

@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-search-people",
+   "date": "2026-12-23",
+   "emoji": "👥",
+   "en": {
+    "title": "People in search",
+    "text": "Type a name in Films: the actors, directors and producers who match now come first, with their photo and number of films. Tap one for their page, where you can switch between the films they acted in, directed or produced."
+   },
+   "fr": {
+    "title": "Les personnes dans la recherche",
+    "text": "Tapez un nom dans Films : les acteurs, réalisateurs et producteurs trouvés s’affichent maintenant en premier, avec leur photo et leur nombre de films. Touchez un nom pour ouvrir sa page, et choisissez : jeu d’acteurs, réalisation ou production."
+   },
+   "image": "WhatsNew-people"
+  },
+  {
    "id": "2026-12-settings-pages",
    "date": "2026-12-23",
    "emoji": "⚙️",

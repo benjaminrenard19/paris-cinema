@@ -2055,7 +2055,7 @@
 "Shows all their films" = "Affiche tous ses films";
 "Films seen in this period. Tap a name for all their films." = "Films vus sur cette période. Touchez un nom pour voir tous ses films.";
 "This year in cinemas" = "Cette année au cinéma";
-"Producer" = "Producteur";
+"Producer" = "Production";
 
 /* Settings, one page per subject */
 "Films and ratings" = "Films et notes";
@@ -2079,3 +2079,7 @@
 "To install the app on a friend's iPhone without a Mac, Apple requires TestFlight or the App Store, which need a paid Apple Developer account (99 € a year). Until then, the link opens Sloth Cinema in the browser." = "Pour installer l’app sur l’iPhone d’un ami sans Mac, Apple impose TestFlight ou l’App Store, qui demandent un compte Apple Developer payant (99 € par an). En attendant, le lien ouvre Sloth Cinema dans le navigateur.";
 "Find a setting" = "Chercher un réglage";
 "No setting found for “%@”" = "Aucun réglage trouvé pour « %@ »";
+"People" = "Personnes";
+"Role" = "Rôle";
+"Directing" = "Réalisation";
+"Producing" = "Production";
