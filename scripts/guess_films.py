@@ -5,9 +5,12 @@
   python3 scripts/guess_films.py animation    # adds the animated films (Disney, Pixar, Ghibli…) to an existing catalogue:
                                               # their ids, details, box office and awards, through Wikidata's query service
   python3 scripts/guess_films.py details      # year, length, genres, directors, cast, countries, AlloCiné id
+  python3 scripts/guess_films.py casts        # the whole cast of every film again (Wikidata's order is random: a cut list misses stars)
   python3 scripts/guess_films.py facts        # worldwide box office, big awards and languages (QLever, or Wikidata's query service)
   python3 scripts/guess_films.py posters 800  # AlloCiné posters and ratings for the 800 best-known films still missing one
   python3 scripts/guess_films.py synopses     # Wikipedia plot summaries of the planned answers (a hint before giving up)
+  python3 scripts/guess_films.py faces        # the actors' portraits, from TMDB (needs a key, see scripts/tmdb.py); run it after
+                                              # `build` when new films joined: it asks only for new actors and adds them to the list
   python3 scripts/guess_films.py build        # writes ParisCinema/guess-films.json
   python3 scripts/guess_films.py build --animation  # same, giving one ordinary day in 4 from now on to an animated film (once)
   python3 scripts/guess_films.py build --classics   # same, spreading the animated classics before 1975 over a year (once)
@@ -51,10 +54,14 @@ FACTS = DATA / "guess-facts.json"  # worldwide box office (USD) and big awards
 DAILY = DATA / "guess-daily.json"
 RESETS = DATA / "guess-resets.json"  # day -> when its film was replaced: phones drop the games already played that day
 SYNOPSES = DATA / "guess-synopses.json"  # plot summaries of the planned films, from Wikipedia (CC BY-SA)
+FACES = DATA / "guess-faces.json"  # actor's name -> TMDB portrait path ("" when there is none, or two actors share the name)
 OUT = ROOT / "ParisCinema" / "guess-films.json"
 START = "2026-11-01"
 DAILY_COUNT = 730
 MIN_LINKS = 30
+STAR_LINKS = 40     # an actor is well known with a page on this many Wikipedias…
+STAR_LINKS_FR = 30  # …or this many when most of their films here are French (Karin Viard, André Dussollier)
+MIN_CAST = 2        # a film with fewer well-known actors still lists its best-known ones
 ANIM_MIN_LINKS = 20
 ANIM_FROM = 1930
 # Films before 1975 (the Disney classics) are answers only from CLASSICS_FROM: older app versions start
@@ -280,7 +287,7 @@ def details():
             # Animated films list their voice cast (P725) rather than cast members (P161)
             cast = claim_ids(cl, "P161") + [x for x in claim_ids(cl, "P725") if x not in claim_ids(cl, "P161")]
             f = {"q": q, "fr": label(e, "fr"), "en": label(e, "en"), "y": min(years) if years else None,
-                 "m": mins, "dir": claim_ids(cl, "P57")[:3], "cast": cast[:15],
+                 "m": mins, "dir": claim_ids(cl, "P57")[:3], "cast": cast,
                  "gen": claim_ids(cl, "P136"), "ctry": claim_ids(cl, "P495")[:3], "ac": ac, "links": links[q]}
             if set(claim_ids(cl, "P31") + claim_ids(cl, "P136")) & set(ANIM_CLASSES):
                 f["anim"] = True
@@ -336,7 +343,7 @@ SELECT ?x ?fr ?en ?mul ?n WHERE {
 
 def details_sparql(qids, links, names):
     """Same as details(), for a few hundred films, through SPARQL (when Wikidata's API rate-limits).
-    The cast is kept whole here and cut to the 15 best-known once their names are known."""
+    The cast is kept whole here and cut by keep_cast once their names are known."""
     films = {}
     for i in range(0, len(qids), 150):
         vals = " ".join("wd:" + q for q in qids[i:i + 150])
@@ -358,8 +365,102 @@ def details_sparql(qids, links, names):
                                                "n": int(float(v.get("n") or 0))}
         print(len(names), "names", file=sys.stderr)
     for f in films.values():
-        f["cast"] = sorted(f["cast"], key=lambda q: -(names.get(q) or {}).get("n", 0))[:15]
+        f["cast"] = keep_cast(f["cast"], names)
     return films
+
+
+def keep_cast(cast, names):
+    """Best-known first: the first 15, and beyond them everyone who may count as well known (see well_known)."""
+    fame = lambda q: (names.get(q) or {}).get("n", 0)
+    cast = sorted(cast, key=lambda q: -fame(q))
+    return [q for i, q in enumerate(cast) if i < 15 or fame(q) >= STAR_LINKS_FR]
+
+
+CAST_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?f ?x WHERE { VALUES ?f { %s } ?f wdt:P161|wdt:P725 ?x }"""
+
+
+ACTOR_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?x (MAX(?act) AS ?a) (MAX(?pol) AS ?p) (MIN(YEAR(?d)) AS ?y) WHERE {
+  VALUES ?x { %s }
+  OPTIONAL { VALUES ?o { wd:Q33999 wd:Q10800557 wd:Q10798782 wd:Q2259451 wd:Q2405480 wd:Q245068 wd:Q18545066 } ?x wdt:P106 ?o . BIND(1 AS ?act) }
+  OPTIONAL { ?x wdt:P106 wd:Q82955 . BIND(1 AS ?pol) }
+  OPTIONAL { ?x wdt:P570 ?d }
+} GROUP BY ?x"""
+
+
+def actors(raw):
+    """Notes who is a politician and no actor ("no": seen in news footage) and the year each one died ("died"), among the well-known names of the casts."""
+    names = raw["names"]
+    todo = sorted({q for f in raw["films"].values() for q in f["cast"] if (names.get(q) or {}).get("n", 0) >= STAR_LINKS_FR})
+    for i in range(0, len(todo), 400):
+        for r in sparql(ACTOR_QUERY % " ".join("wd:" + q for q in todo[i:i + 400])):
+            n = names[r["x"]["value"].rsplit("/", 1)[1]]
+            n.pop("no", None)
+            if "p" in r and "a" not in r:
+                n["no"] = 1
+            if "y" in r:
+                n["died"] = int(float(r["y"]["value"]))
+
+
+def well_known(raw):
+    """Film id -> all its well-known actors, best-known first, and at least MIN_CAST names.
+    Being well known is the actor's, not the film's: whoever is listed for one film is listed for all of theirs,
+    so an actor two films share always shows as a match."""
+    names = raw["names"]
+    fame = lambda q: (names.get(q) or {}).get("n", 0)
+    acts, directs, french = {}, {}, {}
+    for f in raw["films"].values():
+        for q in f["cast"]:
+            acts[q] = acts.get(q, 0) + 1
+            french[q] = french.get(q, 0) + ("Q142" in f["ctry"][:1])
+        for q in f["dir"]:
+            directs[q] = directs.get(q, 0) + 1
+    casts_ = {}
+    for f in raw["films"].values():
+        real = []
+        for q in sorted(f["cast"], key=lambda q: -fame(q)):
+            n = names.get(q) or {}
+            # Out: politicians, archive footage of the dead, directors who hardly act (James Cameron)
+            if (not (n.get("en") or n.get("fr")) or n.get("no") or n.get("died", 9999) < (f["y"] or 0) - 3
+                    or acts[q] * 3 <= directs.get(q, 0)):
+                continue
+            real.append(q)
+        casts_[f["q"]] = real or [q for q in f["cast"] if q in names]  # a documentary with only politicians
+    stars = {q for q in acts if fame(q) >= STAR_LINKS or (fame(q) >= STAR_LINKS_FR and french[q] * 2 > acts[q])}
+    leads = {q for c in casts_.values() if sum(q in stars for q in c) < MIN_CAST for q in c[:MIN_CAST]}
+    return {f: [q for q in c if q in stars or q in leads] for f, c in casts_.items()}
+
+
+def casts():
+    """Every film's whole cast again (it used to be cut to 15 names, in no particular order)."""
+    raw = load(RAW, {})
+    films, names = raw["films"], raw["names"]
+    found = {}
+    qids = sorted(films)
+    for i in range(0, len(qids), 400):
+        for r in sparql(CAST_QUERY % " ".join("wd:" + q for q in qids[i:i + 400])):
+            x = r["x"]["value"].rsplit("/", 1)[1]
+            if re.match(r"^Q\d+$", x):  # not "unknown value"
+                found.setdefault(r["f"]["value"].rsplit("/", 1)[1], []).append(x)
+        print(min(i + 400, len(qids)), "/", len(qids), "films", file=sys.stderr)
+    refs = sorted({x for c in found.values() for x in c} - set(names))
+    for i in range(0, len(refs), 400):
+        for r in sparql(NAME_QUERY % " ".join("wd:" + q for q in refs[i:i + 400])):
+            v = {k: x["value"] for k, x in r.items()}
+            names[v["x"].rsplit("/", 1)[1]] = {"fr": v.get("fr") or v.get("mul"), "en": v.get("en") or v.get("mul"),
+                                               "n": int(float(v.get("n") or 0))}
+        print(min(i + 400, len(refs)), "/", len(refs), "new names", file=sys.stderr)
+    for q, c in found.items():
+        # Those already listed stay, in the same order for equal fame
+        films[q]["cast"] = keep_cast(films[q]["cast"] + [x for x in c if x not in films[q]["cast"]], names)
+    used = {x for f in films.values() for x in f["dir"] + f["cast"] + f["gen"] + f["ctry"]}
+    raw["names"] = {q: n for q, n in names.items() if q in used}
+    actors(raw)
+    save(RAW, raw)
+    print(len(found), "casts,", max(len(c) for c in found.values()), "names in the longest")
 
 
 def animation():
@@ -497,6 +598,65 @@ def synopses():
             print(" ", n, "done", flush=True)
     save(SYNOPSES, cache)
     print(sum(1 for v in cache.values() if v), "films with a synopsis")
+
+
+def faces():
+    """The actors' portraits, from TMDB: found by Wikidata id, or, for the films from the app's own listings
+    (names only), in the credits of that very film. Never by name alone: a wrong face would mislead."""
+    import tmdb
+    tmdb.KEY = tmdb.key()
+    cat, raw, cache = load(OUT, {}), load(RAW, {}), load(FACES, {})
+    names, ids_of = raw["names"], {}
+    for f in raw["films"].values():
+        for q in f["cast"]:
+            n = names.get(q) or {}
+            ids_of.setdefault(n.get("en") or n.get("fr"), set()).add(q)
+    shown = {a for f in cat["films"] for a in f["c"]}
+    for a in shown:
+        if len(ids_of.get(a, ())) > 1:
+            cache[a] = ""  # two actors with that name
+
+    todo = sorted(a for a in shown if a not in cache and a in ids_of)
+    print(len(shown), "actors,", len(todo), "to look up", flush=True)
+
+    def by_id(a):
+        found = tmdb.get("/find/" + next(iter(ids_of[a])), external_source="wikidata_id") or {}
+        return a, next((x["profile_path"] for x in found.get("person_results", []) if x.get("profile_path")), "")
+
+    with tmdb.concurrent.futures.ThreadPoolExecutor(tmdb.WORKERS) as pool:
+        for n, (a, path) in enumerate(pool.map(by_id, todo), 1):
+            cache[a] = path
+            if n % 500 == 0:
+                save(FACES, cache)
+                print(n, "/", len(todo), file=sys.stderr, flush=True)
+
+    for f in cat["films"]:
+        missing = [a for a in f["c"] if a not in cache]
+        if not missing:
+            continue
+        titles = {f["t"].casefold(), f["e"].casefold()}
+        hits = (tmdb.get("/search/movie", query=f["e"], language="fr-FR") or {}).get("results", [])
+        hit = next((h for h in hits if {h["title"].casefold(), h["original_title"].casefold()} & titles
+                    and abs(int((h.get("release_date") or "0")[:4] or 0) - f["y"]) <= 1), None)
+        credits = (tmdb.get(f"/movie/{hit['id']}/credits") or {}).get("cast", []) if hit else []
+        paths = {c["name"].casefold(): c.get("profile_path") or "" for c in credits}
+        for a in missing:
+            if a.casefold() in paths:
+                cache[a] = paths[a.casefold()]
+    save(FACES, cache)
+
+    # Into the lists already built, without planning the days again
+    cat["faces"] = faces_of(cat["films"])
+    cat["built"] = datetime.datetime.now().isoformat(timespec="minutes")
+    save(OUT, cat)
+    save(DATA / "guess-films.json", cat)
+    print(len(cat["faces"]), "of", len(shown), "actors have a portrait")
+
+
+def faces_of(films):
+    """{actor: portrait} for the actors of these films, without the "/" and ".jpg" around each path."""
+    cache = load(FACES, {})
+    return {a: cache[a].strip("/").removesuffix(".jpg") for a in sorted({a for f in films for a in f["c"]}) if cache.get(a)}
 
 
 def hide_title(text, *titles):
@@ -711,7 +871,7 @@ def recent_films(country_ids, today):
             if q and q not in k:
                 k.append(q)
         item = {"id": f["id"], "t": f["title"], "e": f.get("orig") or f["title"], "y": int(f["date"][:4]),
-                "m": f["duration"], "g": g, "d": d[:2], "c": c[:6], "k": k[:2],
+                "m": f["duration"], "g": g, "d": d[:2], "c": c, "k": k[:2],
                 "p": 30 + min(40, entries // 100_000), "i": f["poster"]}
         for key, src in (("r", "press"), ("a", "spect")):
             if f.get(src):
@@ -743,6 +903,7 @@ def build(animation=False, classics=False):
         n = names.get(q) or {}
         return n.get(lang) or n.get("en") or n.get("fr")
 
+    stars = well_known(raw)
     films, countries, xmas, acs = [], {}, set(), set()
     for f in raw["films"].values():
         fr, en = f.get("fr") or f.get("en"), f.get("en") or f.get("fr")
@@ -752,9 +913,8 @@ def build(animation=False, classics=False):
         if f.get("anim") and "animation" not in g:
             g = ["animation"] + g[:2]
         d = [x for x in (name(q) for q in f["dir"]) if x]
-        # Wikidata doesn't keep billing order: the best-known actors first (stable for ties)
-        cast = sorted(f["cast"], key=lambda q: -(names.get(q) or {}).get("n", 0))
-        c = [x for x in (name(q) for q in cast) if x]
+        # Every well-known actor (Wikidata doesn't keep billing order: the best-known first)
+        c = list(dict.fromkeys(name(q) for q in stars[f["q"]]))
         # Wordless animated films (Flow, The Red Turtle) have no cast: they can be guessed, not answers
         if not f["m"] or not d or (len(c) < 2 and not f.get("anim")) or not g:
             continue
@@ -763,7 +923,7 @@ def build(animation=False, classics=False):
             if name(q, "fr") and name(q, "en"):
                 countries[q] = [name(q, "fr"), name(q, "en")]
                 k.append(q)
-        item = {"id": f["q"], "t": fr, "e": en, "y": f["y"], "m": f["m"], "g": g, "d": d[:2], "c": c[:6],
+        item = {"id": f["q"], "t": fr, "e": en, "y": f["y"], "m": f["m"], "g": g, "d": d[:2], "c": c,
                 "k": k[:2], "p": f["links"]}
         a = allo.get(f["q"]) or {}
         if a.get("i"):
@@ -840,7 +1000,8 @@ def build(animation=False, classics=False):
         if fr:
             it["sf"] = hide_title(fr, it["t"], it["e"])
     out = {"start": START, "built": datetime.datetime.now().isoformat(timespec="minutes"),
-           "daily": filled, "films": films, "countries": countries}
+           "daily": filled, "films": films, "countries": countries,
+           "faces": faces_of(films)}
     resets = load(RESETS, {})
     if resets:
         out["resets"] = resets
@@ -856,10 +1017,14 @@ if __name__ == "__main__":
         ids()
     elif cmd == "details":
         details()
+    elif cmd == "casts":
+        casts()
     elif cmd == "facts":
         facts()
     elif cmd == "posters":
         posters(int(sys.argv[2]) if len(sys.argv) > 2 else 800)
+    elif cmd == "faces":
+        faces()
     elif cmd == "synopses":
         synopses()
     elif cmd == "animation":

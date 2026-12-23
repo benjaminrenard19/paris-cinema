@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-actor-faces",
+   "date": "2026-12-23",
+   "emoji": "🎭",
+   "en": {
+    "title": "The actors' faces",
+    "text": "In the film of the day, each actor you find now shows up with their photo. Tap Cast in What you know to see the photos larger. And every guess lists all of its well-known actors, not just three."
+   },
+   "fr": {
+    "title": "Le visage des acteurs",
+    "text": "Dans le film du jour, chaque acteur que vous trouvez s’affiche maintenant avec sa photo. Touchez Distribution dans Ce que vous savez pour voir les photos en plus grand. Et chaque essai montre tous ses acteurs connus, plus seulement trois."
+   },
+   "image": "WhatsNew-faces"
+  },
+  {
    "id": "2026-12-tell-them-first",
    "date": "2026-12-23",
    "emoji": "💬",

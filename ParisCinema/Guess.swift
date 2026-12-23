@@ -13,7 +13,7 @@ struct GuessFilm: Decodable, Identifiable, Hashable {
     let m: Int?             // minutes
     let g: [String]         // genre keys (see GuessGenre)
     let d: [String]         // directors
-    let c: [String]         // main cast, top billing first
+    let c: [String]         // every well-known actor in it, best-known first
     let k: [String]         // country ids (see GuessCatalog.countries)
     let p: Int              // fame: how many Wikipedias have a page on it
     let i: String?          // AlloCiné poster
@@ -53,6 +53,8 @@ struct GuessCatalog: Decodable {
     /// Days whose film was replaced after people had played them → when ("2026-12-20T12:00"): the games
     /// already played those days (and their points) are dropped, so everyone plays the new film.
     let resets: [String: String]?
+    /// Actor's name → TMDB portrait, without the "/" and ".jpg" around it (actors without one are left out).
+    let faces: [String: String]?
 }
 
 enum GuessGenre {
@@ -211,8 +213,7 @@ struct GuessKnowledge {
             for x in g.g { if a.g.contains(x) { gIn.insert(x) } else { gOut.insert(x) } }
             // The same people, countries and languages a guess row shows
             for x in g.d.prefix(2) { sort(x, in: a.d, &directors, &notDirectors) }
-            for x in g.c.prefix(3) { sort(x, in: a.c, &cast, &notCast) }
-            for x in clue.cast where !cast.contains(x) { cast.append(x) }
+            for x in g.c { sort(x, in: a.c, &cast, &notCast) }
             for x in g.k.prefix(2) { sort(x, in: a.k, &countries, &notCountries) }
             for x in (g.l ?? []).prefix(2) { sort(x, in: a.l ?? [], &languages, &notLanguages) }
             if let b = g.b, let ab = a.b {
@@ -412,6 +413,11 @@ final class Guess {
     func country(_ id: String) -> String {
         guard let names = catalog?.countries[id], names.count == 2 else { return id }
         return D.isFrench ? names[0] : names[1]
+    }
+
+    /// An actor's portrait, when TMDB has one.
+    func face(_ actor: String) -> String? {
+        catalog?.faces?[actor].map { "https://image.tmdb.org/t/p/w185/\($0).jpg" }
     }
 
     // MARK: Playing

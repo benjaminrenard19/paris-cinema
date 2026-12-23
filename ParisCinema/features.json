@@ -179,6 +179,14 @@
           "fr": { "title": "Chaque indice en détail", "text": "Dans le film du jour, touchez une ligne de Ce que vous savez (année, genres, acteurs…) pour la voir en entier : ce qui est dans le film, tout ce que vos essais ont écarté, et l’année ou la durée de chaque essai. L’indice que vous demandez vous apprend toujours quelque chose de nouveau." }
         },
         {
+          "id": "guess-faces",
+          "emoji": "🎭",
+          "notes": ["2026-12-actor-faces"],
+          "added": "2026-12-23",
+          "en": { "title": "The actors' faces", "text": "In the film of the day, each actor you find shows up with their photo. Tap Cast in What you know to see the photos larger." },
+          "fr": { "title": "Le visage des acteurs", "text": "Dans le film du jour, chaque acteur que vous trouvez s’affiche avec sa photo. Touchez Distribution dans Ce que vous savez pour voir les photos en plus grand." }
+        },
+        {
           "id": "friends",
           "emoji": "👥",
           "action": "friends",
