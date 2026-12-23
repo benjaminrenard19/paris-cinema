@@ -59,7 +59,7 @@ struct GuessView: View {
                         }
                         let tried = g.guesses.compactMap { guess.byId[$0] }
                         if !g.finished, (g.help ?? 0) > 0 {
-                            GuessHelpCard(clue: g.clue, clueKey: g.clueKey, synopsis: (g.help ?? 0) >= 2 ? answer.synopsis : nil)
+                            GuessHelpCard(game: g, synopsis: g.sawSynopsis ? answer.synopsis : nil)
                         }
                         if !g.finished, !tried.isEmpty {
                             GuessKnowledgeCard(knowledge: guess.knowledge(day, answer: answer))
@@ -72,16 +72,21 @@ struct GuessView: View {
                             }
                         }
                         if !g.finished && !g.guesses.isEmpty {
-                            // Help first (a clue, then the synopsis), giving up last
+                            // Help first (a clue, a second one, then the synopsis), giving up last
                             switch guess.nextHelp(day) {
-                            case 1?:
+                            case .clue?:
                                 Button { withAnimation { guess.takeHelp(day) } } label: {
-                                    Label("Stuck? Get a clue", systemImage: "lightbulb").frame(maxWidth: .infinity)
+                                    Label("Stuck? Get a clue", systemImage: "lightbulb").frame(maxWidth: .infinity).foregroundStyle(GuessChip.helpInk)
                                 }
                                 .buttonStyle(.bordered).tint(.yellow).padding(.top, 8)
-                            case 2?:
+                            case .secondClue?:
                                 Button { withAnimation { guess.takeHelp(day) } } label: {
-                                    Label("Still stuck? Read the synopsis", systemImage: "text.quote").frame(maxWidth: .infinity)
+                                    Label("Still stuck? Get a second clue", systemImage: "lightbulb.2").frame(maxWidth: .infinity).foregroundStyle(GuessChip.helpInk)
+                                }
+                                .buttonStyle(.bordered).tint(.yellow).padding(.top, 8)
+                            case .synopsis?:
+                                Button { withAnimation { guess.takeHelp(day) } } label: {
+                                    Label("Still stuck? Read the synopsis", systemImage: "text.quote").frame(maxWidth: .infinity).foregroundStyle(GuessChip.helpInk)
                                 }
                                 .buttonStyle(.bordered).tint(.yellow).padding(.top, 8)
                             default:
@@ -312,6 +317,9 @@ struct GuessChip: View {
         .foregroundStyle(tone == .none ? Color.secondary : Color.primary)
     }
 
+    /// Text on the pale yellow of the help: dark amber, as yellow on it can't be read; yellow in dark mode.
+    static let helpInk = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.84, blue: 0.04, alpha: 1) : UIColor(red: 0.42, green: 0.29, blue: 0, alpha: 1) })
+
     private var background: Color { Self.background(tone) }
 
     static func background(_ tone: Tone) -> Color {
@@ -523,28 +531,16 @@ struct GuessRow: View {
     }
 }
 
-/// The help you asked for: a clue, then the synopsis.
+/// The help you asked for: a clue, a second one, then the synopsis.
 struct GuessHelpCard: View {
-    let clue: String?
-    var clueKey: String? = nil
+    let game: GuessGame
     let synopsis: String?
-
-    /// The actor the clue names, if it names one.
-    private var actor: String? { clueKey.flatMap { $0.hasPrefix("c:") ? String($0.dropFirst(2)) : nil } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Help", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(.yellow)
-            if let clue {
-                HStack(spacing: 10) {
-                    if let actor {
-                        GuessFace(actor: actor, width: 48, height: 48) { GuessInitials(name: actor, width: 48, height: 48) }
-                            .clipShape(Circle())
-                    }
-                    // The face stands in for the clue's star
-                    Text(actor == nil ? clue : clue.replacingOccurrences(of: "⭐️ ", with: "")).font(.subheadline.weight(.semibold))
-                }
-            }
+            Label("Help", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(GuessChip.helpInk)
+            if let clue = game.clue { line(clue, key: game.clueKey) }
+            if let clue = game.clue2 { line(clue, key: game.clueKey2) }
             if let synopsis {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Synopsis").font(.caption).foregroundStyle(.secondary)
@@ -557,6 +553,18 @@ struct GuessHelpCard: View {
         .padding(14)
         .background(Color.yellow.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.yellow.opacity(0.3)))
+    }
+
+    private func line(_ clue: String, key: String?) -> some View {
+        // The actor the clue names, if it names one: their face stands in for the clue's star
+        let actor = key.flatMap { $0.hasPrefix("c:") ? String($0.dropFirst(2)) : nil }
+        return HStack(spacing: 10) {
+            if let actor {
+                GuessFace(actor: actor, width: 48, height: 48) { GuessInitials(name: actor, width: 48, height: 48) }
+                    .clipShape(Circle())
+            }
+            Text(actor == nil ? clue : clue.replacingOccurrences(of: "⭐️ ", with: "")).font(.subheadline.weight(.semibold))
+        }
     }
 }
 

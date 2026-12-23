@@ -1049,6 +1049,7 @@
 "🗣️ Spoken in %@" = "🗣️ On y parle %@";
 "📅 Released in the %@s" = "📅 Sorti dans les années %@";
 "Stuck? Get a clue" = "Bloqué ? Un indice";
+"Still stuck? Get a second clue" = "Toujours bloqué ? Un deuxième indice";
 "Still stuck? Read the synopsis" = "Toujours bloqué ? Lire le synopsis";
 "Help" = "Aide";
 "Synopsis" = "Synopsis";
@@ -1075,7 +1076,7 @@
 "%lld players" = "%lld joueurs";
 "How points work" = "Comment marchent les points";
 "Found on the 1st try: 100 points, then 10 fewer for each extra try (20 at least)." = "Trouvé du 1er coup : 100 points, puis 10 de moins par essai en plus (20 au minimum).";
-"A clue costs 20 points, the synopsis 20 more." = "Un indice coûte 20 points, le synopsis 20 de plus.";
+"Each clue costs 20 points, the synopsis 20 more." = "Chaque indice coûte 20 points, le synopsis 20 de plus.";
 "Found on the day itself: +10 points. Giving up: 0." = "Trouvé le jour même : +10 points. Abandon : 0.";
 "👑 leads the month, 🏆 leads the year. The arrows show places won or lost since yesterday." = "👑 mène le mois, 🏆 mène l'année. Les flèches montrent les places gagnées ou perdues depuis hier.";
 "Leave the leaderboard" = "Quitter le classement";

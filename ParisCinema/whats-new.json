@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-second-clue",
+   "date": "2026-12-23",
+   "emoji": "💡",
+   "en": {
+    "title": "A second clue",
+    "text": "Stuck on the film of the day? You can now get a second clue before the synopsis. Clues never repeat what you already found, and once you have the director, the main actors or the main genres, you get the film's year. Each clue costs 20 points, the synopsis 20 more."
+   },
+   "fr": {
+    "title": "Un deuxième indice",
+    "text": "Bloqué sur le film du jour ? Vous pouvez maintenant demander un deuxième indice avant le synopsis. Les indices ne répètent jamais ce que vous avez déjà trouvé et, une fois le réalisateur, les acteurs ou les genres principaux connus, vous obtenez l’année du film. Chaque indice coûte 20 points, le synopsis 20 de plus."
+   },
+   "image": "WhatsNew-secondclue"
+  },
+  {
    "id": "2026-12-cast-photos",
    "date": "2026-12-23",
    "emoji": "🌟",

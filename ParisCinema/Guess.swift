@@ -99,17 +99,23 @@ struct GuessGame: Codable, Equatable {
     /// Your place among the Sloth Cinema players who found it on the day (1 = first), and how many found it so far.
     var order: Int?
     var finders: Int?
-    /// Help asked before giving up: 1 a clue, 2 the synopsis too. The clue is kept as it was shown.
+    /// How many times you asked for help before giving up: a clue, a second one, then the synopsis. Clues are kept as shown.
     var help: Int?
     var clue: String?
     /// What the clue gave away, so "What you know" counts it: "g:drama", "d:Name", "c:Name", "k:Q30", "l:en", "y",
     /// "y:2021-2023", "y:1994-1994" (the year itself), "m:100-119" (minutes), "t:M" (its title's first letter), "w:oscar".
     var clueKey: String?
+    /// The second clue, the same way.
+    var clue2: String?
+    var clueKey2: String?
     /// Played together with a friend (FilmDuo.swift): their name. No points, no ranking.
     var with: String?
 
     var tries: Int { guesses.count }
     var finished: Bool { won != nil }
+    var clueKeys: [String] { [clueKey, clueKey2].compactMap { $0 } }
+    /// Help beyond the clues is the synopsis (games from before the second clue have it at 2).
+    var sawSynopsis: Bool { (help ?? 0) > [clue, clue2].compactMap { $0 }.count }
 }
 
 /// How a guess compares with the mystery film.
@@ -197,7 +203,7 @@ struct GuessKnowledge {
     /// The guesses it was worked out from, in the order they were played.
     let guesses: [GuessFilm]
 
-    init(guesses: [GuessFilm], answer a: GuessFilm, lastYear: Int, clueKey: String? = nil) {
+    init(guesses: [GuessFilm], answer a: GuessFilm, lastYear: Int, clueKeys: [String] = []) {
         answer = a
         self.guesses = guesses
         yearMax = lastYear
@@ -234,8 +240,8 @@ struct GuessKnowledge {
                 }
             }
         }
-        // The clue you asked for counts as found
-        if let key = clueKey {
+        // The clues you asked for count as found
+        for key in clueKeys {
             let v = String(key.dropFirst(2))
             switch key.prefix(2) {
             case "g:": gIn.insert(v)
@@ -483,10 +489,14 @@ final class Guess {
         let holds: (GuessFilm) -> Bool
     }
 
-    /// The clues you haven't found yet: a director, a main actor, a genre, a country, a language or the years. Once you
+    /// The clues you haven't found or been given yet: a director, a main actor, a genre, a country, a language or the years. Once you
     /// have the director, two main actors or two genres, the clue is the film's year; when you know that too, more
     /// of the same is left out, and the length, an award and the title's first letter join in.
-    private func clues(_ a: GuessFilm, _ k: GuessKnowledge) -> [Clue] {
+    private func clues(_ a: GuessFilm, _ k: GuessKnowledge, given: [String]) -> [Clue] {
+        allClues(a, k).filter { !given.contains($0.key) }
+    }
+
+    private func allClues(_ a: GuessFilm, _ k: GuessKnowledge) -> [Clue] {
         let main = Array(a.c.prefix(4))
         let hasDirector = !k.directors.isEmpty
         let hasCast = !main.isEmpty && main.filter(k.cast.contains).count >= min(2, main.count)
@@ -520,7 +530,7 @@ final class Guess {
         if let m = a.m, k.minExact == nil {
             // The 20 minutes it falls in, within what you know
             let lo = max(m / 20 * 20, k.minMin ?? 0), hi = min(m / 20 * 20 + 19, k.minMax ?? 999)
-            if hi > lo {
+            if hi > lo, lo > k.minMin ?? 0 || hi < k.minMax ?? 999 {
                 list.append(Clue(key: "m:\(lo)-\(hi)", text: String(localized: "⏱️ It lasts between \(GuessText.minutes(lo)) and \(GuessText.minutes(hi))")) {
                     $0.m.map { $0 >= lo && $0 <= hi } ?? false
                 })
@@ -548,7 +558,7 @@ final class Guess {
         var left = films.filter { k.fits($0) }
         // Too few to compare (a rare director, say): the films like it, whoever made them
         if left.count < 4 { left = films.filter { k.fits($0, people: false) } }
-        let scored = clues(a, k).map { c in (clue: c, count: left.filter(c.holds).count) }
+        let scored = clues(a, k, given: game(day).clueKeys).map { c in (clue: c, count: left.filter(c.holds).count) }
         let useful = scored.filter { $0.count * 2 <= left.count }
         let pick = useful.randomElement() ?? scored.min { $0.count < $1.count }
         return pick.map { (key: $0.clue.key, text: $0.clue.text) }
@@ -569,28 +579,33 @@ final class Guess {
         return Clue(key: "y:\(lo)-\(hi)", text: String(localized: "📅 Released between \(String(lo)) and \(String(hi))")) { $0.y >= lo && $0.y <= hi }
     }
 
-    /// Everything your guesses (and the clue you asked for) tell you so far.
+    /// Everything your guesses (and the clues you asked for) tell you so far.
     func knowledge(_ day: String, answer a: GuessFilm) -> GuessKnowledge {
         let g = game(day)
         return GuessKnowledge(guesses: g.guesses.compactMap { byId[$0] }, answer: a,
-                              lastYear: Int(day.prefix(4)) ?? 2026, clueKey: g.clueKey)
+                              lastYear: Int(day.prefix(4)) ?? 2026, clueKeys: g.clueKeys)
     }
 
-    /// Whether there's still help before giving up.
-    func nextHelp(_ day: String) -> Int? {
+    enum Help { case clue, secondClue, synopsis }
+
+    /// The help still to ask for before giving up: a clue, a second one, then the synopsis.
+    func nextHelp(_ day: String) -> Help? {
         let g = game(day)
-        let used = g.help ?? 0
-        guard let a = answer(day) else { return nil }
-        if used < 1, !clues(a, knowledge(day, answer: a)).isEmpty { return 1 }
-        if used < 2, a.synopsis != nil { return 2 }
-        return nil
+        guard let a = answer(day), !g.sawSynopsis else { return nil }
+        if g.clue2 == nil, !clues(a, knowledge(day, answer: a), given: g.clueKeys).isEmpty {
+            return g.clue == nil ? .clue : .secondClue
+        }
+        return a.synopsis != nil ? .synopsis : nil
     }
 
     func takeHelp(_ day: String) {
         var g = game(day)
         guard !g.finished, let step = nextHelp(day) else { return }
-        if step == 1, let c = usefulClue(day) { g.clue = c.text; g.clueKey = c.key }
-        g.help = step
+        if step != .synopsis {
+            guard let c = usefulClue(day) else { return }
+            if step == .clue { g.clue = c.text; g.clueKey = c.key } else { g.clue2 = c.text; g.clueKey2 = c.key }
+        }
+        g.help = (g.help ?? 0) + 1
         save(day, g)
     }
 

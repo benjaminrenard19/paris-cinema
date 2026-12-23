@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Points for one film of the day: the fewer tries, the more points.
 ///   found in 1 try: 100, each extra try −10 (20 at least)
-///   a clue −20, the synopsis −20 more (10 at least once found)
+///   a clue −20, a second one −20 more, the synopsis −20 more (10 at least once found)
 ///   found on the day itself: +10
 ///   gave up: 0
 enum GuessPoints {
@@ -344,7 +344,7 @@ struct LeaderboardView: View {
                     DisclosureGroup("How points work", isExpanded: $showHow) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Found on the 1st try: 100 points, then 10 fewer for each extra try (20 at least).")
-                            Text("A clue costs 20 points, the synopsis 20 more.")
+                            Text("Each clue costs 20 points, the synopsis 20 more.")
                             Text("Found on the day itself: +10 points. Giving up: 0.")
                             Text("👑 leads the month, 🏆 leads the year. The arrows show places won or lost since yesterday.")
                         }

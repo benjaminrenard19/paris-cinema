@@ -70,6 +70,8 @@ struct DuoRacer: Hashable {
     var tries = 0
     var won: Bool?
     var help = 0
+    /// Counted up to 2, the most the database takes: the same on every phone, so all see the same winner.
+    static func count(_ help: Int?) -> Int { min(2, help ?? 0) }
     var at: Double?
     var finished: Bool { won != nil }
 }
@@ -730,7 +732,7 @@ final class FilmDuos {
         let g = Guess.shared.game(day)
         for ref in duos where ref.day == day && !ref.isTeam && playing(ref) {
             let prev = states[ref.id]?.racers[me]
-            var mine = DuoRacer(tries: g.tries, won: g.won, help: g.help ?? 0, at: prev?.at)
+            var mine = DuoRacer(tries: g.tries, won: g.won, help: DuoRacer.count(g.help), at: prev?.at)
             if prev == mine || (prev != nil && prev?.finished == true) { continue }
             #if DEBUG
             if demo {
@@ -762,7 +764,7 @@ final class FilmDuos {
     func racer(_ uid: String, in ref: DuoRef) -> DuoRacer {
         if uid == myId {
             let g = Guess.shared.game(ref.day)
-            return DuoRacer(tries: g.tries, won: g.won, help: g.help ?? 0, at: states[ref.id]?.racers[uid]?.at)
+            return DuoRacer(tries: g.tries, won: g.won, help: DuoRacer.count(g.help), at: states[ref.id]?.racers[uid]?.at)
         }
         return states[ref.id]?.racers[uid] ?? DuoRacer()
     }

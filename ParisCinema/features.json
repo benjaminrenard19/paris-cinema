@@ -192,10 +192,10 @@
         {
           "id": "guess-criteria",
           "emoji": "🔎",
-          "notes": ["2026-12-every-clue-in-full"],
+          "notes": ["2026-12-every-clue-in-full", "2026-12-second-clue"],
           "added": "2026-12-20",
-          "en": { "title": "Every clue in full", "text": "In the film of the day, tap a line of What you know (year, genres, cast…) to see it in full: what is in the film, everything your guesses ruled out, and each guess's year or length. The clue you ask for is never something you already found: once you have the director, the main actors or the main genres, it gives you the film's year." },
-          "fr": { "title": "Chaque indice en détail", "text": "Dans le film du jour, touchez une ligne de Ce que vous savez (année, genres, acteurs…) pour la voir en entier : ce qui est dans le film, tout ce que vos essais ont écarté, et l’année ou la durée de chaque essai. L’indice que vous demandez n’est jamais une chose déjà trouvée : une fois le réalisateur, les acteurs ou les genres principaux connus, il vous donne l’année du film." }
+          "en": { "title": "Every clue in full", "text": "In the film of the day, tap a line of What you know (year, genres, cast…) to see it in full: what is in the film, everything your guesses ruled out, and each guess's year or length. The clue you ask for is never something you already found: once you have the director, the main actors or the main genres, it gives you the film's year. Still stuck? Get a second clue, then the synopsis." },
+          "fr": { "title": "Chaque indice en détail", "text": "Dans le film du jour, touchez une ligne de Ce que vous savez (année, genres, acteurs…) pour la voir en entier : ce qui est dans le film, tout ce que vos essais ont écarté, et l’année ou la durée de chaque essai. L’indice que vous demandez n’est jamais une chose déjà trouvée : une fois le réalisateur, les acteurs ou les genres principaux connus, il vous donne l’année du film. Toujours bloqué ? Demandez un deuxième indice, puis le synopsis." }
         },
         {
           "id": "guess-faces",
