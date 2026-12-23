@@ -157,7 +157,8 @@ struct FilmDetailView: View {
             }
         }
         .fullScreenCover(item: $viewer) { film in
-            PosterViewer(film: film, posters: posters(film), minutes: alt?.minutes)
+            PosterViewer(film: film, posters: posters(film), minutes: alt?.minutes,
+                         imdb: store.homeById[film.id]?.s, yearOnly: store.isCatalogueOnly(film.id))
         }
         .task(id: id) {
             if let film = store.index[id], film.poster == nil || film.duration == nil {

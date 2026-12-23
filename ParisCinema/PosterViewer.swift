@@ -7,6 +7,10 @@ struct PosterViewer: View {
     let film: Film
     let posters: [String]
     let minutes: Int?
+    /// Its IMDb rating out of 10, shown when AlloCiné hasn't rated it.
+    let imdb: Double?
+    /// Only its year is known (a film from the home catalogue): its date is a placeholder, 1 January.
+    let yearOnly: Bool
     @State private var page = 0
 
     private var posterPages: Int { max(posters.count, 1) }
@@ -116,12 +120,13 @@ struct PosterViewer: View {
             rating("Critics", film.press)
             rating("Audience", film.spect)
             if let a = film.average, film.press != nil, film.spect != nil { rating("Average", a) }
-            fact("In cinemas", D.fmt(film.date, "EEEE d MMMM yyyy"), symbol: "calendar")
+            if film.press == nil, film.spect == nil, let imdb { rating("IMDb", imdb / 2, text: String(format: "%.1f / 10", imdb)) }
+            if yearOnly { fact("Year", film.year, symbol: "calendar") } else { fact("In cinemas", D.fmt(film.date, "EEEE d MMMM yyyy"), symbol: "calendar") }
             if let g = film.genreText { fact("Genres", g, symbol: "theatermasks") }
             if let o = film.originText { fact("Origin", o, symbol: "globe.europe.africa") }
             if let l = film.languagesText { fact("Languages", l, symbol: "character.bubble") }
-            if film.press == nil && film.spect == nil {
-                Text("No ratings yet. They appear once the film is out.").font(.footnote).foregroundStyle(.white.opacity(0.6))
+            if film.press == nil && film.spect == nil && imdb == nil {
+                Text(film.date > D.today ? "No ratings yet. They appear once the film is out." : "No ratings yet").font(.footnote).foregroundStyle(.white.opacity(0.6))
             }
         }
     }
@@ -154,7 +159,7 @@ struct PosterViewer: View {
     }
 
     @ViewBuilder
-    private func rating(_ label: String, _ value: Double?) -> some View {
+    private func rating(_ label: String, _ value: Double?, text: String? = nil) -> some View {
         if let v = value {
             HStack(spacing: 14) {
                 Image(systemName: "star.fill").font(.title3).frame(width: 28).foregroundStyle(Color(hex: 0xFFD23F))
@@ -162,7 +167,7 @@ struct PosterViewer: View {
                     Text(LocalizedStringKey(label)).font(.caption).foregroundStyle(.white.opacity(0.6))
                     HStack(spacing: 8) {
                         RatingStars(value: v, size: 16)
-                        Text(String(format: "%.1f / 5", v)).font(.headline.monospacedDigit())
+                        Text(text ?? String(format: "%.1f / 5", v)).font(.headline.monospacedDigit())
                     }
                 }
             }
