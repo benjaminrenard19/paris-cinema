@@ -15,3 +15,4 @@ data/imdb-ratings.tsv.gz
 # Firebase admin key: never commit
 SDK/
 *firebase-adminsdk*.json
+data/casts-tmdb.json

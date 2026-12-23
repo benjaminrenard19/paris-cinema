@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-year-cast",
+   "date": "2026-12-23",
+   "emoji": "🎁",
+   "en": {
+    "title": "Your yearly review is coming",
+    "text": "We've got your stats for the yearly review ready. Don't miss them on the 25th!"
+   },
+   "fr": {
+    "title": "Votre bilan de l’année arrive",
+    "text": "Vos stats pour le bilan de l’année sont prêtes. Ne les manquez pas le 25 !"
+   },
+   "image": "WhatsNew-yearcast"
+  },
+  {
    "id": "2026-12-films-since-1930",
    "date": "2026-12-23",
    "emoji": "🎞️",

@@ -120,7 +120,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     /// Platforms where it's in a subscription or free.
     var platforms: [String] { (w ?? []) + (f ?? []).filter { !(w ?? []).contains($0) } }
     func isOn(_ codes: Set<String>) -> Bool { platforms.contains(where: codes.contains) }
-    /// What an older film from the app's list lacks (cast, producers, synopsis, running time), from this one.
+    /// What a film from the app's lists lacks (cast, producers, synopsis, running time), from this one.
     func fill(_ f: inout Film) {
         if f.cast == nil { f.cast = c }
         if f.prod == nil { f.prod = pr }

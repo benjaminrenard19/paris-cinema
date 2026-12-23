@@ -64,7 +64,8 @@ struct WatchedFilm: Identifiable {
     var duration: Int? { film?.duration }
     var category: Cat { film?.category ?? Cat.from(entry.c) }
     var release: String? { film?.date ?? entry.fd }
-    var director: String? { (film?.dir ?? entry.dir)?.components(separatedBy: ",").first?.trimmingCharacters(in: .whitespaces).nilIfEmpty }
+    /// All of them: a film by two directors counts for both.
+    var directors: [String] { Store.names(film?.dir ?? entry.dir) }
     /// Days between release and the day you saw it (0: opening day). Classics back on screen have none:
     /// their date is the day they're showing, not their release.
     var daysAfterRelease: Int? {
@@ -110,6 +111,23 @@ struct StatsSummary {
     var early: EarlyBird?
     var buddies: [(name: String, count: Int)] = []
     var actors: [(name: String, count: Int)] = []
+    /// The year's story: the podium of actors, each seen in at least two films.
+    var stars: [YearStar] = []
+    /// The year's story: the actors you meet again among the films you rated best.
+    var allStars: [YearStar] = []
+    /// The year's story: the two actors you saw together in the most films.
+    var duo: ScreenDuo?
+    /// The year's story: every well-known actor you saw, and a wall of their faces.
+    var faces: YearFaces?
+    /// The year's story: the studios behind the most films you watched.
+    var studios: YearStudios?
+    /// The year's story: the actors you've seen every year for the longest.
+    var loyal: [LoyalStar] = []
+    /// The year's story: the film you rated best with each actor of the year's cast.
+    var bests: [StarBest] = []
+    /// The year's story: the year against the ones before, then everything you've watched (YearsBack.swift).
+    var back: LookBack?
+    var ever: AllTime?
     var directors: [(name: String, count: Int)] = []
     var producers: [(name: String, count: Int)] = []
     var genres: [(name: String, count: Int)] = []
@@ -154,10 +172,20 @@ extension Store {
         let monthCounts = Dictionary(s.films.compactMap { Int($0.entry.d.dropFirst(5).prefix(2)) }.map { ($0, 1) }, uniquingKeysWith: +)
         s.months = (1...12).map { (month: $0, count: monthCounts[$0] ?? 0) }
         s.buddies = ranked(s.films.flatMap { $0.entry.w ?? [] }).map { (name: $0.0, count: $0.1) }
-        // Who and what you watch most: the main cast (4 first names), directors, producers, genres
-        s.actors = ranked(s.films.flatMap { Array(Store.names($0.film?.cast).prefix(4)) }).map { (name: $0.0, count: $0.1) }
-        s.directors = ranked(s.films.compactMap { $0.director }).map { (name: $0.0, count: $0.1) }
-        s.producers = ranked(s.films.flatMap { Store.names($0.film?.prod) }).map { (name: $0.0, count: $0.1) }
+        // Who and what you watch most: the well-known actors (Casts.swift), directors, producers, genres
+        s.actors = Store.rankedNames(s.films.map { actors(in: $0) }, billing: true)
+        s.directors = Store.rankedNames(s.films.map(\.directors))
+        s.producers = Store.rankedNames(s.films.map { Store.producers($0.film?.prod) })
+        if case let .year(y) = period {
+            s.stars = castPodium(s.actors, in: s.films)
+            s.bests = bestFilms(of: s.stars, in: s.films)
+            s.allStars = allStars(hallRanking(year: y))
+            s.duo = duo(s.films)
+            s.faces = yearFaces(s.actors, year: y)
+            s.studios = yearStudios(s.films)
+            s.loyal = loyalStars(year: y)
+            if let (back, ever) = lookBack(y) { s.back = back; s.ever = ever }
+        }
         s.genres = ranked(s.films.flatMap { $0.film?.genres ?? [] }).map { (name: Film.genreLabel($0.0), count: $0.1) }
         s.words = ranked(s.films.flatMap { $0.entry.k ?? [] }).map { (name: $0.0, count: $0.1) }
         if case let .year(y) = period { s.communityBest = communityBest(year: y) }
@@ -263,7 +291,8 @@ extension Store {
 // MARK: - Story (Instagram story format, 9:16)
 
 enum StoryPage: Hashable {
-    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, words, fact(Int), months, guess, awards, tournaments, community, recap
+    case intro, numbers, topFilm, earlyBird, buddy, cinemas, genres, cast, bestFilm, allStars, duo, faces, loyal, studio, words, fact(Int), months, guess, awards, tournaments, community, recap
+    case yearCounts, yearRatings, changes, everNumbers, everCast, everAllStars, everStudio, everFilms
 }
 
 extension Int {
@@ -614,6 +643,52 @@ struct StoryCard: View {
                 }
                 Spacer()
             }
+        case .cast:
+            CastStoryPage(title: String(localized: "The cast of your year"), caption: String(localized: "On the steps: their best-reviewed film"),
+                          stars: stats.stars, faces: posters, onStage: scene != nil)
+        case .bestFilm:
+            BestFilmStoryPage(bests: stats.bests, pictures: posters, onStage: scene != nil)
+        case .allStars:
+            CastStoryPage(title: String(localized: "Your all-stars of the year"), caption: String(localized: "On the steps: the one you rated best"),
+                          stars: stats.allStars, faces: posters, onStage: scene != nil)
+        case .duo:
+            if let duo = stats.duo { DuoStoryPage(duo: duo, faces: posters, onStage: scene != nil) }
+        case .faces:
+            if let wall = stats.faces { FacesStoryPage(wall: wall, faces: posters, onStage: scene != nil) }
+        case .loyal:
+            LoyalStoryPage(stars: stats.loyal, pictures: posters, onStage: scene != nil)
+        case .studio:
+            if let studios = stats.studios { StudioStoryPage(year: studios, posters: posters, onStage: scene != nil) }
+        case .yearCounts:
+            if let back = stats.back, let podium = back.podium {
+                YearPodiumPage(podium: podium, year: back.now.year, line: back.countLine, posters: posters, onStage: scene != nil)
+            } else if let back = stats.back {
+                let most = Double(back.counted.map(\.count).max() ?? 1)
+                YearBarsPage(title: String(localized: "Your films, year by year"),
+                             bars: back.counted.map { ($0.year, Double($0.count) / most, "\($0.count)") }, line: back.countLine, onStage: scene != nil)
+            }
+        case .yearRatings:
+            if let back = stats.back {
+                YearBarsPage(title: String(localized: "Your ratings, year by year"),
+                             bars: back.rated.map { ($0.year, ($0.average ?? 0) / 5, StoryText.one($0.average ?? 0) + "★") },
+                             line: back.ratingLine ?? "", onStage: scene != nil)
+            }
+        case .changes:
+            if let back = stats.back { ChangesPage(back: back, onStage: scene != nil) }
+        case .everNumbers:
+            if let ever = stats.ever { EverNumbersPage(ever: ever, onStage: scene != nil) }
+        case .everCast:
+            CastStoryPage(title: String(localized: "Your all-time cast"), caption: String(localized: "On the steps: their best-reviewed film"),
+                          stars: stats.ever?.stars ?? [], faces: posters, onStage: scene != nil)
+        case .everAllStars:
+            CastStoryPage(title: String(localized: "Your all-time all-stars"), caption: String(localized: "On the steps: the one you rated best"),
+                          stars: stats.ever?.allStars ?? [], faces: posters, onStage: scene != nil)
+        case .everStudio:
+            if let studios = stats.ever?.studios {
+                StudioStoryPage(title: String(localized: "Your all-time studio"), year: studios, posters: posters, onStage: scene != nil)
+            }
+        case .everFilms:
+            if let ever = stats.ever { EverFilmsPage(ever: ever, posters: posters, onStage: scene != nil) }
         case .words:
             StoryWordsPage(stats: stats, onStage: scene != nil)
         case .fact(let i):
@@ -648,7 +723,7 @@ struct StoryCard: View {
                 .frame(height: tall + 40, alignment: .bottom)
                 if let best = stats.months.first(where: { $0.count == most }), most >= 2 {
                     Text(String(localized: "Busiest month: \(D.fmt(String(format: "2026-%02d-01", best.month), "MMMM")), \(best.count) films"))
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(.system(size: 18, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
             }
@@ -740,6 +815,13 @@ struct StoryView: View {
             if (s.buddies.first?.count ?? 0) >= 2 { out.append(.buddy) }
             out.append(.cinemas)
             if s.categories.count > 1 { out.append(.genres) }
+            if !s.stars.isEmpty { out.append(.cast) }
+            if !s.bests.isEmpty { out.append(.bestFilm) }
+            if !s.allStars.isEmpty { out.append(.allStars) }
+            if s.duo != nil { out.append(.duo) }
+            if s.faces != nil { out.append(.faces) }
+            if !s.loyal.isEmpty { out.append(.loyal) }
+            if s.studios != nil { out.append(.studio) }
             // Your words, once at least two films have some
             let described = s.films.filter { !($0.entry.k ?? []).isEmpty }.count
             let words = described >= 2 && !s.words.isEmpty
@@ -749,6 +831,11 @@ struct StoryView: View {
                 out.append(.fact(i))
             }
             if s.communityBest != nil { out.append(.community) }
+            if let back = s.back {
+                out.append(.yearCounts)
+                if back.ratingLine != nil { out.append(.yearRatings) }
+                if back.changes.count >= 2 { out.append(.changes) }
+            }
             out.append(.recap)
         }
         if Guess.shared.summary(month: period.prefix.isEmpty ? nil : period.prefix).played > 0 {
@@ -761,6 +848,14 @@ struct StoryView: View {
         // Private tournaments that ended in the month or the year: how you finished, and the podium
         if !period.prefix.isEmpty, !Tournaments.shared.results(in: period.prefix).isEmpty {
             out.insert(.tournaments, at: out.last == .recap ? out.count - 1 : out.count)
+        }
+        // After the year's last card, everything you've watched
+        if s.count > 0, let ever = s.ever {
+            out.append(.everNumbers)
+            if !ever.stars.isEmpty { out.append(.everCast) }
+            if !ever.allStars.isEmpty { out.append(.everAllStars) }
+            if ever.studios != nil { out.append(.everStudio) }
+            if ever.top.count >= 3 { out.append(.everFilms) }
         }
         return out
     }
@@ -780,6 +875,7 @@ struct StoryView: View {
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
+                .id(period.id)  // another period opens on its cover, wherever you were
                 if s.count == 0 {
                     Text(s.planned > 0 ? String(localized: "Nothing watched yet, \(s.planned) planned. See you at the cinema!")
                                        : String(localized: "Nothing watched in this period yet."))
@@ -831,7 +927,7 @@ struct StoryView: View {
                 }
             }
             .toolbarBackground(.black, for: .navigationBar)
-            // The last card ends with the quiz for friends
+            // The year's last card ends with the quiz for friends
             .overlay(alignment: .bottom) {
                 if showQuiz, let url = quizURL {
                     QuizOffer(url: url, period: period.name, questions: quizCount) {
@@ -842,19 +938,25 @@ struct StoryView: View {
                 }
             }
             .onChange(of: page) { _, p in
-                guard p == pages.count - 1, pages.last == .recap, quizURL != nil, !quizClosed else { return }
+                guard pages.indices.contains(p), pages[p] == .recap else {
+                    if showQuiz { withAnimation(.spring) { showQuiz = false } }  // on to the all-time pages
+                    return
+                }
+                guard quizURL != nil, !quizClosed else { return }
                 Task {
                     try? await Task.sleep(for: .seconds(1.2))
-                    if page == pages.count - 1 { withAnimation(.spring) { showQuiz = true } }
+                    if page == p { withAnimation(.spring) { showQuiz = true } }
                 }
             }
             .sheet(isPresented: $choosing) {
-                PeriodListView(selected: $period).environment(store)
+                PeriodListView(selected: Binding(get: { period }, set: { if $0 != period { page = 0 }; period = $0 })).environment(store)
             }
             .sheet(isPresented: $scenery, onDismiss: { Task { await prepare() } }) {
                 ScenerySettingsView()
             }
             .task(id: period.id) { await prepare() }
+            // Opened right after launch: the older films and the ones at home arrive a moment later, with their posters
+            .onChange(of: [store.history.count, store.home.count]) { _, _ in Task { await prepare(again: true) } }
         }
         .environment(\.colorScheme, .dark)
     }
@@ -881,11 +983,13 @@ struct StoryView: View {
 
     /// Loads the posters, then draws each card as a 1080 × 1920 picture for sharing.
     @MainActor
-    private func prepare() async {
-        page = 0
-        images = []
-        showQuiz = false
-        quizClosed = false
+    private func prepare(again: Bool = false) async {
+        if !again {
+            page = 0
+            images = []
+            showQuiz = false
+            quizClosed = false
+        }
         let s = stats
         quizCount = store.quizQuestions(s).count
         quizURL = store.quizLink(s, name: userName)
@@ -894,10 +998,14 @@ struct StoryView: View {
            let key = await Community.shared.shortQuiz(code) {
             quizURL = URL(string: Store.quizWeb + "?k=" + key + (Community.shared.myId.map { "&o=" + $0 } ?? ""))
         }
-        let urls = Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }).subtracting(posters.keys)
+        let portraits = Set(s.portraits.compactMap(\.face))
+        let urls = Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 } + s.olderPosters + portraits).subtracting(posters.keys)
         for u in urls {
             // The poster cache keeps files on disk, so the story still has its posters offline
-            if let img = await PosterCache.shared.image(u) { posters[u] = img }
+            if let img = await PosterCache.shared.image(u) {
+                if portraits.contains(u) { await FaceFinder.find(u, in: img) }
+                posters[u] = img
+            }
         }
         if let c = s.cinemas.first?.name { facade = await store.facadePosters(at: c) }
         var out: [Image] = []
@@ -909,7 +1017,8 @@ struct StoryView: View {
             renderer.scale = 3
             if let ui = renderer.uiImage { out.append(Image(uiImage: ui)) }
         }
-        images = out
+        // Another period chosen meanwhile has its own pictures on the way
+        if s.period == period { images = out }
     }
 }
 
@@ -1062,7 +1171,7 @@ struct StoryBackground: View {
                     LinearGradient(colors: [accent, deep, .black], startPoint: .top, endPoint: .bottom)
                     RadialGradient(colors: [.white.opacity(0.35), .clear], center: .init(x: 0.5, y: 0.0), startRadius: 0, endRadius: s.height * 0.6)
                     VStack { FilmStrip(horizontal: true); Spacer(); FilmStrip(horizontal: true) }
-                case .numbers:
+                case .numbers, .everNumbers:
                     LinearGradient(colors: [Color(hex: 0x1C2E66), Color(hex: 0x0A1030), Color(hex: 0x03040C)], startPoint: .top, endPoint: .bottom)
                     StoryStars(size: s)
                     Text("#").font(.system(size: s.width * 1.1, weight: .black, design: .rounded))
@@ -1093,6 +1202,9 @@ struct StoryBackground: View {
                 case .genres:
                     LinearGradient(colors: [Color(hex: 0x14807A), Color(hex: 0x063A37), Color(hex: 0x021413)], startPoint: .topLeading, endPoint: .bottom)
                     Stripes().stroke(.white.opacity(0.06), lineWidth: 14)
+                case .cast, .bestFilm, .allStars, .duo, .faces, .loyal, .studio, .everCast, .everAllStars, .everStudio, .everFilms:
+                    LinearGradient(colors: [Color(hex: 0x7A1230), Color(hex: 0x33081F), Color(hex: 0x0D0209)], startPoint: .top, endPoint: .bottom)
+                    RadialGradient(colors: [Color(hex: 0xFFD27A).opacity(0.35), .clear], center: .init(x: 0.5, y: 0.35), startRadius: 0, endRadius: s.width * 0.8)
                 case .words:
                     LinearGradient(colors: [Color(hex: 0xC2410C), Color(hex: 0x7A1F3D), Color(hex: 0x200818)], startPoint: .topLeading, endPoint: .bottom)
                     Text("Aa").font(.system(size: s.width * 0.8, weight: .black, design: .serif))
@@ -1103,7 +1215,7 @@ struct StoryBackground: View {
                         .foregroundStyle(.white.opacity(0.07)).rotationEffect(.degrees(14)).offset(x: s.width * 0.28, y: -s.height * 0.18)
                     Text("“").font(.system(size: s.width * 0.9, weight: .black, design: .serif))
                         .foregroundStyle(.white.opacity(0.06)).offset(x: -s.width * 0.25, y: s.height * 0.3)
-                case .months:
+                case .months, .yearCounts, .yearRatings, .changes:
                     LinearGradient(colors: [Color(hex: 0x1D4FA0), Color(hex: 0x0A1F45), Color(hex: 0x040A18)], startPoint: .top, endPoint: .bottom)
                     CalendarGrid(columns: 7, rows: 10).stroke(.white.opacity(0.06), lineWidth: 1)
                 case .guess:
@@ -1390,6 +1502,9 @@ extension Store {
 enum StoryDump {
     static func run(_ store: Store) async {
         guard ProcessInfo.processInfo.environment["SLOTH_DUMP_STORY"] == "1" else { return }
+        // The studios need the home catalogue, which takes a few seconds to load
+        let asked = ProcessInfo.processInfo.environment["SLOTH_DUMP_PAGES"] ?? "studio"
+        for _ in 0..<100 where asked.lowercased().contains("studio") && store.home.isEmpty || store.history.isEmpty { try? await Task.sleep(for: .milliseconds(500)) }
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("story", isDirectory: true)
         try? FileManager.default.removeItem(at: dir)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -1403,8 +1518,12 @@ enum StoryDump {
         for period in [StatsPeriod.year(y)] + months.map({ .month(y, $0) }) {
             let s = store.stats(period)
             var posters: [String: UIImage] = [:]
-            for u in Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 }) {
-                if let img = await PosterCache.shared.image(u) { posters[u] = img }
+            let portraits = Set(s.portraits.compactMap(\.face))
+            for u in Set(s.films.compactMap { $0.poster } + [s.communityBest?.film.poster].compactMap { $0 } + s.olderPosters + portraits) {
+                if let img = await PosterCache.shared.image(u) {
+                    if portraits.contains(u) { await FaceFinder.find(u, in: img) }
+                    posters[u] = img
+                }
             }
             let facade = await store.facadePosters(at: s.cinemas.first?.name ?? "")
             let allPages = StoryView.pages(s)

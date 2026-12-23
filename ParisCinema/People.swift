@@ -12,7 +12,7 @@ enum PersonRole: String, Hashable {
 
 extension Store {
     /// "A, B, C" → ["A", "B", "C"], trimmed, empty ones dropped.
-    static func names(_ s: String?) -> [String] {
+    nonisolated static func names(_ s: String?) -> [String] {
         (s ?? "").components(separatedBy: CharacterSet(charactersIn: ",/"))
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
@@ -31,7 +31,10 @@ extension Store {
     /// The films with this person, best known first.
     func films(with name: String, as role: PersonRole, limit: Int = 12) -> [Film] {
         let key = name.folded
+        // An actor's films from the full casts too: the listings only name the two or three leads
+        let cast = role == .actor ? casts.films(with: name) : []
         let all = index.values.filter { f in
+            if cast.contains(f.id) { return true }
             let list = role == .actor ? Store.names(f.cast) : Store.names(f.dir)
             return list.contains { $0.folded == key }
         }

@@ -164,6 +164,9 @@ struct HallOfFameView: View {
     @State private var reordering = false
 
     @AppStorage(PlaceLists.key) private var apart = true
+    /// The button left of the +: the actors instead of the films.
+    @State private var actorsOnly = false
+    @State private var person: YearStar?
     @AppStorage("hallPlace") private var placeRaw = WatchPlace.all.rawValue
     private var place: WatchPlace { apart ? WatchPlace(rawValue: placeRaw) ?? .all : .all }
 
@@ -203,6 +206,8 @@ struct HallOfFameView: View {
                 if list.isEmpty {
                     ContentUnavailableView("Nothing watched yet", systemImage: "trophy",
                                            description: Text("Mark films as watched and rate them: your favourites climb onto the podium."))
+                } else if actorsOnly {
+                    actorSections(store.allStars(list, limit: 10))
                 } else {
                     Section {
                         podium(Array(list.prefix(3)))
@@ -228,12 +233,14 @@ struct HallOfFameView: View {
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
                     if apart { PlaceButton(raw: $placeRaw) }
-                    if hasTies {
+                    if hasTies && !actorsOnly {
                         Button { reordering = true } label: { Image(systemName: "arrow.up.arrow.down") }
                             .accessibilityLabel("Order films with the same rating")
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { withAnimation { actorsOnly.toggle() } } label: { Image(systemName: actorsOnly ? "star.fill" : "star") }
+                        .accessibilityLabel(actorsOnly ? "Show the films" : "Show the actors")
                     Menu {
                         Button { adding = true } label: { Label("Add a film you watched", systemImage: "plus") }
                         Button { importing = true } label: { Label("Import from a screen recording", systemImage: "video.badge.plus") }
@@ -242,10 +249,58 @@ struct HallOfFameView: View {
                 }
             }
             .sheet(isPresented: $adding) { AddWatchedView().environment(store) }
+            .sheet(item: $person) { p in
+                NavigationStack {
+                    PersonView(name: p.name, role: .actor)
+                        .navigationDestination(for: String.self) { id in FilmDetailView(id: id) }
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { person = nil } } }
+                }
+                .environment(store)
+            }
             .sheet(isPresented: $reordering) { HallTiesView(year: year).environment(store) }
             .sheet(isPresented: $importing) { VideoImportView().environment(store) }
             .sheet(item: Binding(get: { editing.map { EditTarget(id: $0) } }, set: { editing = $0?.id })) { t in
                 AddWatchedView(editingId: t.id).environment(store)
+            }
+        }
+    }
+
+    /// Instead of the films: the podium of your all-stars, then the next ones up to ten.
+    @ViewBuilder
+    private func actorSections(_ stars: [YearStar]) -> some View {
+        if stars.isEmpty {
+            ContentUnavailableView("No all-stars yet", systemImage: "star",
+                                   description: Text("Actors you meet in at least two films you gave 3 stars or more show up here."))
+        } else {
+            Section {
+                ActorPodium(stars: Array(stars.prefix(3)), scale: 1.25) { person = $0 }
+                    .frame(maxWidth: .infinity)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 0, trailing: 8))
+                    .listRowBackground(Color.clear)
+            } header: {
+                Text("Your all-stars")
+            } footer: {
+                Text("Actors you meet again among the films you rated best: your top 5 first, then the top 10 and so on until the podium is full. On the steps: the one you rated best. Photos: TMDB")
+            }
+            if stars.count > 3 {
+                Section("Top 10") {
+                    ForEach(Array(stars.dropFirst(3).enumerated()), id: \.element.id) { i, star in
+                        Button { person = star } label: {
+                            HStack(spacing: 12) {
+                                Text("\(i + 4)").font(.headline.weight(.heavy)).foregroundStyle(.secondary).frame(width: 24)
+                                ActorStar(star: star, size: 58, color: Color(hex: 0xE0A800), line: 2)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(star.name).font(.headline)
+                                    Text(star.summary).font(.caption).foregroundStyle(.secondary)
+                                    if let title = star.bestTitle {
+                                        Text(title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    }
+                                }
+                            }
+                        }
+                        .foregroundStyle(.primary)
+                    }
+                }
             }
         }
     }

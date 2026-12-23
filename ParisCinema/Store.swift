@@ -20,6 +20,8 @@ final class Store {
     /// Films since 2015 (History.swift): in `index` for pages, search and imports, never on the Films page.
     private(set) var history: [Film] = []
     @ObservationIgnored var historyIds: Set<String> = []
+    /// The full casts behind the actor stats (Casts.swift).
+    var casts = CastBook()
     /// Films to watch at home since 1930 (HomeCatalogue.swift): also in `index`, so their pages open.
     private(set) var home: [HomeFilm] = []
     private(set) var homePackages: [String: HomePackage] = [:]
@@ -156,10 +158,14 @@ final class Store {
         exportedAt = f.exportedAt
     }
 
-    /// This year's films, then the older ones they don't already cover.
+    /// This year's films, then the older ones they don't already cover. What the listings lack (producers,
+    /// cast, running time) comes from the films to watch at home.
     private func rebuildIndex() {
         var idx = Dictionary(films.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         currentIds = Set(idx.keys)
+        for id in currentIds {
+            if var f = idx[id], let h = homeById[id] { h.fill(&f); idx[id] = f }
+        }
         for f in history where idx[f.id] == nil {
             var f = f
             homeById[f.id]?.fill(&f)

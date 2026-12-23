@@ -113,8 +113,8 @@
         {
           "id": "hall-of-fame",
           "emoji": "🏆",
-          "en": { "title": "Hall of Fame", "text": "Your podium and top 10, per year or of all time. Order films with the same rating from the button at the top left." },
-          "fr": { "title": "Hall of Fame", "text": "Votre podium et votre top 10, par année ou de tous les temps. Départagez les films de même note avec le bouton en haut à gauche." }
+          "en": { "title": "Hall of Fame", "text": "Your podium and top 10, per year or of all time. The star at the top right shows actors instead: the ones you meet again among the films you rated best. Order films with the same rating from the button at the top left." },
+          "fr": { "title": "Hall of Fame", "text": "Votre podium et votre top 10, par année ou de tous les temps. L’étoile en haut à droite montre les acteurs à la place : ceux que vous retrouvez parmi vos films les mieux notés. Départagez les films de même note avec le bouton en haut à gauche." }
         },
         {
           "id": "import",
@@ -234,8 +234,10 @@
         {
           "id": "year-review",
           "emoji": "🎁",
-          "en": { "title": "Year in review", "text": "At the end of the year, your review comes out of a present. Replay it any time from My films." },
-          "fr": { "title": "Le bilan de l’année", "text": "En fin d’année, votre bilan sort d’un cadeau. Revoyez-le quand vous voulez depuis Mes films." }
+          "notes": ["2026-12-year-cast"],
+          "added": "2026-12-23",
+          "en": { "title": "Year in review", "text": "At the end of the year, your review comes out of a present, with the cast of your year: the podium of the actors you saw most, your star's best film, then your all-stars, your on-screen duo, the faces of your year, your loyal star and your studio. It ends with this year against the ones before, then your all-time stats. Replay it any time from My films." },
+          "fr": { "title": "Le bilan de l’année", "text": "En fin d’année, votre bilan sort d’un cadeau, avec le casting de votre année : le podium des acteurs que vous avez le plus vus, le meilleur film de votre star, puis vos all-stars, votre duo à l’écran, les visages de votre année, votre star fidèle et votre studio. Il se termine par cette année face aux précédentes, puis vos stats de toujours. Revoyez-le quand vous voulez depuis Mes films." }
         },
         {
           "id": "stage",
