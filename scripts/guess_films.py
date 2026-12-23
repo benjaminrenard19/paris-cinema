@@ -37,6 +37,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -602,7 +603,8 @@ def synopses():
 
 def faces():
     """The actors' portraits, from TMDB: found by Wikidata id, or, for the films from the app's own listings
-    (names only), in the credits of that very film. Never by name alone: a wrong face would mislead."""
+    (names only) and whoever is still missing, in the credits of that very film, then on Wikimedia Commons.
+    Never by name alone: a wrong face would mislead."""
     import tmdb
     tmdb.KEY = tmdb.key()
     cat, raw, cache = load(OUT, {}), load(RAW, {}), load(FACES, {})
@@ -630,19 +632,26 @@ def faces():
                 save(FACES, cache)
                 print(n, "/", len(todo), file=sys.stderr, flush=True)
 
+    # Still nothing: that film's own credits (sure even when two actors share the name), then Wikimedia Commons
+    films_of = {}
     for f in cat["films"]:
-        missing = [a for a in f["c"] if a not in cache]
-        if not missing:
-            continue
-        titles = {f["t"].casefold(), f["e"].casefold()}
-        hits = (tmdb.get("/search/movie", query=f["e"], language="fr-FR") or {}).get("results", [])
-        hit = next((h for h in hits if {h["title"].casefold(), h["original_title"].casefold()} & titles
-                    and abs(int((h.get("release_date") or "0")[:4] or 0) - f["y"]) <= 1), None)
-        credits = (tmdb.get(f"/movie/{hit['id']}/credits") or {}).get("cast", []) if hit else []
-        paths = {c["name"].casefold(): c.get("profile_path") or "" for c in credits}
-        for a in missing:
-            if a.casefold() in paths:
-                cache[a] = paths[a.casefold()]
+        for a in f["c"]:
+            if not cache.get(a):
+                films_of.setdefault(a, []).append(f)
+    # A name two actors share is only settled when a single film lists it
+    left = [(a, fs[0]) for a, fs in films_of.items() if len(fs) == 1 or len(ids_of.get(a, ())) < 2]
+    with tmdb.concurrent.futures.ThreadPoolExecutor(tmdb.WORKERS) as pool:
+        for (a, _), path in zip(left, pool.map(lambda x: face_in_film(tmdb, *x), left)):
+            cache[a] = path
+    wiki = {next(iter(ids_of[a])): a for a, _ in left
+            if not cache[a] and len(ids_of.get(a, ())) == 1 and a not in NAMESAKES}
+    for i in range(0, len(wiki), 50):
+        for q, e in entities(list(wiki)[i:i + 50], "claims").items():
+            pic = next((c["mainsnak"]["datavalue"]["value"] for c in e.get("claims", {}).get("P18", [])
+                        if "datavalue" in c["mainsnak"]), None)
+            if pic:
+                cache[wiki[q]] = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+                                  + urllib.parse.quote(pic.replace(" ", "_")) + "?width=330")
     save(FACES, cache)
 
     # Into the lists already built, without planning the days again
@@ -653,10 +662,43 @@ def faces():
     print(len(cat["faces"]), "of", len(shown), "actors have a portrait")
 
 
+# Never their Commons photo: Wikidata lists a famous namesake instead of the actor (and Siri's is a screenshot)
+NAMESAKES = {"Siri", "Kevin Nolan", "Roberto Martínez", "Tom Heaton", "Michael Cunningham", "James Cronin"}
+
+
+def name_words(name):
+    """A name's words without accents or long vowels, in any order: "Gô Ayano" is "Ayano Go"."""
+    flat = unicodedata.normalize("NFKD", re.sub(r"['’ʻ]", "", name)).encode("ascii", "ignore").decode().lower()
+    return set(re.sub(r"ou|oo|uu", lambda m: m.group()[0], re.sub(r"[^a-z]+", " ", flat)).split())
+
+
+def face_in_film(tmdb, actor, f):
+    """The actor's portrait in the TMDB credits of this very film (same director), or ""."""
+    hits = []
+    if f["id"].startswith("Q"):
+        hits = (tmdb.get("/find/" + f["id"], external_source="wikidata_id") or {}).get("movie_results", [])
+    sure = bool(hits)
+    if not sure:
+        for t in dict.fromkeys([f["t"], f["e"], re.split(r"\s[–-]\s|:", f["t"])[0]]):
+            hits += (tmdb.get("/search/movie", query=t, language="fr-FR") or {}).get("results", [])[:8]
+    me = name_words(actor)
+    for m in {h["id"]: h for h in hits}:
+        cr = tmdb.get(f"/movie/{m}/credits") or {}
+        directors = [name_words(c["name"]) for c in cr.get("crew", []) if c.get("job") == "Director"]
+        if not sure and not any(name_words(d) == x for d in f["d"] for x in directors):
+            continue
+        # The same name, else one that contains it ("Nastya Golubeva Carax")
+        for same in (lambda w: w == me, lambda w: len(me) > 1 and me < w):
+            for c in cr.get("cast", []):
+                if c.get("profile_path") and (same(name_words(c["name"])) or same(name_words(c.get("original_name") or ""))):
+                    return c["profile_path"]
+    return ""
+
+
 def faces_of(films):
-    """{actor: portrait} for the actors of these films, without the "/" and ".jpg" around each path."""
+    """{actor: portrait} for the actors of these films: a TMDB path without the "/" and ".jpg" around it, or a whole address."""
     cache = load(FACES, {})
-    return {a: cache[a].strip("/").removesuffix(".jpg") for a in sorted({a for f in films for a in f["c"]}) if cache.get(a)}
+    return {a: cache[a] if cache[a].startswith("https:") else cache[a].strip("/").removesuffix(".jpg") for a in sorted({a for f in films for a in f["c"]}) if cache.get(a)}
 
 
 def hide_title(text, *titles):

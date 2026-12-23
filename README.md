@@ -114,6 +114,6 @@ Add an entry at the top of `ParisCinema/whats-new.json` (a new `id`, English and
 
 - Film listings, ratings and poster links come from AlloCiné. The posters are loaded from AlloCiné's servers and are not stored in this repo.
 - When AlloCiné has no poster, the app looks one up in Apple's iTunes film catalogue.
-- Actors' photos in the film of the day come from TMDB and are loaded from its servers: `python3 scripts/guess_films.py faces` (with a TMDB key) adds the ones missing after a `build` brought in new actors.
+- Actors' photos in the film of the day come from TMDB (a few from Wikimedia Commons) and are loaded from their servers: `python3 scripts/guess_films.py faces` (with a TMDB key) adds the ones missing after a `build` brought in new actors.
 - Awards nominees and winners come from Wikipedia and Wikidata; streaming offers in France from JustWatch.
 - The sloth on the app icon is from [Twemoji](https://github.com/jdecked/twemoji), licensed under CC-BY 4.0.

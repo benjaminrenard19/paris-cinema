@@ -220,8 +220,16 @@ struct GuessSearchBox: View {
                                     Text([String(f.y), f.otherTitle].compactMap { $0 }.joined(separator: " · "))
                                         .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                                     if !f.c.isEmpty {
-                                        Text("⭐️ " + f.c.prefix(2).joined(separator: ", "))
-                                            .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                        HStack(spacing: 4) {
+                                            HStack(spacing: -4) {
+                                                ForEach(f.c.prefix(2), id: \.self) { a in
+                                                    GuessFace(actor: a, width: 18, height: 18) { GuessInitials(name: a, width: 18, height: 18) }
+                                                        .clipShape(Circle())
+                                                }
+                                            }
+                                            Text(f.c.prefix(2).joined(separator: ", "))
+                                        }
+                                        .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                                     }
                                 }
                                 Spacer()
@@ -304,7 +312,9 @@ struct GuessChip: View {
         .foregroundStyle(tone == .none ? Color.secondary : Color.primary)
     }
 
-    private var background: Color {
+    private var background: Color { Self.background(tone) }
+
+    static func background(_ tone: Tone) -> Color {
         switch tone {
         case .match: return Color.green.opacity(0.35)
         case .close: return Color.yellow.opacity(0.45)
@@ -338,34 +348,54 @@ struct GuessFace<Fallback: View>: View {
     }
 }
 
-/// An actor you found, with their face: a green chip.
-struct GuessActorChip: View {
+/// An actor's initials, where there is no portrait (or until it's there).
+struct GuessInitials: View {
     let name: String
-    var size: CGFloat = 26
+    let width: CGFloat
+    let height: CGFloat
 
     var body: some View {
-        HStack(spacing: 6) {
-            GuessFace(actor: name, width: size, height: size) { Text("⭐️").frame(width: size, height: size) }
-                .clipShape(Circle())
-            Text(name)
-        }
-        .font(.caption.weight(.semibold))
-        .padding(.leading, 3).padding(.trailing, 10).padding(.vertical, 3)
-        .background(Color.green.opacity(0.35), in: Capsule())
+        let words = name.split(separator: " ")
+        Text(([words.first, words.count > 1 ? words.last : nil].compactMap { $0?.first }.map { String($0) }.joined()))
+            .font(.system(size: width * 0.4, weight: .bold, design: .rounded))
+            .foregroundStyle(.secondary)
+            .frame(width: width, height: height)
+            .background(Color(.systemFill))
     }
 }
 
-/// An actor you found, in full: a larger portrait with the name under it.
+/// An actor with their face: green when they're in the mystery film, grey otherwise, struck through once ruled out.
+struct GuessActorChip: View {
+    let name: String
+    var size: CGFloat = 26
+    var tone: GuessChip.Tone = .match
+
+    var body: some View {
+        HStack(spacing: 6) {
+            GuessFace(actor: name, width: size, height: size) { GuessInitials(name: name, width: size, height: size) }
+                .clipShape(Circle())
+            Text(name).strikethrough(tone == .miss)
+            if tone == .miss { Image(systemName: "xmark").font(.caption2.weight(.bold)) }
+        }
+        .font(.caption.weight(.semibold))
+        .padding(.leading, 3).padding(.trailing, 10).padding(.vertical, 3)
+        .background(GuessChip.background(tone), in: Capsule())
+        .foregroundStyle(tone == .none ? Color.secondary : Color.primary)
+    }
+}
+
+/// An actor in full: a larger portrait with the name under it, edged in green once found.
 struct GuessActorTile: View {
     let name: String
+    var found = true
 
     var body: some View {
         VStack(spacing: 6) {
             GuessFace(actor: name, width: 84, height: 112) {
-                Text("⭐️").font(.title).frame(width: 84, height: 112).background(Color(.tertiarySystemFill))
+                GuessInitials(name: name, width: 84, height: 112)
             }
             .clipShape(RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.green.opacity(0.7), lineWidth: 2))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(found ? Color.green.opacity(0.7) : .clear, lineWidth: 2))
             Text(name).font(.caption.weight(.semibold)).multilineTextAlignment(.center)
                 .lineLimit(2, reservesSpace: true).frame(width: 84)
         }
@@ -437,7 +467,7 @@ struct GuessRow: View {
                         }
                         // All its well-known actors, however many (guess_films.py picks them): the ones you found first
                         ForEach(clue.cast + film.c.filter { !clue.cast.contains($0) }, id: \.self) { a in
-                            if clue.cast.contains(a) { GuessActorChip(name: a) } else { GuessChip(text: "⭐️ " + a) }
+                            GuessActorChip(name: a, tone: clue.cast.contains(a) ? .match : .none)
                         }
                         ForEach(film.k.prefix(2), id: \.self) { k in
                             GuessChip(text: Guess.shared.country(k), tone: clue.countries.contains(k) ? .match : .none)
@@ -507,11 +537,12 @@ struct GuessHelpCard: View {
             Label("Help", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(.yellow)
             if let clue {
                 HStack(spacing: 10) {
-                    if let actor, Guess.shared.face(actor) != nil {
-                        GuessFace(actor: actor, width: 48, height: 48) { Color(.tertiarySystemFill).frame(width: 48, height: 48) }
+                    if let actor {
+                        GuessFace(actor: actor, width: 48, height: 48) { GuessInitials(name: actor, width: 48, height: 48) }
                             .clipShape(Circle())
                     }
-                    Text(clue).font(.subheadline.weight(.semibold))
+                    // The face stands in for the clue's star
+                    Text(actor == nil ? clue : clue.replacingOccurrences(of: "⭐️ ", with: "")).font(.subheadline.weight(.semibold))
                 }
             }
             if let synopsis {
@@ -676,7 +707,7 @@ struct GuessCriterionView: View {
                 case .directors:
                     lists(found: k.directors.map { "🎬 " + $0 }, notIn: k.notDirectors.map { "🎬 " + $0 }, total: a.d.count)
                 case .cast:
-                    lists(found: k.cast, notIn: k.notCast.map { "⭐️ " + $0 }, total: a.c.count)
+                    lists(found: k.cast, notIn: k.notCast, total: a.c.count)
                 case .countries:
                     lists(found: k.countries.map(Guess.shared.country), notIn: k.notCountries.map(Guess.shared.country), total: a.k.count)
                 case .languages:
@@ -715,13 +746,17 @@ struct GuessCriterionView: View {
         } header: {
             Text("In the film")
         } footer: {
-            if criterion == .cast, found.contains(where: { Guess.shared.face($0) != nil }) { Text("Photos: TMDB") }
+            if criterion == .cast, (found + notIn).contains(where: { Guess.shared.face($0) != nil }) { Text("Photos: TMDB, Wikimedia Commons") }
         }
         Section {
             if notIn.isEmpty {
                 Text("Nothing ruled out yet").foregroundStyle(.secondary)
             } else {
-                WrapLayout { ForEach(notIn, id: \.self) { GuessChip(text: $0, icon: "xmark", tone: .miss) } }
+                WrapLayout {
+                    ForEach(notIn, id: \.self) {
+                        if criterion == .cast { GuessActorChip(name: $0, tone: .miss) } else { GuessChip(text: $0, icon: "xmark", tone: .miss) }
+                    }
+                }
             }
         } header: {
             Text("Not in the film")
@@ -848,8 +883,17 @@ struct GuessResultCard: View {
             Text(([String(answer.y)] + answer.d.prefix(1) + [answer.m.map(GuessText.minutes)].compactMap { $0 }).joined(separator: " · "))
                 .font(.subheadline).foregroundStyle(.secondary)
             if !answer.c.isEmpty {
-                Text("⭐️ " + answer.c.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                // Centred when they fit, else a row to scroll sideways (a cast can be 50 actors)
+                let tiles = ForEach(answer.c, id: \.self) { GuessActorTile(name: $0, found: false) }
+                if answer.c.count <= 3 {
+                    HStack(alignment: .top, spacing: 10) { tiles }
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) { LazyHStack(alignment: .top, spacing: 10) { tiles } }
+                        .frame(height: 152)
+                }
+                if answer.c.contains(where: { Guess.shared.face($0) != nil }) {
+                    Text("Photos: TMDB, Wikimedia Commons").font(.caption2).foregroundStyle(.tertiary)
+                }
             }
             GuessFacts(film: answer)
             if let with = game.with {

@@ -7,11 +7,11 @@
    "emoji": "🎭",
    "en": {
     "title": "The actors' faces",
-    "text": "In the film of the day, each actor you find now shows up with their photo. Tap Cast in What you know to see the photos larger. And every guess lists all of its well-known actors, not just three."
+    "text": "In the film of the day, every guess now lists all of its well-known actors, not just three, each with their photo: in green when they're in the mystery film. Tap Cast in What you know to see the ones you found larger, and meet the whole cast once the film is found."
    },
    "fr": {
     "title": "Le visage des acteurs",
-    "text": "Dans le film du jour, chaque acteur que vous trouvez s’affiche maintenant avec sa photo. Touchez Distribution dans Ce que vous savez pour voir les photos en plus grand. Et chaque essai montre tous ses acteurs connus, plus seulement trois."
+    "text": "Dans le film du jour, chaque essai montre maintenant tous ses acteurs connus, plus seulement trois, chacun avec sa photo : en vert s’il joue dans le film mystère. Touchez Distribution dans Ce que vous savez pour voir en plus grand ceux que vous avez trouvés, et découvrez toute la distribution une fois le film trouvé."
    },
    "image": "WhatsNew-faces"
   },

@@ -53,7 +53,7 @@ struct GuessCatalog: Decodable {
     /// Days whose film was replaced after people had played them → when ("2026-12-20T12:00"): the games
     /// already played those days (and their points) are dropped, so everyone plays the new film.
     let resets: [String: String]?
-    /// Actor's name → TMDB portrait, without the "/" and ".jpg" around it (actors without one are left out).
+    /// Actor's name → TMDB portrait, without the "/" and ".jpg" around it, or a whole address (Wikimedia Commons).
     let faces: [String: String]?
 }
 
@@ -415,9 +415,9 @@ final class Guess {
         return D.isFrench ? names[0] : names[1]
     }
 
-    /// An actor's portrait, when TMDB has one.
+    /// An actor's portrait, when there is one.
     func face(_ actor: String) -> String? {
-        catalog?.faces?[actor].map { "https://image.tmdb.org/t/p/w185/\($0).jpg" }
+        catalog?.faces?[actor].map { $0.hasPrefix("https:") ? $0 : "https://image.tmdb.org/t/p/w185/\($0).jpg" }
     }
 
     // MARK: Playing
