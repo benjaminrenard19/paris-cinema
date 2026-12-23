@@ -31,6 +31,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     let jw: Int?
     let tm: Int?          // TMDB id
     let pt: String?       // TMDB poster path
+    let pu: String?       // poster address, when TMDB and JustWatch have none
+    let ps: String?       // else a picture from the film on TMDB (path)
     let t: String
     let o: String?
     let y: Int?
@@ -62,7 +64,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     /// The letters of the title only, to find the same film listed twice.
     let titleKey: String
 
-    enum CodingKeys: String, CodingKey { case id, jw, tm, pt, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, tv, ts, p, u, w, f, rb, n, b }
+    enum CodingKeys: String, CodingKey { case id, jw, tm, pt, pu, ps, t, o, y, r, g, d, i, c, pr, sy, syf, v, s, tv, ts, p, u, w, f, rb, n, b }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -70,6 +72,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         jw = try c.decodeIfPresent(Int.self, forKey: .jw)
         tm = try c.decodeIfPresent(Int.self, forKey: .tm)
         pt = try c.decodeIfPresent(String.self, forKey: .pt)
+        pu = try c.decodeIfPresent(String.self, forKey: .pu)
+        ps = try c.decodeIfPresent(String.self, forKey: .ps)
         t = try c.decode(String.self, forKey: .t)
         o = try c.decodeIfPresent(String.self, forKey: .o)
         y = try c.decodeIfPresent(Int.self, forKey: .y)
@@ -96,7 +100,8 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
         azKey = HomeCatalogueView.sortKey(t)
         titleKey = t.lettersOnly
         var film = Film(home: id, title: t, orig: o, year: y, minutes: r, genres: g ?? [], director: d, blockbuster: b == true,
-                    poster: pt.map { "https://image.tmdb.org/t/p/w342\($0)" } ?? p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" })
+                    poster: pt.map { "https://image.tmdb.org/t/p/w342\($0)" } ?? p.map { "https://images.justwatch.com/poster/\($0)/s332/poster.jpg" }
+                        ?? pu ?? ps.map { "https://image.tmdb.org/t/p/w780\($0)" })
         film.cast = self.c
         film.prod = pr
         film.syn = sy

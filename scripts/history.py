@@ -156,6 +156,8 @@ def assemble():
         apply(films, json.loads(CACHE.read_text(encoding="utf-8")))
     from producers import fill_listed  # production companies, or the people credited as producers
     fill_listed(films)
+    import posters  # those without a poster (data/found-posters.json)
+    posters.fill_listed(films)
     OUT.write_text(json.dumps({"format": 1, "updatedAt": datetime.date.today().isoformat(), "films": films},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(films)} films in {OUT.relative_to(ROOT)}")

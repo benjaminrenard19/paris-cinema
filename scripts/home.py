@@ -16,7 +16,8 @@ week to see where each film is now. data/home-films.json is what the app downloa
     {"format": 1, "updatedAt", "packages": {code: [name, icon]}, "films": [film, ...]}
     film: {"id", "jw", "t" title, "o" original title, "y" year, "r" minutes, "g" genres, "d" director,
            "i" IMDb id, "v" IMDb votes, "s" IMDb score, "p" poster id (images.justwatch.com/poster/<p>/s332),
-           "u" JustWatch page, "w" platforms with it in a subscription ["nfx", "dnp"], "f" free ones,
+           "pu" poster address and "ps" picture from the film on TMDB when neither has a poster (scripts/posters.py),
+           "px" 1 when the poster comes from there, "u" JustWatch page, "w" platforms with it in a subscription ["nfx", "dnp"], "f" free ones,
            "rb" 1 when it can be rented or bought, "c" cast (3 names), "pr" producers (Wikidata),
            "pp" 1 when "pr" is people and not companies (scripts/producers.py),
            "sy" / "syf" synopsis in English / French (data/home-synopses.json), "n" {code: day it arrived on that subscription or
@@ -327,6 +328,8 @@ def assemble():
             films.append(f)
     from producers import fill_home  # TMDB's and Wikidata's further answers, or the people credited as producers
     fill_home(films)
+    import posters  # the ones TMDB has no poster for (data/found-posters.json)
+    posters.fill_home(films)
     # The next synopses to write: the best-known films first (blockbusters), whatever their year
     todo = sorted((f for f in films if f["id"] not in written and popularity(f) >= 5000), key=lambda f: -popularity(f))
     TODO.write_text(json.dumps([{"id": f["id"], "title": f["t"], "orig": f.get("o"), "year": f.get("y"), "dir": f.get("d"),

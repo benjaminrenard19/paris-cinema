@@ -156,6 +156,8 @@ def main():
 
     from producers import fill_listed  # those AlloCiné doesn't list (yet)
     fill_listed(films)
+    import posters  # those without a poster (data/found-posters.json)
+    posters.fill_listed(films)
 
     # France admissions week by week, for the app's fun facts.
     ids = {f["id"] for f in films}

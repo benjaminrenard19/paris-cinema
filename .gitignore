@@ -18,3 +18,4 @@ SDK/
 data/casts-tmdb.json
 data/history-weeks/
 data/history-next.json
+.omdb-key
