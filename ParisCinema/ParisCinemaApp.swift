@@ -50,6 +50,7 @@ struct ParisCinemaApp: App {
             Community.shared.rememberIdentity()
             Task { @MainActor in await store.loadCasts() }
             Task { @MainActor in await store.loadFacts() }
+            Task { @MainActor in await store.loadStudios() }
             Task { @MainActor in
                 await store.cloudBackupIfDue()
                 await store.refreshFromFeed()
@@ -57,6 +58,7 @@ struct ParisCinemaApp: App {
                 await store.receiveImport()
                 await store.loadHome()
                 await store.loadCredits()
+                await store.loadPeople()
                 await Guess.shared.refresh()
                 // Joined: send your points, name and animal (they may have changed), then read everyone
                 if Leaderboard.shared.joined { await Leaderboard.shared.upload() } else { await Leaderboard.shared.refresh() }

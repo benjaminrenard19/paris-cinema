@@ -11,6 +11,8 @@ struct PosterViewer: View {
     let online: (source: String, score: Double, votes: Int)?
     /// Only its year is known (a film from the home catalogue): its date is a placeholder, 1 January.
     let yearOnly: Bool
+    /// Its countries, with their flags.
+    let origin: String?
     @State private var page = 0
 
     private var posterPages: Int { max(posters.count, 1) }
@@ -122,8 +124,8 @@ struct PosterViewer: View {
             if let a = film.average, film.press != nil, film.spect != nil { rating("Average", a) }
             if film.press == nil, film.spect == nil, let online { rating(online.source, online.score / 2, text: String(format: "%.1f / 10", online.score) + (online.source == "TMDB" ? " · " + (online.votes == 1 ? String(localized: "1 vote") : String(localized: "\(FilmDetailView.votes(online.votes)) votes")) : "")) }
             if yearOnly { fact("Year", film.year, symbol: "calendar") } else { fact("In cinemas", D.fmt(film.date, "EEEE d MMMM yyyy"), symbol: "calendar") }
-            if let g = film.genreText { fact("Genres", g, symbol: "theatermasks") }
-            if let o = film.originText { fact("Origin", o, symbol: "globe.europe.africa") }
+            if let g = film.genreLine() { fact("Genres", g, symbol: "theatermasks") }
+            if let o = origin { fact("Origin", o, symbol: "globe.europe.africa") }
             if let l = film.languagesText { fact("Languages", l, symbol: "character.bubble") }
             if film.press == nil && film.spect == nil && online == nil {
                 Text(film.date > D.today ? "No ratings yet. They appear once the film is out." : "No ratings yet").font(.footnote).foregroundStyle(.white.opacity(0.6))

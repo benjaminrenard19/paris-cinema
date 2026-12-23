@@ -33,8 +33,16 @@
         {
           "id": "film-page",
           "emoji": "🎞️",
-          "en": { "title": "Everything about a film", "text": "Tap a film for its poster full screen, ratings, story, cast and the cinemas showing it. Swipe a row for its cinemas, trailer or details." },
-          "fr": { "title": "Tout sur un film", "text": "Touchez un film pour son affiche en grand, ses notes, son histoire, sa distribution et les cinémas qui le passent. Balayez une ligne pour ses cinémas, sa bande-annonce ou ses infos." }
+          "en": { "title": "Everything about a film", "text": "Tap a film for its poster full screen, ratings, story and the cinemas showing it. The credits show the well-known cast, the director and the producers with their photos and, for an animated film, the original and French voices of its main characters. Swipe a row for its cinemas, trailer or details." },
+          "fr": { "title": "Tout sur un film", "text": "Touchez un film pour son affiche en grand, ses notes, son histoire et les cinémas qui le passent. Le générique montre les acteurs connus, la réalisation et les producteurs avec leur photo et, pour un film d’animation, les voix originales et françaises de ses personnages principaux. Balayez une ligne pour ses cinémas, sa bande-annonce ou ses infos." }
+        },
+        {
+          "id": "studio-logos",
+          "emoji": "🎬",
+          "notes": ["2026-12-studio-logos"],
+          "added": "2026-12-23",
+          "en": {"title": "Logos, flags and emojis", "text": "The credits on a film's page show an emoji for each genre, the logos of the studios that produced it, and the flag of each country it comes from."},
+          "fr": {"title": "Logos, drapeaux et emojis", "text": "Le générique, sur la page d’un film, montre un emoji pour chaque genre, le logo des studios qui l’ont produit et le drapeau de chaque pays d’origine."}
         },
         {
           "id": "fun-facts",
@@ -218,8 +226,8 @@
           "action": "awards",
           "notes": ["2026-12-awards-season", "2026-12-red-carpet"],
           "added": "2026-12-16",
-          "en": { "title": "César and Oscars", "text": "On nomination day, walk the red carpet. Then pick who will win and who should for every prize, compare with friends and see your score on the night." },
-          "fr": { "title": "César et Oscars", "text": "Le jour des nominations, montez les marches. Puis pronostiquez qui va gagner et qui le mérite pour chaque prix, comparez avec vos amis et voyez votre score le soir venu." }
+          "en": { "title": "César and Oscars", "text": "On nomination day, walk the red carpet. Then pick who will win and who should, one prize at a time, compare with friends and see your score on the night." },
+          "fr": { "title": "César et Oscars", "text": "Le jour des nominations, montez les marches. Puis pronostiquez qui va gagner et qui le mérite, un prix à la fois, comparez avec vos amis et voyez votre score le soir venu." }
         }
       ]
     },

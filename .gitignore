@@ -22,3 +22,6 @@ data/credits-tmdb.jsonl
 .omdb-key
 data/facts-wikidata.json
 data/facts-pages.json
+data/people-tmdb.jsonl
+data/studios-tmdb.jsonl
+data/voices-read.json

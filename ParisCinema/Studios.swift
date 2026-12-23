@@ -66,7 +66,7 @@ enum Studio {
     ]
 
     /// Ends of company names, cut off by the commas of the list.
-    private static let scraps: Set<String> = ["inc.", "ltd.", "llc", "l.l.c."]
+    static let scraps: Set<String> = ["inc.", "ltd.", "llc", "l.l.c."]
 
     /// The studios in a list of companies, each once, under the name to show.
     static func names(_ companies: [String]) -> [String] {

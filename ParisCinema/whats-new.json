@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-studio-logos",
+   "date": "2026-12-23",
+   "emoji": "🎬",
+   "en": {
+    "title": "Logos, flags and emojis",
+    "text": "The credits on a film's page now show an emoji for each genre, the logos of the studios that produced it, and the flag of each country it comes from."
+   },
+   "fr": {
+    "title": "Logos, drapeaux et emojis",
+    "text": "Le générique, sur la page d’un film, montre maintenant un emoji pour chaque genre, le logo des studios qui l’ont produit et le drapeau de chaque pays d’origine."
+   },
+   "image": "WhatsNew-logos"
+  },
+  {
    "id": "2026-12-film-count",
    "date": "2026-12-23",
    "emoji": "🔢",

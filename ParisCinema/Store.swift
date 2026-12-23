@@ -26,6 +26,12 @@ final class Store {
     var credits = CreditBook()
     /// Fun facts on the film pages (FilmFacts.swift).
     var facts = FactBook()
+    /// The people on the film pages, with their photos (CreditFaces.swift).
+    var people = PeopleBook()
+    /// The voices of the animated films (Voices.swift).
+    var voices = VoiceBook()
+    /// The studios' logos and the films' countries (FilmLabels.swift).
+    var studios = StudioBook()
     /// Films to watch at home since 1930 (HomeCatalogue.swift): also in `index`, so their pages open.
     private(set) var home: [HomeFilm] = []
     private(set) var homePackages: [String: HomePackage] = [:]

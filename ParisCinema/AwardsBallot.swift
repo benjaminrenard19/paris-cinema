@@ -8,32 +8,36 @@ struct AwardsBallotView: View {
     let key: String
     @State private var shareImage: Image?
     @State private var showFriends = false
+    /// The prize being filled in (its category id); empty on the overview.
+    @State private var path: [String]
 
     private var awards: Awards { Awards.shared }
 
+    /// A ballot with nothing in it yet opens straight on its first prize.
+    init(key: String) {
+        self.key = key
+        var first: [String] = []
+        if let c = Awards.shared.ceremony(key), !c.locked, c.winnersKnown == 0, Awards.shared.ballot(c).isEmpty,
+           let cat = c.categories.first { first = [cat.id] }
+        _path = State(initialValue: first)
+    }
+
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if let c = awards.ceremony(key) {
                     let b = awards.ballot(c), score = c.score(b)
                     let friends = AwardsFriends.shared
                     List {
                         Section { summary(c, score) }
-                        ForEach(c.categories) { cat in
-                            Section {
-                                let votes = friends.votes(c, cat)
-                                ForEach(cat.nominees) { n in row(c, cat, n, b[cat.id], votes[n.id]) }
-                            } header: {
-                                HStack {
-                                    Text(cat.name)
-                                    Spacer()
-                                    if let w = cat.winner, let mine = b[cat.id]?.will {
-                                        Image(systemName: mine == w.id ? "checkmark.circle.fill" : "xmark.circle")
-                                            .foregroundStyle(mine == w.id ? .green : .secondary)
-                                    }
-                                }
+                        Section {
+                            ForEach(c.categories) { cat in
+                                NavigationLink(value: cat.id) { prize(c, cat, b[cat.id]) }
                             }
                         }
+                    }
+                    .navigationDestination(for: String.self) { id in
+                        AwardsPrizeView(key: key, start: id) { dismiss() }
                     }
                     .refreshable {
                         await awards.refresh(force: true)
@@ -84,13 +88,119 @@ struct AwardsBallotView: View {
                 ProgressView(value: Double(s.picked), total: Double(max(1, s.total))).tint(AwardsLook.gold)
             }
             Text(c.locked ? String(localized: "Locked: the show has started.")
-                 : String(localized: "Tap a nominee for who will win ●, the heart for who should ♥. Locks when the show starts: \(c.startDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "")."))
+                 : String(localized: "In each prize, tap a nominee for who will win ●, the heart for who should ♥. Locks when the show starts: \(c.startDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "")."))
                 .font(.footnote).foregroundStyle(.secondary)
+            // The next prize without a pick
+            if !c.locked, let next = c.categories.first(where: { awards.ballot(c)[$0.id]?.will == nil && $0.winner == nil }) {
+                Button { path = [next.id] } label: {
+                    Text(s.picked == 0 ? String(localized: "Start") : String(localized: "Continue: \(next.name)"))
+                        .font(.headline).foregroundStyle(.black).lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity).padding(.vertical, 10).padding(.horizontal, 12)
+                        .background(AwardsLook.gold, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
             Button { showFriends = true } label: {
                 Label("Friends' picks and tournament", systemImage: "person.2.fill").font(.subheadline.weight(.semibold))
             }
+            .buttonStyle(.borderless)
         }
         .padding(.vertical, 4)
+    }
+
+    /// A prize on the overview: your picks, and how they did once the winner is known.
+    private func prize(_ c: Ceremony, _ cat: AwardCategory, _ pick: AwardPick?) -> some View {
+        let will = cat.nominees.first { $0.id == pick?.will }, should = cat.nominees.first { $0.id == pick?.should }
+        return HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(cat.name).font(.subheadline.weight(.semibold))
+                if let will { Text(verbatim: "● " + will.title(c)).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+                if let should { Text(verbatim: "♥ " + should.title(c)).font(.caption).foregroundStyle(.pink).lineLimit(1) }
+                if will == nil && should == nil { Text(c.locked || cat.winner != nil ? String(localized: "No pick") : String(localized: "No pick yet")).font(.caption).foregroundStyle(.secondary) }
+                if let w = cat.winner, w.id != will?.id {
+                    Text(verbatim: "🏆 " + w.title(c)).font(.caption.weight(.semibold)).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+            if let w = cat.winner, let will {
+                Image(systemName: will.id == w.id ? "checkmark.circle.fill" : "xmark.circle")
+                    .foregroundStyle(will.id == w.id ? .green : .secondary)
+            } else if will != nil {
+                Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(AwardsLook.gold)
+            }
+        }
+    }
+}
+
+/// One prize at a time: its nominees, your two picks, then on to the next prize.
+struct AwardsPrizeView: View {
+    @Environment(\.dismiss) private var back
+    @Environment(Store.self) private var store
+    let key: String
+    let close: () -> Void
+    @State private var current: String
+
+    private var awards: Awards { Awards.shared }
+
+    init(key: String, start: String, close: @escaping () -> Void) {
+        self.key = key
+        self.close = close
+        _current = State(initialValue: start)
+    }
+
+    var body: some View {
+        Group {
+            if let c = awards.ceremony(key), let i = c.categories.firstIndex(where: { $0.id == current }) {
+                let cat = c.categories[i], pick = awards.ballot(c)[cat.id]
+                let votes = AwardsFriends.shared.votes(c, cat)
+                List {
+                    Section {
+                        ForEach(cat.nominees) { n in row(c, cat, n, pick, votes[n.id]) }
+                    } header: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Prize \(i + 1) of \(c.categories.count)").font(.caption.weight(.semibold)).foregroundStyle(Color.secondary)
+                            Text(cat.name).font(.title2.weight(.bold)).foregroundStyle(Color.primary)
+                                .accessibilityAddTraits(.isHeader)
+                            ProgressView(value: Double(i + 1), total: Double(c.categories.count)).tint(AwardsLook.gold)
+                                .accessibilityHidden(true)
+                        }
+                        .textCase(nil)
+                        .padding(.bottom, 8)
+                    } footer: {
+                        Text(c.locked ? String(localized: "Locked: the show has started.")
+                                      : String(localized: "● who will win, ♥ who should."))
+                    }
+                }
+                // A new list for each prize, so it starts at the top
+                .id(cat.id)
+                .safeAreaInset(edge: .bottom) { pager(c, i, picked: pick?.will != nil) }
+                .navigationTitle(c.name)
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { close() } } }
+    }
+
+    private func pager(_ c: Ceremony, _ i: Int, picked: Bool) -> some View {
+        let last = i == c.categories.count - 1
+        return HStack(spacing: 12) {
+            Button { current = c.categories[i - 1].id } label: {
+                Image(systemName: "chevron.left").font(.headline).frame(width: 48, height: 48)
+                    .background(.regularMaterial, in: Circle())
+            }
+            .disabled(i == 0)
+            .opacity(i == 0 ? 0.35 : 1)
+            .accessibilityLabel("Previous prize")
+            Button { if last { back() } else { current = c.categories[i + 1].id } } label: {
+                Text(last ? String(localized: "See all my picks")
+                     : picked || c.locked ? String(localized: "Next prize") : String(localized: "Skip"))
+                    .font(.headline).foregroundStyle(picked || last ? AnyShapeStyle(.black) : AnyShapeStyle(.primary))
+                    .frame(maxWidth: .infinity).frame(height: 48)
+                    .background(picked || last ? AnyShapeStyle(AwardsLook.gold) : AnyShapeStyle(.regularMaterial), in: Capsule())
+            }
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 20).padding(.vertical, 10)
     }
 
     private func row(_ c: Ceremony, _ cat: AwardCategory, _ n: Nominee, _ pick: AwardPick?,

@@ -229,12 +229,10 @@ struct Film: Identifiable, Hashable, Codable {
         return s.prefix(1).uppercased() + s.dropFirst()
     }
 
-    /// Genres and countries in the app's language (the data is written in English).
-    var genreText: String? { genre.map { Film.localizedList($0, lowerAfterFirst: true) } }
-    var originText: String? { origin.map { Film.localizedList($0, lowerAfterFirst: false) } }
     /// "🇺🇸 English · 🇪🇸 Spanish"
-    var languagesText: String? { Languages.text(lang, countries: (origin ?? "").components(separatedBy: ",")) }
+    var languagesText: String? { Languages.text(lang, countries: Store.names(origin)) }
 
+    /// Countries in the app's language (the data is written in English).
     static func localizedList(_ s: String, lowerAfterFirst: Bool) -> String {
         guard D.isFrench else { return s }
         var out: [String] = []

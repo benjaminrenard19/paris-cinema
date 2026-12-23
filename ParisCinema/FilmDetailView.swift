@@ -113,14 +113,24 @@ struct FilmDetailView: View {
                 Section("Story") { Text(syn) }
             }
 
-            Section("Credits") {
-                PeopleLinks(label: "Director", names: f.dir, role: .director, limit: 2)
-                PeopleLinks(label: "Cast", names: f.cast, role: .actor)
-                if f.prod != nil || (!f.isRepertory && !store.isOld(f.id) && !store.isCatalogueOnly(f.id)) { row("Producers", f.prod ?? String(localized: "Not listed on AlloCiné yet. They appear here as soon as it lists them.")) }
-                row("Genres", f.genreText)
-                row("Origin", f.originText)
+            VoicesSection(filmId: f.id)
+
+            let cast = store.cast(of: f), directors = store.directors(of: f), producers = store.producers(of: f)
+            Section {
+                CreditRows(label: "Director", people: directors, role: .director, limit: 2)
+                CreditRows(label: "Cast", people: cast, role: .actor)
+                // Only the full credits know a producer's films: until they're downloaded, the row opens nothing
+                CreditRows(label: "Produced by", people: producers, role: store.credits.isEmpty ? nil : .producer, limit: 3)
+                companiesRow(f, producers)
+                row("Genres", f.genreLine())
+                row("Origin", store.originLine(f))
                 row("Languages", f.languagesText)
                 if let n = f.noteText, !n.isEmpty { row("Note", n) }
+            } header: {
+                Text("Credits")
+            } footer: {
+                if store.companies(of: f, besides: producers).contains(where: { $0.logo != nil }) { Text("Photos and logos: TMDB") }
+                else if (cast + directors + producers).contains(where: { $0.face != nil }) { Text("Photos: TMDB") }
             }
 
             FilmFactsSection(filmId: f.id)
@@ -162,7 +172,7 @@ struct FilmDetailView: View {
         }
         .fullScreenCover(item: $viewer) { film in
             PosterViewer(film: film, posters: posters(film), minutes: alt?.minutes,
-                         online: store.homeById[film.id]?.rating, yearOnly: store.isCatalogueOnly(film.id))
+                         online: store.homeById[film.id]?.rating, yearOnly: store.isCatalogueOnly(film.id), origin: store.originLine(film))
         }
         .task(id: id) {
             if let film = store.index[id], film.poster == nil || film.duration == nil {
@@ -538,7 +548,7 @@ struct FilmDetailView: View {
     private func facts(_ f: Film) -> String? {
         var parts: [String] = []
         if let d = f.durationText ?? alt?.minutes.map({ $0 >= 60 ? "\($0 / 60)h \(String(format: "%02d", $0 % 60))" : "\($0) min" }) { parts.append(d) }
-        if let g = f.genreText, !g.isEmpty { parts.append(g.components(separatedBy: ",").prefix(2).map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: ", ")) }
+        if let g = f.genreLine(limit: 2) { parts.append(g) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -608,6 +618,17 @@ struct FilmDetailView: View {
             "location": address(p),
             "details": notes(f),
         ])
+    }
+
+    /// The companies, below the people: nothing when the listing only repeats those people's names.
+    @ViewBuilder
+    private func companiesRow(_ f: Film, _ producers: [Credit]) -> some View {
+        let studios = store.companies(of: f, besides: producers)
+        if !studios.isEmpty {
+            StudioRows(label: producers.isEmpty && store.studios.studios(of: f.id).isEmpty ? "Producers" : "Production companies", studios: studios)
+        } else if f.prod == nil, producers.isEmpty, !f.isRepertory && !store.isOld(f.id) && !store.isCatalogueOnly(f.id) {
+            row("Producers", String(localized: "Not listed on AlloCiné yet. They appear here as soon as it lists them."))
+        }
     }
 
     private func row(_ label: String, _ value: String?) -> some View {
