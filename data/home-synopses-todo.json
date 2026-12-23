@@ -1,325 +1,5 @@
 [
  {
-  "id": "jw136554",
-  "title": "Détour mortel",
-  "orig": "Wrong Turn",
-  "year": 2003,
-  "dir": "Rob Schmidt",
-  "imdb": "tt0295700"
- },
- {
-  "id": "2017-05-24_anastasia",
-  "title": "Anastasia",
-  "orig": null,
-  "year": 1997,
-  "dir": "Don Bluth, Gary Goldman",
-  "imdb": "tt0118617"
- },
- {
-  "id": "jw169569",
-  "title": "La Maison de cire",
-  "orig": "House of Wax",
-  "year": 2005,
-  "dir": "Jaume Collet Serra",
-  "imdb": "tt0397065"
- },
- {
-  "id": "jw136145",
-  "title": "Bienvenue dans la jungle",
-  "orig": "The Rundown",
-  "year": 2003,
-  "dir": "Peter Berg",
-  "imdb": "tt0327850"
- },
- {
-  "id": "jw29385",
-  "title": "La Rupture",
-  "orig": "The Break-Up",
-  "year": 2006,
-  "dir": "Peyton Reed",
-  "imdb": "tt0452594"
- },
- {
-  "id": "jw189732",
-  "title": "Méprise multiple",
-  "orig": "Chasing Amy",
-  "year": 1997,
-  "dir": "Kevin Smith",
-  "imdb": "tt0118842"
- },
- {
-  "id": "jw54146",
-  "title": "Doute",
-  "orig": "Doubt",
-  "year": 2008,
-  "dir": "John Patrick Shanley",
-  "imdb": "tt0918927"
- },
- {
-  "id": "2016-08-24_nerve",
-  "title": "Nerve",
-  "orig": null,
-  "year": 2016,
-  "dir": "Ariel Schulman, Henry Joost",
-  "imdb": "tt3531824"
- },
- {
-  "id": "jw93752",
-  "title": "Green Zone",
-  "orig": null,
-  "year": 2010,
-  "dir": "Paul Greengrass",
-  "imdb": "tt0947810"
- },
- {
-  "id": "jw23820",
-  "title": "Le Flic de Beverly Hills 2",
-  "orig": "Beverly Hills Cop II",
-  "year": 1987,
-  "dir": "Tony Scott",
-  "imdb": "tt0092644"
- },
- {
-  "id": "jw78162",
-  "title": "Aliens vs. Predator : Requiem",
-  "orig": "Aliens vs Predator: Requiem",
-  "year": 2007,
-  "dir": "Colin Strause, Greg Strause",
-  "imdb": "tt0758730"
- },
- {
-  "id": "jw188307",
-  "title": "La voleuse de livres",
-  "orig": "The Book Thief",
-  "year": 2013,
-  "dir": "Brian Percival",
-  "imdb": "tt0816442"
- },
- {
-  "id": "jw435520",
-  "title": "Les Deux Papes",
-  "orig": "The Two Popes",
-  "year": 2019,
-  "dir": "Fernando Meirelles",
-  "imdb": "tt8404614"
- },
- {
-  "id": "jw108290",
-  "title": "The Hours",
-  "orig": null,
-  "year": 2002,
-  "dir": "Stephen Daldry",
-  "imdb": "tt0274558"
- },
- {
-  "id": "2018-07-11_skyscraper",
-  "title": "Skyscraper",
-  "orig": null,
-  "year": 2018,
-  "dir": "Rawson Marshall Thurber",
-  "imdb": "tt5758778"
- },
- {
-  "id": "jw46793",
-  "title": "Tron",
-  "orig": null,
-  "year": 1982,
-  "dir": "Steven Lisberger",
-  "imdb": "tt0084827"
- },
- {
-  "id": "2023-06-21_asteroid-city",
-  "title": "Asteroid City",
-  "orig": null,
-  "year": 2023,
-  "dir": "Wes Anderson",
-  "imdb": "tt14230388"
- },
- {
-  "id": "jw189707",
-  "title": "Sacré Robin des bois",
-  "orig": "Robin Hood: Men in Tights",
-  "year": 1993,
-  "dir": "Mel Brooks",
-  "imdb": "tt0107977"
- },
- {
-  "id": "2025-07-30_substitution-bring-her-back",
-  "title": "Substitution : Bring Her Back",
-  "orig": "Bring Her Back",
-  "year": 2025,
-  "dir": "Danny Philippou, Michael Philippou",
-  "imdb": "tt32246771"
- },
- {
-  "id": "jw147578",
-  "title": "Wild",
-  "orig": null,
-  "year": 2014,
-  "dir": "Jean-Marc Vallée",
-  "imdb": "tt2305051"
- },
- {
-  "id": "jw25344",
-  "title": "Apparences",
-  "orig": "What Lies Beneath",
-  "year": 2000,
-  "dir": "Robert Zemeckis",
-  "imdb": "tt0161081"
- },
- {
-  "id": "2015-11-18_crazy-amy",
-  "title": "Crazy Amy",
-  "orig": "Trainwreck",
-  "year": 2015,
-  "dir": "Judd Apatow",
-  "imdb": "tt3152624"
- },
- {
-  "id": "jw9228",
-  "title": "Leaving Las Vegas",
-  "orig": null,
-  "year": 1995,
-  "dir": "Mike Figgis",
-  "imdb": "tt0113627"
- },
- {
-  "id": "jw11081",
-  "title": "Alerte !",
-  "orig": "Outbreak",
-  "year": 1995,
-  "dir": "Wolfgang Petersen",
-  "imdb": "tt0114069"
- },
- {
-  "id": "jw49674",
-  "title": "Le Lorax",
-  "orig": "The Lorax",
-  "year": 2012,
-  "dir": "Chris Renaud",
-  "imdb": "tt1482459"
- },
- {
-  "id": "jw84613",
-  "title": "Hairspray",
-  "orig": null,
-  "year": 2007,
-  "dir": "Adam Shankman",
-  "imdb": "tt0427327"
- },
- {
-  "id": "jw145132",
-  "title": "Les Associés",
-  "orig": "Matchstick Men",
-  "year": 2003,
-  "dir": "Ridley Scott",
-  "imdb": "tt0325805"
- },
- {
-  "id": "jw1591911",
-  "title": "KPop Demon Hunters",
-  "orig": null,
-  "year": 2025,
-  "dir": "Maggie Kang, Chris Appelhans",
-  "imdb": "tt14205554"
- },
- {
-  "id": "2024-07-03_paris-texas",
-  "title": "Paris, Texas",
-  "orig": null,
-  "year": 1984,
-  "dir": "Wim Wenders",
-  "imdb": "tt0087884"
- },
- {
-  "id": "2017-08-30_seven-sisters",
-  "title": "Seven Sisters",
-  "orig": "What Happened to Monday",
-  "year": 2017,
-  "dir": "Tommy Wirkola",
-  "imdb": "tt1536537"
- },
- {
-  "id": "jw97070",
-  "title": "Bébé mode d'emploi",
-  "orig": "Life As We Know It",
-  "year": 2010,
-  "dir": "Greg Berlanti",
-  "imdb": "tt1055292"
- },
- {
-  "id": "jw49829",
-  "title": "Pleasantville",
-  "orig": null,
-  "year": 1998,
-  "dir": "Gary Ross",
-  "imdb": "tt0120789"
- },
- {
-  "id": "2023-07-12_antichrist",
-  "title": "Antichrist",
-  "orig": null,
-  "year": 2009,
-  "dir": "Lars von Trier",
-  "imdb": "tt0870984"
- },
- {
-  "id": "jw115688",
-  "title": "Scooby-Doo",
-  "orig": null,
-  "year": 2002,
-  "dir": "Raja Gosnell",
-  "imdb": "tt0267913"
- },
- {
-  "id": "jw370144",
-  "title": "Les Mitchell contre les machines",
-  "orig": "The Mitchells vs. the Machines",
-  "year": 2021,
-  "dir": "Mike Rianda",
-  "imdb": "tt7979580"
- },
- {
-  "id": "jw39147",
-  "title": "The Score",
-  "orig": null,
-  "year": 2001,
-  "dir": "Frank Oz",
-  "imdb": "tt0227445"
- },
- {
-  "id": "2023-11-08_five-nights-at-freddy-s",
-  "title": "Five Nights at Freddy's",
-  "orig": null,
-  "year": 2023,
-  "dir": "Emma Tammi",
-  "imdb": "tt4589218"
- },
- {
-  "id": "jw107516",
-  "title": "La Rançon",
-  "orig": "Ransom",
-  "year": 1996,
-  "dir": "Ron Howard",
-  "imdb": "tt0117438"
- },
- {
-  "id": "jw188116",
-  "title": "Homefront",
-  "orig": null,
-  "year": 2013,
-  "dir": "Gary Fleder",
-  "imdb": "tt2312718"
- },
- {
-  "id": "jw143938",
-  "title": "Destination finale 4",
-  "orig": "The Final Destination",
-  "year": 2009,
-  "dir": "David R. Ellis",
-  "imdb": "tt1144884"
- },
- {
   "id": "2023-03-08_the-host",
   "title": "The Host",
   "orig": "괴물",
@@ -1598,5 +1278,325 @@
   "year": 2004,
   "dir": "Pitof",
   "imdb": "tt0327554"
+ },
+ {
+  "id": "jw178153",
+  "title": "Les Brasiers de la colère",
+  "orig": "Out of the Furnace",
+  "year": 2013,
+  "dir": "Scott Cooper",
+  "imdb": "tt1206543"
+ },
+ {
+  "id": "jw107998",
+  "title": "La Course au jouet",
+  "orig": "Jingle All the Way",
+  "year": 1996,
+  "dir": "Brian Levant",
+  "imdb": "tt0116705"
+ },
+ {
+  "id": "jw129891",
+  "title": "La Vie de David Gale",
+  "orig": "The Life of David Gale",
+  "year": 2003,
+  "dir": "Alan Parker",
+  "imdb": "tt0289992"
+ },
+ {
+  "id": "jw77966",
+  "title": "La Guerre selon Charlie Wilson",
+  "orig": "Charlie Wilson's War",
+  "year": 2007,
+  "dir": "Mike Nichols",
+  "imdb": "tt0472062"
+ },
+ {
+  "id": "jw10025",
+  "title": "Judge Dredd",
+  "orig": null,
+  "year": 1995,
+  "dir": "Danny Cannon",
+  "imdb": "tt0113492"
+ },
+ {
+  "id": "jw121872",
+  "title": "Une équipe hors du commun",
+  "orig": "A League of Their Own",
+  "year": 1992,
+  "dir": "Penny Marshall",
+  "imdb": "tt0104694"
+ },
+ {
+  "id": "jw169312",
+  "title": "Les Frères Grimm",
+  "orig": "The Brothers Grimm",
+  "year": 2005,
+  "dir": "Terry Gilliam",
+  "imdb": "tt0355295"
+ },
+ {
+  "id": "jw810763",
+  "title": "Udaan",
+  "orig": "சூரரைப் போற்று",
+  "year": 2020,
+  "dir": "Sudha Kongara Prasad",
+  "imdb": "tt10189514"
+ },
+ {
+  "id": "jw110217",
+  "title": "Le Professeur Foldingue",
+  "orig": "The Nutty Professor",
+  "year": 1996,
+  "dir": "Tom Shadyac",
+  "imdb": "tt0117218"
+ },
+ {
+  "id": "jw18296",
+  "title": "Family Man",
+  "orig": "The Family Man",
+  "year": 2000,
+  "dir": "Brett Ratner",
+  "imdb": "tt0218967"
+ },
+ {
+  "id": "jw39337",
+  "title": "The Fall",
+  "orig": null,
+  "year": 2008,
+  "dir": "Tarsem Singh",
+  "imdb": "tt0460791"
+ },
+ {
+  "id": "2019-10-02_gemini-man",
+  "title": "Gemini Man",
+  "orig": null,
+  "year": 2019,
+  "dir": "Ang Lee",
+  "imdb": "tt1025100"
+ },
+ {
+  "id": "2015-07-08_insidious-chapitre-3",
+  "title": "Insidious : Chapitre 3",
+  "orig": "Insidious: Chapter 3",
+  "year": 2015,
+  "dir": "Leigh Whannell",
+  "imdb": "tt3195644"
+ },
+ {
+  "id": "jw53419",
+  "title": "L'Enfer du dimanche",
+  "orig": "Any Given Sunday",
+  "year": 1999,
+  "dir": "Oliver Stone",
+  "imdb": "tt0146838"
+ },
+ {
+  "id": "jw148671",
+  "title": "Balade entre les tombes",
+  "orig": "A Walk Among the Tombstones",
+  "year": 2014,
+  "dir": "Scott Frank",
+  "imdb": "tt0365907"
+ },
+ {
+  "id": "jw136262",
+  "title": "The Invitation",
+  "orig": null,
+  "year": 2016,
+  "dir": "Karyn Kusama",
+  "imdb": "tt2400463"
+ },
+ {
+  "id": "jw192722",
+  "title": "Le Chacal",
+  "orig": "The Jackal",
+  "year": 1997,
+  "dir": "Michael Caton-Jones",
+  "imdb": "tt0119395"
+ },
+ {
+  "id": "jw61517",
+  "title": "Les Ensorceleuses",
+  "orig": "Practical Magic",
+  "year": 1998,
+  "dir": "Griffin Dunne",
+  "imdb": "tt0120791"
+ },
+ {
+  "id": "jw99238",
+  "title": "Valentine's Day",
+  "orig": null,
+  "year": 2010,
+  "dir": "Garry Marshall",
+  "imdb": "tt0817230"
+ },
+ {
+  "id": "2025-12-17_l-echelle-de-jacob",
+  "title": "L'Échelle de Jacob",
+  "orig": "Jacob's Ladder",
+  "year": 1990,
+  "dir": "Adrian Lyne",
+  "imdb": "tt0099871"
+ },
+ {
+  "id": "jw18850",
+  "title": "Les chemins de la dignité",
+  "orig": "Men of Honor",
+  "year": 2000,
+  "dir": "George Tillman Jr.",
+  "imdb": "tt0203019"
+ },
+ {
+  "id": "jw57763",
+  "title": "Docteur Patch",
+  "orig": "Patch Adams",
+  "year": 1998,
+  "dir": "Tom Shadyac",
+  "imdb": "tt0129290"
+ },
+ {
+  "id": "jw144713",
+  "title": "Si je reste",
+  "orig": "If I Stay",
+  "year": 2014,
+  "dir": "R.J. Cutler",
+  "imdb": "tt1355630"
+ },
+ {
+  "id": "jw153284",
+  "title": "The Giver - Le Passeur",
+  "orig": "The Giver",
+  "year": 2014,
+  "dir": "Phillip Noyce",
+  "imdb": "tt0435651"
+ },
+ {
+  "id": "2024-11-27_vaiana-2",
+  "title": "Vaiana 2",
+  "orig": "Moana 2",
+  "year": 2024,
+  "dir": "David G. Derrick Jr., Jason Hand",
+  "imdb": "tt13622970"
+ },
+ {
+  "id": "jw46638",
+  "title": "Au bout de la nuit",
+  "orig": "Street Kings",
+  "year": 2008,
+  "dir": "David Ayer",
+  "imdb": "tt0421073"
+ },
+ {
+  "id": "jw1610095",
+  "title": "Les Moutons détectives",
+  "orig": "The Sheep Detectives",
+  "year": 2026,
+  "dir": "Kyle Balda",
+  "imdb": "tt32565993"
+ },
+ {
+  "id": "2019-09-18_portrait-de-la-jeune-fille-en-feu",
+  "title": "Portrait de la jeune fille en feu",
+  "orig": null,
+  "year": 2019,
+  "dir": "Céline Sciamma",
+  "imdb": "tt8613070"
+ },
+ {
+  "id": "jw48289",
+  "title": "Fantômes en fête",
+  "orig": "Scrooged",
+  "year": 1988,
+  "dir": "Richard Donner",
+  "imdb": "tt0096061"
+ },
+ {
+  "id": "jw57265",
+  "title": "Haute voltige",
+  "orig": "Entrapment",
+  "year": 1999,
+  "dir": "Jon Amiel",
+  "imdb": "tt0137494"
+ },
+ {
+  "id": "jw62278",
+  "title": "Monty Python - le sens de la vie",
+  "orig": "Monty Python's The Meaning of Life",
+  "year": 1983,
+  "dir": "Terry Jones",
+  "imdb": "tt0085959"
+ },
+ {
+  "id": "jw166662",
+  "title": "Priest",
+  "orig": null,
+  "year": 2011,
+  "dir": "Scott Stewart",
+  "imdb": "tt0822847"
+ },
+ {
+  "id": "jw979026",
+  "title": "tick, tick... BOOM!",
+  "orig": null,
+  "year": 2021,
+  "dir": "Lin-Manuel Miranda",
+  "imdb": "tt8721424"
+ },
+ {
+  "id": "jw43399",
+  "title": "Lagaan",
+  "orig": "लगान",
+  "year": 2001,
+  "dir": "Ashutosh Gowariker",
+  "imdb": "tt0169102"
+ },
+ {
+  "id": "jw134383",
+  "title": "Mise à l'épreuve",
+  "orig": "Ride Along",
+  "year": 2014,
+  "dir": "Tim Story",
+  "imdb": "tt1408253"
+ },
+ {
+  "id": "jw1092864",
+  "title": "Impardonnable",
+  "orig": "The Unforgivable",
+  "year": 2021,
+  "dir": "Nora Fingscheidt",
+  "imdb": "tt11233960"
+ },
+ {
+  "id": "jw7861",
+  "title": "L'Amour à tout prix",
+  "orig": "While You Were Sleeping",
+  "year": 1995,
+  "dir": "Jon Turteltaub",
+  "imdb": "tt0114924"
+ },
+ {
+  "id": "jw141390",
+  "title": "Vendredi 13",
+  "orig": "Friday the 13th",
+  "year": 2009,
+  "dir": "Marcus Nispel",
+  "imdb": "tt0758746"
+ },
+ {
+  "id": "jw112513",
+  "title": "Y a-t-il un flic pour sauver Hollywood ?",
+  "orig": "Naked Gun 33⅓: The Final Insult",
+  "year": 1994,
+  "dir": "Peter Segal",
+  "imdb": "tt0110622"
+ },
+ {
+  "id": "jw51101",
+  "title": "Bonjour les vacances",
+  "orig": "National Lampoon's Vacation",
+  "year": 1983,
+  "dir": "Harold Ramis",
+  "imdb": "tt0085995"
  }
 ]
