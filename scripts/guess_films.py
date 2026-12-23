@@ -7,31 +7,37 @@
   python3 scripts/guess_films.py details      # year, length, genres, directors, cast, countries, AlloCiné id
   python3 scripts/guess_films.py casts        # the whole cast of every film again (Wikidata's order is random: a cut list misses stars)
   python3 scripts/guess_films.py facts        # worldwide box office, big awards and languages (QLever, or Wikidata's query service)
+  python3 scripts/guess_films.py imdb         # IMDb ratings and votes (from the file scripts/tmdb.py downloads): who is a classic
   python3 scripts/guess_films.py posters 800  # AlloCiné posters and ratings for the 800 best-known films still missing one
   python3 scripts/guess_films.py synopses     # Wikipedia plot summaries of the planned answers (a hint before giving up)
   python3 scripts/guess_films.py faces        # the actors' portraits, from TMDB (needs a key, see scripts/tmdb.py); run it after
                                               # `build` when new films joined: it asks only for new actors and adds them to the list
   python3 scripts/guess_films.py build        # writes ParisCinema/guess-films.json
+  python3 scripts/guess_films.py build --replan     # same, picking every day to come again (after changing how films are picked)
   python3 scripts/guess_films.py build --animation  # same, giving one ordinary day in 4 from now on to an animated film (once)
   python3 scripts/guess_films.py build --classics   # same, spreading the animated classics before 1975 over a year (once)
 
 "Well known" means at least 30 Wikipedias have a page on the film (20 for an animated film, which Wikidata
 files as "animated film" rather than "film"; animated films count from 1930, for the Disney classics, and list
-their voice cast). The films of the day are drawn at
-random from the best-known ones (documentaries left out), film #1 on 2026-11-01, with seasons:
+their voice cast). Any of them can be guessed; the films of the day are the best-loved since 1980 (IMDb rating
+and votes, AlloCiné's audience for French films: see famous()), the best ones first, in random order. One day
+in SURPRISE_EVERY, at random, is a harder one: a great film before 1980, an acclaimed lesser-known one, or a
+small recent release. Film #1 was on 2026-11-01. Seasons, from well-known films too:
   - Feb 7-14 Valentine's week: romance        - Mar 1-15 Oscars: Best Picture winners
   - Apr 1: a comedy                            - May 12-25 Cannes: Palme d'Or winners
   - Jul-Aug summer: big crowd-pleasers         - Oct 17-31 Halloween: horror, thrillers, mysteries
   - Dec 1-25 Christmas: cheerful films, Christmas films from Dec 15 (and only in December)
-Well-rated or very popular films from the app's own listings (data/paris-cinema.json) join about
-2.5 months after their last screening, on ordinary days. The plan is kept in data/guess-daily.json:
+Hits from the app's own listings (data/paris-cinema.json) join about 2.5 months after their last screening,
+on ordinary days; the smaller well-rated ones only on some of the harder days. The plan is kept in data/guess-daily.json:
 days already past never change (unless replaced by hand: then list the day in data/guess-resets.json
 so that every phone drops the game and the points already won that day). The list is also written to data/guess-films.json, which the app
 downloads, so new films arrive without an app update.
 """
 import datetime
+import gzip
 import html
 import json
+import math
 import pathlib
 import random
 import re
@@ -52,6 +58,7 @@ PARTIAL = DATA / "guess-wikidata.partial.json"  # resumable progress, deleted at
 NAMES_PARTIAL = DATA / "guess-names.partial.json"
 POSTERS = DATA / "guess-posters.json"
 FACTS = DATA / "guess-facts.json"  # worldwide box office (USD) and big awards
+IMDB = DATA / "guess-imdb.json"  # [IMDb id, rating, votes]
 DAILY = DATA / "guess-daily.json"
 RESETS = DATA / "guess-resets.json"  # day -> when its film was replaced: phones drop the games already played that day
 SYNOPSES = DATA / "guess-synopses.json"  # plot summaries of the planned films, from Wikipedia (CC BY-SA)
@@ -70,6 +77,8 @@ ANIM_FROM = 1930
 ANSWER_FROM = 1975
 CLASSICS_FROM = "2027-01-15"
 CLASSIC_MIN_LINKS = 70  # `build --classics`: the best-known classics (Snow White, Bambi, The Jungle Book…)
+FAMOUS_FROM = 1980   # ordinary days: films from this year on
+SURPRISE_EVERY = 10  # one day in 10, at random, is a harder film
 ANIM_EVERY = 4  # `build --animation`: one ordinary day in 4 from now on goes to an animated film
 # Wikidata's "animated film" and its feature-length kinds (animated feature, anime film, computer-animated,
 # traditionally animated, stop-motion, clay animation…); shorts, TV films and music videos left out
@@ -239,6 +248,35 @@ def facts(qids=None):
         print(min(i + 400, len(todo)), "/", len(todo), file=sys.stderr)
     print(sum(1 for v in out.values() if "box" in v), "box offices,", sum(1 for v in out.values() if "aw" in v), "award winners,",
           sum(1 for v in out.values() if "l" in v), "with languages")
+
+
+IMDB_QUERY = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?f ?i WHERE {
+%s
+  ?f wdt:P345 ?i .
+}"""
+
+
+def imdb():
+    """IMDb rating and number of votes of every film in data/guess-ids.json: who is a classic everyone knows."""
+    import tmdb
+    cache = load(IMDB, {})
+    ids_ = {q: v[0] for q, v in cache.items()}
+    todo = sorted(q for q in load(IDS, {}) if q not in ids_)
+    for i in range(0, len(todo), 400):
+        for r in sparql(IMDB_QUERY % (FACTS_FILTER % " ".join("wd:" + q for q in todo[i:i + 400]))):
+            if r["i"]["value"].startswith("tt"):
+                ids_.setdefault(r["f"]["value"].rsplit("/", 1)[1], r["i"]["value"])
+    wanted, scores = set(ids_.values()), {}
+    with gzip.open(tmdb.RATINGS, "rt") as lines:  # downloaded every week by scripts/tmdb.py
+        for line in lines:
+            tt, rating, votes = line.rstrip("\n").split("\t")
+            if tt in wanted:
+                scores[tt] = (float(rating), int(votes))
+    out = {q: [tt, *scores[tt]] for q, tt in sorted(ids_.items()) if tt in scores}
+    save(IMDB, out)
+    print(len(out), "films with an IMDb rating")
 
 
 def entities(qids, props):
@@ -758,75 +796,113 @@ def released(x):
     return "animation" not in x["g"] or bool(x.get("r")) or x.get("b", 0) >= 50_000_000
 
 
-def plan_days(films, xmas, daily, horizon):
-    """One film per day from START up to `horizon` days: random among the best-known films, with
-    seasons (see theme). Days that already have a film keep it; empty days (None) are filled."""
+def score(x, imdb_):
+    """How loved and known a film is: its IMDb rating, plus one point for ten times more votes. A push for the
+    classics of the 80s and 90s, and for French films (few of their fans vote on IMDb)."""
+    _, rating, votes = imdb_.get(x["id"]) or (None, 0, 1)
+    return (rating + math.log10(votes / 100_000) + (0.5 if x["y"] < 2000 else 0)
+            + (0.9 if (x.get("l") or [""])[0] == "fr" else 0))
+
+
+def famous(x, imdb_):
+    """A well-rated film since FAMOUS_FROM that nearly everyone has heard of: the ordinary days."""
+    _, rating, votes = imdb_.get(x["id"]) or (None, 0, 0)
+    if x["y"] < FAMOUS_FROM:
+        return False
+    if (x.get("l") or [""])[0] == "fr":  # few IMDb votes even for the biggest French hits
+        return (votes >= 20_000 and x.get("a", 0) >= 3.7) or (votes >= 40_000 and rating >= 7 and "comedy" in x["g"])
+    if "en" not in x.get("l", ["en"]) and (votes < 300_000 or x["p"] < 45):
+        return False  # acclaimed, or huge in one country, but not known by everyone here
+    return ((votes >= 200_000 and rating >= 7.3) or (votes >= 500_000 and rating >= 6.9)
+            or (votes >= 150_000 and rating >= 6.8 and x["y"] < 2000))  # the 80s and 90s: Dirty Dancing, Top Gun…
+
+
+def surprise_day(n):
+    """One day in SURPRISE_EVERY, at random but always the same: a harder film."""
+    block, i = divmod(n, SURPRISE_EVERY)
+    return random.Random(f"surprise {block}").randrange(SURPRISE_EVERY) == i
+
+
+def plan_days(films, xmas, daily, horizon, imdb_):
+    """One film per day from START up to `horizon` days: famous films, the best-loved first, with seasons
+    (see theme) and a harder film now and then. Days that already have a film keep it; empty days are filled."""
     daily = list(daily) + [None] * max(0, horizon - len(daily))
-    rng = random.Random(1975 + sum(1 for q in daily if q))
-    # Wikidata films, best-known first (films before ANSWER_FROM only on days from CLASSICS_FROM)
-    ranked = [x for x in films if "documentary" not in x["g"] and "_" not in x["id"]
-              and len(x["c"]) >= 2 and released(x)]
+    rng = random.Random()  # a new draw every time: days already planned are kept in data/guess-daily.json
+    ranked = sorted((x for x in films if "documentary" not in x["g"] and "_" not in x["id"]
+                     and len(x["c"]) >= 2 and released(x) and x["id"] in imdb_), key=lambda x: -score(x, imdb_))
+    by_id = {x["id"]: x for x in films}
     used = {q for q in daily if q}
-
-    day = [None]
+    start = datetime.date.fromisoformat(START)
     classics_from = datetime.date.fromisoformat(CLASSICS_FROM)
-
-    def pick(pool, among=150):
-        free = [x["id"] for x in pool if x["id"] not in used and (x["y"] >= ANSWER_FROM or day[0] >= classics_from)]
-        if not free:
-            return None
-        q = rng.choice(free[:among])  # stay among the better-known ones left
-        used.add(q)
-        return q
 
     def has(x, gs):
         return bool(gs & set(x["g"]))
 
+    everyday = [x for x in ranked if famous(x, imdb_) and x["id"] not in xmas]
+    # Seasons need more films of one kind: a little less strict, the best-loved still first
+    known = [x for x in ranked if famous(x, imdb_) or (x["y"] >= FAMOUS_FROM and imdb_[x["id"]][1] >= 6.4
+                                                       and imdb_[x["id"]][2] >= 150_000)]
+    winners = [x for x in ranked if x["y"] >= FAMOUS_FROM and imdb_[x["id"]][2] >= 75_000]
     pools = {
-        "scary": [x for x in ranked if has(x, {"horror"})],
-        "tense": [x for x in ranked if has(x, {"thriller", "mystery"}) and not has(x, {"family", "animation"})],
-        "joyful": [x for x in ranked if has(x, {"comedy", "family", "animation", "musical", "romance"})
-                   and not has(x, GLOOMY)],
-        "christmas": [x for x in ranked if x["id"] in xmas],
-        "love": [x for x in ranked if has(x, {"romance"}) and not has(x, {"horror", "war"})],
-        "oscars": [x for x in ranked if "oscar" in x.get("w", [])],
-        "cannes": [x for x in ranked if "palme" in x.get("w", [])],
-        "comedy": [x for x in ranked if has(x, {"comedy"}) and not has(x, GLOOMY)],
-        "summer": [x for x in ranked if has(x, BLOCKBUSTER) and x.get("b", 0) >= 300_000_000],
-        "everyday": [x for x in ranked[:1000] if x["id"] not in xmas],
+        "scary": [x for x in known if has(x, {"horror"})],
+        "tense": [x for x in known if has(x, {"thriller", "mystery"}) and not has(x, {"family", "animation"})],
+        "joyful": [x for x in known if has(x, {"comedy", "family", "animation", "musical", "romance"})
+                   and not has(x, GLOOMY) and x["id"] not in xmas],
+        "christmas": [x for x in ranked if x["id"] in xmas and x["y"] >= FAMOUS_FROM and imdb_[x["id"]][1] >= 6],
+        "love": [x for x in known if has(x, {"romance"}) and not has(x, {"horror", "war"})],
+        "oscars": [x for x in winners if "oscar" in x.get("w", [])],
+        "cannes": [x for x in winners if "palme" in x.get("w", [])],
+        "comedy": [x for x in known if has(x, {"comedy"}) and not has(x, GLOOMY)],
+        "summer": [x for x in known if has(x, BLOCKBUSTER) and x.get("b", 0) >= 300_000_000],
+        # The harder days: great films before 1980, and acclaimed ones fewer people have seen
+        "old": [x for x in ranked if x["y"] < FAMOUS_FROM and x["id"] not in xmas][:60],
+        "rare": [x for x in ranked if x["y"] >= FAMOUS_FROM and x["id"] not in xmas and not famous(x, imdb_)
+                 and imdb_[x["id"]][1] >= 7.5][:120],
     }
-    start = datetime.date.fromisoformat(START)
+
+    def pick(n, pool, among):
+        # Never two films by the same director within two weeks (nor two of the same saga, most often)
+        near = {d for q in daily[max(0, n - 14):n + 15] if q in by_id for d in by_id[q]["d"]}
+        old = ANSWER_FROM if start + datetime.timedelta(days=n) < classics_from else 0
+        free = [x for x in pool if x["id"] not in used and x["y"] >= old][:among]
+        if not free:
+            return None
+        q = rng.choice([x for x in free if not near & set(x["d"])] or free)["id"]
+        used.add(q)
+        return q
+
     for n, planned in enumerate(daily):
         if planned:
             continue  # an existing day keeps its film
         d = start + datetime.timedelta(days=n)
-        day[0] = d
         t, roll, q = theme(d), rng.random(), None
         if t == "halloween":
             if d.day >= 25 or roll < 0.6:
-                q = pick(pools["scary"], 250)
+                q = pick(n, pools["scary"], 40)
             elif roll < 0.85:
-                q = pick(pools["tense"])
+                q = pick(n, pools["tense"], 60)
         elif t == "christmas":
             if d.day >= 15 and roll < 0.6:
-                q = pick(pools["christmas"], 400)
+                q = pick(n, pools["christmas"], 20)
             if q is None and roll < 0.85:
-                q = pick(pools["joyful"])
+                q = pick(n, pools["joyful"], 80)
         elif t == "love":
             if d.day == 14 or roll < 0.75:
-                q = pick(pools["love"])
+                q = pick(n, pools["love"], 40)
         elif t == "fools":
-            q = pick(pools["comedy"])
+            q = pick(n, pools["comedy"], 40)
         elif t in ("oscars", "cannes"):
             if roll < 0.5:
-                q = pick(pools[t], 400)
+                q = pick(n, pools[t], 20)
         elif t == "summer":
             if roll < 0.5:
-                q = pick(pools["summer"], 300)
-        q = q or pick(pools["everyday"]) or pick([x for x in ranked if x["id"] not in xmas], 10**6)
+                q = pick(n, pools["summer"], 80)
+        elif surprise_day(n):
+            q = pick(n, pools["old" if roll < 0.5 else "rare"], 60)
+        q = q or pick(n, everyday, 150) or pick(n, known, 150)
         if q is None:  # every film has had its day: they come round again
             used = {x for x in daily[max(0, n - 365):n] if x}
-            q = pick(pools["everyday"]) or rng.choice(pools["everyday"])["id"]
+            q = pick(n, everyday, 150)
         daily[n] = q
     return daily
 
@@ -882,6 +958,7 @@ def classic_days(daily, films, xmas, first_free):
 # Films from the app's own listings join the game once they've left cinemas for a while
 RECENT_CATS = {"B", "A", "C", "D", "T"}          # not documentaries, concerts, events or re-releases
 RECENT_DELAY = 75                                 # days after the last screening (2 to 3 months)
+RECENT_GAP = 12                                   # days between two of them at least
 COUNTRY_ALIASES = {"USA": "United States", "UK": "United Kingdom"}
 
 
@@ -922,7 +999,10 @@ def recent_films(country_ids, today):
             item["n"] = entries
         if f.get("lang"):
             item["l"] = f["lang"][:4]
-        out.append((item, last + datetime.timedelta(days=RECENT_DELAY), f.get("ac")))
+        # A hit people liked takes an ordinary day; the others only a harder one, now and then
+        liked = f.get("spect") or 0
+        hit = entries >= 1_000_000 and liked >= 3.8
+        out.append((item, last + datetime.timedelta(days=RECENT_DELAY), f.get("ac"), hit))
     return out
 
 
@@ -936,7 +1016,7 @@ def genres_from_text(text):
     return out[:3]
 
 
-def build(animation=False, classics=False):
+def build(animation=False, classics=False, replan=False):
     raw = load(RAW, {})
     names, allo, facts_ = raw["names"], load(POSTERS, {}), load(FACTS, {})
     today = datetime.date.today()
@@ -990,8 +1070,8 @@ def build(animation=False, classics=False):
 
     # Recent films from the app's listings (not already in Wikidata's list)
     by_name = {v[1]: q for q, v in countries.items()}
-    recent = [(it, join) for it, join, ac in recent_films(by_name, today) if not ac or ac not in acs]
-    films += [it for it, _ in recent]
+    recent = [(it, join, hit) for it, join, ac, hit in recent_films(by_name, today) if not ac or ac not in acs]
+    films += [it for it, *_ in recent]
     known = {x["id"] for x in films}
 
     # The plan: past days never change; days from `first_free` on may still be adjusted
@@ -1000,8 +1080,10 @@ def build(animation=False, classics=False):
     for n, q in enumerate(daily):
         if q not in known and n >= first_free:
             daily[n] = None  # a film that left the list: re-picked below
+    if replan:
+        daily = daily[:first_free]
     horizon = max(DAILY_COUNT, day_index(today) + 400)
-    filled = plan_days(films, xmas, daily, horizon)
+    filled = plan_days(films, xmas, daily, horizon, load(IMDB, {}))
     if animation:
         filled = animation_days(filled, films, xmas, first_free)
     if classics:
@@ -1010,19 +1092,29 @@ def build(animation=False, classics=False):
     if lost:
         print("WARNING: days already played whose film left the list:", lost)
 
-    # Each recent film takes an ordinary day once its time has come, at least 4 days from another one
+    # Each recent hit takes an ordinary day once its time has come, at least RECENT_GAP days from another one
     start = datetime.date.fromisoformat(START)
-    recent_ids = {it["id"] for it, _ in recent}
+    recent_ids = {it["id"] for it, *_ in recent}
     placed = [n for n, q in enumerate(filled) if q in recent_ids]
-    for it, join in sorted(recent, key=lambda r: r[1]):
-        if it["id"] in filled:
+    for it, join, hit in sorted(recent, key=lambda r: r[1]):
+        if not hit or it["id"] in filled:
             continue
         n = max(day_index(join), first_free)
-        while n < len(filled) and (theme(start + datetime.timedelta(days=n))
-                                   or any(abs(n - m) < 4 for m in placed)):
+        while n < len(filled) and (theme(start + datetime.timedelta(days=n)) or surprise_day(n)
+                                   or any(abs(n - m) < RECENT_GAP for m in placed)):
             n += 1
         if n < len(filled):
             filled[n] = it["id"]
+            placed.append(n)
+    # The smaller ones: every other harder day goes to the most seen of the last six months
+    for n in range(first_free, len(filled)):
+        d = start + datetime.timedelta(days=n)
+        if not surprise_day(n) or n // SURPRISE_EVERY % 2 or theme(d) or any(abs(n - m) < RECENT_GAP for m in placed):
+            continue
+        small = [it for it, join, hit in recent if not hit and it["id"] not in filled
+                 and join <= d <= join + datetime.timedelta(days=180)]
+        if small:
+            filled[n] = max(small, key=lambda it: it.get("n", 0))["id"]
             placed.append(n)
     save(DAILY, filled)
     # The answers' synopses (a hint before giving up): Wikipedia's plot, or the app's own summary for recent films
@@ -1063,6 +1155,8 @@ if __name__ == "__main__":
         casts()
     elif cmd == "facts":
         facts()
+    elif cmd == "imdb":
+        imdb()
     elif cmd == "posters":
         posters(int(sys.argv[2]) if len(sys.argv) > 2 else 800)
     elif cmd == "faces":
@@ -1072,6 +1166,7 @@ if __name__ == "__main__":
     elif cmd == "animation":
         animation()
     elif cmd == "build":
-        build(animation="--animation" in sys.argv, classics="--classics" in sys.argv)
+        build(animation="--animation" in sys.argv, classics="--classics" in sys.argv,
+              replan="--replan" in sys.argv)
     else:
         print(__doc__)
