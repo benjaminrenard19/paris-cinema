@@ -72,7 +72,7 @@ struct GuessView: View {
                             }
                         }
                         if !g.finished && !g.guesses.isEmpty {
-                            // Help first (a random clue, then the synopsis), giving up last
+                            // Help first (a clue, then the synopsis), giving up last
                             switch guess.nextHelp(day) {
                             case 1?:
                                 Button { withAnimation { guess.takeHelp(day) } } label: {

@@ -1910,6 +1910,10 @@
 
 /* Film of the day: each line of What you know opens in full; year clues that say something new */
 "📅 Released between %@ and %@" = "📅 Sorti entre %1$@ et %2$@";
+"📅 Released in %@" = "📅 Sorti en %@";
+"⏱️ It lasts between %@ and %@" = "⏱️ Il dure entre %1$@ et %2$@";
+"One of its awards: %@" = "Un de ses prix : %@";
+"🔤 Its title starts with “%@”" = "🔤 Son titre commence par « %@ »";
 "Tap a line for more" = "Touchez une ligne pour le détail";
 "Shows everything your guesses told you" = "Montre tout ce que vos essais vous ont appris";
 "None found yet" = "Rien de trouvé pour l’instant";

@@ -102,7 +102,8 @@ struct GuessGame: Codable, Equatable {
     /// Help asked before giving up: 1 a clue, 2 the synopsis too. The clue is kept as it was shown.
     var help: Int?
     var clue: String?
-    /// What the clue gave away, so "What you know" counts it: "g:drama", "d:Name", "c:Name", "k:Q30", "l:en", "y".
+    /// What the clue gave away, so "What you know" counts it: "g:drama", "d:Name", "c:Name", "k:Q30", "l:en", "y",
+    /// "y:2021-2023", "y:1994-1994" (the year itself), "m:100-119" (minutes), "t:M" (its title's first letter), "w:oscar".
     var clueKey: String?
     /// Played together with a friend (FilmDuo.swift): their name. No points, no ranking.
     var with: String?
@@ -245,7 +246,14 @@ struct GuessKnowledge {
             case "y:":
                 // A span of years inside the decade you already knew: "2021-2023"
                 let ends = v.split(separator: "-").compactMap { Int($0) }
-                if ends.count == 2 { yearMin = max(yearMin, ends[0]); yearMax = min(yearMax, ends[1]) }
+                if ends.count == 2 {
+                    yearMin = max(yearMin, ends[0]); yearMax = min(yearMax, ends[1])
+                    if ends[0] == ends[1] { yearExact = ends[0] }   // the year itself
+                }
+            case "m:":
+                let ends = v.split(separator: "-").compactMap { Int($0) }
+                if ends.count == 2 { minMin = max(minMin ?? 0, ends[0]); minMax = min(minMax ?? 999, ends[1]) }
+            case "t:", "w:": break   // only shown with the help
             default:
                 // The decade
                 yearMin = max(yearMin, a.y / 10 * 10)
@@ -254,6 +262,21 @@ struct GuessKnowledge {
         }
         genres = a.g.filter { gIn.contains($0) }
         notGenres = gOut.subtracting(gIn).sorted()
+    }
+
+    /// Whether a film could still be the mystery film, from what you know. `people` false: whoever is in it or made it.
+    func fits(_ f: GuessFilm, people: Bool = true) -> Bool {
+        guard f.y >= yearMin, f.y <= yearMax, yearExact == nil || f.y == yearExact else { return false }
+        if let m = f.m {
+            if let minExact, m != minExact { return false }
+            if m < minMin ?? 0 || m > minMax ?? 999 { return false }
+        }
+        func matches(_ all: [String], _ yes: [String], _ no: [String]) -> Bool {
+            yes.allSatisfy(all.contains) && !no.contains(where: all.contains)
+        }
+        return matches(f.g, genres, notGenres) && matches(f.k, countries, notCountries)
+            && matches(f.l ?? [], languages, notLanguages)
+            && (!people || (matches(f.d, directors, notDirectors) && matches(f.c, cast, notCast)))
     }
 
     var isEmpty: Bool {
@@ -453,33 +476,97 @@ final class Guess {
 
     // MARK: Help before giving up
 
-    /// A clue you haven't found yet, picked at random: a director, an actor, a genre, a country, a language or the decade.
-    func randomClue(_ day: String) -> (key: String, text: String)? {
-        guard let a = answer(day) else { return nil }
+    /// A clue about the mystery film, and which films it is true of.
+    private struct Clue {
+        let key: String
+        let text: String
+        let holds: (GuessFilm) -> Bool
+    }
+
+    /// The clues you haven't found yet: a director, a main actor, a genre, a country, a language or the years. Once you
+    /// have the director, two main actors or two genres, the clue is the film's year; when you know that too, more
+    /// of the same is left out, and the length, an award and the title's first letter join in.
+    private func clues(_ a: GuessFilm, _ k: GuessKnowledge) -> [Clue] {
+        let main = Array(a.c.prefix(4))
+        let hasDirector = !k.directors.isEmpty
+        let hasCast = !main.isEmpty && main.filter(k.cast.contains).count >= min(2, main.count)
+        let hasGenres = !a.g.isEmpty && k.genres.count >= min(2, a.g.count)
+        if hasDirector || hasCast || hasGenres, k.yearExact == nil, k.yearMin < k.yearMax {
+            return [Clue(key: "y:\(a.y)-\(a.y)", text: String(localized: "📅 Released in \(String(a.y))")) { $0.y == a.y }]
+        }
+        var list: [Clue] = []
+        if !hasDirector {
+            list += a.d.map { d in Clue(key: "d:" + d, text: String(localized: "🎬 Directed by \(d)")) { $0.d.contains(d) } }
+        }
+        if !hasCast {
+            // Someone you already found as its director is no news as an actor
+            list += main.filter { !k.cast.contains($0) && !k.directors.contains($0) }.map { c in
+                Clue(key: "c:" + c, text: String(localized: "⭐️ \(c) is in it")) { $0.c.contains(c) }
+            }
+        }
+        if !hasGenres {
+            list += a.g.filter { !k.genres.contains($0) }.map { g in
+                Clue(key: "g:" + g, text: String(localized: "🎭 One of its genres: \(GuessGenre.label(g))")) { $0.g.contains(g) }
+            }
+        }
+        list += a.k.filter { !k.countries.contains($0) }.map { c in
+            Clue(key: "k:" + c, text: String(localized: "🌍 Made in \(country(c))")) { $0.k.contains(c) }
+        }
+        list += (a.l ?? []).prefix(2).filter { !k.languages.contains($0) }.map { l in
+            Clue(key: "l:" + l, text: String(localized: "🗣️ Spoken in \(a.language(l))")) { $0.l?.contains(l) == true }
+        }
+        if let year = yearClue(a, k) { list.append(year) }
+        guard hasDirector || hasCast || hasGenres || list.isEmpty else { return list }
+        if let m = a.m, k.minExact == nil {
+            // The 20 minutes it falls in, within what you know
+            let lo = max(m / 20 * 20, k.minMin ?? 0), hi = min(m / 20 * 20 + 19, k.minMax ?? 999)
+            if hi > lo {
+                list.append(Clue(key: "m:\(lo)-\(hi)", text: String(localized: "⏱️ It lasts between \(GuessText.minutes(lo)) and \(GuessText.minutes(hi))")) {
+                    $0.m.map { $0 >= lo && $0 <= hi } ?? false
+                })
+            }
+        }
+        for w in a.w ?? [] {
+            if let name = GuessText.award(w) {
+                list.append(Clue(key: "w:" + w, text: String(localized: "One of its awards: \(name)")) { $0.w?.contains(w) == true })
+            }
+        }
+        if let first = a.title.first(where: { $0.isLetter || $0.isNumber }) {
+            let letter = String(first).uppercased(), plain = letter.folded
+            list.append(Clue(key: "t:" + letter, text: String(localized: "🔤 Its title starts with “\(letter)”")) {
+                $0.title.first { $0.isLetter || $0.isNumber }.map { String($0).folded == plain } ?? false
+            })
+        }
+        return list
+    }
+
+    /// A clue worth its points: picked at random among those that rule out at least half of the films it could
+    /// still be ("Spoken in English" says nothing once you know it's American), else the one that rules out the most.
+    func usefulClue(_ day: String) -> (key: String, text: String)? {
+        guard let a = answer(day), let films = catalog?.films else { return nil }
         let k = knowledge(day, answer: a)
-        var options: [(String, String)] = []
-        options += a.d.filter { !k.directors.contains($0) }.map { ("d:" + $0, String(localized: "🎬 Directed by \($0)")) }
-        options += a.c.prefix(4).filter { !k.cast.contains($0) }.map { ("c:" + $0, String(localized: "⭐️ \($0) is in it")) }
-        options += a.g.filter { !k.genres.contains($0) }.map { ("g:" + $0, String(localized: "🎭 One of its genres: \(GuessGenre.label($0))")) }
-        options += a.k.filter { !k.countries.contains($0) }.map { ("k:" + $0, String(localized: "🌍 Made in \(country($0))")) }
-        options += (a.l ?? []).prefix(2).filter { !k.languages.contains($0) }.map { ("l:" + $0, String(localized: "🗣️ Spoken in \(a.language($0))")) }
-        if let year = yearClue(a, k) { options.append(year) }
-        return options.randomElement().map { (key: $0.0, text: $0.1) }
+        var left = films.filter { k.fits($0) }
+        // Too few to compare (a rare director, say): the films like it, whoever made them
+        if left.count < 4 { left = films.filter { k.fits($0, people: false) } }
+        let scored = clues(a, k).map { c in (clue: c, count: left.filter(c.holds).count) }
+        let useful = scored.filter { $0.count * 2 <= left.count }
+        let pick = useful.randomElement() ?? scored.min { $0.count < $1.count }
+        return pick.map { (key: $0.clue.key, text: $0.clue.text) }
     }
 
     /// A year clue that tells you something new: the decade while your guesses still span more than one,
     /// then half of the years left once you know the decade (never "the 2020s" when you already know 2025 – 2026).
-    private func yearClue(_ a: GuessFilm, _ k: GuessKnowledge) -> (String, String)? {
+    private func yearClue(_ a: GuessFilm, _ k: GuessKnowledge) -> Clue? {
         guard k.yearExact == nil, k.yearMax > k.yearMin else { return nil }
         let decade = a.y / 10 * 10
         if k.yearMin < decade || k.yearMax > decade + 9 {
-            return ("y", String(localized: "📅 Released in the \(String(decade))s"))
+            return Clue(key: "y", text: String(localized: "📅 Released in the \(String(decade))s")) { $0.y / 10 * 10 == decade }
         }
         // Three years or fewer left: saying which half would give the year away
         guard k.yearMax - k.yearMin >= 3 else { return nil }
         let mid = (k.yearMin + k.yearMax) / 2
         let (lo, hi) = a.y <= mid ? (k.yearMin, mid) : (mid + 1, k.yearMax)
-        return ("y:\(lo)-\(hi)", String(localized: "📅 Released between \(String(lo)) and \(String(hi))"))
+        return Clue(key: "y:\(lo)-\(hi)", text: String(localized: "📅 Released between \(String(lo)) and \(String(hi))")) { $0.y >= lo && $0.y <= hi }
     }
 
     /// Everything your guesses (and the clue you asked for) tell you so far.
@@ -493,15 +580,16 @@ final class Guess {
     func nextHelp(_ day: String) -> Int? {
         let g = game(day)
         let used = g.help ?? 0
-        if used < 1, randomClue(day) != nil { return 1 }
-        if used < 2, answer(day)?.synopsis != nil { return 2 }
+        guard let a = answer(day) else { return nil }
+        if used < 1, !clues(a, knowledge(day, answer: a)).isEmpty { return 1 }
+        if used < 2, a.synopsis != nil { return 2 }
         return nil
     }
 
     func takeHelp(_ day: String) {
         var g = game(day)
         guard !g.finished, let step = nextHelp(day) else { return }
-        if step == 1, let c = randomClue(day) { g.clue = c.text; g.clueKey = c.key }
+        if step == 1, let c = usefulClue(day) { g.clue = c.text; g.clueKey = c.key }
         g.help = step
         save(day, g)
     }
