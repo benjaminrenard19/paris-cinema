@@ -497,58 +497,69 @@ struct FlyingSleigh: View {
 
 // MARK: - Your films, on a little cinema marquee
 
-/// A lit marquee standing on the stage: the films you've seen this year, and the year on a coloured plate.
-/// Each year from 2015 to 2040 has its own colour.
+/// Two lit signs on a post: the films seen this year at the cinema, large, with a star for each step of the year
+/// (10, 25, 50, 75, 100, 150), and under it, smaller, the films watched at home.
 struct FilmMarquee: View {
     let count: Int
-    /// Films watched at home, on a second sign under the first (0: no sign).
+    /// Films watched at home (0: no second sign).
     var home = 0
+    /// Your colour; pine green in December.
+    var tint = FilmMarquee.lit(Theme.shared.color)
+    /// Lamplight; Santa's red in December.
+    var homeTint = Color(hex: 0xFFB45C)
     var year = Int(D.today.prefix(4)) ?? 2026
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// A colour per year, 2015–2040: hues spread by the golden ratio so neighbouring years never look alike.
-    static func color(_ year: Int) -> Color {
-        let i = Double(min(max(year, 2015), 2040) - 2015)
-        let hue = (0.5616 + i * 0.618034).truncatingRemainder(dividingBy: 1)  // 2026 lands on green
-        return Color(hue: hue, saturation: 0.62, brightness: 0.95)
+    static let pine = Color(hex: 0x2F9E62), santa = Color(hex: 0xF0394A)
+
+    /// A colour bright enough to glow on the dark sign.
+    static func lit(_ color: Color) -> Color {
+        var h: CGFloat = 0, s: CGFloat = 0, v: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(color).getHue(&h, saturation: &s, brightness: &v, alpha: &a) else { return color }
+        return Color(hue: h, saturation: min(s, 0.82), brightness: max(v, 0.9))
+    }
+
+    /// The year reads dark on a pale sign, white on the others.
+    private var paleTint: Bool {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(tint).getRed(&r, green: &g, blue: &b, alpha: &a)
+        return 0.299 * r + 0.587 * g + 0.114 * b > 0.62
     }
 
     var body: some View {
-        let tint = Self.color(year)
+        let stars = StageTier.steps.filter { count >= $0 }.count
         VStack(spacing: 0) {
             VStack(spacing: 1) {
                 Text(verbatim: String(count))
-                    .font(.system(size: 18, weight: .black, design: .serif)).monospacedDigit()
+                    .font(.system(size: 23, weight: .black, design: .serif)).monospacedDigit()
                     .foregroundStyle(.white)
                     .shadow(color: tint.opacity(0.9), radius: 4)
-                    .padding(.top, 3)
-                Text("films").font(.system(size: 5.5, weight: .bold)).textCase(.uppercase).tracking(1.4)
-                    .foregroundStyle(.white.opacity(0.75))
-                    .padding(.top, -3)
-                // The year, on its own coloured plate between two little stars
-                HStack(spacing: 2) {
-                    Text(verbatim: "★").font(.system(size: 5))
-                    Text(verbatim: String(year)).font(.system(size: 7.5, weight: .heavy, design: .rounded)).tracking(0.8)
-                    Text(verbatim: "★").font(.system(size: 5))
+                    .padding(.top, 2)
+                Text("films").font(.system(size: 6.5, weight: .bold)).textCase(.uppercase).tracking(1.6)
+                    .foregroundStyle(.white.opacity(0.8))
+                    .padding(.top, -4)
+                if stars > 0 {
+                    Text(verbatim: String(repeating: "★", count: stars)).font(.system(size: 6)).tracking(1)
+                        .foregroundStyle(Color(hex: 0xFFD978))
                 }
-                .foregroundStyle(Color(hex: 0x14060A))
-                .padding(.horizontal, 5).padding(.vertical, 1.5)
-                .background(Capsule().fill(LinearGradient(colors: [tint, tint.opacity(0.75)], startPoint: .top, endPoint: .bottom)))
-                .padding(.bottom, 4)
+                Text(verbatim: String(year)).font(.system(size: 8.5, weight: .heavy, design: .rounded)).tracking(1)
+                    .foregroundStyle(paleTint ? Color(hex: 0x1C1208) : .white)
+                    .shadow(color: .black.opacity(paleTint ? 0 : 0.6), radius: 1)
+                    .padding(.horizontal, 10).padding(.vertical, 1.5)
+                    .background(Capsule().fill(LinearGradient(colors: [tint, tint.opacity(0.7)], startPoint: .top, endPoint: .bottom)))
+                    .padding(.bottom, 4)
             }
             .lineLimit(1).minimumScaleFactor(0.6)
-            .frame(width: 54, height: 42)
+            .frame(width: 66, height: stars > 0 ? 60 : 53)
             .background {
-                ZStack {
-                    LinearGradient(colors: [Color(hex: 0x1A0A10), Color(hex: 0x0A0408)], startPoint: .top, endPoint: .bottom)
-                    LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0.05)], startPoint: .top, endPoint: .bottom)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 5))
+                RoundedRectangle(cornerRadius: 6).fill(Color(hex: 0x10080C))
+                RoundedRectangle(cornerRadius: 6).fill(LinearGradient(colors: [tint.opacity(0.38), tint.opacity(0.08)], startPoint: .top, endPoint: .bottom))
             }
-            .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(tint, lineWidth: 1.3))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(tint, lineWidth: 1.6))
             .overlay(bulbs)
+            .shadow(color: tint.opacity(0.55), radius: 6)
             if home > 0 {
-                post.frame(width: 3, height: 5)
+                post.frame(width: 3, height: 4)
                 homeSign
             }
             // The post
@@ -561,26 +572,26 @@ struct FilmMarquee: View {
         Rectangle().fill(LinearGradient(colors: [Color(hex: 0xB8871A), Color(hex: 0x6B4E10)], startPoint: .leading, endPoint: .trailing))
     }
 
-    /// Lamp-lit orange, a sofa and the films watched at home.
+    /// A sofa and the films watched at home.
     private var homeSign: some View {
-        let lamp = Color(hex: 0xFFB45C)
-        return HStack(spacing: 4) {
-            Image(systemName: "sofa.fill").font(.system(size: 9)).foregroundStyle(lamp)
+        HStack(spacing: 3) {
+            Image(systemName: "sofa.fill").font(.system(size: 7.5)).foregroundStyle(homeTint)
             VStack(spacing: -1) {
                 Text(verbatim: String(home))
-                    .font(.system(size: 12, weight: .black, design: .serif)).monospacedDigit()
+                    .font(.system(size: 10.5, weight: .black, design: .serif)).monospacedDigit()
                     .foregroundStyle(.white)
-                Text("Home").font(.system(size: 5, weight: .bold)).textCase(.uppercase).tracking(0.8)
-                    .foregroundStyle(.white.opacity(0.75))
+                Text("Home").font(.system(size: 4.8, weight: .bold)).textCase(.uppercase).tracking(0.6)
+                    .foregroundStyle(.white.opacity(0.8))
             }
         }
         .lineLimit(1).minimumScaleFactor(0.6)
-        .frame(width: 54, height: 25)
+        .frame(width: 46, height: 21)
         .background {
-            RoundedRectangle(cornerRadius: 5).fill(Color(hex: 0x140A06))
-            RoundedRectangle(cornerRadius: 5).fill(lamp.opacity(0.16))
+            RoundedRectangle(cornerRadius: 4).fill(Color(hex: 0x14090A))
+            RoundedRectangle(cornerRadius: 4).fill(homeTint.opacity(0.26))
         }
-        .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(lamp, lineWidth: 1.2))
+        .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(homeTint, lineWidth: 1.2))
+        .shadow(color: homeTint.opacity(0.45), radius: 4)
     }
 
     private var bulbs: some View {

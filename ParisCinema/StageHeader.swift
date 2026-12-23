@@ -29,18 +29,62 @@ struct StageHeader: View {
     /// The second number, films watched at home; 0 when there's nothing to show.
     private var home: Int { showCount && showHome && !grandTotal ? homeCount : 0 }
 
-    private var mood: StageMood { StageMood.now(birthday: birthday) }
+    /// Another day's stage, to look at it without waiting (nil: today).
+    var preview: StageMoment? = nil
+
+    private var mood: StageMood { preview?.mood ?? StageMood.now(birthday: birthday, date: D.date(D.today) ?? Date()) }
+
+    private var hour: Int { preview?.hour ?? D.cal.component(.hour, from: Date()) }
+
+    /// Valentine's week, Cannes, 14 July… on the Films page (StageBackdrop.swift). Your birthday comes first.
+    private var event: StageEvent? {
+        guard advent, mood != .birthday, mood != .halloween else { return nil }
+        if let p = preview { return p.event }
+        return StageEvent.on(D.today)
+    }
+
+    /// The calendar gives way to the fireworks on the 31st (a tap still opens it).
+    private var calendarWall: Bool { calendarOnStage && !(adventDay != nil && event == .newYear) }
+
+    /// The fireflies wait for the evening.
+    private var daylightSummer: Bool { mood == .summer && StageLight.at(hour: hour, mood: mood) == .day }
+
+    /// The night of the ceremony.
+    private var awardsNight: Bool { awards.map { $0.door == $0.ceremony.calendarDays.count } ?? false }
+
+    /// What your animal wears.
+    private var outfit: Outfit? {
+        if halloween { return .witch }
+        if mood == .birthday { return .party }
+        if awards != nil { return event == .valentine ? .bow : .bowTie }
+        switch event {
+        case .newYear: return .topHat
+        case .valentine: return .bow
+        case .cannes: return .starGlasses
+        case .feteCinema: return .bowTie
+        case .bastille: return .beret
+        case .halloweenWeek: return .witch
+        case nil: break
+        }
+        if adventDay != nil { return .santa }
+        switch mood {
+        case .winter: return .scarf
+        case .spring: return .flower
+        case .summer: return .sunglasses
+        default: return .umbrella
+        }
+    }
 
     /// 31 October on the Films page: a foggy graveyard, zombies and pumpkins.
     private var halloween: Bool { advent && mood == .halloween }
 
     /// Today's day of December when the calendar is on stage.
-    private var adventDay: Int? { advent ? Advent.day : nil }
+    private var adventDay: Int? { advent ? (preview.map { $0.advent } ?? Advent.day) : nil }
 
     /// Awards season on the Films page (Awards.swift): the ceremony and today's door.
     private var awards: (ceremony: Ceremony, door: Int)? {
         guard advent, adventDay == nil, !halloween, mood != .birthday else { return nil }
-        return Awards.shared.today
+        return preview.map { $0.awards } ?? Awards.shared.today
     }
 
     /// December's calendar or the awards calendar: either takes the back wall.
@@ -60,7 +104,9 @@ struct StageHeader: View {
         if mood == .birthday {
             return name.isEmpty ? String(localized: "Happy birthday!") : String(localized: "Happy birthday, \(name)!")
         }
-        let hour = D.cal.component(.hour, from: Date())
+        if event == .newYear, adventDay == nil {
+            return name.isEmpty ? String(localized: "Happy New Year!") : String(localized: "Happy New Year, \(name)!")
+        }
         let base: String
         switch hour {
         case 5..<12: base = String(localized: "Good morning")
@@ -75,14 +121,18 @@ struct StageHeader: View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             ZStack {
-                // The back of the stage, lit from above: its colour changes as your year at the cinema fills up.
-                LinearGradient(colors: halloween ? [Color(hex: 0x0B0412), Color(hex: 0x3B1547), Color(hex: 0x6E2F1E)]
-                                    : awards.map { AwardsLook(cesar: $0.ceremony.isCesar).wall } ?? StageTier.colors(count ?? 0),
-                               startPoint: .top, endPoint: .bottom)
-                RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
-                               center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
+                // The back of the stage: a painted backdrop, or a plain wall lit from above behind a calendar
+                if halloween || awards != nil || calendarWall || mood == .birthday || !advent {
+                    LinearGradient(colors: halloween ? [Color(hex: 0x0B0412), Color(hex: 0x3B1547), Color(hex: 0x6E2F1E)]
+                                        : awards.map { AwardsLook(cesar: $0.ceremony.isCesar).wall } ?? StageTier.colors(max(25, count ?? 0)),
+                                   startPoint: .top, endPoint: .bottom)
+                    RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
+                                   center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
+                } else {
+                    StageBackdrop(mood: mood, event: event, light: StageLight.at(hour: hour, mood: mood))
+                }
                 // December: the advent calendar's doors on the back wall
-                if let d = adventDay {
+                if let d = adventDay, calendarWall {
                     AdventWall(today: d, opened: Advent.opened(adventOpened), tall: pose == "stage")
                         .frame(width: w * 0.52, height: h * 0.37)
                         .position(x: w / 2, y: h * 0.425)
@@ -91,32 +141,6 @@ struct StageHeader: View {
                     AwardsWall(ceremony: a.ceremony, today: a.door, opened: Awards.shared.opened[a.ceremony.key] ?? [])
                         .frame(width: w * 0.5, height: h * 0.37)
                         .position(x: w / 2, y: h * 0.425)
-                } else if !halloween, showCount, let n = count, n + home > 0 {
-                    // Your films this year, large and faint at the back of the stage.
-                    HStack(alignment: .top, spacing: 10) {
-                        VStack(spacing: -6) {
-                            Text(verbatim: String(n))
-                                .font(.system(size: 92, weight: .black, design: .rounded))
-                                .monospacedDigit()
-                            Text("films in \(String(D.today.prefix(4)))")
-                                .font(.system(size: 10, weight: .bold)).textCase(.uppercase).tracking(2)
-                        }
-                        // Films watched at home, smaller, beside it and above your name
-                        if home > 0 {
-                            VStack(spacing: -2) {
-                                Text(verbatim: String(home))
-                                    .font(.system(size: 40, weight: .black, design: .rounded))
-                                    .monospacedDigit()
-                                Text("Home")
-                                    .font(.system(size: 10, weight: .bold)).textCase(.uppercase).tracking(2)
-                            }
-                            .foregroundStyle(Color(hex: 0xE8B931).opacity(0.3))
-                            .padding(.top, 10)
-                        }
-                    }
-                    .lineLimit(1).fixedSize()
-                    .foregroundStyle(Color(hex: 0xE8B931).opacity(0.13))
-                    .position(x: w / 2, y: h * 0.47)
                 }
                 // The boards.
                 VStack(spacing: 0) {
@@ -144,7 +168,7 @@ struct StageHeader: View {
                 Circle().fill(Color(hex: 0xE8B931)).frame(width: 9, height: 9).position(x: w * 0.89, y: h * 0.62)
                 // The pelmet along the top.
                 VStack(spacing: 0) {
-                    Valance().fill(LinearGradient(colors: awards.flatMap { AwardsLook(cesar: $0.ceremony.isCesar).curtain }.map { [$0.light, $0.deep] }
+                    Valance().fill(LinearGradient(colors: velvet.map { [$0.light, $0.deep] }
                                                   ?? [theme.color, theme.deep], startPoint: .top, endPoint: .bottom))
                         .frame(height: h * 0.17)
                     Rectangle().fill(Color(hex: 0xE8B931).opacity(0.85)).frame(height: 1.5).offset(y: -h * 0.06)
@@ -161,15 +185,15 @@ struct StageHeader: View {
                 }
                 if pose == "stage" {
                     // Waiting on the boards, by the right-hand curtain
-                    StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth, witch: halloween)
-                        // (in December at the front, on the snow, clear of your name and the marquee)
-                        .position(x: w * (calendarOnStage ? 0.72 : 0.76), y: h * (calendarOnStage ? 0.97 : 0.86) - 19)
+                    StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth, outfit: outfit)
+                        // (at the front of the stage, clear of your name and the signs; at Halloween behind the graves)
+                        .position(x: w * (halloween ? 0.76 : 0.7), y: h * (halloween ? 0.86 : 0.98) - 19)
                 } else if animal != Animal.sloth && animalOnStage {
-                    HangingAnimal(emoji: animal, witch: halloween)
+                    HangingAnimal(emoji: animal, outfit: outfit)
                         .frame(width: 54, height: 64)
                         .position(x: w / 2, y: h * 0.205 - 1 + 30)
                 } else {
-                    HangingSloth(witch: halloween)
+                    HangingSloth(outfit: outfit)
                         .frame(width: 54, height: 64)
                         .position(x: w / 2, y: h * 0.205 - 3 + 32)
                 }
@@ -186,22 +210,37 @@ struct StageHeader: View {
                     AwardsMarquee(ceremony: a.ceremony, door: a.door)
                         .position(x: w * 0.86, y: h * 0.9 - 22)
                 }
-                if adventDay != nil, showCount, let n = count, n + home > 0 {
-                    // (its foot stays on the snow, with or without the home sign)
-                    FilmMarquee(count: n, home: home)
-                        .frame(height: 100, alignment: .bottom)
-                        .position(x: w * 0.87, y: h * 0.9 + 2 - 50)
-                }
+                if mood == .birthday { BirthdayParty(cake: adventDay != nil ? 0.36 : 0.27) }
                 // The season (or your birthday) on stage.
                 if halloween {
                     HalloweenFront()
                 } else if let a = awards {
                     AwardsLights(cesar: a.ceremony.isCesar)
+                    if awardsNight { CameraFlashes() }
+                    if event == .valentine { RisingHearts() }
                 } else {
-                    StageEffects(mood: mood, lights: StageMood.isDecember && mood != .birthday)
+                    if mood == .autumn { LeafPiles() }
+                    if event == .halloweenWeek {
+                        HalloweenFront(bats: true)
+                        HalloweenFront()
+                    } else if event == .valentine {
+                        RisingHearts()
+                    } else if event != .bastille && event != .cannes && !(event == nil && daylightSummer) {
+                        StageEffects(mood: event == .feteCinema ? .birthday : mood, lights: adventDay != nil && mood != .birthday)
+                    }
+                }
+                // Your films this year on their lit signs: by the right-hand curtain, or the left one when the countdown is there
+                // (at Halloween, they're carved on the graves)
+                if !halloween, showCount, let n = count, n + home > 0 {
+                    let december = adventDay != nil
+                    let prize = awards.map { AwardsLook(cesar: $0.ceremony.isCesar) }
+                    FilmMarquee(count: n, home: home, tint: december ? FilmMarquee.pine : prize?.sign ?? FilmMarquee.lit(theme.color),
+                                homeTint: december ? FilmMarquee.santa : prize?.homeSign ?? Color(hex: 0xFFB45C))
+                        .frame(height: 110, alignment: .bottom)
+                        .position(x: w * (awards != nil ? 0.115 : 0.87), y: h * (awards != nil ? 0.94 : 0.93) - 55)
                 }
                 // December: Santa's sleigh crossing above the stage now and then
-                if adventDay != nil {
+                if adventDay != nil, event != .newYear {
                     FlyingSleigh(crossing: 9, pause: 14, scale: 0.5)
                         .frame(width: w, height: h * 0.2)
                         .position(x: w / 2, y: h * 0.1)
@@ -211,12 +250,15 @@ struct StageHeader: View {
                     Text(greeting)
                         .font(.system(.title2, design: .serif).weight(.bold))
                         .foregroundStyle(.white)
-                        .lineLimit(1).minimumScaleFactor(0.5)
-                        .shadow(color: .black.opacity(calendarOnStage || halloween ? 0.9 : 0), radius: 4)
-                        .padding(.horizontal, w * (halloween ? 0.16 : 0.25))
+                        .lineLimit(1).minimumScaleFactor(0.3)
+                        .shadow(color: .black.opacity(0.9), radius: 4)
+                        .padding(.horizontal, w * (halloween ? 0.16 : 0.235))
                     Text(subtitle)
                         .font(.caption2.weight(.semibold)).textCase(.uppercase).tracking(2.5)
-                        .foregroundStyle(Color(hex: 0xE8B931))
+                        .foregroundStyle(Color(hex: 0xF6CF55))
+                        .shadow(color: .black.opacity(0.9), radius: 3)
+                        .lineLimit(1).minimumScaleFactor(0.5)
+                        .frame(maxWidth: w * (halloween ? 0.68 : awards != nil ? 0.46 : 0.5))
                 }
                 .position(x: w / 2, y: h * (halloween ? 0.58 : calendarOnStage ? 0.73 : 0.69))
             }
@@ -248,15 +290,31 @@ struct StageHeader: View {
         }
         if let d = adventDay {
             if d >= 25, reviewSeen != Advent.year { return String(localized: "🎁 Your present") }
-            if d >= 25 { return "🎄 Sloth Cinema 🎄" }
+            if d >= 25, event != .newYear { return "🎄 Sloth Cinema 🎄" }
+            if event == .newYear { return String(localized: "🥂 Last films of \(String(D.today.prefix(4)))") }
             if !Advent.opened(adventOpened).contains(d) { return String(localized: "🎁 Open today") }
+        }
+        switch event {
+        case .valentine: return String(localized: "💘 Two seats, one popcorn")
+        case .cannes: return String(localized: "🌴 Cannes festival")
+        case .feteCinema: return String(localized: "🎟️ Fête du Cinéma")
+        case .bastille: return String(localized: "🎆 14 July")
+        case .halloweenWeek:
+            let left = 31 - (Int(D.today.suffix(2)) ?? 24)
+            return left == 1 ? String(localized: "🎃 Halloween tomorrow") : String(localized: "🎃 Halloween in \(left) days")
+        default: break
         }
         return "Sloth Cinema"
     }
 
+    /// The awards' own curtains (nil: your colour); gold on the night of the ceremony.
+    private var velvet: (light: Color, deep: Color)? {
+        if awardsNight { return (Color(hex: 0xD9A63A), Color(hex: 0x5E4210)) }
+        return awards.flatMap { AwardsLook(cesar: $0.ceremony.isCesar).curtain }
+    }
+
     /// Velvet folds: alternating light and dark stripes of the app colour.
     private func curtainFill(_ theme: Theme) -> LinearGradient {
-        let velvet = awards.flatMap { AwardsLook(cesar: $0.ceremony.isCesar).curtain }
         let light = velvet?.light ?? theme.color, deep = velvet?.deep ?? theme.deep
         var stops: [Gradient.Stop] = []
         let folds = 5
@@ -289,6 +347,15 @@ struct Curtain: Shape {
     }
 }
 
+/// A day on the stage, for looking at one that isn't today.
+struct StageMoment {
+    var mood: StageMood
+    var event: StageEvent? = nil
+    var advent: Int? = nil
+    var awards: (ceremony: Ceremony, door: Int)? = nil
+    var hour = 14
+}
+
 /// A scalloped pelmet.
 struct Valance: Shape {
     func path(in r: CGRect) -> Path {
@@ -310,8 +377,8 @@ struct Valance: Shape {
 
 /// A sloth hanging by its arms, swaying a little.
 struct HangingSloth: View {
-    /// Halloween: a witch's hat.
-    var witch = false
+    /// The season's or the event's outfit.
+    var outfit: Outfit? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var swing = false
 
@@ -366,7 +433,12 @@ struct HangingSloth: View {
             ctx.stroke(smile, with: .color(dark), style: StrokeStyle(lineWidth: s * 0.02, lineCap: .round))
         }
         .overlay(alignment: .top) {
-            if witch { WitchHat().frame(width: 27, height: 22).rotationEffect(.degrees(5)).offset(y: -2) }
+            if let o = outfit {
+                OutfitPiece(outfit: o, s: 34)
+                    .position(o.spot == .head ? CGPoint(x: 27, y: 17) : o.spot == .eyes ? CGPoint(x: 27, y: 28)
+                              : o.spot == .neck ? CGPoint(x: 27, y: 39) : CGPoint(x: 4, y: 30))
+                    .frame(width: 54, height: 64)
+            }
         }
         .rotationEffect(.degrees(swing ? 3 : -3), anchor: UnitPoint(x: 0.5, y: 0.05))
         .onAppear {
@@ -377,7 +449,7 @@ struct HangingSloth: View {
     }
 }
 
-/// The back wall of the stage by films seen this year: black, then midnight blue at 10, velvet purple at 25,
+/// The steps of a year, a star each on the sign; and a plain back wall's colours: black, then midnight blue at 10, velvet purple at 25,
 /// emerald at 50, bronze at 75, silver at 100 and gold at 150.
 enum StageTier {
     static let steps = [10, 25, 50, 75, 100, 150]

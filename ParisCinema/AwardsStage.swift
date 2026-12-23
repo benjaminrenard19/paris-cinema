@@ -15,6 +15,9 @@ struct AwardsLook {
                               : [Color(hex: 0x16040A), Color(hex: 0x4A0C18), Color(hex: 0x7A1A22)] }
     /// The curtains: black velvet for the César, the app's colour for the Oscars.
     var curtain: (light: Color, deep: Color)? { cesar ? (Color(hex: 0x2A2622), Color(hex: 0x0A0908)) : nil }
+    /// The film count's lit signs: a shade of the prize's own metal, bronze for the César, pale gold for the Oscars.
+    var sign: Color { cesar ? Color(hex: 0xD98A3D) : Color(hex: 0xF7D774) }
+    var homeSign: Color { cesar ? Color(hex: 0xA9713C) : Color(hex: 0xCB9A2E) }
     /// The doors in turn.
     var doors: [Color] { cesar ? [Color(hex: 0x1C1712), Color(hex: 0x6B4A1C), Color(hex: 0x2B231A), AwardsLook.bronze]
                                : [Color(hex: 0x7A0F1E), Color(hex: 0x2A0A10), AwardsLook.carpet, Color(hex: 0x4A2C08)] }
@@ -116,9 +119,9 @@ struct AwardsBoards: View {
                         Circle().fill(AwardsLook.lightGold).frame(width: 5, height: 5).position(x: w * x, y: h * 0.9 - 8)
                     }
                 }
-                // A statuette by each curtain
-                AwardsStatuette(cesar: cesar).frame(width: cesar ? 26 : 14, height: cesar ? 34 : 44)
-                    .position(x: w * 0.2, y: h * 0.86 - (cesar ? 17 : 22))
+                // The statuette, between the film count and your name
+                AwardsStatuette(cesar: cesar).frame(width: cesar ? 20 : 12, height: cesar ? 27 : 38)
+                    .position(x: w * 0.235, y: h * 0.875 - (cesar ? 13 : 19))
                     .shadow(color: AwardsLook.gold.opacity(0.6), radius: 6)
             }
         }

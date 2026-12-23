@@ -1601,7 +1601,7 @@ struct MidnightFireworks: View {
 /// flower in April, star glasses in Cannes, a straw hat, a beret for 14 July, sunglasses, a school cap, a witch's
 /// hat, a scarf, a Santa hat; a party hat for a year's review and in your birthday month.
 enum Outfit {
-    case party, topHat, bow, bowTie, flower, starGlasses, strawHat, beret, sunglasses, cap, witch, scarf, santa
+    case party, topHat, bow, bowTie, flower, starGlasses, strawHat, beret, sunglasses, cap, witch, scarf, santa, umbrella
 
     static func of(month: Int?, birthday: Bool) -> Outfit {
         guard let month, !birthday else { return .party }
@@ -1609,11 +1609,12 @@ enum Outfit {
     }
 
     /// Where it goes: on the head, over the eyes or round the neck.
-    enum Spot { case head, eyes, neck }
+    enum Spot { case head, eyes, neck, side }
     var spot: Spot {
         switch self {
         case .starGlasses, .sunglasses: return .eyes
         case .bowTie, .scarf: return .neck
+        case .umbrella: return .side
         default: return .head
         }
     }
@@ -1643,19 +1644,26 @@ struct DressedAnimal: View {
                         case .head: return sloth ? CGPoint(x: 0.2, y: 0.42) : CGPoint(x: 0.5, y: 0.1)
                         case .eyes: return sloth ? CGPoint(x: 0.17, y: 0.55) : CGPoint(x: 0.5, y: face ? 0.5 : 0.18)
                         case .neck: return sloth ? CGPoint(x: 0.24, y: 0.74) : CGPoint(x: 0.5, y: face ? 0.9 : 0.8)
+                        case .side: return CGPoint(x: 0.02, y: 0.3)
                         }
                     }()
-                    piece(size * k)
+                    OutfitPiece(outfit: outfit, s: size * k)
                         .rotationEffect(.degrees(sloth ? -20 : 0))
                         .position(x: g.size.width * at.x, y: g.size.height * at.y)
                 }
             }
     }
 
-    /// Each piece is drawn so that its centre sits on the spot (a hat's brim rests just below it).
-    @ViewBuilder
-    private func piece(_ s: CGFloat) -> some View {
+}
+
+/// One piece of an outfit for a head `s` wide, drawn so that its centre sits on its spot (a hat's brim rests just below it).
+struct OutfitPiece: View {
+    let outfit: Outfit
+    let s: CGFloat
+
+    var body: some View {
         switch outfit {
+        case .umbrella: Text("☂️").font(.system(size: s * 0.8)).fixedSize().rotationEffect(.degrees(-16))
         case .party: PartyHat().frame(width: s * 0.4, height: s * 0.5).rotationEffect(.degrees(8)).offset(y: -s * 0.16)
         case .santa: SantaHat().frame(width: s * 0.56, height: s * 0.42).rotationEffect(.degrees(-10)).offset(x: s * 0.05, y: -s * 0.08)
         case .topHat: Text("🎩").font(.system(size: s * 0.52)).fixedSize().rotationEffect(.degrees(8)).offset(y: -s * 0.14)

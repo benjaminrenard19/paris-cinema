@@ -116,6 +116,8 @@ struct StageEffects: View {
                 var c = ctx
                 c.translateBy(x: x, y: y)
                 c.rotate(by: .radians(sin(t * 1.3 + r(i, 6) * 6) * 0.9))
+                // Fainter behind your name
+                if x > w * 0.24, x < w * 0.76, y > h * 0.58, y < h * 0.82 { c.opacity = 0.3 }
                 let s = 0.7 + r(i, 7) * 0.5
                 c.scaleBy(x: s, y: s)
                 c.draw(leaf, at: .zero)
@@ -162,8 +164,8 @@ struct StageEffects: View {
 /// Your animal hanging from the curtain rod by two little paws, swaying like the sloth.
 struct HangingAnimal: View {
     let emoji: String
-    /// Halloween: a witch's hat, unless it already wears a crown or holds a trophy.
-    var witch = false
+    /// The season's or the event's outfit.
+    var outfit: Outfit? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var swing = false
 
@@ -178,11 +180,7 @@ struct HangingAnimal: View {
                 ctx.stroke(arms, with: .color(Color(hex: 0xE8B931)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
             }
             .frame(width: 40, height: 16)
-            if witch, !Leaderboard.shared.iLeadMonth, !Leaderboard.shared.iLeadYear {
-                DressedAnimal(size: 38, outfit: .witch, emoji: emoji)
-            } else {
-                HonouredAnimal(emoji: emoji, size: 38, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
-            }
+            HonouredAnimal(emoji: emoji, size: 38, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, outfit: outfit)
         }
         .rotationEffect(.degrees(swing ? 4 : -4), anchor: .top)
         .onAppear {
@@ -237,7 +235,7 @@ struct AnimalAndBirthdayFields: View {
                 Text("Waiting on the stage").tag("stage")
             }
             Toggle("My film count at the back of the stage", isOn: $stageCount)
-            Text("The back of the stage changes colour as your year fills up: midnight blue at 10 films, purple at 25, green at 50, bronze at 75, silver at 100, gold at 150.")
+            Text("Your sign earns a star as your year fills up: at 10, 25, 50, 75, 100 and 150 films.")
                 .font(.footnote).foregroundStyle(.secondary)
         } header: {
             Text("Your animal")

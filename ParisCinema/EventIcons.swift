@@ -127,7 +127,7 @@ final class EventIcons {
     }
 
     /// The Fête du Cinéma's first day: the last Sunday of June.
-    static func fete(year: String) -> String {
+    nonisolated static func fete(year: String) -> String {
         var day = year + "-06-30"
         while let d = D.date(day), Calendar(identifier: .gregorian).component(.weekday, from: d) != 1 {
             day = D.addDays(day, -1)

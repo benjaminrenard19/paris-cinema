@@ -261,10 +261,10 @@
         {
           "id": "stage",
           "emoji": "🎪",
-          "notes": ["2026-12-film-count"],
+          "notes": ["2026-12-film-count", "2026-12-new-stages"],
           "added": "2026-12-23",
-          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. It changes with the seasons, Halloween, Christmas and its advent calendar, your birthday and your milestones. It counts the films you've seen at the cinema this year, with a separate, smaller count for home. Settings › Film count can add them up instead." },
-          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Elle change avec les saisons, Halloween, Noël et son calendrier de l’Avent, votre anniversaire et vos étapes. Elle compte vos films vus au cinéma cette année, avec un compteur à part, plus petit, pour la maison. Réglages › Nombre de films permet de les additionner." }
+          "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. Its scenery follows the seasons and the time of day, and it dresses up for Halloween, Christmas and its advent calendar, New Year, Valentine's, Cannes, the Fête du Cinéma, 14 July and your birthday. A lit sign counts the films you've seen at the cinema this year, with a smaller one for home. Settings › Film count can add them up instead." },
+          "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Son décor suit les saisons et l’heure, et elle se pare pour Halloween, Noël et son calendrier de l’Avent, le Nouvel An, la Saint-Valentin, Cannes, la Fête du Cinéma, le 14 Juillet et votre anniversaire. Un panneau lumineux compte vos films vus au cinéma cette année, avec un plus petit pour la maison. Réglages › Nombre de films permet de les additionner." }
         }
       ]
     },

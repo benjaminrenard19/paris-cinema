@@ -223,7 +223,7 @@ struct MilestoneCelebration: View {
 /// and looks around, with its popcorn.
 struct StageWaitingAnimal: View {
     let emoji: String
-    var witch = false
+    var outfit: Outfit? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -236,13 +236,9 @@ struct StageWaitingAnimal: View {
             HStack(alignment: .bottom, spacing: 0) {
                 ZStack(alignment: .bottom) {
                     Ellipse().fill(.black.opacity(0.5)).frame(width: 30 - hop, height: 6).offset(y: 3)
-                    Group {
-                        if witch, !Leaderboard.shared.iLeadMonth, !Leaderboard.shared.iLeadYear {
-                            DressedAnimal(size: 34, outfit: .witch, emoji: emoji)
-                        } else {
-                            HonouredAnimal(emoji: emoji, size: 34, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
-                        }
-                    }
+                    HonouredAnimal(emoji: emoji, size: 34, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, outfit: outfit)
+                        // A little smaller under a hat, which would reach your name
+                        .scaleEffect(outfit?.spot == .head ? 0.82 : 1, anchor: .bottom)
                         .scaleEffect(x: lookBack ? -1 : 1, y: 1)
                         .scaleEffect(x: 1, y: breathe, anchor: .bottom)
                         .rotationEffect(.degrees(sin(t * 0.9) * 4), anchor: .bottom)

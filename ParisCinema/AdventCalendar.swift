@@ -13,8 +13,8 @@ enum Advent {
         if ProcessInfo.processInfo.environment["SLOTH_AWARDS"] != nil { return nil }
         if let d = ProcessInfo.processInfo.environment["SLOTH_ADVENT_DAY"].flatMap(Int.init) { return d }
         #endif
-        let c = D.cal.dateComponents([.month, .day], from: Date())
-        return c.month == 12 ? c.day : nil
+        let today = D.today   // "yyyy-MM-dd"
+        return today.dropFirst(5).hasPrefix("12") ? Int(today.suffix(2)) : nil
     }
 
     static var year: Int { D.cal.component(.year, from: Date()) }

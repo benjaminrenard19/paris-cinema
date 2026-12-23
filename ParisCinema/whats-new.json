@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-new-stages",
+   "date": "2026-12-23",
+   "emoji": "🎪",
+   "en": {
+    "title": "A stage for every season",
+    "text": "The stage now has real scenery: snowy rooftops, cherry trees by the Seine, an open-air cinema, a rainy boulevard, from morning to night. Your animal dresses for it. New evenings too: New Year, Valentine's, Cannes, the Fête du Cinéma, 14 July and the week before Halloween. Your films are on lit signs in your colour (bronze for the César, gold for the Oscars), with a star at 10, 25, 50, 75, 100 and 150."
+   },
+   "fr": {
+    "title": "Une scène pour chaque saison",
+    "text": "La scène a maintenant de vrais décors : toits enneigés, cerisiers au bord de la Seine, cinéma en plein air, boulevard sous la pluie, du matin à la nuit. Votre animal s’habille en conséquence. De nouvelles soirées aussi : Nouvel An, Saint-Valentin, Cannes, Fête du Cinéma, 14 Juillet et la semaine avant Halloween. Vos films s’affichent sur des panneaux lumineux à votre couleur (bronze pour les César, or pour les Oscars), avec une étoile à 10, 25, 50, 75, 100 et 150."
+   },
+   "image": "WhatsNew-stages"
+  },
+  {
    "id": "2026-12-second-clue",
    "date": "2026-12-23",
    "emoji": "💡",

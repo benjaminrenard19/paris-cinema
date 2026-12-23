@@ -221,9 +221,17 @@ struct HonouredAnimal: View {
     var size: CGFloat = 28
     var crown = false
     var trophy = false
+    /// What it wears on the stage. A crown leaves no room for a hat.
+    var outfit: Outfit? = nil
 
     var body: some View {
-        Text(emoji).font(.system(size: size))
+        Group {
+            if let o = outfit, !(crown && o.spot == .head && o != .flower && o != .bow) {
+                DressedAnimal(size: size, outfit: o, emoji: emoji)
+            } else {
+                Text(emoji).font(.system(size: size))
+            }
+        }
             .overlay(alignment: .top) {
                 if crown {
                     Text("👑").font(.system(size: size * 0.55)).rotationEffect(.degrees(-14))

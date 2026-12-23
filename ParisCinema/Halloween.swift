@@ -21,6 +21,8 @@ struct HalloweenGraveyard: View {
                 tree(&ctx, CGPoint(x: w * 0.25, y: h * 0.9), h * 0.15, lean: 0.12)
                 tree(&ctx, CGPoint(x: w * 0.76, y: h * 0.9), h * 0.17, lean: -0.14)
                 ground(&ctx, w, h)
+                // The zombies pass behind the graves, never in front of your numbers
+                for z in Zombie.all { z.draw(&ctx, w, h, t) }
                 // The home count goes on the left: your animal may be sitting on the right
                 if home > 0 { homeGrave(&ctx, CGPoint(x: w * 0.32, y: h * 0.89)) }
                 else { grave(&ctx, CGPoint(x: w * 0.335, y: h * 0.885), CGSize(width: 22, height: 27), tilt: -0.1) }
@@ -28,7 +30,6 @@ struct HalloweenGraveyard: View {
                 carved(&ctx, CGPoint(x: w * 0.5, y: h * 0.9), CGSize(width: 66, height: h * 0.22))
                 hand(&ctx, CGPoint(x: w * 0.4, y: h * 0.94), t)
                 hand(&ctx, CGPoint(x: w * 0.615, y: h * 0.95), t + 4.3)
-                for z in Zombie.all { z.draw(&ctx, w, h, t) }
             }
         }
         .allowsHitTesting(false)
@@ -193,9 +194,9 @@ private struct Zombie {
     private static let speed = 8.0
 
     static let all = [
-        Zombie(height: 0.25, foot: 0.915, start: 0.62, right: true, shirt: 0x5B6F8F, trousers: 0x2E2A38, skin: 0x86AD6B, prop: .none),
-        Zombie(height: 0.29, foot: 0.945, start: 0.95, right: false, shirt: 0x9C2B2B, trousers: 0x23202C, skin: 0x93BC78, prop: .usher),
-        Zombie(height: 0.31, foot: 0.965, start: 0.28, right: true, shirt: 0x8A6B3A, trousers: 0x34405A, skin: 0x9CC480, prop: .popcorn),
+        Zombie(height: 0.22, foot: 0.872, start: 0.62, right: true, shirt: 0x5B6F8F, trousers: 0x2E2A38, skin: 0x86AD6B, prop: .none),
+        Zombie(height: 0.25, foot: 0.882, start: 0.95, right: false, shirt: 0x9C2B2B, trousers: 0x23202C, skin: 0x93BC78, prop: .usher),
+        Zombie(height: 0.27, foot: 0.89, start: 0.28, right: true, shirt: 0x8A6B3A, trousers: 0x34405A, skin: 0x9CC480, prop: .popcorn),
     ]
 
     func draw(_ ctx: inout GraphicsContext, _ w: CGFloat, _ h: CGFloat, _ t: Double) {
