@@ -463,7 +463,7 @@ struct WeeksView: View {
                         .foregroundStyle(genres.isEmpty ? Color.primary : Color(.systemBackground))
                     }
                 }
-                chip("OTW", symbol: "popcorn.fill", on: favOnly, color: Color(hex: 0xE0A800)) { favOnly.toggle() }
+                chip("OTW", symbol: "popcorn.fill", on: favOnly, color: .otw) { favOnly.toggle() }
                 ForEach(Cat.allCases) { c in
                     let n = source.filter { $0.category == c }.count
                     if n > 0 {
@@ -485,7 +485,7 @@ struct WeeksView: View {
             }
             .padding(.horizontal, 12).padding(.vertical, 7)
             .background(on ? color : color.opacity(0.12), in: Capsule())
-            .foregroundStyle(on ? Color.white : Color.ink(color))
+            .foregroundStyle(on ? (color == .otw ? Color(.systemBackground) : Color.white) : Color.ink(color))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -495,7 +495,7 @@ struct WeeksView: View {
         Button { store.toggleFav(f) } label: {
             Label(store.isFav(f.id) ? "Remove from OTW" : "Add to OTW", systemImage: store.isFav(f.id) ? "xmark.circle" : "popcorn")
         }
-        .tint(Color(hex: 0xE0A800))
+        .tint(Color(hex: 0x8A6100))
     }
 
     private func step(_ d: Int) {

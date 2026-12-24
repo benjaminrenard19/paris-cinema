@@ -90,7 +90,7 @@ struct WeekPlanView: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.0.title).font(.headline).foregroundStyle(.primary)
                                         Text("Planned \(D.fmt(item.1.d, "EEE d MMM")) · \(item.1.t) · \(item.1.cn)")
-                                            .font(.caption).foregroundStyle(.secondary)
+                                            .font(.caption).foregroundStyle(Color.secondary)
                                     }
                                     Spacer()
                                     Text("Rate").font(.subheadline.weight(.semibold))
@@ -304,7 +304,7 @@ struct AddPlanView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(f.title).font(.headline)
                                     Text([String(localized: "In cinemas from \(D.fmt(f.date, "d MMM"))"), f.durationText].compactMap { $0 }.joined(separator: " · "))
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).foregroundStyle(Color.secondary)
                                 }
                             }
                         } else {
@@ -453,7 +453,7 @@ struct PlanPicker: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(cinemaName.isEmpty ? String(localized: "Choose a cinema") : cinemaName).font(.headline)
                         let a = address(cinemaName)
-                        if !a.isEmpty { Text(a).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
+                        if !a.isEmpty { Text(a).font(.caption2).foregroundStyle(Color.secondary).lineLimit(1) }
                     }
                 }
             }
@@ -767,7 +767,7 @@ struct FilmChooserView: View {
                 PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(f.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
-                    Text("\(D.fmt(f.date, "d MMM")) · \(f.category.short)").font(.caption).foregroundStyle(.secondary)
+                    Text("\(D.fmt(f.date, "d MMM")) · \(f.category.short)").font(.caption).foregroundStyle(Color.secondary)
                 }
                 Spacer()
                 if selected == f.id { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }

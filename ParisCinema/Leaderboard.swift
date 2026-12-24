@@ -332,14 +332,14 @@ struct LeaderboardView: View {
                 }
                 Section {
                     if rows.isEmpty {
-                        Text(lb.lastSync == nil ? String(localized: "Loading…") : String(localized: "No points yet for this period. Play today's film to open the ranking!"))
+                        Text(lb.lastSync == nil ? lb.problem ?? String(localized: "Loading…") : String(localized: "No points yet for this period. Play today's film to open the ranking!"))
                             .foregroundStyle(.secondary)
                     }
                     ForEach(rows) { r in row(r, isMe: r.id == me) }
                 } header: {
-                    Text(rows.count == 1 ? String(localized: "1 player") : String(localized: "\(rows.count) players"))
+                    Text(lb.lastSync == nil ? String(localized: "Players") : rows.count == 1 ? String(localized: "1 player") : String(localized: "\(rows.count) players"))
                 } footer: {
-                    if let p = lb.problem { Text(p) }
+                    if let p = lb.problem, lb.lastSync != nil { Text(p) }
                 }
                 Section {
                     NavigationLink { TournamentsView(embedded: true) } label: {

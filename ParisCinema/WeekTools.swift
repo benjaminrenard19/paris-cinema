@@ -279,10 +279,10 @@ struct PlanMyWeekView: View {
                      ? String(localized: "Choose at least one day.")
                      : String(localized: "No OTW film fits these days and times. Try other days, later sessions or any cinema."))
                     .foregroundStyle(.secondary)
-                if !cinemasWithoutTimes.isEmpty {
-                    Text("Times for these days aren't out yet at \(cinemasWithoutTimes.formatted(.list(type: .and))): some cinemas are only known on the day itself.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+            }
+            if ready, picks.count < films.values.reduce(0, +), !cinemasWithoutTimes.isEmpty {
+                Text("Times for these days aren't out yet at \(cinemasWithoutTimes.formatted(.list(type: .and))): some cinemas are only known on the day itself.")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
             ForEach(picks) { p in
                 HStack(spacing: 12) {

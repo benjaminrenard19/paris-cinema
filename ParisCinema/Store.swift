@@ -33,6 +33,8 @@ final class Store {
     /// The studios' logos and the films' countries (FilmLabels.swift).
     var studios = StudioBook()
     /// Films to watch at home since 1930 (HomeCatalogue.swift): also in `index`, so their pages open.
+    /// A Sloth Cinema link that couldn't be read was opened.
+    var badLink = false
     private(set) var home: [HomeFilm] = []
     private(set) var homePackages: [String: HomePackage] = [:]
     private(set) var homeUpdatedAt: String?

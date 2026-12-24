@@ -108,7 +108,7 @@ final class FriendsHub {
         }
         friends.append(Friend(id: id, name: n, animal: a, added: Date()))
         Task {
-            if tell { _ = await Community.shared.sendMail(to: id, ["k": "f", "n": myName, "a": myAnimal]) }
+            if tell { await Community.shared.sendMailSurely(to: id, ["k": "f", "n": myName, "a": myAnimal]) }
             await refreshCards()
         }
         return true
@@ -135,7 +135,7 @@ final class FriendsHub {
         } else {
             mine[f.id] = [score, count]
         }
-        Task { _ = await Community.shared.sendMail(to: f.id, ["k": "s", "n": myName, "a": myAnimal, "s": score, "c": count]) }
+        Task { await Community.shared.sendMailSurely(to: f.id, ["k": "s", "n": myName, "a": myAnimal, "s": score, "c": count]) }
     }
 
     /// Who knows you best: each person's best score on your quiz, best first (earlier wins a tie).
@@ -164,6 +164,7 @@ final class FriendsHub {
     /// When the app opens: mailbox, your card, your friends' cards.
     func sync() async {
         guard FirebaseConfig.isSet else { return }
+        await Community.shared.sendWaitingMail()
         await checkMail()
         guard active else { return }
         await publish()
@@ -273,7 +274,7 @@ extension Store {
         }
         func value(_ k: String) -> String { items.first { $0.name == k }?.value ?? "" }
         let id = value("u")
-        guard Community.validId(id) else { return true }
+        guard Community.validId(id) else { badLink = true; return true }
         if id == Community.shared.myId || FriendsHub.shared.friends.contains(where: { $0.id == id }) {
             showFriends = true
         } else {

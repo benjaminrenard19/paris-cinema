@@ -276,7 +276,7 @@ struct FilmDetailView: View {
         VStack(spacing: 4) {
             Text(verbatim: source).font(.subheadline.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(String(format: "%.1f", score)).font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+                Text(String(format: "%.1f", locale: StoryText.locale, score)).font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
                 Text("/10").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             }
             RatingStars(value: score / 2, size: 11)
@@ -285,14 +285,14 @@ struct FilmDetailView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "\(source): \(String(format: "%.1f", score)) out of 10, \(votes == 1 ? String(localized: "1 vote") : String(localized: "\(Self.votes(votes)) votes"))"))
+        .accessibilityLabel(String(localized: "\(source): \(String(format: "%.1f", locale: StoryText.locale, score)) out of 10, \(votes == 1 ? String(localized: "1 vote") : String(localized: "\(Self.votes(votes)) votes"))"))
     }
 
     private func onlineLine(_ source: String, _ score: Double, votes: Int) -> some View {
         HStack(spacing: 8) {
             Text(verbatim: source).font(.subheadline.weight(.semibold))
             RatingStars(value: score / 2, size: 10)
-            Text(String(format: "%.1f/10", score)).font(.subheadline.weight(.semibold)).monospacedDigit()
+            Text(String(format: "%.1f/10", locale: StoryText.locale, score)).font(.subheadline.weight(.semibold)).monospacedDigit()
             Spacer()
             Text(votes == 1 ? String(localized: "1 vote") : String(localized: "\(Self.votes(votes)) votes")).font(.caption).foregroundStyle(.secondary)
         }
@@ -301,7 +301,7 @@ struct FilmDetailView: View {
 
     /// 565 799 → "566k", 1 257 809 → "1.3M"
     static func votes(_ n: Int) -> String {
-        if n >= 1_000_000 { return String(format: "%.1fM", Double(n) / 1_000_000) }
+        if n >= 1_000_000 { return String(format: "%.1fM", locale: StoryText.locale, Double(n) / 1_000_000) }
         if n >= 1_000 { return "\(Int((Double(n) / 1_000).rounded()))k" }
         return "\(n)"
     }
@@ -309,7 +309,7 @@ struct FilmDetailView: View {
     private func ratingTile(_ title: String, _ subtitle: String, _ value: Double?) -> some View {
         VStack(spacing: 4) {
             Text(LocalizedStringKey(title)).font(.subheadline.weight(.semibold))
-            Text(value.map { String(format: "%.1f", $0) } ?? "–")
+            Text(value.map { String(format: "%.1f", locale: StoryText.locale, $0) } ?? "–")
                 .font(.system(size: 30, weight: .bold, design: .rounded))
                 .foregroundStyle(value == nil ? Color.secondary : Color.primary)
                 .monospacedDigit()
@@ -319,7 +319,7 @@ struct FilmDetailView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(value.map { String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", $0)) out of 5") }
+        .accessibilityLabel(value.map { String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", locale: StoryText.locale, $0)) out of 5") }
                             ?? String(localized: "\(NSLocalizedString(title, comment: "")): no rating yet"))
     }
 

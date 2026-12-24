@@ -12,7 +12,7 @@ enum Backup {
     /// iOS's own keys, and ones that only make sense on this phone.
     static let skipPrefixes = ["Apple", "NS", "AK", "com.apple", "PK", "INNext", "WebKit", "MSV", "Carp", "_"]
     static let skipKeys: Set<String> = ["linkedBookmark", "linkedName", "backupFolder", "lastFeedCheck", "historyCheckedAt",
-                                        "calId", "calSync", "calEvents", "lastBackupAt", "cloudBackupAt", "listsLost", "guessUnsent",
+                                        "calId", "calSync", "calEvents", "lastBackupAt", "cloudBackupAt", "listsLost", "guessUnsent", "mailUnsent",
                                         "communityUid", "communityRefresh"]
 
     static func keep(_ key: String) -> Bool {
@@ -331,11 +331,21 @@ struct BackupSettings: View {
     @State private var folder: String?
     @State private var last: Date?
     @State private var cloudOn = Backup.cloudOn
+    @State private var askCloudOff = false
 
     var body: some View {
         Section {
-            Toggle(isOn: Binding(get: { cloudOn }, set: { cloudOn = $0; store.setCloudBackup($0) })) {
+            Toggle(isOn: Binding(get: { cloudOn }, set: { on in
+                // Turning it off deletes the copy: asked first
+                if on || Backup.cloudBackupAt == nil { cloudOn = on; store.setCloudBackup(on) } else { askCloudOff = true }
+            })) {
                 Label("Weekly cloud backup", systemImage: "icloud.and.arrow.up")
+            }
+            .confirmationDialog("Turn off the cloud backup?", isPresented: $askCloudOff, titleVisibility: .visible) {
+                Button("Turn off and delete the copy", role: .destructive) { cloudOn = false; store.setCloudBackup(false) }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("The copy in the cloud is deleted. Your lists stay on this iPhone, but couldn't be brought back if you lost it.")
             }
             if cloudOn {
                 LabeledContent("Last cloud backup",

@@ -52,14 +52,20 @@ struct ParisCinemaApp: App {
             Task { @MainActor in await store.loadCasts() }
             Task { @MainActor in await store.loadFacts() }
             Task { @MainActor in await store.loadStudios() }
+            // The big lists, one after the other: the game, the friends and the leaderboard don't wait for them
             Task { @MainActor in
-                await store.cloudBackupIfDue()
-                await store.refreshFromFeed()
+                guard !Self.fillingLists else { return }
+                Self.fillingLists = true
+                defer { Self.fillingLists = false }
                 await store.loadHistory()
                 await store.receiveImport()
                 await store.loadHome()
                 await store.loadCredits()
                 await store.loadPeople()
+            }
+            Task { @MainActor in
+                await store.cloudBackupIfDue()
+                await store.refreshFromFeed()
                 await Guess.shared.refresh()
                 await Guess.shared.sendUnsent()
                 // Joined: send your points, name and animal (they may have changed), then read everyone
@@ -78,6 +84,9 @@ struct ParisCinemaApp: App {
             await store.backgroundRefresh()
         }
     }
+
+    /// The big lists are being read: coming back to the app doesn't start them twice.
+    private static var fillingLists = false
 
     /// Empties the in-memory poster cache (the copies on disk stay).
     static func trimMemory() {
@@ -258,6 +267,11 @@ struct ContentView: View {
         } message: {
             Text("The file with your watched films, OTW and plans is damaged. It's been kept, and your backups won't be replaced until you choose. A backup file can also be restored in Settings.")
         }
+        .alert("This link can't be opened", isPresented: $model.badLink) {
+            Button("OK") {}
+        } message: {
+            Text("It may be incomplete. Ask for it again, or copy the whole link.")
+        }
         .alert(restoreNote ?? "", isPresented: Binding(get: { restoreNote != nil }, set: { if !$0 { restoreNote = nil } })) {
             Button("OK") {}
         }
@@ -430,12 +444,12 @@ struct RowRatings: View {
     private func part(_ title: String, _ value: Double) -> some View {
         HStack(spacing: 3) {
             Text(LocalizedStringKey(title)).font(.caption2).foregroundStyle(.secondary)
-            Text(String(format: "%.1f", value)).font(.caption2.weight(.bold)).monospacedDigit()
+            Text(String(format: "%.1f", locale: StoryText.locale, value)).font(.caption2.weight(.bold)).monospacedDigit()
             RatingStars(value: value, size: 8)
         }
         .fixedSize()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", value)) out of 5"))
+        .accessibilityLabel(String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", locale: StoryText.locale, value)) out of 5"))
     }
 }
 
@@ -443,6 +457,17 @@ struct FilmRow: View {
     @Environment(Store.self) private var store
     let film: Film
     var showDate = false
+
+    private func genreChips(_ n: Int) -> some View {
+        HStack(spacing: 4) {
+            ForEach(film.genres.prefix(n), id: \.self) { g in
+                Text(Film.genreLabel(g))
+                    .font(.caption2.weight(.medium)).fixedSize()
+                    .padding(.horizontal, 7).padding(.vertical, 2)
+                    .background(Color.secondary.opacity(0.14), in: Capsule())
+            }
+        }
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -456,15 +481,10 @@ struct FilmRow: View {
                     if let s = store.seen[film.id] { RatingStars(value: s.value, size: 9) }
                 }
                 if !film.genres.isEmpty {
-                    HStack(spacing: 4) {
-                        ForEach(film.genres.prefix(3), id: \.self) { g in
-                            Text(Film.genreLabel(g))
-                                .font(.caption2.weight(.medium))
-                                .padding(.horizontal, 7).padding(.vertical, 2)
-                                .background(Color.secondary.opacity(0.14), in: Capsule())
-                        }
+                    // As many whole genres as fit, whatever the text size: none is cut
+                    ViewThatFits(in: .horizontal) {
+                        ForEach((1...min(3, film.genres.count)).reversed(), id: \.self) { genreChips($0) }
                     }
-                    .lineLimit(1)
                 }
                 if let facts {
                     Text(facts).font(.caption2.weight(.medium)).foregroundStyle(.secondary)
@@ -488,7 +508,7 @@ struct FilmRow: View {
     private var facts: String? {
         var parts: [String] = []
         if let d = film.durationText { parts.append(d) }
-        if let c = store.communityRating(film.id) { parts.append("🦥 " + String(format: "%.1f", c.average)) }
+        if let c = store.communityRating(film.id) { parts.append("🦥 " + String(format: "%.1f", locale: StoryText.locale, c.average)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 

@@ -371,6 +371,27 @@ final class Community {
         return await post("mail/" + id, doc.merging(["ts": Int(Date().timeIntervalSince1970 * 1000)]) { a, _ in a })
     }
 
+    /// Like `sendMail`, kept and sent again at the next launches when it can't leave now (two weeks at most).
+    func sendMailSurely(to id: String, _ doc: [String: Any]) async {
+        guard Self.validId(id), id != uid, !(await sendMail(to: id, doc)) else { return }
+        let waiting = UserDefaults.standard.array(forKey: Self.mailKey) as? [[String: Any]] ?? []
+        UserDefaults.standard.set(Array((waiting + [["to": id, "doc": doc, "at": Date()]]).suffix(50)), forKey: Self.mailKey)
+    }
+
+    private static let mailKey = "mailUnsent"
+
+    func sendWaitingMail() async {
+        guard let waiting = UserDefaults.standard.array(forKey: Self.mailKey) as? [[String: Any]], !waiting.isEmpty else { return }
+        UserDefaults.standard.removeObject(forKey: Self.mailKey)
+        for m in waiting {
+            guard let id = m["to"] as? String, let doc = m["doc"] as? [String: Any], let at = m["at"] as? Date,
+                  Date().timeIntervalSince(at) < 14 * 86_400 else { continue }
+            if await sendMail(to: id, doc) { continue }
+            let left = UserDefaults.standard.array(forKey: Self.mailKey) as? [[String: Any]] ?? []
+            UserDefaults.standard.set(left + [m], forKey: Self.mailKey)
+        }
+    }
+
     /// What's in your mailbox, by key. Never creates an id.
     func mail() async -> [String: [String: Any]]? {
         guard FirebaseConfig.isSet, hasIdentity, let token = try? await signIn(), let uid,
@@ -465,7 +486,7 @@ struct CommunityLine: View {
                 }
                 Spacer()
                 if let r {
-                    Text(String(format: "%.1f", r.average))
+                    Text(String(format: "%.1f", locale: StoryText.locale, r.average))
                         .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
                     RatingStars(value: r.average, size: 11)
                 }

@@ -9,10 +9,10 @@
         ".write": "auth != null && auth.uid === $uid",
         "r": {
           "$film": {
-            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 5"
+            ".validate": "$film.length <= 200 && newData.isNumber() && newData.val() > 0 && newData.val() <= 5"
           }
         },
-        "ts": { ".validate": "newData.isNumber()" },
+        "ts": { ".validate": "newData.isNumber() && newData.val() < now + 86400000" },
         "$other": { ".validate": false }
       }
     },
@@ -245,7 +245,7 @@
             ".write": "auth != null && auth.uid === $uid && (root.child('duos').child($id).child('o').val() === auth.uid || root.child('duos').child($id).child('j').child(auth.uid).val() === true) && root.child('duos').child($id).child('m').val() === 'race'",
             ".validate": "newData.hasChildren(['t'])",
             "t": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
-            "h": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2" },
+            "h": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3" },
             "w": { ".validate": "newData.isBoolean()" },
             "at": { ".validate": "newData.isNumber()" },
             "$other": { ".validate": false }

@@ -36,7 +36,7 @@ struct DataView: View {
                     HonouredAnimal(emoji: animal, size: 34, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(userName.isEmpty ? String(localized: "My profile") : userName).font(.headline)
-                        Text("Name, cinemas, habits and all-time stats").font(.caption).foregroundStyle(.secondary)
+                        Text("Name, cinemas, habits and all-time stats").font(.caption).foregroundStyle(Color.secondary)
                     }
                 }
             }
@@ -108,7 +108,7 @@ struct DataView: View {
                     NavigationLink { page(e.page) } label: {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(e.name)
-                            Text(e.page.name).font(.caption).foregroundStyle(.secondary)
+                            Text(e.page.name).font(.caption).foregroundStyle(Color.secondary)
                         }
                     }
                 }
@@ -487,7 +487,7 @@ private struct AboutSettingsPage: View {
                     Label("Share this app with…", systemImage: "person.2")
                 }
             } footer: {
-                Text("To install the app on a friend's iPhone without a Mac, Apple requires TestFlight or the App Store, which need a paid Apple Developer account (99 € a year). Until then, the link opens Sloth Cinema in the browser.")
+                Text("The link opens Sloth Cinema in the browser. The iPhone app is on TestFlight, by invitation.")
             }
 
             Section {

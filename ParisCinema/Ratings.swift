@@ -119,7 +119,7 @@ struct CategoryRatingPicker: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Overall"))
-            .accessibilityValue((RatingPart.average(parts) ?? (showsPrevious ? previous : nil)).map { String(localized: "\(String(format: "%.1f", $0)) out of 5") }
+            .accessibilityValue((RatingPart.average(parts) ?? (showsPrevious ? previous : nil)).map { String(localized: "\(String(format: "%.1f", locale: StoryText.locale, $0)) out of 5") }
                                 ?? String(localized: "Not rated"))
             if showsPrevious {
                 Text("You rated this film without categories. That rating stays until you replace it.")
@@ -151,7 +151,7 @@ struct RatingModeChoice: View {
                         .frame(width: 28)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(m.label).foregroundStyle(.primary)
-                        Text(m.detail).font(.footnote).foregroundStyle(.secondary)
+                        Text(m.detail).font(.footnote).foregroundStyle(Color.secondary)
                     }
                     Spacer()
                     if mode == m.rawValue { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }

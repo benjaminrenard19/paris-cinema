@@ -327,8 +327,8 @@ struct CinemaSheet: View {
                     PosterTile(title: f.title, cat: f.category, width: 58, url: f.poster, year: f.year, orig: f.orig)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(f.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
-                        Text([f.durationText, f.press.map { String(localized: "Critics \(String(format: "%.1f", $0))") },
-                              f.spect.map { String(localized: "Audience \(String(format: "%.1f", $0))") }].compactMap { $0 }.joined(separator: " · "))
+                        Text([f.durationText, f.press.map { String(localized: "Critics \(String(format: "%.1f", locale: StoryText.locale, $0))") },
+                              f.spect.map { String(localized: "Audience \(String(format: "%.1f", locale: StoryText.locale, $0))") }].compactMap { $0 }.joined(separator: " · "))
                             .font(.caption).foregroundStyle(.secondary)
                         if day != D.today {
                             Text(D.fmtCap(day, "EEEE d MMMM")).font(.caption.weight(.semibold)).foregroundStyle(Color.themeInk)

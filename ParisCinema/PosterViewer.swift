@@ -122,7 +122,7 @@ struct PosterViewer: View {
             rating("Critics", film.press)
             rating("Audience", film.spect)
             if let a = film.average, film.press != nil, film.spect != nil { rating("Average", a) }
-            if film.press == nil, film.spect == nil, let online { rating(online.source, online.score / 2, text: String(format: "%.1f / 10", online.score) + (online.source == "TMDB" ? " · " + (online.votes == 1 ? String(localized: "1 vote") : String(localized: "\(FilmDetailView.votes(online.votes)) votes")) : "")) }
+            if film.press == nil, film.spect == nil, let online { rating(online.source, online.score / 2, text: String(format: "%.1f / 10", locale: StoryText.locale, online.score) + (online.source == "TMDB" ? " · " + (online.votes == 1 ? String(localized: "1 vote") : String(localized: "\(FilmDetailView.votes(online.votes)) votes")) : "")) }
             if yearOnly { fact("Year", film.year, symbol: "calendar") } else { fact("In cinemas", D.fmt(film.date, "EEEE d MMMM yyyy"), symbol: "calendar") }
             if let g = film.genreLine() { fact("Genres", g, symbol: "theatermasks") }
             if let o = origin { fact("Origin", o, symbol: "globe.europe.africa") }
@@ -169,7 +169,7 @@ struct PosterViewer: View {
                     Text(LocalizedStringKey(label)).font(.caption).foregroundStyle(.white.opacity(0.6))
                     HStack(spacing: 8) {
                         RatingStars(value: v, size: 16)
-                        Text(text ?? String(format: "%.1f / 5", v)).font(.headline.monospacedDigit())
+                        Text(text ?? String(format: "%.1f / 5", locale: StoryText.locale, v)).font(.headline.monospacedDigit())
                     }
                 }
             }

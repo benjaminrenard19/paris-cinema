@@ -905,7 +905,7 @@ struct FilmDuoStartView: View {
                                     Text(hub.displayName(f)).foregroundStyle(Color.primary)
                                     if isBusy {
                                         Text(mode == "race" ? "Already racing this day" : "Already playing this day together")
-                                            .font(.caption).foregroundStyle(.secondary)
+                                            .font(.caption).foregroundStyle(Color.secondary)
                                     }
                                 }
                                 Spacer()

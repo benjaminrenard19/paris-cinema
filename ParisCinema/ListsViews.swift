@@ -149,7 +149,7 @@ struct MyListView: View {
                         .textCase(nil)
                         .accessibilityHint(open ? String(localized: "Hides this year") : String(localized: "Shows this year"))
                     } footer: {
-                        Text(String(localized: "\(c.watched) watched in \(String(g.year)), \(c.total - c.watched) more planned.") + " "
+                        Text(D.oneSeen(c.watched, String(localized: "\(c.watched) watched in \(String(g.year)), \(c.total - c.watched) more planned.")) + " "
                              + (total == 1 ? String(localized: "1 in OTW.") : String(localized: "\(total) in OTW.")))
                     }
                 }
@@ -214,7 +214,7 @@ struct WatchedView: View {
                     let counts = store.yearCounts(year)
                     LabeledContent("Films watched", value: "\(counts.watched) (\(counts.total))")
                     if !rated.isEmpty {
-                        LabeledContent("Average rating", value: String(format: "%.1f ★", Double(rated.reduce(0, +)) / Double(rated.count)))
+                        LabeledContent("Average rating", value: String(format: "%.1f ★", locale: StoryText.locale, Double(rated.reduce(0, +)) / Double(rated.count)))
                     }
                 }
                 if items.isEmpty {

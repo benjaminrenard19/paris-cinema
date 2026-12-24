@@ -129,7 +129,7 @@ struct WelcomeView: View {
                 }
                 Button { typing = false; restoring = true } label: {
                     VStack(spacing: 2) {
-                        Text("Already used Sloth Cinema?").foregroundStyle(.secondary)
+                        Text("Already used Sloth Cinema?").foregroundStyle(Color.secondary)
                         Label("Restore from a backup", systemImage: "arrow.counterclockwise").fontWeight(.semibold)
                     }
                     .font(.subheadline)
@@ -141,7 +141,6 @@ struct WelcomeView: View {
             }
             .padding(.horizontal, 24)
         }
-        .onAppear { typing = true }
         .task { await store.checkCloudOffer() }
         .sheet(isPresented: $restoring) {
             DocumentPicker(types: [.json, .plainText, .data], asCopy: true) { url in
@@ -280,7 +279,7 @@ struct SeenSoFarPicker: View {
                     ForEach(list) { f in row(f) }
                 }
             } header: {
-                Text(ticked == 0 ? String(localized: "\(list.count) films") : String(localized: "\(ticked) of \(list.count) seen"))
+                Text(ticked == 0 ? String(localized: "\(list.count) films") : D.oneSeen(ticked, String(localized: "\(ticked) of \(list.count) seen")))
             }
         }
         .searchable(text: $query, prompt: "Search a film")
@@ -414,7 +413,7 @@ struct FavouriteCinemasList: View {
                     .font(.title3)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(c.name).foregroundStyle(.primary)
-                    Text(c.address).font(.caption).foregroundStyle(.secondary)
+                    Text(c.address).font(.caption).foregroundStyle(Color.secondary)
                 }
             }
         }

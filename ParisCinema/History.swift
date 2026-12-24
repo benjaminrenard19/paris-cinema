@@ -33,9 +33,7 @@ extension Store {
             && !history.contains { $0.aka != nil }
         if noAka { UserDefaults.standard.set(true, forKey: "historyAkaAsked") }
         guard force || history.isEmpty || noAka || Date().timeIntervalSince1970 - last > 7 * 86_400 else { return }
-        guard let result = try? await URLSession.shared.data(from: Store.historyRemote) else { return }
-        let (data, response) = result
-        guard (response as? HTTPURLResponse)?.statusCode == 200,
+        guard let data = await Feed.big(Store.historyRemote, have: !history.isEmpty, checked: last, asked: force),
               let file = await Task.detached(priority: .utility, operation: { try? JSONDecoder().decode(HistoryFile.self, from: data) }).value,
               !file.films.isEmpty else { return }
         try? data.write(to: url, options: .atomic)

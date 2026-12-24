@@ -51,7 +51,7 @@ extension Store {
         let seenCount = Set(list.filter { $0.seen != nil }.map(\.id)).count
         let again = list.filter(\.again).count
         let toSee = list.filter { $0.seen == nil && favs.contains($0.id) }.count
-        let base = String(localized: "\(seenCount) seen · (\(toSee)) OTW to see")
+        let base = D.oneSeen(seenCount, String(localized: "\(seenCount) seen · (\(toSee)) OTW to see"))
         return again == 0 ? base : base + " · " + (again == 1 ? String(localized: "1 rewatch") : String(localized: "\(again) rewatches"))
     }
 

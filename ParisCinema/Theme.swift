@@ -114,6 +114,9 @@ extension Color {
     /// when yours is too deep to read on black (and still dark enough for white text on top).
     static var themeInk: Color { ink(Theme.shared.color) }
 
+    /// The OTW yellow, dark enough to read on white in light mode.
+    static let otw = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: 0xE0A800)) : UIColor(Color(hex: 0x8A6100)) })
+
     static func ink(_ color: Color) -> Color {
         let base = UIColor(color)
         return Color(UIColor { traits in
