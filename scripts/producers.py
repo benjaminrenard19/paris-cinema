@@ -7,8 +7,15 @@
 
 Production companies when a source lists some, else the people credited as producers:
 - TMDB (needs a key, see scripts/tmdb.py), by TMDB id, or by title and director (scripts/casts.py);
-- Wikidata, by IMDb or TMDB id, whatever the language of the company's name;
+- Wikidata, by IMDb, TMDB or AlloCiné id, whatever the language of the company's name;
 - AlloCiné's casting pages, by AlloCiné id: this year's films, and older ones the first two don't have.
+
+A classic shown again takes what the all-time list has for the same AlloCiné film, and an opera, ballet or play filmed in
+a house named at the end of its title takes that house (HOUSES).
+
+On 2026-12-24, for the 7,400 films still without any, data/producers.json was also filled once from: the film's Wikipedia page
+(production companies or producers of its infobox, ten languages), found through Wikidata by id, or by director, title and year;
+IMDb's files by director, title and year, then TMDB by the IMDb id this gave; AniList for Japanese animation.
 
 data/producers.json: {key: {"at": day looked up, "s": "Name, Name", "pp": 1 when they are people, not companies,
                                "tm": TMDB id when it was found by title and director}}
@@ -35,6 +42,12 @@ OUT = DATA / "producers.json"
 NEXT = DATA / "history-next.json"  # the all-time list while scripts/nightly.py prepares it (not in git)
 IMDB = DATA / "producers-imdb.json"
 RETRY = 60
+HOUSES = (  # "Lohengrin (Metropolitan Opera)", "Raymonda (Bolchoï-Pathé Live)"; not the distributors (Pathé Live, FRA Cinéma...)
+    (r"metropolitan op|\bmet\b ?-", "The Metropolitan Opera"),
+    (r"royal opera|royal ballet", "Royal Opera House"),
+    (r"op[ée]ra (national )?de paris", "Opéra National de Paris"),
+    (r"bolcho[iï]", "Bolshoi Theatre"),
+    (r"com[ée]die-fran[cç]aise", "Comédie-Française"))
 WORKERS = 24  # tmdb.get keeps them all under 25 requests a second
 _lock = threading.Lock()
 
@@ -74,6 +87,11 @@ def titles(*names):
     return list(dict.fromkeys(t for t in out if t))
 
 
+def house(title):
+    m = re.search(r"\(([^()]*)\)\s*$", title or "")
+    return next((name for words, name in HOUSES if m and re.search(words, m.group(1), re.I)), None)
+
+
 def missing():
     """{key: {tm, i, ac, now, film}} of every film without producers."""
     home = load(DATA / "home-films.json", {"films": []})["films"]
@@ -108,11 +126,11 @@ def from_tmdb(f):
 
 
 def wikidata(films, put):
-    """By IMDb id, else by TMDB id."""
-    for prop, field in (("P345", "i"), ("P4947", "tm")):
+    """By IMDb id, else by TMDB id, else by AlloCiné id."""
+    for prop, field in (("P345", "i"), ("P4947", "tm"), ("P1265", "ac")):
         ids = {}
         for k, f in films.items():
-            if f.get(field) and (field == "i" or not f.get("i")):
+            if f.get(field) and not (field != "i" and f.get("i") or field == "ac" and f.get("tm")):
                 ids.setdefault(str(f[field]), []).append(k)
         todo = list(ids)
         for n in range(0, len(todo), 250):
@@ -245,17 +263,20 @@ def fill_home(films, found=None):
     return n
 
 
-def fill_listed(films, found=None, home=None):
-    """This year's films and the older ones: what the home catalogue has for the same film, else data/producers.json."""
+def fill_listed(films, found=None, home=None, older=()):
+    """This year's films and the older ones: what the home catalogue has for the same film, else data/producers.json,
+    else the all-time list (`older`) for the same AlloCiné film, else the opera house or theatre in its title."""
     found, n = load(OUT, {}) if found is None else found, 0
     if home is None:
         home = load(DATA / "home-films.json", {"films": []})["films"]
     by_id = {f["id"]: f for f in home if f.get("pr")}
+    by_ac = {f["ac"]: f["prod"] for f in older if f.get("ac") and f.get("prod")}
     for f in films:
         if f.get("prod"):
             continue
         h, e = by_id.get(f["id"], {}), found.get(f["id"], {})
         s = e.get("s") if e.get("s") and (not h or h.get("pp")) else h.get("pr")
+        s = s or by_ac.get(f.get("ac")) or house(f.get("title"))
         if s:
             f["prod"] = s
             n += 1
@@ -276,7 +297,7 @@ def apply():
     print(f"history.json: {n} filled, {sum(1 for f in h['films'] if not f.get('prod'))} of {len(h['films'])} still without")
     path = DATA / "paris-cinema.json"  # in place: a rebuild would bring in whatever else is unfinished in data/
     y = load(path, {"films": []})
-    n = fill_listed(y["films"], found, d["films"])
+    n = fill_listed(y["films"], found, d["films"], h["films"])
     if n:  # the app only takes this list when its date is newer (same as build.py)
         body = {k: y[k] for k in ("format", "films", "showtimes", "cinemas", "boxoffice")}
         y["digest"] = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()

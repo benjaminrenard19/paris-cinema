@@ -155,7 +155,7 @@ def main():
         rep_count += 1
 
     from producers import fill_listed  # those AlloCiné doesn't list (yet)
-    fill_listed(films)
+    fill_listed(films, older=load(DATA / "history.json", {}).get("films", []))
     import posters  # those without a poster (data/found-posters.json)
     posters.fill_listed(films)
     import lengths  # those AlloCiné gives no length for, when the home catalogue has it

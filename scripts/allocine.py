@@ -246,11 +246,14 @@ def fill_languages(limit):
 
 def production(page):
     """Production companies from a film's casting page ("Sociétés" section, role "Production"),
-    or, when none is listed, the people credited as "Producteur"."""
+    or, when none is listed, the people credited as "Producteur", else "Producteur délégué" and so on."""
     rows = re.findall(r'md-table-row[^>]*>\s*<(?:span|a)[^>]*>(.*?)</(?:span|a)>\s*<span class="item light">(.*?)</span>', page, re.S)
     # (a row without a name of its own swallows the page up to the next one: only the last line is the name)
     names = lambda role: list(dict.fromkeys(text(n).splitlines()[-1].strip() for n, r in rows if text(r) == role and text(n)))
-    return ", ".join((names("Production") or names("Producteur"))[:4]) or None
+    for role in ("Production", "Coproduction", "Producteur", "Producteur délégué", "Coproducteur", "Producteur exécutif"):
+        if names(role):
+            return ", ".join(names(role)[:4])
+    return None
 
 
 def fill_producers(limit):
