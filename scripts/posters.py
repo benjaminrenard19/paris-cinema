@@ -7,13 +7,14 @@
 
 In this order:
 - hand: a TMDB poster chosen by hand, for titles worded differently (a programme takes the poster of one of its films);
+- td: for the cinema lists, the film's own poster on TMDB, found by title and director;
 - jw: JustWatch, in several countries' catalogues, by title, kept when its IMDb or TMDB id, its title, its year and its director agree;
 - ac: AlloCiné's search page, kept when the title and the director agree;
 - om: OMDb, by IMDb id (free key in .omdb-key, ignored by git, or OMDB_KEY; 1,000 look-ups a day);
 - wp: the main picture of the film's Wikipedia page in any language (found by IMDb or TMDB id), when it's upright;
 - still: a picture from the film on TMDB, when there is no poster anywhere.
 
-data/found-posters.json: {key: {"hand": path, "jw": id, "ac": url, "om": url, "wp": url, "still": path, "no": [sources whose picture was wrong],
+data/found-posters.json: {key: {"hand": path, "td": path, "jw": id, "ac": url, "om": url, "wp": url, "still": path, "no": [sources whose picture was wrong],
 "at": {source: day looked up}}}. The key is "tm<TMDB id>" for the films to watch at home, the film's id for the others.
 A source that had nothing is asked again after RETRY days. A poster TMDB gets later goes first.
 """
@@ -99,7 +100,7 @@ def missing():
             if (not f.get("poster") or f.get("px")) and f["id"] not in seen:
                 seen.add(f["id"])
                 out.append({"key": f["id"], "t": f["title"], "o": f.get("orig"), "y": int(f["date"][:4]), "d": f.get("dir"),
-                            "i": None, "tm": None, "v": 10 ** 9, "date": f["date"]})
+                            "i": None, "tm": int(f["id"][2:]) if re.fullmatch(r"tm\d+", f["id"]) else None, "v": 10 ** 9, "date": f["date"]})
     return sorted(out, key=lambda f: -f["v"])
 
 
@@ -232,11 +233,34 @@ def omdb(films):
         time.sleep(0.2)
 
 
+def find_any_year(f):
+    """The TMDB id of a film with exactly this title and director, whatever its date: some reached France years late."""
+    words = lambda name: " ".join(sorted(fold(name).split()))  # some have the family name first
+    ours, titles = {words(d) for d in re.split(r"[,/]", f["d"] or "")} - {""}, [t for t in (f["t"], f["o"]) if fold(t)]
+    for t in dict.fromkeys(titles) if ours else ():
+        for h in (tmdb.get("/search/movie", query=t, language="fr-FR") or {}).get("results", []):
+            if fold(h["title"]) != fold(t) != fold(h["original_title"]):
+                continue
+            crew = (tmdb.get(f"/movie/{h['id']}/credits") or {}).get("crew", [])
+            if ours & {words(c["name"]) for c in crew if c.get("job") == "Director"}:
+                return h["id"]
+    return None
+
+
+def identify(films):
+    """The TMDB and IMDb numbers of the films of the cinema lists, by title and director: the other sources go by them."""
+    def one(f):
+        i = f["tm"] or casts.find({"titles": [f["t"], f["o"]], "dir": f["d"], "date": f["date"], "rep": False}) or find_any_year(f)
+        m = (tmdb.get(f"/movie/{i}") or {}) if i else {}
+        f["tm"], f["i"], f["pp"] = i, m.get("imdb_id"), m.get("poster_path")
+    with concurrent.futures.ThreadPoolExecutor(tmdb.WORKERS) as pool:
+        list(pool.map(one, films))
+
+
 def stills(films):
     def one(f):
-        if not f["tm"]:  # a film of the cinema lists: its poster on TMDB, by title and director
-            i = casts.find({"titles": [f["t"], f["o"]], "dir": f["d"], "date": f["date"], "rep": False})
-            return (tmdb.get(f"/movie/{i}") or {}).get("poster_path") if i else None
+        if not f["tm"]:
+            return None
         pics = (tmdb.get(f"/movie/{f['tm']}/images") or {}).get("backdrops") or []
         return max(pics, key=lambda p: (not p.get("iso_639_1"), p.get("vote_average") or 0))["file_path"] if pics else None
     with concurrent.futures.ThreadPoolExecutor(tmdb.WORKERS) as pool:
@@ -247,6 +271,12 @@ def fetch():
     tmdb.KEY = tmdb.key()
     found, films = load(OUT, {}), missing()
     old = (datetime.date.today() - datetime.timedelta(days=RETRY)).isoformat()
+    identify([f for f in films if f.get("date") and any(found.get(f["key"], {}).get("at", {}).get(s, "") <= old for s in SOURCES)])
+    for f in films:
+        if f.get("pp"):
+            found.setdefault(f["key"], {}).setdefault("at", {})["td"] = TODAY
+            found[f["key"]]["td"] = f["pp"]
+    films = [f for f in films if not f.get("pp")]  # the others are looked up everywhere
 
     def run(name, source):
         todo = [f for f in films if not found.get(f["key"], {}).get(name)
@@ -274,7 +304,7 @@ def fetch():
 # MARK: - Into the lists ("px" marks a poster from here, so a better one can still replace it)
 
 def pick(e):
-    return next(((s, e[s]) for s in ("hand",) + SOURCES if e.get(s) and s not in e.get("no", [])), (None, None))
+    return next(((s, e[s]) for s in ("hand", "td") + SOURCES if e.get(s) and s not in e.get("no", [])), (None, None))
 
 
 def fill_home(films, found=None):
@@ -287,7 +317,7 @@ def fill_home(films, found=None):
             continue
         source, value = pick(found.get(f"tm{f['tm']}", {}))
         if source:
-            f[{"hand": "pt", "jw": "p", "still": "ps"}.get(source, "pu")] = value
+            f[{"hand": "pt", "td": "pt", "jw": "p", "still": "ps"}.get(source, "pu")] = value
             f["px"] = 1
             n += 1
     return n
@@ -300,7 +330,8 @@ def fill_listed(films, found=None):
             continue
         source, value = pick(found.get(f["id"], {}))
         if source:
-            f["poster"] = tmdb.IMG + "w342" + value if source in ("still", "hand") else value
+            f["poster"] = (tmdb.IMG + "w342" + value if source in ("still", "hand", "td") else
+                           f"https://images.justwatch.com/poster/{value}/s332/poster.jpg" if source == "jw" else value)
             f["px"] = 1
             n += 1
     return n
