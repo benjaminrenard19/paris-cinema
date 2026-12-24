@@ -173,6 +173,13 @@ struct PlanMyWeekView: View {
 
     private var days: [String] { (0..<7).map { D.addDays(week, $0) }.filter { $0 >= D.today } }
 
+    /// Your cinemas whose programme isn't known on any of the chosen days.
+    private var cinemasWithoutTimes: [String] {
+        let chosen = days.filter { (films[$0] ?? 0) > 0 }
+        guard !chosen.isEmpty else { return [] }
+        return store.myCinemas.filter { c in !chosen.contains { store.timesKnown(at: c, on: $0) } }
+    }
+
     private var constraints: WeekConstraints {
         WeekConstraints(films: films, weekdayFrom: weekdayFrom, weekendFrom: weekendFrom, latest: latest,
                         myCinemasOnly: myCinemasOnly, skipped: skipped)
@@ -272,6 +279,10 @@ struct PlanMyWeekView: View {
                      ? String(localized: "Choose at least one day.")
                      : String(localized: "No OTW film fits these days and times. Try other days, later sessions or any cinema."))
                     .foregroundStyle(.secondary)
+                if !cinemasWithoutTimes.isEmpty {
+                    Text("Times for these days aren't out yet at \(cinemasWithoutTimes.formatted(.list(type: .and))): some cinemas are only known on the day itself.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
             ForEach(picks) { p in
                 HStack(spacing: 12) {
@@ -318,8 +329,10 @@ struct PlanMyWeekView: View {
         guard films.isEmpty else { return }
         // The days you usually go, else Friday and Saturday
         let usual = store.habits.weekdays.isEmpty ? [6, 7] : Array(store.habits.weekdays.prefix(2))
-        for d in days { films[d] = usual.contains(D.weekday(d)) ? 1 : 0 }
-        if films.values.allSatisfy({ $0 == 0 }), let last = days.last { films[last] = 1 }
+        // Tonight only while a session can still start
+        let open = days.filter { $0 != D.today || D.stampString(Date()).time < latest }
+        for d in days { films[d] = open.contains(d) && usual.contains(D.weekday(d)) ? 1 : 0 }
+        if films.values.allSatisfy({ $0 == 0 }), let last = open.last { films[last] = 1 }
         recompute()
     }
 

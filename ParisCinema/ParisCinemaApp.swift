@@ -61,6 +61,7 @@ struct ParisCinemaApp: App {
                 await store.loadCredits()
                 await store.loadPeople()
                 await Guess.shared.refresh()
+                await Guess.shared.sendUnsent()
                 // Joined: send your points, name and animal (they may have changed), then read everyone
                 if Leaderboard.shared.joined { await Leaderboard.shared.upload() } else { await Leaderboard.shared.refresh() }
                 Guess.shared.scheduleReminders()

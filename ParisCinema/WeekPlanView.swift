@@ -547,7 +547,9 @@ struct PlanPicker: View {
     @ViewBuilder
     private var noSession: some View {
         Label(cinemaName.isEmpty ? String(localized: "Choose a cinema to see its sessions.")
-                                 : String(localized: "No session at \(cinemaName) on \(D.fmt(day, "EEEE d MMMM")).") ,
+                                 : store.timesKnown(at: cinemaName, on: day)
+                                 ? String(localized: "No session at \(cinemaName) on \(D.fmt(day, "EEEE d MMMM")).")
+                                 : String(localized: "The times at \(cinemaName) on \(D.fmt(day, "EEEE d MMMM")) aren't known yet."),
               systemImage: "calendar.badge.exclamationmark")
             .foregroundStyle(.orange)
         if let next = sessionDays(cinemaName).first(where: { $0 > day }) ?? sessionDays(cinemaName).first,

@@ -12,7 +12,8 @@ enum Backup {
     /// iOS's own keys, and ones that only make sense on this phone.
     static let skipPrefixes = ["Apple", "NS", "AK", "com.apple", "PK", "INNext", "WebKit", "MSV", "Carp", "_"]
     static let skipKeys: Set<String> = ["linkedBookmark", "linkedName", "backupFolder", "lastFeedCheck", "historyCheckedAt",
-                                        "calId", "calSync", "calEvents", "lastBackupAt", "cloudBackupAt", "listsLost"]
+                                        "calId", "calSync", "calEvents", "lastBackupAt", "cloudBackupAt", "listsLost", "guessUnsent",
+                                        "communityUid", "communityRefresh"]
 
     static func keep(_ key: String) -> Bool {
         !skipKeys.contains(key) && !skipPrefixes.contains { key.hasPrefix($0) }

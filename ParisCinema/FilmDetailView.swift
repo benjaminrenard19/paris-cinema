@@ -381,6 +381,8 @@ struct FilmDetailView: View {
                 }
                 Text(byDay.isEmpty
                      ? String(localized: "No showtimes known yet for this cinema. Pick any day, or check the calendar.")
+                     : byDay[p.d] == nil && !store.timesKnown(at: p.cn, on: p.d)
+                     ? String(localized: "This cinema's times for that day aren't known yet. A green dot means it shows the film that day.")
                      : String(localized: "A green dot means this cinema shows the film that day."))
                     .font(.caption).foregroundStyle(.secondary)
             }

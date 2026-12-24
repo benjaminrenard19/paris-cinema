@@ -221,15 +221,16 @@ final class Community {
 
     // MARK: Film of the day
 
-    /// guess/<day>/<your anonymous id> = tries (0 when you gave up). Only while you share anonymously.
-    func postGuess(day: String, tries: Int) async {
-        guard FirebaseConfig.isSet, CommunityCache.sharing, let token = try? await signIn(), let uid,
-              let u = url("guess/\(day)/\(uid)", token: token) else { return }
+    /// guess/<day>/<your anonymous id> = tries (0 when you gave up). Only while you share anonymously. False when it couldn't be sent.
+    func postGuess(day: String, tries: Int) async -> Bool {
+        guard FirebaseConfig.isSet, CommunityCache.sharing else { return true }
+        guard let token = try? await signIn(), let uid,
+              let u = url("guess/\(day)/\(uid)", token: token) else { return false }
         var req = URLRequest(url: u)
         req.httpMethod = "PUT"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try? JSONSerialization.data(withJSONObject: tries, options: .fragmentsAllowed)
-        _ = try? await json(req)
+        return (try? await json(req)) != nil
     }
 
     /// Every player's result for a day: tries, or 0 for those who gave up.
@@ -241,14 +242,15 @@ final class Community {
 
     /// guessAt/<day>/<your anonymous id> = the server's time when you found the film, written once,
     /// and only when you found it on the day itself: it says in what order players found it.
-    func postFound(day: String) async {
-        guard FirebaseConfig.isSet, CommunityCache.sharing, let token = try? await signIn(), let uid,
-              let u = url("guessAt/\(day)/\(uid)", token: token) else { return }
+    func postFound(day: String) async -> Bool {
+        guard FirebaseConfig.isSet, CommunityCache.sharing else { return true }
+        guard let token = try? await signIn(), let uid,
+              let u = url("guessAt/\(day)/\(uid)", token: token) else { return false }
         var req = URLRequest(url: u)
         req.httpMethod = "PUT"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try? JSONSerialization.data(withJSONObject: [".sv": "timestamp"])
-        _ = try? await json(req)
+        return (try? await json(req)) != nil
     }
 
     /// Takes your result for a day back (its film was replaced): guess/<day>/<id> and guessAt/<day>/<id>.

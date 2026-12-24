@@ -384,6 +384,7 @@ final class Guess {
             UserDefaults.standard.set(s, forKey: gamesKey)
         }
         Task {
+            unsent.subtract(dropped)
             for day in dropped { await Community.shared.deleteGuess(day: day) }
             await Leaderboard.shared.upload()
             Tournaments.shared.pushSoon(game: "guess")
@@ -395,9 +396,10 @@ final class Guess {
     /// Downloads the latest list (new films join it every week), at most every 6 hours.
     func refresh() async {
         if let last = lastRefresh, Date().timeIntervalSince(last) < 6 * 3600 { return }
-        lastRefresh = Date()
         guard let (data, resp) = try? await URLSession.shared.data(from: Self.remoteURL),
-              (resp as? HTTPURLResponse)?.statusCode == 200, use(data) else { return }
+              (resp as? HTTPURLResponse)?.statusCode == 200 else { return }
+        lastRefresh = Date()      // only once it answered: without a connection, the next opening tries again
+        guard use(data) else { return }
         try? data.write(to: Self.cacheURL, options: .atomic)
         applyResets()
     }
@@ -639,7 +641,23 @@ final class Guess {
         Tournaments.shared.pushSoon(game: "guess")
         checkBadges()
         scheduleReminders()
+        if game(day).finished, game(day).with == nil { unsent.insert(day) }
         Task { await refreshRank(day, post: true) }
+    }
+
+    /// Days whose result hasn't reached the server yet (finished offline).
+    private var unsent: Set<String> {
+        get { Set(UserDefaults.standard.stringArray(forKey: "guessUnsent") ?? []) }
+        set { UserDefaults.standard.set(newValue.sorted(), forKey: "guessUnsent") }
+    }
+
+    /// Sends the results finished without a connection.
+    func sendUnsent() async {
+        for day in unsent {
+            guard game(day).finished, game(day).with == nil else { unsent.remove(day); continue }
+            await refreshRank(day, post: true)
+            if unsent.contains(day) { return }   // still no connection
+        }
     }
 
     // MARK: Sloth Cinema players
@@ -650,8 +668,10 @@ final class Guess {
         guard g.finished, g.with == nil else { return }
         let foundOnTheDay = g.won == true && g.ended == day
         if post {
-            await Community.shared.postGuess(day: day, tries: g.won == true ? g.tries : 0)
-            if foundOnTheDay { await Community.shared.postFound(day: day) }
+            var sent = await Community.shared.postGuess(day: day, tries: g.won == true ? g.tries : 0)
+            // The order of finders goes by the server's clock: sent on another day, it would be wrong
+            if sent, foundOnTheDay, day == D.today { sent = await Community.shared.postFound(day: day) }
+            if sent { unsent.remove(day) }
         }
         if foundOnTheDay, let times = await Community.shared.foundTimes(day: day), let mine = times.mine {
             var updated = game(day)
