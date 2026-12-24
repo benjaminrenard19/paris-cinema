@@ -49,7 +49,7 @@ struct GuessView: View {
                         if g.finished {
                             GuessResultCard(day: day, game: g, answer: answer) { showArchive = true }
                         } else if FilmDuos.shared.waitingRace(day) {
-                            Label("Your race starts once everyone has answered. Hold on!", systemImage: "hourglass")
+                            Label("Your race hasn't started: wait for everyone, or open it above to go ahead.", systemImage: "hourglass")
                                 .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(14)

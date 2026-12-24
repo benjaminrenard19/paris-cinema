@@ -28,7 +28,7 @@ struct ParisCinemaApp: App {
                 }
                 .inviteDemo(store)
                 #endif
-                // Invitations to play the film of the day with friends only give 60 seconds to answer
+                // Invitations, starts and messages of the film of the day with friends, wherever you are in the app
                 .task { await FilmDuos.shared.listen() }
                 .onAppear {
                     Notifier.shared.attach { tap in

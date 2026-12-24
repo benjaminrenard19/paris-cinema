@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-wait-and-messages",
+   "date": "2026-12-24",
+   "emoji": "💬",
+   "en": {
+    "title": "Take your time, and talk",
+    "text": "Film of the day with friends: no more 60 seconds to join. Wait for everyone as long as you like, or go ahead without those who haven't answered. And tap 💬 to write to each other while you wait and while you play."
+   },
+   "fr": {
+    "title": "Prenez votre temps, et discutez",
+    "text": "Film du jour entre amis : fini les 60 secondes pour rejoindre. Attendez tout le monde aussi longtemps que vous voulez, ou commencez sans ceux qui n’ont pas répondu. Et touchez 💬 pour vous écrire pendant l’attente et pendant la partie."
+   }
+  },
+  {
    "id": "2026-12-all-time-films",
    "date": "2026-12-24",
    "emoji": "🎬",

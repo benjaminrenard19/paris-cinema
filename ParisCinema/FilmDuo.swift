@@ -13,16 +13,20 @@ import SwiftUI
 //   Race: you each play your own game of the same day (your real one, points included) and see the others'
 //   tries live. Whoever finds it in fewer tries wins, then whoever used fewer clues, then whoever found it first.
 //
-//   Starting: the friends you pick (up to 8) have 60 seconds to join. If everyone answers, it starts with
-//   whoever joined. If someone hasn't answered after 60 seconds, the players who are in vote for 30 more:
-//   a single no cancels the game, otherwise it starts without them (no vote counts as yes).
+//   Starting: no time limit. If everyone answers, it starts with whoever joined. Until then the players who
+//   are in can keep waiting (close the page, come back later) or, once one friend is in, any of them can go
+//   ahead without those who haven't answered. Whoever started it can also cancel. The first decision counts,
+//   and the server takes no answer after it. A game nobody starts closes after a day.
+//   Messages: everyone invited can write to the others, while waiting and while playing.
 //   A closed app hears nothing until it's opened: "Tell them first" sends friends a message with a link before you start.
 //   Every phone works this out by itself from what the server holds, so nobody has to be online to "start" it.
 //
 // On the server (database.rules.json):
 //   duos/<id> = {o: who started it, p: {uid: true} the friends invited, d: day, m: "team" or "race",
-//                ts: server time it was created (the 60 seconds count from it),
-//                j: {uid: true joined / false said no} (within 60 s), v: {uid: true / false} (the vote, within 90 s),
+//                ts: server time it was created (it can wait a day),
+//                j: {uid: true joined / false said no} (until it starts),
+//                v: {uid: true go ahead / false cancel} (one entry: the first decision),
+//                c: {push key: {u, t: text, ts}} (the messages),
 //                n/a: {uid: name / animal},
 //                f: uid of who starts (together, turn by turn only),
 //                g: {push key: {u, f: film id, ts}} (together; turn by turn the keys are t000, t001…, so a turn
@@ -66,6 +70,16 @@ struct DuoNews: Identifiable, Equatable {
     static func == (a: DuoNews, b: DuoNews) -> Bool { a.id == b.id }
 }
 
+/// A message between the players.
+struct DuoMessage: Hashable, Identifiable {
+    /// The server's key: in the order they were sent.
+    let id: String
+    let user: String
+    let text: String
+    let at: Date
+    static let maxLength = 300
+}
+
 struct DuoRacer: Hashable {
     var tries = 0
     var won: Bool?
@@ -87,8 +101,9 @@ struct DuoState: Hashable {
     var animals: [String: String] = [:]
     /// Invited friends' answers: true joined, false said no.
     var answers: [String: Bool] = [:]
-    /// The vote to play without those who didn't answer.
+    /// The decision: true go ahead without those who didn't answer, false cancel.
     var votes: [String: Bool] = [:]
+    var messages: [DuoMessage] = []
     /// When it was created, by the server's clock.
     var created: Date?
 
@@ -110,6 +125,11 @@ struct DuoState: Hashable {
         s.answers = (j["j"] as? [String: Any] ?? [:]).compactMapValues { $0 as? Bool }
         s.votes = (j["v"] as? [String: Any] ?? [:]).compactMapValues { $0 as? Bool }
         if let ts = (j["ts"] as? NSNumber)?.doubleValue { s.created = Date(timeIntervalSince1970: ts / 1000) }
+        s.messages = (j["c"] as? [String: Any] ?? [:]).sorted { $0.key < $1.key }.compactMap { k, v in
+            guard let d = v as? [String: Any], let u = d["u"] as? String, let t = d["t"] as? String else { return nil }
+            return DuoMessage(id: k, user: u, text: String(t.prefix(DuoMessage.maxLength)),
+                              at: Date(timeIntervalSince1970: ((d["ts"] as? NSNumber)?.doubleValue ?? 0) / 1000))
+        }
         var seen = Set<String>()
         for (_, v) in (j["g"] as? [String: Any] ?? [:]).sorted(by: { $0.key < $1.key }) {
             guard let d = v as? [String: Any], let u = d["u"] as? String, let f = d["f"] as? String, !seen.contains(f) else { continue }
@@ -130,13 +150,11 @@ struct DuoState: Hashable {
 enum DuoPhase: Equatable {
     /// Not read yet.
     case loading
-    /// Waiting for the invited friends to answer.
-    case lobby(until: Date)
-    /// Someone didn't answer: the players who are in decide whether to go without them.
-    case vote(until: Date, missing: [String])
+    /// Waiting for these friends to answer, for as long as the players who are in want.
+    case lobby(missing: [String])
     /// On, with these players (who started it first).
     case started([String])
-    /// Called off: nobody joined (nil), or this player said no in the vote.
+    /// Called off by this player; nil: nobody joined, or nobody started it within a day.
     case cancelled(by: String?)
 }
 
@@ -145,8 +163,8 @@ final class FilmDuos {
     static let shared = FilmDuos()
     /// Friends you can invite to one game (9 players with you).
     static let maxFriends = 8
-    static let joinWindow: TimeInterval = 60
-    static let voteWindow: TimeInterval = 30
+    /// A game nobody starts closes after this long (database.rules.json has the same).
+    static let waitLimit: TimeInterval = 86_400
 
     var duos: [DuoRef] = [] { didSet { save() } }
     var states: [String: DuoState] = [:]
@@ -163,6 +181,20 @@ final class FilmDuos {
         didSet { if known != oldValue { UserDefaults.standard.set(known.mapValues { Array($0) }, forKey: knownKey) } }
     }
     @ObservationIgnored private let knownKey = "filmDuosKnown"
+    /// The game whose waiting page is on screen, and the one whose messages are.
+    @ObservationIgnored var onLobby: String?
+    @ObservationIgnored var onChat: String?
+    /// Games you're in that hadn't started when last read: you're told when they do.
+    @ObservationIgnored private var awaiting = Set(UserDefaults.standard.stringArray(forKey: "filmDuosAwaiting") ?? []) {
+        didSet { if awaiting != oldValue { UserDefaults.standard.set(Array(awaiting), forKey: "filmDuosAwaiting") } }
+    }
+    /// The last message you've read, and the last one you were told about, by game.
+    private var readUpTo = UserDefaults.standard.dictionary(forKey: "filmDuosRead") as? [String: String] ?? [:] {
+        didSet { if readUpTo != oldValue { UserDefaults.standard.set(readUpTo, forKey: "filmDuosRead") } }
+    }
+    @ObservationIgnored private var toldUpTo = UserDefaults.standard.dictionary(forKey: "filmDuosTold") as? [String: String] ?? [:] {
+        didSet { if toldUpTo != oldValue { UserDefaults.standard.set(toldUpTo, forKey: "filmDuosTold") } }
+    }
 
     @ObservationIgnored private var pushing: [String: Task<Void, Never>] = [:]
     @ObservationIgnored private var raced = Set<String>()
@@ -179,6 +211,9 @@ final class FilmDuos {
         let kept = Set(duos.map(\.id))
         known = (UserDefaults.standard.dictionary(forKey: knownKey) as? [String: [String]] ?? [:])
             .filter { kept.contains($0.key) }.mapValues { Set($0) }
+        awaiting.formIntersection(kept)
+        readUpTo = readUpTo.filter { kept.contains($0.key) }
+        toldUpTo = toldUpTo.filter { kept.contains($0.key) }
         #if DEBUG
         if demo {
             duos = []
@@ -193,8 +228,8 @@ final class FilmDuos {
 
     #if DEBUG
     /// SLOTH_DEMO_DUO=1: no server; made-up friends play along. Camille joins after 3 seconds and Léo after 6;
-    /// Inès never answers (SLOTH_DEMO_DUO_ALL=1: she joins after 9). In the vote they all say yes
-    /// (SLOTH_DEMO_DUO_NO=1: Léo says no). SLOTH_DEMO_DUO_INVITE=race or team: Camille invites you,
+    /// Inès never answers (SLOTH_DEMO_DUO_ALL=1: she joins after 9), and whoever joined answers your messages.
+    /// When Camille invited you, she goes ahead after 25 seconds with SLOTH_DEMO_DUO_GO=1, or cancels with SLOTH_DEMO_DUO_NO=1. SLOTH_DEMO_DUO_INVITE=race or team: Camille invites you,
     /// Léo and Inès 5 seconds after launch (SLOTH_DEMO_DUO_INVITE_AFTER: that many seconds);
     /// SLOTH_DEMO_DUO_TURNS=1: that invitation is turn by turn and Léo starts.
     var demo: Bool { env("SLOTH_DEMO_DUO") == "1" }
@@ -209,15 +244,17 @@ final class FilmDuos {
         let me = myId
         var s = states[ref.id] ?? DuoState(created: ref.created)
         let t = Date().timeIntervalSince(s.created ?? ref.created)
-        for (i, b) in ref.invited.enumerated() where b != me && s.answers[b] == nil && t < Self.joinWindow {
+        for (i, b) in ref.invited.enumerated() where b != me && s.answers[b] == nil && s.votes.isEmpty {
             if b == "demoFriendInes0001" && env("SLOTH_DEMO_DUO_ALL") != "1" { continue }
             if t >= Double(3 * (i + 1)) { s.answers[b] = true }
         }
-        if t >= Self.joinWindow {
-            for b in ref.everyone where b != me && s.votes[b] == nil && (b == ref.owner || s.answers[b] == true) {
-                let no = b == "demoFriendLeo00001" && env("SLOTH_DEMO_DUO_NO") == "1"
-                if t >= Self.joinWindow + (no ? 5 : 3) { s.votes[b] = !no }
-            }
+        if ref.owner != me, t >= 25, s.votes.isEmpty, s.answers.count < ref.invited.count {
+            if env("SLOTH_DEMO_DUO_GO") == "1" { s.votes[ref.owner] = true }
+            if env("SLOTH_DEMO_DUO_NO") == "1" { s.votes[ref.owner] = false }
+        }
+        if let last = s.messages.last, last.user == me, Date().timeIntervalSince(last.at) >= 3,
+           let b = ref.everyone.first(where: { $0 != me && ($0 == ref.owner || s.answers[$0] == true) }) {
+            s.messages.append(DuoMessage(id: demoKey(s), user: b, text: "OK, 2 min !", at: Date()))
         }
         states[ref.id] = s
         clock = Date()
@@ -247,6 +284,8 @@ final class FilmDuos {
         }
         states[ref.id] = s
     }
+
+    private func demoKey(_ s: DuoState) -> String { String(format: "-demo%05d", s.messages.count) }
 
     private func demoInvite() {
         guard !demoInvited, let mode = env("SLOTH_DEMO_DUO_INVITE"), mode == "race" || mode == "team", let me = myId,
@@ -312,18 +351,16 @@ final class FilmDuos {
 
     func phase(_ ref: DuoRef) -> DuoPhase {
         guard let s = states[ref.id] else { return .loading }
-        let start = s.created ?? ref.created
         let joined = ref.invited.filter { s.answers[$0] == true }
         let pending = ref.invited.filter { s.answers[$0] == nil }
         let players = [ref.owner] + joined
         if pending.isEmpty { return joined.isEmpty ? .cancelled(by: nil) : .started(players) }
-        let open = start.addingTimeInterval(Self.joinWindow)
-        if clock < open { return .lobby(until: open) }
-        if joined.isEmpty { return .cancelled(by: nil) }
         if let no = players.first(where: { s.votes[$0] == false }) { return .cancelled(by: no) }
-        let close = open.addingTimeInterval(Self.voteWindow)
-        if players.allSatisfy({ s.votes[$0] == true }) || clock >= close { return .started(players) }
-        return .vote(until: close, missing: pending)
+        // Someone went ahead, or it was already played (games from before there was no time limit)
+        let begun = s.votes.values.contains(true) || !s.guesses.isEmpty || !s.racers.isEmpty || s.gaveUp != nil
+        if begun { return joined.isEmpty ? .cancelled(by: nil) : .started(players) }
+        if clock >= (s.created ?? ref.created).addingTimeInterval(Self.waitLimit) { return .cancelled(by: nil) }
+        return .lobby(missing: pending)
     }
 
     /// The players once it's on, else nobody.
@@ -339,7 +376,7 @@ final class FilmDuos {
 
     func deciding(_ ref: DuoRef) -> Bool {
         switch phase(ref) {
-        case .loading, .lobby, .vote: return true
+        case .loading, .lobby: return true
         default: return false
         }
     }
@@ -371,6 +408,7 @@ final class FilmDuos {
                              invited: picked.map(\.id), names: names, animals: animals, created: Date(), first: first)
             duos.append(ref)
             known[ref.id] = []
+            awaiting.insert(ref.id)
             states[ref.id] = DuoState(created: ref.created)
             clock = Date()
             return ref
@@ -398,6 +436,7 @@ final class FilmDuos {
         let ref = DuoRef(id: id, day: day, mode: mode, owner: me, invited: picked.map(\.id), names: names, animals: animals, created: Date(), first: starter)
         duos.append(ref)
         known[id] = []
+        awaiting.insert(id)
         named.insert(id)
         await refresh(ref)
         for f in picked {
@@ -412,7 +451,7 @@ final class FilmDuos {
         guard let me = myId else { return false }
         if join, known[ref.id] == nil { known[ref.id] = [] }
         #if DEBUG
-        if demo { states[ref.id, default: DuoState(created: ref.created)].answers[me] = join; clock = Date(); return true }
+        if demo { states[ref.id, default: DuoState(created: ref.created)].answers[me] = join; if join { awaiting.insert(ref.id) }; clock = Date(); return true }
         #endif
         guard await Community.shared.write("duos/\(ref.id)/j/\(me)", .put, join) else {
             problem = String(localized: "Couldn't send your answer: it may be too late.")
@@ -421,30 +460,33 @@ final class FilmDuos {
         }
         problem = nil
         states[ref.id, default: DuoState(created: ref.created)].answers[me] = join
+        if join { awaiting.insert(ref.id) }
         await refresh(ref)
         return true
     }
 
-    /// Play without those who didn't answer (true), or cancel the game (false).
-    func vote(_ ref: DuoRef, yes: Bool) async -> Bool {
+    /// Go ahead without those who haven't answered (true), or cancel the game (false). The first decision counts.
+    func decide(_ ref: DuoRef, go: Bool) async -> Bool {
         guard let me = myId else { return false }
         #if DEBUG
-        if demo { states[ref.id, default: DuoState(created: ref.created)].votes[me] = yes; clock = Date(); return true }
+        if demo { states[ref.id, default: DuoState(created: ref.created)].votes[me] = go; clock = Date(); return true }
         #endif
-        guard await Community.shared.write("duos/\(ref.id)/v/\(me)", .put, yes) else {
-            problem = String(localized: "Couldn't send your answer: it may be too late.")
+        guard await Community.shared.write("duos/\(ref.id)/v/\(me)", .put, go) else {
+            // Refused when someone decided first, or the last friend has just answered: then there's nothing left to say
             await refresh(ref)
-            return false
+            clock = Date()
+            problem = deciding(ref) ? String(localized: "That didn't go through. Check your connection and try again.") : nil
+            return !deciding(ref)
         }
         problem = nil
-        states[ref.id, default: DuoState(created: ref.created)].votes[me] = yes
+        states[ref.id, default: DuoState(created: ref.created)].votes[me] = go
         await refresh(ref)
         return true
     }
 
     // MARK: Mailbox
 
-    /// While the app is open: the mailbox every 5 seconds, so an invitation arrives within its 60 seconds.
+    /// While the app is open: the mailbox every 5 seconds, so invitations and messages arrive quickly.
     func listen() async {
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(5))
@@ -457,19 +499,87 @@ final class FilmDuos {
         }
     }
 
-    /// The games together you're in that are still on (a week at most), so a film a friend adds is announced
-    /// wherever you are in the app. The board on screen reads its own.
+    /// The games you're in that are waiting or still on, so a start, a film a friend adds or a message
+    /// is announced wherever you are in the app. The page on screen reads its own.
     private func follow() async {
-        let recent = Date().addingTimeInterval(-7 * 86_400)
-        for ref in duos where ref.isTeam && ref.created > recent && known[ref.id] != nil && ref.id != onBoard {
-            if states[ref.id] != nil {
-                if !deciding(ref) && !playing(ref) { continue }
-                if let answer = Guess.shared.answer(ref.day), state(ref).won(answer: answer.id) != nil { continue }
-            }
+        for ref in duos where follows(ref) && ref.id != onBoard && ref.id != onLobby && ref.id != onChat {
             await refresh(ref)
             clock = Date()
             settle(ref)
         }
+    }
+
+    private func follows(_ ref: DuoRef) -> Bool {
+        let age = Date().timeIntervalSince(ref.created)
+        guard age < 7 * 86_400 else { return false }
+        if awaiting.contains(ref.id) { return true }
+        guard age < (ref.isTeam ? 7 : 2) * 86_400 else { return false }
+        guard states[ref.id] != nil else { return true }
+        if deciding(ref) { return canWrite(ref) }
+        guard playing(ref) else { return false }
+        // Over: its messages for a day
+        if age < 86_400 { return true }
+        if ref.isTeam { return Guess.shared.answer(ref.day).map { state(ref).won(answer: $0.id) == nil } ?? false }
+        return !raceOver(ref)
+    }
+
+    /// A game you were waiting for has started, or was called off, while its page wasn't on screen.
+    private func announceStart(_ ref: DuoRef) {
+        guard awaiting.contains(ref.id), states[ref.id] != nil, !deciding(ref) else { return }
+        awaiting.remove(ref.id)
+        guard onLobby != ref.id else { return }
+        let info = ["type": "duo", "value": ref.id]
+        if playing(ref) {
+            Notifier.shared.notifyNow(id: "duo-start-" + ref.id,
+                                      title: ref.isTeam ? String(localized: "🤝 It's on!") : String(localized: "🏁 Your race is on!"),
+                                      body: String(localized: "With \(company(ref)). Tap to play."), info: info)
+        } else if case .cancelled(let by?) = phase(ref), by != myId {
+            Notifier.shared.notifyNow(id: "duo-start-" + ref.id, title: String(localized: "Game cancelled"),
+                                      body: String(localized: "\(name(by, in: ref)) cancelled the film of the day game."), info: info)
+        }
+    }
+
+    // MARK: Messages
+
+    /// You're invited and haven't said no.
+    func canWrite(_ ref: DuoRef) -> Bool { myId.map { ref.everyone.contains($0) && state(ref).answers[$0] != false } ?? false }
+
+    func unread(_ ref: DuoRef) -> Int {
+        let last = readUpTo[ref.id] ?? ""
+        return state(ref).messages.filter { $0.user != myId && $0.id > last }.count
+    }
+
+    func markRead(_ ref: DuoRef) {
+        guard let last = state(ref).messages.last?.id, last > readUpTo[ref.id] ?? "" else { return }
+        readUpTo[ref.id] = last
+    }
+
+    /// false when it couldn't be sent.
+    func say(_ text: String, in ref: DuoRef) async -> Bool {
+        let t = String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(DuoMessage.maxLength))
+        guard !t.isEmpty, let me = myId else { return false }
+        #if DEBUG
+        if demo {
+            var s = state(ref)
+            s.messages.append(DuoMessage(id: demoKey(s), user: me, text: t, at: Date()))
+            states[ref.id] = s
+            return true
+        }
+        #endif
+        guard await Community.shared.post("duos/\(ref.id)/c", ["t": t, "ts": [".sv": "timestamp"]]) else { return false }
+        await refresh(ref)
+        return true
+    }
+
+    /// Messages from the others since last time, unless they're on screen.
+    private func announceMessages(_ ref: DuoRef) {
+        guard canWrite(ref), onChat != ref.id else { return }
+        let last = max(readUpTo[ref.id] ?? "", toldUpTo[ref.id] ?? "")
+        let fresh = state(ref).messages.filter { $0.user != myId && $0.id > last }
+        guard let m = fresh.last else { return }
+        toldUpTo[ref.id] = m.id
+        Notifier.shared.notifyNow(id: "duo-chat-" + ref.id, title: "💬 " + name(m.user, in: ref), body: m.text,
+                                  info: ["type": "duo", "value": ref.id])
     }
 
     /// Films friends added to a shared board since last time: on the board when it's on screen, otherwise
@@ -548,7 +658,7 @@ final class FilmDuos {
         clock = Date()
         FriendsHub.shared.add(from, name: n, animal: a, tell: false)
         // Too late to answer: it's on the day's page, without a ping. Already pushed (Push.swift): once is enough.
-        guard Date() < ref.created.addingTimeInterval(Self.joinWindow), !(await Notifier.shared.wasPushed(key)) else { return }
+        guard deciding(ref), !(await Notifier.shared.wasPushed(key)) else { return }
         notifyInvite(ref, key: key)
     }
 
@@ -565,8 +675,8 @@ final class FilmDuos {
                              : String(localized: "🏁 \(who) challenges you to a race")
         }
         Notifier.shared.notifyNow(id: "duo-" + key, title: title,
-                                  body: ref.isTurns ? String(localized: "\(when), turn by turn: join in the next 60 seconds.")
-                                                    : String(localized: "\(when): join in the next 60 seconds."),
+                                  body: ref.isTurns ? String(localized: "\(when), turn by turn: tap to join.")
+                                                    : String(localized: "\(when): tap to join."),
                                   info: ["type": "duo", "value": ref.id])
     }
 
@@ -574,12 +684,14 @@ final class FilmDuos {
 
     func refresh(_ ref: DuoRef) async {
         #if DEBUG
-        if demo { demoStep(ref); announce(ref); return }
+        if demo { demoStep(ref); announce(ref); announceStart(ref); announceMessages(ref); return }
         #endif
         guard case .data(let doc) = await Community.shared.read("duos/" + ref.id), !doc.isEmpty else { return }
         let s = DuoState.parse(doc)
         if states[ref.id] != s { states[ref.id] = s }
         announce(ref)
+        announceStart(ref)
+        announceMessages(ref)
         // Your name and animal as you set them, once, for the players who don't have you as a friend
         if let me = myId, !named.contains(ref.id) {
             named.insert(ref.id)
@@ -918,7 +1030,7 @@ struct FilmDuoStartView: View {
                 } header: {
                     Text(picked.isEmpty ? String(localized: "With") : String(localized: "With (\(picked.count))"))
                 } footer: {
-                    Text("Up to 8 friends. They have 60 seconds to join. If someone doesn't answer, the players who are in vote: go without them, or cancel.")
+                    Text("Up to 8 friends. There's no time limit: wait for everyone, or go ahead without those who haven't answered.")
                 }
                 if !picked.isEmpty && !raceBlocked && !teamBlocked {
                     Section {
@@ -926,7 +1038,7 @@ struct FilmDuoStartView: View {
                             Label("Tell them first", systemImage: "message")
                         }
                     } footer: {
-                        Text("Your friends only see the invitation while Sloth Cinema is open. Send them a message, then tap Send here once they're ready.")
+                        Text("If a friend doesn't have notifications on, they only see the invitation when they open Sloth Cinema.")
                     }
                 }
                 if raceBlocked {
@@ -967,8 +1079,8 @@ struct FilmDuoStartView: View {
     /// The message that gets your friends to open the app before you start. The link goes inside it: some apps drop a separate one.
     private var heads: String {
         mode == "race"
-            ? String(localized: "🏁 Film of the day race? Open Sloth Cinema and wait for my invitation before you guess: you'll have 60 seconds to join.")
-            : String(localized: "🤝 Shall we find the film of the day together? Open Sloth Cinema and wait for my invitation: you'll have 60 seconds to join.")
+            ? String(localized: "🏁 Film of the day race? Open Sloth Cinema and wait for my invitation before you guess.")
+            : String(localized: "🤝 Shall we find the film of the day together? Open Sloth Cinema and wait for my invitation.")
     }
 
     private func send() {
@@ -992,6 +1104,7 @@ struct FilmDuoStartView: View {
 struct FilmDuoStrip: View {
     let day: String
     let open: (DuoRef) -> Void
+    @State private var chat: DuoRef?
 
     private var duos: FilmDuos { FilmDuos.shared }
 
@@ -1001,6 +1114,7 @@ struct FilmDuoStrip: View {
             VStack(spacing: 10) {
                 ForEach(list) { ref in card(ref) }
             }
+            .sheet(item: $chat) { DuoChatView(ref: $0).tint(Color.themeInk) }
         }
     }
 
@@ -1009,7 +1123,7 @@ struct FilmDuoStrip: View {
         switch duos.phase(ref) {
         case .loading:
             EmptyView()
-        case .lobby, .vote:
+        case .lobby:
             waiting(ref, title: title)
         case .cancelled:
             quiet(title, String(localized: "Cancelled"))
@@ -1028,11 +1142,14 @@ struct FilmDuoStrip: View {
         let me = duos.myId ?? ""
         let invitedMe = ref.owner != me && duos.state(ref).answers[me] == nil
         let line: String
-        switch duos.phase(ref) {
-        case .vote(_, let missing): line = String(localized: "Play without \(duos.names(missing, in: ref))? Vote now")
-        default: line = invitedMe ? String(localized: "\(duos.name(ref.owner, in: ref)) invites you: join now")
-                                  : String(localized: "Waiting for everyone to join…")
+        if invitedMe {
+            line = String(localized: "\(duos.name(ref.owner, in: ref)) invites you: tap to join")
+        } else if case .lobby(let missing) = duos.phase(ref) {
+            line = String(localized: "Waiting for \(duos.names(missing, in: ref))")
+        } else {
+            line = String(localized: "Waiting for everyone to join…")
         }
+        let unread = duos.unread(ref)
         return Button { open(ref) } label: {
             HStack(spacing: 12) {
                 ProgressView()
@@ -1041,6 +1158,7 @@ struct FilmDuoStrip: View {
                     Text(line).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
+                if unread > 0 { DuoUnread(count: unread) }
                 Text("Open").font(.subheadline.weight(.semibold))
                 Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
             }
@@ -1066,7 +1184,8 @@ struct FilmDuoStrip: View {
         let rows = duos.ranking(ref)
         let winner = duos.winner(ref)
         let me = duos.myId
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
             Text(title).font(.subheadline.weight(.bold))
             VStack(spacing: 4) {
                 ForEach(Array(rows.enumerated()), id: \.element.user) { i, row in
@@ -1088,12 +1207,21 @@ struct FilmDuoStrip: View {
             Text(duos.verdict(ref))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(mineWon ? Color.green : (winner != nil ? Color.orange : Color.secondary))
+            }
+            .accessibilityElement(children: .combine)
+            Button { chat = ref } label: {
+                HStack(spacing: 6) {
+                    Label("Messages", systemImage: "bubble.left.and.bubble.right")
+                    if duos.unread(ref) > 0 { DuoUnread(count: duos.unread(ref)) }
+                }
+                .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.orange.opacity(0.3)))
-        .accessibilityElement(children: .combine)
     }
 
     private func status(_ r: DuoRacer) -> String {
@@ -1122,6 +1250,7 @@ struct FilmDuoStrip: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
+                if duos.unread(ref) > 0 { DuoUnread(count: duos.unread(ref)) }
                 Text(won == nil ? "Play it" : "See").font(.subheadline.weight(.semibold))
                 Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
             }
@@ -1142,6 +1271,8 @@ struct FilmDuoScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var sending = false
     @State private var went = false
+    @State private var chat = false
+    @State private var confirmCancel = false
 
     private var duos: FilmDuos { FilmDuos.shared }
 
@@ -1163,9 +1294,29 @@ struct FilmDuoScreen: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
                 }
+                if duos.canWrite(ref) {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { chat = true } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: "bubble.left.and.bubble.right")
+                                if duos.unread(ref) > 0 { DuoUnread(count: duos.unread(ref)) }
+                            }
+                        }
+                        .accessibilityLabel("Messages")
+                    }
+                }
             }
             .task { await duos.watch(ref) }
             .onChange(of: phase, initial: true) { _, p in go(p) }
+            .onAppear { duos.onLobby = ref.id; duos.problem = nil }
+            .onDisappear { if duos.onLobby == ref.id { duos.onLobby = nil } }
+            .sheet(isPresented: $chat) { DuoChatView(ref: ref).tint(Color.themeInk) }
+            .confirmationDialog("Cancel the game?", isPresented: $confirmCancel, titleVisibility: .visible) {
+                Button("Cancel the game", role: .destructive) { send { await duos.decide(ref, go: false) } }
+                Button("Keep waiting", role: .cancel) {}
+            } message: {
+                Text("It's cancelled for everyone.")
+            }
         }
     }
 
@@ -1176,6 +1327,7 @@ struct FilmDuoScreen: View {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         Task {
             try? await Task.sleep(for: .seconds(1.5))
+            chat = false
             dismiss()
             play(ref.day)
         }
@@ -1219,19 +1371,21 @@ struct FilmDuoScreen: View {
             switch phase {
             case .loading:
                 ProgressView().frame(maxWidth: .infinity)
-            case .lobby(let until):
-                countdown(until) { String(localized: "Waiting for everyone to join: \($0) s") }
-                Text("If someone hasn't answered by then, the players who are in decide whether to go without them.")
+            case .lobby(let missing):
+                if missing.contains(me) {
+                    Label("\(duos.name(ref.owner, in: ref)) invites you", systemImage: "envelope.open").font(.headline)
+                } else {
+                    Label("Waiting for \(duos.names(missing, in: ref))", systemImage: "hourglass").font(.headline)
+                }
+                Text(s.answers.values.contains(true)
+                     ? "There's no time limit. It starts once everyone has answered, or as soon as one of you goes ahead."
+                     : "There's no time limit. Once a friend is in, you can go ahead without the others.")
                     .font(.footnote).foregroundStyle(.secondary)
-            case .vote(let until, let missing):
-                Text("\(duos.names(missing, in: ref)) didn't answer. Play without them?")
-                    .font(.headline)
-                Text("A single no cancels the game.").font(.footnote).foregroundStyle(.secondary)
-                countdown(until) { String(localized: "No answer in \($0) s counts as yes.") }
             case .cancelled(let by):
-                Text(by == nil ? String(localized: "Cancelled: nobody joined.")
-                     : by == me ? String(localized: "Cancelled: you said no.")
-                     : String(localized: "Cancelled: \(duos.name(by ?? "", in: ref)) didn't want to play without everyone."))
+                Text(by == nil ? (s.answers.values.contains(true) ? String(localized: "Closed: nobody started it within a day.")
+                                                                  : String(localized: "Cancelled: nobody joined."))
+                     : by == me ? String(localized: "You cancelled this game.")
+                     : String(localized: "\(duos.name(by ?? "", in: ref)) cancelled this game."))
                     .font(.headline)
             case .started(let players):
                 if players.contains(me) {
@@ -1248,22 +1402,12 @@ struct FilmDuoScreen: View {
         .background(Color.yellow.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
     }
 
-    private func countdown(_ until: Date, _ text: @escaping (Int) -> String) -> some View {
-        TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            Text(text(max(0, Int(until.timeIntervalSince(ctx.date).rounded(.up)))))
-                .font(.subheadline.weight(.semibold)).monospacedDigit()
-        }
-    }
-
     private func row(_ uid: String, phase: DuoPhase, s: DuoState) -> some View {
         let answered = uid == ref.owner ? true : s.answers[uid]
         let deciding: Bool = { if case .lobby = phase { return true }; return false }()
-        let voting: Bool = { if case .vote = phase { return true }; return false }()
         let state: String
         switch answered {
-        case true?:
-            if voting { state = s.votes[uid].map { $0 ? String(localized: "👍 Go") : String(localized: "👎 Cancel") } ?? String(localized: "✅ In · voting…") }
-            else { state = uid == ref.owner ? String(localized: "✅ Started it") : String(localized: "✅ In") }
+        case true?: state = uid == ref.owner ? String(localized: "✅ Started it") : String(localized: "✅ In")
         case false?: state = String(localized: "❌ Not this time")
         case nil: state = deciding ? String(localized: "⏳ Waiting…") : String(localized: "💤 No answer")
         }
@@ -1298,16 +1442,24 @@ struct FilmDuoScreen: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
-        case .vote where (ref.owner == me || s.answers[me] == true) && s.votes[me] == nil:
-            HStack(spacing: 10) {
-                Button { send { await duos.vote(ref, yes: true) } } label: {
-                    Text("Play without them").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+        case .lobby(let missing) where ref.owner == me || s.answers[me] == true:
+            VStack(spacing: 10) {
+                if s.answers.values.contains(true) {
+                    Button { send { await duos.decide(ref, go: true) } } label: {
+                        Text("Go ahead without \(duos.names(missing, in: ref))")
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent)
                 }
-                .buttonStyle(.borderedProminent)
-                Button(role: .destructive) { send { await duos.vote(ref, yes: false) } } label: {
-                    Text("Cancel the game").frame(maxWidth: .infinity).padding(.vertical, 6)
+                Button { dismiss() } label: {
+                    Label("Keep waiting", systemImage: "pause.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
                 }
                 .buttonStyle(.bordered)
+                Text("You can close this page: while the app is open, you're told when the game starts.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                if ref.owner == me {
+                    Button("Cancel the game", role: .destructive) { confirmCancel = true }.padding(.top, 4)
+                }
             }
             .disabled(sending)
         case .cancelled, .started:
@@ -1324,6 +1476,115 @@ struct FilmDuoScreen: View {
         sending = true
         Task {
             if await work() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+            sending = false
+        }
+    }
+}
+
+/// How many messages you haven't read.
+struct DuoUnread: View {
+    let count: Int
+    var body: some View {
+        Text(verbatim: "\(count)")
+            .font(.caption2.weight(.bold)).monospacedDigit().foregroundStyle(.white)
+            .padding(.horizontal, 6).padding(.vertical, 2)
+            .background(Color.red, in: Capsule())
+            .accessibilityLabel("\(count) unread messages")
+    }
+}
+
+/// The messages between the players of a game.
+struct DuoChatView: View {
+    let ref: DuoRef
+    @Environment(\.dismiss) private var dismiss
+    @State private var text = ""
+    @State private var sending = false
+    @State private var failed = false
+    @FocusState private var typing: Bool
+
+    private var duos: FilmDuos { FilmDuos.shared }
+    private var ready: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !sending }
+
+    var body: some View {
+        let messages = duos.state(ref).messages
+        NavigationStack {
+            ScrollView {
+                LazyVStack(spacing: 10) {
+                    ForEach(messages) { bubble($0) }
+                }
+                .padding()
+            }
+            .defaultScrollAnchor(.bottom)
+            .scrollDismissesKeyboard(.interactively)
+            .overlay {
+                if messages.isEmpty {
+                    ContentUnavailableView("No messages yet", systemImage: "bubble.left.and.bubble.right",
+                                           description: Text("Only the players invited to this game can read them."))
+                }
+            }
+            .safeAreaInset(edge: .bottom) { composer }
+            .navigationTitle("Messages")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+            }
+        }
+        .onAppear { duos.onChat = ref.id; duos.markRead(ref) }
+        .onDisappear { if duos.onChat == ref.id { duos.onChat = nil } }
+        .onChange(of: messages.last?.id) { _, _ in duos.markRead(ref) }
+        .task {
+            while !Task.isCancelled {
+                await duos.refresh(ref)
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
+    }
+
+    private func bubble(_ m: DuoMessage) -> some View {
+        let mine = m.user == duos.myId
+        return VStack(alignment: mine ? .trailing : .leading, spacing: 3) {
+            if !mine {
+                Text(verbatim: "\(duos.animal(m.user, in: ref)) \(duos.name(m.user, in: ref))")
+                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            Text(verbatim: m.text)
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .background(mine ? Color.themeInk.opacity(0.18) : Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 16))
+            Text(m.at, style: .time).font(.caption2).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
+        .padding(mine ? .leading : .trailing, 48)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var composer: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if failed {
+                Text("Your message wasn't sent. Try again.").font(.footnote).foregroundStyle(.red)
+            }
+            HStack(alignment: .bottom, spacing: 10) {
+                TextField("Message", text: $text, axis: .vertical)
+                    .lineLimit(1...4).focused($typing)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .background(Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 18))
+                    .onChange(of: text) { _, t in
+                        if t.count > DuoMessage.maxLength { text = String(t.prefix(DuoMessage.maxLength)) }
+                    }
+                Button { send() } label: { Image(systemName: "arrow.up.circle.fill").font(.title) }
+                    .disabled(!ready).accessibilityLabel("Send")
+            }
+        }
+        .padding(.horizontal).padding(.vertical, 8)
+        .background(.bar)
+    }
+
+    private func send() {
+        let t = text
+        sending = true
+        failed = false
+        Task {
+            let ok = await duos.say(t, in: ref)
+            if ok { if text == t { text = "" } } else { failed = true }
             sending = false
         }
     }

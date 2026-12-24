@@ -185,10 +185,10 @@
         {
           "id": "guess-duo",
           "emoji": "🤝",
-          "notes": ["2026-12-film-of-the-day-friends", "2026-12-tell-them-first", "2026-12-turn-by-turn"],
+          "notes": ["2026-12-film-of-the-day-friends", "2026-12-tell-them-first", "2026-12-turn-by-turn", "2026-12-wait-and-messages"],
           "added": "2026-12-23",
-          "en": { "title": "Film of the day with friends", "text": "In the film of the day, tap 👥 and pick up to 8 friends: race each other (fewest tries wins) or find it together on one shared board, live or turn by turn (you choose who starts). When a friend adds a film to the board, you're told. Tell them first with a message so their app is open: they have 60 seconds to join, and if someone doesn't answer, the others vote." },
-          "fr": { "title": "Le film du jour entre amis", "text": "Dans le film du jour, touchez 👥 et choisissez jusqu’à 8 amis : faites la course (le moins d’essais gagne) ou trouvez-le ensemble sur un seul tableau, en direct ou chacun son tour (vous choisissez qui commence). Quand un ami ajoute un film au tableau, l’app vous prévient. Prévenez-les d’abord par message pour que leur app soit ouverte : ils ont 60 secondes pour rejoindre, et si quelqu’un ne répond pas, les autres votent." }
+          "en": { "title": "Film of the day with friends", "text": "In the film of the day, tap 👥 and pick up to 8 friends: race each other (fewest tries wins) or find it together on one shared board, live or turn by turn (you choose who starts). When a friend adds a film to the board, you're told. There's no time limit to join: wait for everyone, or go ahead without those who haven't answered. Tap 💬 to write to each other while you wait and play." },
+          "fr": { "title": "Le film du jour entre amis", "text": "Dans le film du jour, touchez 👥 et choisissez jusqu’à 8 amis : faites la course (le moins d’essais gagne) ou trouvez-le ensemble sur un seul tableau, en direct ou chacun son tour (vous choisissez qui commence). Quand un ami ajoute un film au tableau, l’app vous prévient. Aucune limite de temps pour rejoindre : attendez tout le monde, ou commencez sans ceux qui n’ont pas répondu. Touchez 💬 pour vous écrire pendant l’attente et la partie." }
         },
         {
           "id": "guess-criteria",

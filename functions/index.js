@@ -3,7 +3,7 @@
 //
 // Trigger: a new note in mail/<uid>/<key> (written by a phone, checked by database.rules.json).
 // Sent only for an invitation ("d" note, m: race or team) that the server confirms: the duo exists,
-// the sender started it, the recipient is invited, and its 60 seconds to join haven't run out.
+// the sender started it, the recipient is invited, and it hasn't started or waited more than a day.
 // The device token comes from push/<uid> = {t: APNs token, e: "prod" or "sandbox", l: "fr" or "en"},
 // written by the app itself and readable by nobody else.
 //
@@ -24,7 +24,7 @@ const APNS_KEY = defineSecret("APNS_KEY");
 const APNS_KEY_ID = defineString("APNS_KEY_ID");
 const TEAM_ID = "C8X93FV7HX";
 const TOPIC = "com.benjaminrenard.pariscinema";
-const JOIN_WINDOW_MS = 60000;
+const JOIN_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 // APNs wants a provider token signed with the key, refreshed at most every 20 to 60 minutes
 let cached = { token: "", at: 0 };
@@ -49,8 +49,8 @@ function sendPush(device, sandbox, payload, collapseId) {
       "apns-topic": TOPIC,
       "apns-push-type": "alert",
       "apns-priority": "10",
-      // An invitation is worth nothing after its 60 seconds: don't deliver it later
-      "apns-expiration": String(Math.floor(Date.now() / 1000) + 60),
+      // An invitation is open for a day at most: don't deliver it later
+      "apns-expiration": String(Math.floor((Date.now() + JOIN_WINDOW_MS) / 1000)),
       "apns-collapse-id": collapseId,
     });
     let status = 0;
@@ -71,7 +71,7 @@ const TEXT = {
     team: (who, n) => (n > 0 ? `🤝 ${who} wants to find the film with you and ${n} others` : `🤝 ${who} wants to find the film with you`),
     today: "Today's film of the day",
     day: (d) => `Film of the day, ${d}`,
-    body: (when) => `${when}: join in the next 60 seconds.`,
+    body: (when) => `${when}: tap to join.`,
     friend: "A friend",
     locale: "en-GB",
   },
@@ -80,7 +80,7 @@ const TEXT = {
     team: (who, n) => (n > 0 ? `🤝 ${who} veut trouver le film avec vous et ${n} autres` : `🤝 ${who} veut trouver le film avec vous`),
     today: "Le film du jour",
     day: (d) => `Film du jour, ${d}`,
-    body: (when) => `${when} : rejoignez dans les 60 secondes.`,
+    body: (when) => `${when} : touchez pour rejoindre.`,
     friend: "Un ami",
     locale: "fr-FR",
   },
@@ -111,7 +111,7 @@ exports.invitePush = onValueCreated(
     const duo = duoSnap.val();
     const push = pushSnap.val();
     if (!duo || duo.o !== m.u || duo.m !== m.m || !duo.p || duo.p[uid] !== true) return;
-    if (typeof duo.ts !== "number" || Date.now() - duo.ts > JOIN_WINDOW_MS) return;
+    if (typeof duo.ts !== "number" || Date.now() - duo.ts > JOIN_WINDOW_MS || duo.v) return;
     if (!push || typeof push.t !== "string" || !/^[0-9a-f]{64,200}$/i.test(push.t)) return;
 
     const t = push.l === "fr" ? TEXT.fr : TEXT.en;
