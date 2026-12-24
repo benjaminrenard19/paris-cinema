@@ -8,18 +8,20 @@
   python3 scripts/sessions.py grandrex      # Le Grand Rex (legrandrex.com)
   python3 scripts/sessions.py studio28      # Studio 28 (cinema-studio28.fr)
   python3 scripts/sessions.py cineastes     # Le Cinéma des Cinéastes (cinema-des-cineastes.fr)
+  python3 scripts/sessions.py mk2           # the mk2 cinemas (mk2.com), every published day
   python3 scripts/sessions.py webedia       # Max Linder, Luminor, Le Louxor, Les 7 Parnassiens,
-                                            # Elysées Lincoln: their pages fill in the times in the
+                                            # Elysées Lincoln, Épée de Bois, Les 3 Luxembourg,
+                                            # Nouvel Odéon, Publicis: their pages fill in the times in the
                                             # browser, so they are opened in headless Chrome
 
 Cinemas publish their programme a week at a time (Wednesday to Tuesday), usually on the
 Monday or Tuesday before, so these sources reach next Tuesday, plus special screenings
-further ahead. AlloCiné's cinema pages (scripts/allocine.py theaters) add today and tomorrow
-for every other cinema (Pathé, mk2, Le Champo, Reflet Médicis, Escurial, Saint-André des Arts,
+further ahead. AlloCiné's cinema pages (scripts/allocine.py theaters) add today
+for every other cinema (Pathé, Le Champo, Reflet Médicis, Escurial, Saint-André des Arts,
 Christine).
 
 Every page is tried up to 5 times before a source gives up on it; a cinema whose website
-fails is still covered by AlloCiné for today and tomorrow.
+fails is still covered by AlloCiné for today.
 
 Each session can carry its version ("VF", "VOST" or "VO"), kept in "ver": {"YYYY-MM-DD": {"HH:MM": "VOST"}}.
 Each day a source has read for a cinema replaces what was stored for that cinema and day;
@@ -84,7 +86,9 @@ def get(url, encoding=None, referer=None):
     raise last
 
 
-CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = (shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+          or shutil.which(MAC_CHROME))
 
 
 def render(url, wait_ms=15000, ok=None):
@@ -178,7 +182,7 @@ class Films:
         if ac and int(ac) in self.by_ac:
             return self.by_ac[int(ac)]
         if not title:
-            return None
+            return self.repertory(ac=ac)
         k = slug(title)
         if k in self.by_slug:
             return self.by_slug[k]
@@ -577,6 +581,10 @@ WEBEDIA = [  # name in the app, page listing every film's sessions for one day (
     ("Les 7 Parnassiens", "https://www.multicine.fr/seances/?theater=C0025&date={d}"),
     ("Elysées Lincoln", "https://www.multicine.fr/seances/?theater=C0108&date={d}"),
     ("Les 5 Caumartin", "https://www.multicine.fr/seances/?theater=C0012&date={d}"),
+    ("Épée de Bois", "https://www.cine-epeedebois.fr/horaires/?date={d}"),
+    ("Les 3 Luxembourg", "https://www.lestroisluxembourg.com/horaires/?date={d}"),
+    ("Nouvel Odéon", "https://www.nouvelodeon.com/horaires/?date={d}"),
+    ("Publicis Cinémas", "https://www.publiciscinemas.com/horaires/?date={d}"),
 ]
 LOUXOR = ("Le Louxor", "https://www.cinemalouxor.fr")   # no day page: each film's page, per day
 
@@ -667,6 +675,9 @@ def webedia(col, days=8):
             if named and d not in named:
                 failed[name] = failed.get(name, 0) + 1     # the site showed another day: don't trust it
                 continue
+            if not sessions and "aucune s" not in page.lower().replace("\u00a0", " "):
+                failed[name] = failed.get(name, 0) + 1     # no session and no "aucune séance": not read properly
+                continue
             for ac, hours in sessions.items():
                 if only and ac != only:
                     continue
@@ -680,9 +691,63 @@ def webedia(col, days=8):
         print(f"{name}: {counts.get(name, 0)} sessions{extra}")
 
 
+# ---------------------------------------------------------------- mk2
+
+MK2 = {  # complex on mk2.com: {name of the cinema there: name in the app}
+    "mk2-bibliotheque": {"bibliothèque": "mk2 Bibliothèque", "bibliothèque x Centre Pompidou": "mk2 Bibliothèque x Centre Pompidou"},
+    "mk2-nation": {"nation": "mk2 Nation"},
+    "mk2-bastille-beaumarchais-fg-st-antoine": "mk2 Bastille",
+    "mk2-quai-seine-quai-loire": "mk2 Quai de Seine & Quai de Loire",
+    "mk2-gambetta": "mk2 Gambetta",
+    "mk2-parnasse": "mk2 Parnasse",
+    "mk2-odeon-st-germain-st-michel": "mk2 Odéon",
+    "mk2-beaubourg": "mk2 Beaubourg",
+}
+
+
+def mk2_version(attributes):
+    codes = {a.get("shortName") for a in attributes or []}
+    if "VF" in codes:
+        return "VF"
+    if "VO" in codes:
+        return "VOST" if "STFR" in codes else "VO"
+    return None
+
+
+def mk2(col, days=8):
+    """The programme each cinema's page on mk2.com loads: every published session, times in UTC."""
+    for slug_, names in MK2.items():
+        try:
+            raw, _ = get(f"https://prod-paris-cf.api.mk2.com/cinema-complex/{slug_}/sessions?lang=fr",
+                         referer=f"https://www.mk2.com/salle/{slug_}")
+            doc = json.loads(raw)
+        except Exception as ex:
+            print(f"{slug_}: {ex}", file=sys.stderr)
+            continue
+        time.sleep(PAUSE)
+        cinemas = {c["id"]: names if isinstance(names, str) else names.get(c["name"]) for c in doc.get("cinemas") or []}
+        films = {f["id"]: f.get("title") for f in doc.get("films") or []}
+        counts = {}
+        for x in doc.get("sessions") or []:
+            name, title = cinemas.get(x.get("cinemaId")), films.get(x.get("filmId"))
+            if not name or not title:
+                continue
+            t = datetime.datetime.fromisoformat(x["showTime"].replace("Z", "+00:00")).astimezone(PARIS)
+            col.add(name, t.date().isoformat(), t.strftime("%H:%M"), title=title, ver=mk2_version(x.get("attributes")))
+            counts.setdefault(name, set()).add(t.date())
+        for name, seen in counts.items():
+            for i in range(days):          # a day after the last published week isn't known yet
+                d = today() + datetime.timedelta(days=i)
+                if any(d <= other < d + datetime.timedelta(days=7) for other in seen):
+                    col.cover(name, d.isoformat())
+            print(f"{name}: {len(seen)} days")
+        for n in [c["name"] for c in doc.get("cinemas") or [] if not cinemas.get(c["id"])]:
+            print(f"{slug_}: unknown cinema {n}", file=sys.stderr)
+
+
 # ----------------------------------------------------------------
 
-SOURCES = {"ugc": ugc, "grandaction": grandaction, "balzac": balzac, "grandrex": grandrex, "studio28": studio28,
+SOURCES = {"ugc": ugc, "grandaction": grandaction, "balzac": balzac, "grandrex": grandrex, "studio28": studio28, "mk2": mk2,
            "cineastes": cineastes, "webedia": webedia}
 
 if __name__ == "__main__":

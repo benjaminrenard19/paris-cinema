@@ -15,7 +15,7 @@ from AlloCiné's public weekly release pages and film pages.
 
 data/showtimes.json: {film id: {"week", "updatedAt", "cinemas": [{"name", "address",
                                "times": {"YYYY-MM-DD": ["HH:MM"]}}]}}
-  Each cinema's public page lists that day's sessions (and some for the next day). Earlier
+  Each cinema's public page lists that day's sessions. Earlier
   days are dropped, today's list is replaced, later days already collected are kept.
 
 data/extras.json: {film id: {"ac": AlloCiné id, "poster": url, "press": 3.8, "spect": 4.0,
@@ -424,7 +424,8 @@ def parse_theater(page):
 
 
 def theaters():
-    """Today's (and some of tomorrow's) sessions from each cinema's public AlloCiné page."""
+    """Today's sessions from each cinema's public AlloCiné page. The coming days aren't on it: the page loads
+    them from an address AlloCiné's robots.txt closes to robots, so they come from the cinemas' own websites."""
     import sessions
     col = sessions.Collector(sessions.Films())
     addresses = sessions.cinema_addresses()
@@ -434,8 +435,13 @@ def theaters():
             addresses.setdefault(t["name"], t["address"])
     today = datetime.date.today().isoformat()
     done, failed = [], []
+    mk2 = {n for names in sessions.MK2.values() for n in ([names] if isinstance(names, str) else names.values())}
+    known = {c["name"] for e in sessions.load_json(sessions.SHOWTIMES, {}).values() for c in e.get("cinemas") or []
+             if (c.get("times") or {}).get(today)}
     for t in theaters_list:
         name = t["name"]
+        if name in mk2 and name in known:
+            continue      # read on mk2.com, which also tells Bibliothèque's two sites apart
         got = False
         for code in t["codes"]:
             try:
