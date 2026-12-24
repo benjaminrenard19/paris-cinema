@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-all-time-films",
+   "date": "2026-12-24",
+   "emoji": "🎬",
+   "en": {
+    "title": "Films of all time",
+    "text": "Search now finds films released in France of all time, not only since 2015: rate them, mark them as seen, and import them from other apps."
+   },
+   "fr": {
+    "title": "Les films de tous les temps",
+    "text": "La recherche trouve maintenant les films sortis en France de tous les temps, et plus seulement ceux sortis depuis 2015 : notez-les, marquez-les comme vus, et importez-les d’autres apps."
+   }
+  },
+  {
    "id": "2026-12-search-people",
    "date": "2026-12-23",
    "emoji": "👥",

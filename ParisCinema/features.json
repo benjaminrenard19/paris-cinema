@@ -8,6 +8,7 @@
       "en": { "title": "Find a film", "text": "The Films tab: every film released in Paris cinemas, week by week." },
       "fr": { "title": "Trouver un film", "text": "L’onglet Films : tous les films qui sortent dans les cinémas de Paris, semaine après semaine." },
       "features": [
+        {"id": "all-time", "emoji": "🎬", "notes": ["2026-12-all-time-films"], "added": "2026-12-24", "en": {"title": "Films of all time", "text": "Search now finds films released in France of all time, not only since 2015: rate them, mark them as seen, and import them from other apps."}, "fr": {"title": "Les films de tous les temps", "text": "La recherche trouve maintenant les films sortis en France de tous les temps, et plus seulement ceux sortis depuis 2015 : notez-les, marquez-les comme vus, et importez-les d’autres apps."}},
         {
           "id": "weeks",
           "emoji": "🗓️",

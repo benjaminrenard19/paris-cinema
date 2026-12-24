@@ -265,7 +265,7 @@ struct WeeksView: View {
                         }
                     }
                     // Not in cinemas now, but there to find, rate and mark as seen: since 2015, then all the others.
-                    past(found.older, title: String(localized: "Since 2015 · not in cinemas now"))
+                    past(found.older, title: String(localized: "All time · not in cinemas now"))
                     past(found.home, title: String(localized: "All other films"))
                 }
             }

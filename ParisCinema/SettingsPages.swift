@@ -80,7 +80,7 @@ struct DataView: View {
                 }
             }
             NavigationLink { CatalogueSettingsPage(close: close) } label: {
-                SettingsRow("Film catalogue", "Check for new times, films since 2015", icon: "arrow.clockwise")
+                SettingsRow("Film catalogue", "Check for new times, all-time films", icon: "arrow.clockwise")
             }
         }
 
@@ -594,7 +594,7 @@ private struct SettingsEntry: Identifiable {
         .init(String(localized: "Import paris-cinema.json"), .importing, "file claude fichier"),
         .init(String(localized: "Cinema for imported films"), .importing, "default défaut"),
         .init(String(localized: "Check for new films and times now"), .catalogue, "refresh update sessions actualiser mise à jour séances horaires"),
-        .init(String(localized: "Films since 2015"), .catalogue, "history older old historique anciens"),
+        .init(String(localized: "All-time films"), .catalogue, "history older old historique anciens"),
         .init(String(localized: "Report an issue"), .issue, "bug problem help idea contact feedback problème aide idée erreur"),
         .init(String(localized: "What's new"), .news, "update changes nouveautés mise à jour"),
         .init(String(localized: "Every feature"), .features, "help tour guide aide visite"),

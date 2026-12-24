@@ -662,15 +662,15 @@
 "Same ratings · All time" = "À égalité · Depuis toujours";
 "The order is the same for all time and for every year." = "L'ordre est le même depuis toujours et pour chaque année.";
 "Film history" = "Historique des films";
-"Films since 2015" = "Films depuis 2015";
+"All-time films" = "Films de tous les temps";
 "Older films" = "Films plus anciens";
 "Downloading…" = "Téléchargement…";
 "Cinema for imported films" = "Cinéma des films importés";
 "None" = "Aucun";
 "Not set" = "Non renseigné";
-"Every film released in France from 2015 to 2025, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year." = "Tous les films sortis en France de 2015 à 2025, avec affiches et notes. Ils servent à la recherche, aux imports et à vos films vus. La page Films reste sur cette année.";
+"Films released in France, of all time, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year." = "Les films sortis en France, de tous les temps, avec affiches et notes. Ils servent à la recherche, aux imports et à vos films vus. La page Films reste sur cette année.";
 "Not in cinemas now. Released %@." = "Plus au cinéma. Sorti le %@.";
-"Since 2015 · not in cinemas now" = "Depuis 2015 · plus au cinéma";
+"All time · not in cinemas now" = "De tous les temps · plus au cinéma";
 "The 60 most recent. Add a word to narrow it down." = "Les 60 plus récents. Ajoutez un mot pour affiner.";
 
 /* OTW popcorn, slideshow, double bookings, companions order, Mark all as seen */
@@ -706,9 +706,9 @@
 "Replace the other plans" = "Remplacer les autres séances";
 "Keep both" = "Garder les deux";
 "%@ at %@ overlaps %@ at %@, already in your week." = "%1$@ à %2$@ chevauche %3$@ à %4$@, déjà dans votre semaine.";
-"Films since 2015: off." = "Films depuis 2015 : désactivés.";
-"Films since 2015: downloading…" = "Films depuis 2015 : téléchargement…";
-"+ %lld older films, released since 2015: in search, imports and your watched films, not in the weeks." = "+ %lld films plus anciens, sortis depuis 2015 : dans la recherche, les imports et vos films vus, pas dans les semaines.";
+"All-time films: off." = "Films de tous les temps : désactivés.";
+"All-time films: downloading…" = "Films de tous les temps : téléchargement…";
+"+ %lld older films, from all time: in search, imports and your watched films, not in the weeks." = "+ %lld films plus anciens, de tous les temps : dans la recherche, les imports et vos films vus, pas dans les semaines.";
 "Out around %@" = "Sortie vers %@";
 "%@ film + about %lld min of trailers" = "film de %1$@ + environ %2$lld min de pubs et bandes-annonces";
 "Your OTW films on today" = "Vos films OTW à l’affiche aujourd’hui";
@@ -738,8 +738,8 @@
 "Actor" = "Acteur ou actrice";
 "%@ admissions" = "%@ entrées";
 "Best-known films" = "Films les plus connus";
-"Films released in France since 2015 that Sloth Cinema knows, the most seen first." = "Films sortis en France depuis 2015 que Sloth Cinema connaît, les plus vus d’abord.";
-"You've seen %lld of them. Films released in France since 2015 that Sloth Cinema knows, the most seen first." = "Vous en avez vu %lld. Films sortis en France depuis 2015 que Sloth Cinema connaît, les plus vus d’abord.";
+"Films of all time released in France that Sloth Cinema knows, the most seen first." = "Films de tous les temps sortis en France que Sloth Cinema connaît, les plus vus d’abord.";
+"You've seen %lld of them. Films of all time released in France that Sloth Cinema knows, the most seen first." = "Vous en avez vu %lld. Films de tous les temps sortis en France que Sloth Cinema connaît, les plus vus d’abord.";
 "Shows their best-known films" = "Affiche ses films les plus connus";
 "Actors" = "Acteurs et actrices";
 "Directors" = "Réalisation";
@@ -1769,7 +1769,7 @@
 "Remove from OTW at home" = "Retirer de OTW à la maison";
 "To rent or buy" = "À louer ou acheter";
 "Not on a platform right now" = "Sur aucune plateforme en ce moment";
-"Films released in France since 2015, and every film since 1930 on a French platform, are in the list. Any other title can be added as it's written." = "Les films sortis en France depuis 2015, et tous les films depuis 1930 sur une plateforme française, sont dans la liste. Tout autre titre peut être ajouté tel quel.";
+"Films of all time released in France, and those on a French platform, are in the list. Any other title can be added as it's written." = "Les films de tous les temps sortis en France, et ceux d'une plateforme française, sont dans la liste. Tout autre titre peut être ajouté tel quel.";
 "Subscription or free, this week" = "Abonnement ou gratuit, cette semaine";
 "IMDb rating out of 10, from its viewers' votes (stars out of 5)." = "Note IMDb sur 10, d’après les votes de ses spectateurs (étoiles sur 5).";
 "TMDB rating out of 10, from its users' votes (stars out of 5). IMDb has none for this film." = "Note TMDB sur 10, d’après les votes de ses utilisateurs (étoiles sur 5). IMDb n’en a pas pour ce film.";
@@ -2071,7 +2071,7 @@
 "Save, restore or share your lists" = "Sauvegarder, restaurer, partager vos listes";
 "A cloud backup is ready to restore" = "Une sauvegarde du cloud est prête à restaurer";
 "Film catalogue" = "Catalogue de films";
-"Check for new times, films since 2015" = "Nouveaux horaires, films depuis 2015";
+"Check for new times, all-time films" = "Nouveaux horaires, films de tous les temps";
 "About" = "À propos";
 "Tour, language, share the app" = "Visite, langue, partager l’app";
 "Import films" = "Importer des films";

@@ -1,7 +1,7 @@
 import SwiftUI
 
-// MARK: - Films since 2015
-// data/history.json (scripts/history.py): every film released in France from 2015 to 2025.
+// MARK: - All-time films
+// data/history.json (scripts/history.py): films released in France before this year, all time.
 // Used for search, imports, your watched films and their pages. The Films page stays on this year.
 
 struct HistoryFile: Decodable {
@@ -45,9 +45,9 @@ extension Store {
 
     /// The older films line in Settings › Film catalogue.
     var historySummary: String {
-        guard Store.historyOn else { return String(localized: "Films since 2015: off.") }
-        guard !history.isEmpty else { return String(localized: "Films since 2015: downloading…") }
-        return String(localized: "+ \(history.count) older films, released since 2015: in search, imports and your watched films, not in the weeks.")
+        guard Store.historyOn else { return String(localized: "All-time films: off.") }
+        guard !history.isEmpty else { return String(localized: "All-time films: downloading…") }
+        return String(localized: "+ \(history.count) older films, from all time: in search, imports and your watched films, not in the weeks.")
     }
 
     func dropHistory() {
@@ -76,7 +76,7 @@ struct HistorySettings: View {
 
     var body: some View {
         Section {
-            Toggle("Films since 2015", isOn: $historyOn)
+            Toggle("All-time films", isOn: $historyOn)
                 .onChange(of: historyOn) { _, on in
                     if on { Task { await store.loadHistory() } } else { store.dropHistory() }
                 }
@@ -86,7 +86,7 @@ struct HistorySettings: View {
         } header: {
             Text("Film history")
         } footer: {
-            Text("Every film released in France from 2015 to 2025, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year.")
+            Text("Films released in France, of all time, with posters and ratings. They're used for search, imports and your watched films. The Films page stays on this year.")
         }
     }
 }

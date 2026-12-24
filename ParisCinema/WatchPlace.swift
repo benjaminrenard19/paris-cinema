@@ -495,7 +495,7 @@ struct AddHomeWishView: View {
                         }
                         .disabled(adding)
                     } footer: {
-                        Text("Films released in France since 2015, and every film since 1930 on a French platform, are in the list. Any other title can be added as it's written.")
+                        Text("Films of all time released in France, and those on a French platform, are in the list. Any other title can be added as it's written.")
                     }
                 } else {
                     Text("Type a title: a film you'd like to watch on a platform, on TV or on DVD.")
