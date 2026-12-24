@@ -293,7 +293,12 @@ struct AddWatchedView: View {
     @State private var atHome = true
 
     private var byCategory: Bool { ratingMode == RatingMode.categories.rawValue }
-    private var finalRating: Double { byCategory ? RatingPart.overall(parts) : rating }
+    /// The film as it was rated before this edit.
+    private var saved: SeenEntry? { editingId.flatMap { store.seen[$0] } }
+    private var previous: Double { saved?.plainRating ?? 0 }
+    private var finalRating: Double { byCategory ? (parts.isEmpty ? previous : RatingPart.overall(parts)) : rating }
+    /// With one overall rating, the categories go only if that rating changed.
+    private var finalParts: [String: Double] { byCategory || rating == saved?.value ? parts : [:] }
 
     var body: some View {
         NavigationStack {
@@ -348,7 +353,7 @@ struct AddWatchedView: View {
                 if byCategory {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Rating")
-                        CategoryRatingPicker(parts: $parts)
+                        CategoryRatingPicker(parts: $parts, previous: previous)
                     }
                 } else {
                     HStack {
@@ -366,17 +371,17 @@ struct AddWatchedView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(editingId == nil ? String(localized: "Add") : String(localized: "Save")) {
-                        let rating = finalRating
+                        let rating = finalRating, parts = finalParts
                         if let id = editingId {
                             store.updateCustomSeen(id, title: title, day: D.str(day), rating: Int(rating), category: cat, poster: poster,
                                                    half: rating - Double(Int(rating)) >= 0.5)
-                            store.setRatingParts(id, byCategory ? parts : [:])
+                            store.setRatingParts(id, parts)
                             store.setCompanions(id, with)
                             store.setWords(id, rating > 0 ? words : [])
                             store.setAtHome(id, atHome)
                         } else if let id = store.addCustomSeen(title: title, day: D.str(day), rating: Int(rating), category: cat, poster: poster,
                                                                half: rating - Double(Int(rating)) >= 0.5) {
-                            store.setRatingParts(id, byCategory ? parts : [:])
+                            store.setRatingParts(id, parts)
                             store.setCompanions(id, with)
                             store.setWords(id, rating > 0 ? words : [])
                             store.setAtHome(id, atHome)

@@ -333,7 +333,8 @@ struct FilmDetailView: View {
                                                     set: { parts in
                                                         store.setSeen(f, value: RatingPart.overall(parts), on: day)
                                                         store.setRatingParts(f.id, parts)
-                                                    }))
+                                                    }),
+                                     previous: store.seen[f.id]?.plainRating ?? 0)
             }
         } else {
             HStack {

@@ -821,7 +821,7 @@ struct CheckInView: View {
                     if watched {
                         Section("How was it?") {
                             if byCategory {
-                                CategoryRatingPicker(parts: $parts, size: 22)
+                                CategoryRatingPicker(parts: $parts, previous: previous, size: 22)
                             } else {
                                 HStack {
                                     Spacer()
@@ -878,19 +878,26 @@ struct CheckInView: View {
         cinemaName = p?.cn ?? ""
         with = p?.w ?? []
         words = store.seen[checkIn.id]?.k ?? []
+        // Watched before: its rating stays unless you change it
+        rating = store.seen[checkIn.id]?.value ?? 0
         parts = store.seen[checkIn.id]?.cr ?? [:]
     }
 
     private var byCategory: Bool { ratingMode == RatingMode.categories.rawValue }
-    private var finalRating: Double { byCategory ? RatingPart.overall(parts) : rating }
+    private var saved: SeenEntry? { store.seen[checkIn.id] }
+    private var previous: Double { saved?.plainRating ?? 0 }
+    private var finalRating: Double { byCategory ? (parts.isEmpty ? previous : RatingPart.overall(parts)) : rating }
+    /// With one overall rating, the categories go only if that rating changed.
+    private var finalParts: [String: Double] { byCategory || rating == saved?.value ? parts : [:] }
 
     private func save() {
         guard let f = film else { return }
         if watched {
-            store.setSeen(f, value: finalRating, on: D.str(watchedOn))
-            store.setRatingParts(f.id, byCategory ? parts : [:])
+            let rating = finalRating, parts = finalParts
+            store.setSeen(f, value: rating, on: D.str(watchedOn))
+            store.setRatingParts(f.id, parts)
             store.setCompanions(f.id, with)
-            store.setWords(f.id, finalRating > 0 ? words : [])
+            store.setWords(f.id, rating > 0 ? words : [])
         } else {
             if let q = store.requestPlan(f, day: newDay, time: newTime, cinemaName: cinemaName) {
                 clashAsk = q

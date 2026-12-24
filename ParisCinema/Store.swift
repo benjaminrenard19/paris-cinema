@@ -3,7 +3,7 @@ import Observation
 
 /// Holds the film database and your lists (favourites, watched, plans).
 /// Film data comes from the export of the Claude page "Paris Cinema Weeks";
-/// your lists are saved on the phone in Documents/user.json.
+/// your lists are saved on the phone in Documents/user.json (ListsFile.swift).
 struct ScreeningRow {
     let cinema: String
     let times: [String]
@@ -111,6 +111,10 @@ final class Store {
     @ObservationIgnored var lastBackupContent: Data?
     /// A cloud backup bigger than what's on this phone, offered at first launch and in My profile › Backup.
     var cloudOffer: CloudBackupInfo?
+    /// Your lists' file (ListsFile.swift) can't be opened for now: nothing is saved until it can.
+    var listsLocked = false
+    /// Your lists' file was damaged and so was its copy: true until you restore a backup or go on without them.
+    var listsLost = UserDefaults.standard.bool(forKey: "listsLost")
 
     init() {
         loadUser()
@@ -119,7 +123,7 @@ final class Store {
         seedDemoStory()
         #endif
         refreshFromLinkedFile()
-        syncNotifications()
+        if !listsLocked { syncNotifications() }
         scheduleReleaseAlerts()
         watchSettingsForBackup()
     }
@@ -313,18 +317,6 @@ final class Store {
 
     // MARK: Your lists
 
-    private func loadUser() {
-        guard let data = try? Data(contentsOf: userURL), let u = try? JSONDecoder().decode(UserData.self, from: data) else { return }
-        favs = Set(u.favs ?? [])
-        seen = u.seen ?? [:]
-        plans = u.plans ?? [:]
-        myCinemas = u.myCinemas ?? []
-        extraCinemas = u.extraCinemas ?? []
-        homeWishes = u.home ?? []
-        // A film you've seen leaves One To Watch (also for lists saved before that rule)
-        favs.subtract(seen.keys)
-    }
-
     /// Adds anything from the page's lists that the phone doesn't have yet.
     private func merge(_ u: UserData) {
         for id in u.favs ?? [] { favs.insert(id) }
@@ -338,11 +330,15 @@ final class Store {
         #if DEBUG
         if demoStory { return }  // sample films are never saved
         #endif
+        if listsLocked {
+            unlockLists()   // saves too, once the file can be read
+            return
+        }
         let u = UserData(favs: favs.sorted(), seen: seen, plans: plans, myCinemas: myCinemas, extraCinemas: extraCinemas,
                          home: homeWishes.isEmpty ? nil : homeWishes)
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
-        if let data = try? enc.encode(u) { try? data.write(to: userURL, options: .atomic) }
+        if let data = try? enc.encode(u) { writeLists(data) }
         backupSoon()
         syncCommunity()
         syncNotifications()

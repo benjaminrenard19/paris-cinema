@@ -12,7 +12,7 @@ enum Backup {
     /// iOS's own keys, and ones that only make sense on this phone.
     static let skipPrefixes = ["Apple", "NS", "AK", "com.apple", "PK", "INNext", "WebKit", "MSV", "Carp", "_"]
     static let skipKeys: Set<String> = ["linkedBookmark", "linkedName", "backupFolder", "lastFeedCheck", "historyCheckedAt",
-                                        "calId", "calSync", "calEvents", "lastBackupAt", "cloudBackupAt"]
+                                        "calId", "calSync", "calEvents", "lastBackupAt", "cloudBackupAt", "listsLost"]
 
     static func keep(_ key: String) -> Bool {
         !skipKeys.contains(key) && !skipPrefixes.contains { key.hasPrefix($0) }
@@ -125,6 +125,7 @@ extension Store {
             extraCinemas += (u.extraCinemas ?? []).filter { !known.contains($0.name) }
             let wished = Set(homeWishes.map(\.id))
             homeWishes += (u.home ?? []).filter { !wished.contains($0.id) }
+            setListsLost(false)
         }
         if let s = obj["settings"] as? [String: Any] {
             let people = companions
@@ -199,6 +200,7 @@ extension Store {
         #if DEBUG
         if demoStory { return }  // sample films are never saved
         #endif
+        if listsUnsure { return }
         guard let bm = UserDefaults.standard.data(forKey: backupFolderKey) else { return }
         let content = try? JSONSerialization.data(withJSONObject: backupContent(), options: .sortedKeys)
         if !force, content != nil, content == lastBackupContent { return }
@@ -251,9 +253,13 @@ extension Store {
         #if DEBUG
         if demoStory { return }
         #endif
-        guard Backup.cloudOn else { return }
+        guard Backup.cloudOn, !listsUnsure else { return }
         if !force, let last = Backup.cloudBackupAt, Date().timeIntervalSince(last) < 7 * 86_400 { return }
-        if Backup.cloudBackupAt == nil, !UserDefaults.standard.bool(forKey: "cloudReplaceOK"), await checkCloudOffer() { return }
+        if Backup.cloudBackupAt == nil, !UserDefaults.standard.bool(forKey: "cloudReplaceOK") {
+            let (offered, failed) = await lookForCloudOffer()
+            // Couldn't look: a fuller backup may be there, so nothing is sent until next time
+            if offered || failed { return }
+        }
         guard localSize > 0 || !(UserDefaults.standard.string(forKey: "userName") ?? "").isEmpty,
               let data = backupData() else { return }
         if await Community.shared.uploadBackup(data) { Backup.cloudBackupAt = Date() }
@@ -262,11 +268,19 @@ extension Store {
     /// Looks for a cloud backup from an earlier install with more in it than this iPhone. True when one is offered.
     @discardableResult
     func checkCloudOffer() async -> Bool {
-        guard Community.shared.hasIdentity, let remote = await Community.shared.downloadBackup() else { return false }
-        let n = Backup.size(remote.data)
-        guard n > localSize else { cloudOffer = nil; return false }
-        cloudOffer = CloudBackupInfo(data: remote.data, date: remote.date, films: n)
-        return true
+        await lookForCloudOffer().offered
+    }
+
+    private func lookForCloudOffer() async -> (offered: Bool, failed: Bool) {
+        switch await Community.shared.downloadBackup() {
+        case .failed: return (false, true)
+        case .none: return (false, false)
+        case .found(let data, let date):
+            let n = Backup.size(data)
+            guard n > localSize else { cloudOffer = nil; return (false, false) }
+            cloudOffer = CloudBackupInfo(data: data, date: date, films: n)
+            return (true, false)
+        }
     }
 
     @discardableResult
@@ -279,12 +293,15 @@ extension Store {
 
     /// Restores the latest cloud backup (added to what's on the phone, like a file).
     func restoreFromCloud() async {
-        guard let remote = await Community.shared.downloadBackup() else {
+        switch await Community.shared.downloadBackup() {
+        case .failed:
+            message = String(localized: "Couldn't reach your cloud backup. Check your connection and try again.")
+        case .none:
             message = String(localized: "No cloud backup found for this iPhone.")
-            return
+        case .found(let data, _):
+            restoreBackup(data)
+            cloudOffer = nil
         }
-        restoreBackup(remote.data)
-        cloudOffer = nil
     }
 
     /// Starting fresh: this iPhone's data replaces the older cloud backup from now on.

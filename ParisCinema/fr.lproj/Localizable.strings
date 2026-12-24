@@ -2083,3 +2083,13 @@
 "Role" = "Rôle";
 "Directing" = "Réalisation";
 "Producing" = "Production";
+"Couldn't reach your cloud backup. Check your connection and try again." = "Impossible d’accéder à votre sauvegarde cloud. Vérifiez votre connexion et réessayez.";
+"Your lists couldn't be read" = "Impossible de lire vos listes";
+"Continue without them" = "Continuer sans elles";
+"The file with your watched films, OTW and plans is damaged. It's been kept, and your backups won't be replaced until you choose. A backup file can also be restored in Settings." = "Le fichier de vos films vus, de votre liste OTW et de vos séances prévues est endommagé. Il a été conservé, et vos sauvegardes ne seront pas remplacées tant que vous n’aurez pas choisi. Vous pouvez aussi restaurer un fichier de sauvegarde dans les Réglages.";
+"OK" = "OK";
+"You rated this film without categories. That rating stays until you replace it." = "Vous avez noté ce film sans catégories. Cette note reste jusqu’à ce que vous la remplaciez.";
+"Replace your rating?" = "Remplacer votre note ?";
+"Replace" = "Remplacer";
+"Keep my rating" = "Garder ma note";
+"Your rating of %@ out of 5 will become the average of the categories you rate." = "Votre note de %@ sur 5 deviendra la moyenne des catégories que vous notez.";

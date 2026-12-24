@@ -43,6 +43,7 @@ struct ParisCinemaApp: App {
                 ParisCinemaApp.trimMemory()
             }
             guard phase == .active else { return }
+            store.unlockLists()
             Theme.shared.apply()
             Theme.shared.scheduleIcon()     // a new season or event since last time
             store.refreshFromLinkedFile()
@@ -97,6 +98,9 @@ struct ContentView: View {
     @State private var whatsNew: [WhatsNewItem] = []
     /// Settings › Colours and stage › App icon, opened from its What's new note.
     @State private var showIcons = false
+    /// Your lists were damaged (ListsFile.swift): the question, then what the restore did.
+    @State private var askListsLost = false
+    @State private var restoreNote: String?
 
     /// First the welcome (name, cinemas, versions, sorting), then the tutorial.
     enum Cover: String, Identifiable {
@@ -244,8 +248,25 @@ struct ContentView: View {
         } message: { _ in
             Text("Only the people in it see the standings. Your points or your picks count from now on.")
         }
+        .alert("Your lists couldn't be read", isPresented: $askListsLost) {
+            Button("Restore from the cloud") {
+                Task { await store.restoreFromCloud(); restoreNote = store.message }
+            }
+            Button("Continue without them", role: .destructive) { store.setListsLost(false) }
+            Button("Not now", role: .cancel) {}
+        } message: {
+            Text("The file with your watched films, OTW and plans is damaged. It's been kept, and your backups won't be replaced until you choose. A backup file can also be restored in Settings.")
+        }
+        .alert(restoreNote ?? "", isPresented: Binding(get: { restoreNote != nil }, set: { if !$0 { restoreNote = nil } })) {
+            Button("OK") {}
+        }
         .onOpenURL { store.openLink($0) }
         .onChange(of: cover == nil, initial: true) { _, ready in
+            // Damaged lists come before everything else
+            if ready, store.listsLost {
+                Task { try? await Task.sleep(for: .milliseconds(600)); askListsLost = true }
+                return
+            }
             // A fresh install has just been through the welcome: its notes are marked as seen, not shown
             // Nomination day: the red carpet first; what's new waits for the next launch
             if ready, guessIntroShown, let c = Awards.shared.premiereDue {
