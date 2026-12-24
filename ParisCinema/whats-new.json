@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
     {
+      "id": "2026-12-red-nose",
+      "date": "2026-12-24",
+      "emoji": "🦌",
+      "en": {
+        "title": "A red nose for Christmas",
+        "text": "The deer, the donkey, the zebra, the goat and the sheep now have their whole body, each with its treat: a clover, a carrot, a green shoot, a flower. And all December long, the deer’s nose turns red and glows. Choose yours in My profile."
+      },
+      "fr": {
+        "title": "Un nez rouge pour Noël",
+        "text": "Le cerf, l’âne, le zèbre, la chèvre et le mouton ont maintenant tout leur corps, chacun avec son petit plaisir : un trèfle, une carotte, une jeune pousse, une fleur. Et pendant tout le mois de décembre, le nez du cerf devient rouge et brille. Choisissez le vôtre dans Mon profil."
+      },
+      "image": "WhatsNew-rednose"
+    },
+    {
       "id": "2026-12-farm-forest",
       "date": "2026-12-24",
       "emoji": "🦄",

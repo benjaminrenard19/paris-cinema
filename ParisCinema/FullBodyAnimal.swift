@@ -189,6 +189,11 @@ struct Species: Equatable {
             "🐗": Species(coat: [0xA0826C, 0x745946, 0x35261B, 0x54402F], belly: nil, feet: [0x5A4A40, 0x352A24, 0x17110E], tail: .none, quad: Build(top: 158, low: 212, leg: 12, head: CGPoint(x: 68, y: 166), neck: 25, hump: 12, tuck: 5, tail: .tuft, hair: [0x6E5442, 0x41301F, 0x1F150C], hide: .bristles, treat: "🌰", bite: 27, biteAt: CGPoint(x: 0, y: 33))),
             "🐮": Species(coat: [0xFCF9EF, 0xF0EBDF, 0x9A9284, 0xCFC8BA], belly: nil, feet: [0x7A6A60, 0x4A3D37, 0x241B17], tail: .none, mark: 0x8A4A26, snack: .daisy, cow: true),
             "🐷": Species(coat: [0xFEDDD1, 0xF6C2B4, 0xB06F60, 0xE0A596], belly: nil, feet: [0xB9796A, 0x8F5648, 0x55291F], tail: .none, snack: .corn, pig: true),
+            "🦌": Species(coat: [0xD9A468, 0xB57A3E, 0x5E3917, 0x8E5D2D], belly: 0xF6E6CF, feet: [0x5A4338, 0x35241C, 0x170E0A], tail: .none, quad: Build(top: 130, low: 173, leg: 11, head: CGPoint(x: 68, y: 96), neck: 13, tuck: 8, tail: .puff, hair: [0xFFFFFF, 0xF3E9DC, 0xB49E84], treat: "🍀", specs: -2, bite: 24, biteAt: CGPoint(x: 1, y: 40))),
+            "🫏": Species(coat: [0xB9BCC2, 0x92969E, 0x4A4D55, 0x73777F], belly: 0xE9E6E0, feet: [0x5F6068, 0x3A3B42, 0x18181C], tail: .none, quad: Build(top: 134, low: 182, leg: 12.5, head: CGPoint(x: 68, y: 106), neck: 16, tuck: 4, tail: .tuft, hair: [0x5E5F68, 0x37383F, 0x18191D], treat: "🥕", bite: 34, biteAt: CGPoint(x: 5, y: 45))),
+            "🦓": Species(coat: [0xFFFFFF, 0xEEEEF0, 0x8C8D95, 0xCFCFD6], belly: nil, feet: [0x4A4A50, 0x2A2A2F, 0x0E0E11], tail: .none, quad: Build(top: 127, low: 176, leg: 12.5, head: CGPoint(x: 68, y: 94), neck: 16, tuck: 5, tail: .tuft, hair: [0x4A4A50, 0x232327, 0x0C0C0E], hide: .stripes, treat: "🌱", bite: 28, biteAt: CGPoint(x: 0, y: 49))),
+            "🐐": Species(coat: [0xE3CBA6, 0xC3A378, 0x6E5535, 0x9C7F58], belly: 0xF7EEDF, feet: [0x5A4A3A, 0x352B20, 0x17120C], tail: .none, quad: Build(top: 158, low: 207, leg: 10.5, head: CGPoint(x: 68, y: 140), neck: 14, tuck: 4, tail: .puff, hair: [0xE3CBA6, 0xB08E60, 0x6E5535], treat: "🌼", chin: 11, bite: 24, biteAt: CGPoint(x: 7, y: 30))),
+            "🐑": Species(coat: [0xFFFFFF, 0xF1EEE8, 0xB3ABA0, 0xD8D2C8], legs: [0xF0DCC6, 0xD9BFA4, 0x8A6E54, 0xBBA084], belly: nil, feet: [0x6A5A4C, 0x40352C, 0x1C1611], tail: .none, quad: Build(top: 156, low: 212, leg: 10.5, head: CGPoint(x: 68, y: 156), neck: 14, tail: .puff, hair: [0xFFFFFF, 0xF1EEE8, 0xB3ABA0], hide: .wool, treat: "🌸", specs: 1, bite: 22, biteAt: CGPoint(x: 6, y: 30))),
             "🐴": Species(coat: [0xD2BF7C, 0xAF9B52, 0x5E4F24, 0x8A7839], belly: nil, feet: [0x6A5A48, 0x3F3328, 0x1E1711], tail: .none, quad: Build(top: 124, low: 174, leg: 13, head: CGPoint(x: 68, y: 92), neck: 17, tuck: 7, tail: .flow, treat: "🍎", bite: 27, biteAt: CGPoint(x: 1, y: 45))),
             "🦄": Species(coat: [0xFFFFFF, 0xF0EDF8, 0xA79AC8, 0xD3CAE6], belly: nil, feet: [0xF5B8EC, 0xD77FD2, 0x8E4590], tail: .none, quad: Build(top: 125, low: 174, leg: 12.5, head: CGPoint(x: 68, y: 94), neck: 16, tuck: 7, tail: .flow, hair: [0xF07BF5, 0xC33CD6, 0x7A1C94], treat: "🍭", bite: 31, biteAt: CGPoint(x: 3, y: 46))),
             "🫎": Species(coat: [0xAE7450, 0x85503A, 0x43261A, 0x653B2A], belly: nil, feet: [0x5A4338, 0x35241C, 0x170E0A], tail: .none, quad: Build(top: 120, low: 170, leg: 12.5, head: CGPoint(x: 70, y: 100), grow: 1.36, neck: 14, hump: 13, tuck: 6, sock: 0xC9A883, tail: .puff, hair: [0xC9A883, 0x9A6B4B, 0x5A3420], treat: "🌿", specs: 7, bite: 28, biteAt: CGPoint(x: 0, y: 31))),
@@ -294,6 +299,8 @@ struct LivingAnimal: View {
     private var spooky: Bool { hat == .witch }
     /// Winter: the fox is a white one.
     var snowy = false
+    /// December: the deer has a shiny red nose.
+    var rudolph = false
     /// When it was last tapped (the stage's own button lies over it, so the stage tells it).
     var tapped: Date? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -317,7 +324,7 @@ struct LivingAnimal: View {
             let now = moment(t, tap: reduceMotion ? nil : tapped.map { max(0, tl.date.timeIntervalSince($0)) },
                              quiet: tl.date.timeIntervalSince(LastTouch.at))
             BodyFigure(kind: kind, hanging: hanging, act: now.act, since: now.since, length: now.length, t: t,
-                       wear: now.act.inPyjamas ? .pyjamas : wear, hat: now.act.inPyjamas ? nil : hat, crown: crown, trophy: trophy, spooky: spooky, snowy: snowy,
+                       wear: now.act.inPyjamas ? .pyjamas : wear, hat: now.act.inPyjamas ? nil : hat, crown: crown, trophy: trophy, spooky: spooky, snowy: snowy, rudolph: rudolph,
                        royal: kind.isCorgi && !crown && !now.act.inPyjamas && (hour == 16 || regal))
                 .rotationEffect(.degrees(hanging ? sin(t * 1.2) * 2.5 : 0), anchor: UnitPoint(x: 0.5, y: 0.08))
         }
@@ -418,6 +425,8 @@ struct BodyFigure: View {
     var spooky = false
     /// Winter: the fox puts on its white coat.
     var snowy = false
+    /// December: the deer has a shiny red nose.
+    var rudolph = false
     /// The corgi, some days: a royal crown in place of its hat.
     var royal = false
     /// The corgi without its stick, and how hard its fluffy bottom wiggles (0…1).
@@ -1795,7 +1804,14 @@ struct BodyFigure: View {
         let h = face(25, 17, 14, -30, 34); soft(&c, h, 8); treat(&c)
         for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 14.5, -3), 19, 21), 0xF6E6CF, 2.6, 0.75) }
         patch(&c, h, oval(p(0, 28), 34, 24), 0xFFF8EC)
-        nose(&c, 20, 6.6); if !mouthful || asleep { grin(&c, 28, 6) }
+        if rudolph || hat == .santa {
+            // It glows softly, like a little lamp, a bit less in its sleep
+            let glow = (asleep ? 0.22 : 0.36) + wave(2.2, 0.1)
+            c.fill(oval(p(0, 18), 46, 46), with: .radialGradient(Gradient(colors: [Color(hex: 0xFF4A3D).opacity(glow), Color(hex: 0xFF4A3D).opacity(0)]), center: p(0, 18), startRadius: 4, endRadius: 23))
+            volume(&c, oval(p(0, 18), 17, 15.5), Color(hex: 0xFF6A5C), Color(hex: 0xE3202A), Color(hex: 0x8E0F1C), rim: 2.4)
+            c.fill(oval(p(-3, 14), 5.6, 3.6, -20), with: .color(.white.opacity(0.85)))
+        } else { nose(&c, 20, 6.6) }
+        if !mouthful || asleep { grin(&c, 29, 6) }
         gaze(&c, 14.5, -2, 12, 15, lash: true); blush(&c, 19, 11, 0.35)
     }
 

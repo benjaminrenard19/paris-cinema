@@ -370,6 +370,8 @@ struct LivingAnimal: View {
     private var spooky: Bool { hat == .witch }
     /// Winter: the fox is a white one.
     var snowy = false
+    /// December: the deer has a shiny red nose.
+    var rudolph = false
     /// When it was last tapped (the stage's own button lies over it, so the stage tells it).
     var tapped: Date? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -393,7 +395,7 @@ struct LivingAnimal: View {
             let now = moment(t, tap: reduceMotion ? nil : tapped.map { max(0, tl.date.timeIntervalSince($0)) },
                              quiet: tl.date.timeIntervalSince(LastTouch.at))
             BodyFigure(kind: kind, hanging: hanging, act: now.act, since: now.since, length: now.length, t: t,
-                       wear: now.act.inPyjamas ? .pyjamas : wear, hat: now.act.inPyjamas ? nil : hat, crown: crown, trophy: trophy, spooky: spooky, snowy: snowy,
+                       wear: now.act.inPyjamas ? .pyjamas : wear, hat: now.act.inPyjamas ? nil : hat, crown: crown, trophy: trophy, spooky: spooky, snowy: snowy, rudolph: rudolph,
                        royal: kind.isCorgi && !crown && !now.act.inPyjamas && (hour == 16 || regal))
                 .rotationEffect(.degrees(hanging ? sin(t * 1.2) * 2.5 : 0), anchor: UnitPoint(x: 0.5, y: 0.08))
         }
@@ -494,6 +496,8 @@ struct BodyFigure: View {
     var spooky = false
     /// Winter: the fox puts on its white coat.
     var snowy = false
+    /// December: the deer has a shiny red nose.
+    var rudolph = false
     /// The corgi, some days: a royal crown in place of its hat.
     var royal = false
     /// The corgi without its stick, and how hard its fluffy bottom wiggles (0…1).
@@ -1871,7 +1875,14 @@ struct BodyFigure: View {
         let h = face(25, 17, 14, -30, 34); soft(&c, h, 8); treat(&c)
         for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 14.5, -3), 19, 21), 0xF6E6CF, 2.6, 0.75) }
         patch(&c, h, oval(p(0, 28), 34, 24), 0xFFF8EC)
-        nose(&c, 20, 6.6); if !mouthful || asleep { grin(&c, 28, 6) }
+        if rudolph || hat == .santa {
+            // It glows softly, like a little lamp, a bit less in its sleep
+            let glow = (asleep ? 0.22 : 0.36) + wave(2.2, 0.1)
+            c.fill(oval(p(0, 18), 46, 46), with: .radialGradient(Gradient(colors: [Color(hex: 0xFF4A3D).opacity(glow), Color(hex: 0xFF4A3D).opacity(0)]), center: p(0, 18), startRadius: 4, endRadius: 23))
+            volume(&c, oval(p(0, 18), 17, 15.5), Color(hex: 0xFF6A5C), Color(hex: 0xE3202A), Color(hex: 0x8E0F1C), rim: 2.4)
+            c.fill(oval(p(-3, 14), 5.6, 3.6, -20), with: .color(.white.opacity(0.85)))
+        } else { nose(&c, 20, 6.6) }
+        if !mouthful || asleep { grin(&c, 29, 6) }
         gaze(&c, 14.5, -2, 12, 15, lash: true); blush(&c, 19, 11, 0.35)
     }
 
