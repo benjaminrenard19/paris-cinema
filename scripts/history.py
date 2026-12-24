@@ -158,6 +158,8 @@ def assemble():
     fill_listed(films)
     import posters  # those without a poster (data/found-posters.json)
     posters.fill_listed(films)
+    import lengths  # those AlloCiné gives no length for, when the home catalogue has it
+    lengths.fill_listed(films)
     OUT.write_text(json.dumps({"format": 1, "updatedAt": datetime.date.today().isoformat(), "films": films},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(films)} films in {OUT.relative_to(ROOT)}")

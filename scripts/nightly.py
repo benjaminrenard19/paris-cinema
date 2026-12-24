@@ -16,6 +16,7 @@ import subprocess
 import sys
 
 import history
+import lengths
 import producers
 from producers import DATA, NEXT, load, write
 
@@ -114,6 +115,7 @@ def main():
         write(DATA / "history.json", d)
         NEXT.unlink()
     producers.apply()
+    lengths.apply()
     wrong = check(before)
     print("WRONG, don't commit:\n" + "\n".join(wrong) if wrong else "PUBLISHED")
 
