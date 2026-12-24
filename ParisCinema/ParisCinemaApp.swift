@@ -162,7 +162,7 @@ struct ContentView: View {
         }
         .onAppear { theme.apply(); theme.scheduleIcon() }
         .sheet(item: $model.checkIn) { c in
-            CheckInView(checkIn: c).environment(store)
+            CheckInView(checkIn: c).environment(store).tint(Color.themeInk)
         }
         .fullScreenCover(item: Binding(get: { cover }, set: { _ in })) { c in
             switch c {
@@ -458,6 +458,8 @@ struct FilmRow: View {
     let film: Film
     var showDate = false
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     private func genreChips(_ n: Int) -> some View {
         HStack(spacing: 4) {
             ForEach(film.genres.prefix(n), id: \.self) { g in
@@ -473,8 +475,8 @@ struct FilmRow: View {
         HStack(alignment: .top, spacing: 12) {
             PosterTile(title: film.title, cat: film.category, url: film.poster, year: film.year, orig: film.orig)
             VStack(alignment: .leading, spacing: 4) {
-                Text(film.title).font(.headline).lineLimit(2)
-                if let line = subtitle { Text(line).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
+                Text(film.title).font(.headline).lineLimit(textSize.isAccessibilitySize ? 5 : 2)
+                if let line = subtitle { Text(line).font(.subheadline).foregroundStyle(.secondary).lineLimit(textSize.isAccessibilitySize ? 5 : 2) }
                 HStack(spacing: 6) {
                     CatBadge(cat: film.category)
                     if !film.isRepertory, !store.isCatalogueOnly(film.id) { Text(film.releaseSize.label).font(.caption2).foregroundStyle(.secondary) }

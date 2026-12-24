@@ -383,7 +383,7 @@ struct FriendsView: View {
                 }
             }
             Spacer(minLength: 0)
-            Button { playing = f } label: { Label("Play", systemImage: "play.fill").labelStyle(.titleAndIcon) }
+            Button { playing = f } label: { Label("Play the quiz", systemImage: "play.fill").labelStyle(.titleAndIcon) }
                 .buttonStyle(.borderedProminent)
                 .tint(Color.themeInk)
                 .disabled(card?.hasQuiz != true)

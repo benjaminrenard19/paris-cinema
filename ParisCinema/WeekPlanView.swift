@@ -104,7 +104,7 @@ struct WeekPlanView: View {
                     weekHeader
                     HStack(spacing: 10) {
                         Button { planningWeek = true } label: {
-                            Label("Plan my week", systemImage: "wand.and.stars")
+                            Label("Plan my week", systemImage: "wand.and.stars").labelStyle(.titleAndIcon)
                                 .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 8)
                         }
                         .buttonStyle(.borderedProminent)

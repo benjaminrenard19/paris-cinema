@@ -590,7 +590,7 @@ struct WeekInviteSheet: View {
                 Button {
                     if let image { sharing = ShareItems(items: [image, message]) }
                 } label: {
-                    Label("Send the invitation", systemImage: "paperplane.fill").font(.headline).frame(maxWidth: .infinity)
+                    Label("Send the invitation", systemImage: "paperplane.fill").labelStyle(.titleAndIcon).font(.headline).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)

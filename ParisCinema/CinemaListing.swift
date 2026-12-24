@@ -52,7 +52,7 @@ struct FilmCinemasList: View {
 
     private func row(_ r: CinemaListingRow) -> some View {
         let plan = store.plans[film.id]
-        let gold = Color(hex: 0xE0A800)
+        let gold = Color.otw
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 5) {
                 if r.mine { Image(systemName: "star.fill").font(.caption2).foregroundStyle(gold) }

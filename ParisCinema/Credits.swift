@@ -277,9 +277,9 @@ struct CreditBook: Decodable, Sendable {
             if words.count == 1, main.films < 2 { continue }
             // Fewer people know a film's producers than its actors
             let theirs = ids(book.films(main.place))
-            // A film out this year brings them forward: votes come mostly from abroad, long after
+            // A film is its director's more than a supporting actor's. A film out this year brings them forward: votes come mostly from abroad, long after
             let now = main.role != .producer && theirs.contains(where: current.contains)
-            let fame = theirs.reduce(0.0) { $0 + 1 + Double(votes($1)).squareRoot() } * (main.role == .producer ? 0.3 : now ? 3 : 1)
+            let fame = theirs.reduce(0.0) { $0 + 1 + Double(votes($1)).squareRoot() } * (main.role == .producer ? 0.3 : main.role == .director ? 5 : 1) * (now ? 2 : 1)
             out.append((PersonFound(name: book.names.name(main.place), role: main.role, namesake: main.namesake), fame))
         }
         return out.sorted { ($0.fame, $1.person.id) > ($1.fame, $0.person.id) }.prefix(limit).map(\.person)

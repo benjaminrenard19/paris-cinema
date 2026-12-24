@@ -445,7 +445,7 @@ struct LeaderboardView: View {
                 Button {
                     Task { await lb.join(name: nameField.trimmingCharacters(in: .whitespaces)) }
                 } label: {
-                    Label("Join with \(animal)", systemImage: "trophy").frame(maxWidth: .infinity)
+                    Label("Join with \(animal)", systemImage: "trophy").labelStyle(.titleAndIcon).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
             }
