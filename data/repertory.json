@@ -150,7 +150,7 @@
   "origin": "France",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/30/e8/30e865dbd7082d093fb6d93f525f3908.JPG",
   "checked": "2026-11-26",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-1000007242": {
   "ac": 1000007242,
@@ -2266,7 +2266,7 @@
   "lang": [
    "zh"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-1191": {
   "ac": 1191,
@@ -2316,7 +2316,7 @@
   "lang": [
    "zh"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-120920": {
   "ac": 120920,
@@ -2724,7 +2724,7 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/87/fe/87fe7215d0036fef431f38eb13fe8187.jpg",
   "checked": "2026-12-17",
-  "backfilled": "2026-12-17"
+  "backfilled": "2026-12-24"
  },
  "rep-12907": {
   "ac": 12907,
@@ -3087,6 +3087,23 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-1404": {
+  "ac": 1404,
+  "title": "Pas de printemps pour Marnie",
+  "duration": 130,
+  "genre": "Drama, romance, thriller",
+  "year": "1964",
+  "dir": "Alfred Hitchcock",
+  "cast": "Martin Gabel, Tippi Hedren, Sean Connery",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/06/13/09/30/368538.jpg",
+  "checked": "2026-12-24"
  },
  "rep-14041": {
   "ac": 14041,
@@ -5033,6 +5050,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/96/93/68/20512395.jpg",
   "checked": "2026-12-20"
  },
+ "rep-220033": {
+  "ac": 220033,
+  "title": "Histoire de Judas",
+  "duration": 99,
+  "genre": "Drama, peplum",
+  "year": "2015",
+  "dir": "Rabah Ameur-Zaïmeche",
+  "cast": "Nabil Djedouani, Rabah Ameur-Zaïmeche, Mohamed Aroussi",
+  "origin": "France",
+  "press": 3.9,
+  "spect": 2.2,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/02/23/16/34/215964.jpg",
+  "checked": "2026-12-24"
+ },
  "rep-22015": {
   "ac": 22015,
   "title": "Belladonna",
@@ -6096,6 +6130,24 @@
   "spect": 4.3,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/07/13/11/32/3961973.jpg",
   "checked": "2026-12-09"
+ },
+ "rep-255": {
+  "ac": 255,
+  "title": "Nostalghia",
+  "duration": 126,
+  "genre": "Drama",
+  "year": "1983",
+  "dir": "Andreï Tarkovsky",
+  "cast": "Oleg Yankovskiy, Domiziana Giordano, Erland Josephson",
+  "origin": "USSR, Italy",
+  "spect": 4.0,
+  "lang": [
+   "it",
+   "ru"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/17/09/18/14/56/4789631.jpg",
+  "checked": "2026-12-24",
+  "backfilled": "2026-12-24"
  },
  "rep-255238": {
   "ac": 255238,
@@ -7454,6 +7506,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/11/28/11/03/2973866.jpg",
   "checked": "2026-12-09"
  },
+ "rep-29137": {
+  "ac": 29137,
+  "title": "Le Journal de Bridget Jones",
+  "duration": 97,
+  "genre": "Comedy, romance",
+  "year": "2001",
+  "dir": "Sharon Maguire",
+  "cast": "Renée Zellweger, Colin Firth, Hugh Grant",
+  "origin": "UK, USA",
+  "press": 3.8,
+  "spect": 3.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/28/39/69216164_af.jpg",
+  "checked": "2026-12-24"
+ },
  "rep-29144": {
   "ac": 29144,
   "title": "Le Pôle Express",
@@ -8446,7 +8515,7 @@
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/d2/c0/d2c0dbc44cf590682488c49d61655faa.jpg",
   "checked": "2026-12-02",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-32035": {
   "ac": 32035,
@@ -8731,7 +8800,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-328267": {
   "ac": 328267,
@@ -8889,7 +8958,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-33941": {
   "ac": 33941,
@@ -8901,7 +8970,7 @@
   "spect": 4.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/01/23/15/01/416271.jpg",
   "checked": "2026-11-26",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-340": {
   "ac": 340,
@@ -9113,6 +9182,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/19/02/06/10/48/2771292.jpg",
   "checked": "2026-12-18"
+ },
+ "rep-366": {
+  "ac": 366,
+  "title": "Ninotchka",
+  "duration": 110,
+  "genre": "Comedy, romance",
+  "year": "1939",
+  "dir": "Ernst Lubitsch",
+  "cast": "Greta Garbo, Melvyn Douglas, Ina Claire",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/36/26/29/18466576.jpg",
+  "checked": "2026-12-24"
  },
  "rep-36725": {
   "ac": 36725,
@@ -10134,6 +10220,20 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/20/10/20/15/19/5138796.jpg",
   "checked": "2026-12-13"
  },
+ "rep-45913": {
+  "ac": 45913,
+  "title": "Marie-Martine",
+  "duration": 103,
+  "genre": "Miscellaneous",
+  "year": "1943",
+  "dir": "Albert Valentin",
+  "cast": "Jean Debucourt, Bernard Blier, Jules Berry",
+  "origin": "Inconnue",
+  "spect": 3.2,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/73/64/33/19210131.jpg",
+  "checked": "2026-12-24",
+  "backfilled": "2026-12-24"
+ },
  "rep-4603": {
   "ac": 4603,
   "title": "L'arbre, le maire et la médiathèque",
@@ -10293,7 +10393,7 @@
   "lang": [
    "fr"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-4805": {
   "ac": 4805,
@@ -10386,6 +10486,23 @@
   "spect": 4.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/11/46/affiche.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-4897": {
+  "ac": 4897,
+  "title": "Le Plus escroc des deux",
+  "duration": 110,
+  "genre": "Comedy",
+  "year": "1988",
+  "dir": "Frank Oz",
+  "cast": "Steve Martin, Michael Caine, Glenne Headly",
+  "origin": "USA",
+  "spect": 3.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/70/96/80/19118356.jpg",
+  "checked": "2026-12-24",
+  "backfilled": "2026-12-24"
  },
  "rep-491": {
   "ac": 491,
@@ -10970,6 +11087,20 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-58242": {
+  "ac": 58242,
+  "title": "La Chatte des montagnes",
+  "duration": 89,
+  "genre": "Comedy-drama",
+  "year": "1921",
+  "dir": "Ernst Lubitsch",
+  "cast": "Pola Negri, Paul Heidemann, Victor Janson",
+  "origin": "Germany",
+  "spect": 2.9,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/78/69/00/19474621.jpg",
+  "checked": "2026-12-24",
+  "backfilled": "2026-12-24"
+ },
  "rep-58309": {
   "ac": 58309,
   "title": "Algérie, année zéro",
@@ -11158,6 +11289,23 @@
    "pt"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-60216": {
+  "ac": 60216,
+  "title": "Il était un père",
+  "duration": 92,
+  "genre": "Drama",
+  "year": "1942",
+  "dir": "Yasujirô Ozu",
+  "cast": "Chishû Ryû, Shûji Sano, Shin Saburi",
+  "origin": "Japan",
+  "press": 5.0,
+  "spect": 4.2,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/23/10/24/17/21/1578971.jpg",
+  "checked": "2026-12-24"
  },
  "rep-60230": {
   "ac": 60230,
@@ -11586,7 +11734,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-24"
  },
  "rep-679": {
   "ac": 679,
@@ -12166,6 +12314,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/36/33/71/18473983.jpg",
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
+ },
+ "rep-8427": {
+  "ac": 8427,
+  "title": "Meurtre mystérieux à Manhattan",
+  "duration": 108,
+  "genre": "Comedy, crime",
+  "year": "1993",
+  "dir": "Woody Allen",
+  "cast": "Woody Allen, Diane Keaton, Alan Alda",
+  "origin": "USA",
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/05/28/19203498.jpg",
+  "checked": "2026-12-24",
+  "backfilled": "2026-12-24"
  },
  "rep-85307": {
   "ac": 85307,
