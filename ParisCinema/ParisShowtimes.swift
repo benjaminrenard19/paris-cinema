@@ -50,6 +50,7 @@ struct ParisShowtimesView: View {
                                     .buttonStyle(.plain)
                             }
                         }
+                        .padding(.horizontal, 14).padding(.vertical, 5)   // clear of the row's rounded corners
                     }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
