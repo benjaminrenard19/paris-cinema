@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-stage-first",
+   "date": "2026-12-24",
+   "emoji": "🎭",
+   "en": {
+    "title": "The stage comes first",
+    "text": "Films now opens on the whole stage. The search bar is just above: pull down a little to see it."
+   },
+   "fr": {
+    "title": "La scène d’abord",
+    "text": "Films s’ouvre maintenant sur toute la scène. La barre de recherche est juste au-dessus : tirez un peu vers le bas pour la voir."
+   }
+  },
+  {
    "id": "2026-12-share-fact",
    "date": "2026-12-24",
    "emoji": "💡",

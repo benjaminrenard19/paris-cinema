@@ -26,10 +26,10 @@
         {
           "id": "sort-filter",
           "emoji": "🔎",
-          "notes": ["2026-12-search-people", "2026-12-search-everything"],
+          "notes": ["2026-12-stage-first", "2026-12-search-people", "2026-12-search-everything"],
           "added": "2026-12-23",
-          "en": { "title": "Sort, filter, search", "text": "Sort by name, ratings or running time, and keep only some genres. Search a title, an actor, a director, a producer or a studio to see all their films in the app, not only the famous ones. The people who match come first, with their photo: tap one for their page." },
-          "fr": { "title": "Trier, filtrer, chercher", "text": "Triez par titre, par note ou par durée, et gardez certains genres. Cherchez un titre, un acteur, un réalisateur, un producteur ou un studio pour voir tous ses films dans l’app, pas seulement les plus connus. Les personnes trouvées s’affichent en premier, avec leur photo : touchez-en une pour ouvrir sa page." }
+          "en": { "title": "Sort, filter, search", "text": "Sort by name, ratings or running time, and keep only some genres. Pull the page down a little for the search bar, then search a title, an actor, a director, a producer or a studio to see all their films in the app, not only the famous ones. The people who match come first, with their photo: tap one for their page." },
+          "fr": { "title": "Trier, filtrer, chercher", "text": "Triez par titre, par note ou par durée, et gardez certains genres. Tirez un peu la page vers le bas pour voir la barre de recherche, puis cherchez un titre, un acteur, un réalisateur, un producteur ou un studio pour voir tous ses films dans l’app, pas seulement les plus connus. Les personnes trouvées s’affichent en premier, avec leur photo : touchez-en une pour ouvrir sa page." }
         },
         {
           "id": "film-page",

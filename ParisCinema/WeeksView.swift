@@ -98,6 +98,65 @@ enum FilmsShow: String, CaseIterable, Identifiable {
     }
 }
 
+/// Opens the films page on the stage, with the search bar tucked away just above it: a small pull down shows it.
+/// SwiftUI has no way to ask for this (scrolling to the first row leaves the bar out), so the list is moved by the bar's height.
+private struct SearchBarTuck: UIViewRepresentable {
+    func makeUIView(context: Context) -> Probe { Probe() }
+    func updateUIView(_ view: Probe, context: Context) {}
+
+    final class Probe: UIView {
+        /// Once per launch: coming back to the page or clearing a search leaves the list where it is.
+        private static var done = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            isUserInteractionEnabled = false
+            guard window != nil, !Self.done else { return }
+            Task { @MainActor [weak self] in
+                // The list and its search bar take a moment to be laid out
+                for _ in 0..<40 {
+                    guard let self, !Self.done else { return }
+                    if self.tuck() { return }
+                    try? await Task.sleep(for: .milliseconds(25))
+                }
+            }
+        }
+
+        private func tuck() -> Bool {
+            var up: UIView? = superview
+            while let v = up, !(v is UIScrollView) { up = v.superview }
+            guard let list = up as? UIScrollView, let bar = searchBar, bar.window != nil, bar.bounds.height > 0 else { return false }
+            let top = -list.adjustedContentInset.top
+            // Already scrolled or searching: leave it alone
+            if list.isTracking || list.contentOffset.y > top + 1 || bar.isFirstResponder { Self.done = true; return true }
+            guard list.contentSize.height > list.bounds.height else { return false }
+            Self.done = true
+            list.setContentOffset(CGPoint(x: list.contentOffset.x, y: top + bar.bounds.height), animated: false)
+            // Folding the bar also shrinks the list's top margin: settle on the new top, or the stage slides under the buttons
+            Task { @MainActor [weak list] in
+                for _ in 0..<20 {
+                    try? await Task.sleep(for: .milliseconds(16))
+                    guard let list, !list.isTracking else { return }
+                    let folded = -list.adjustedContentInset.top
+                    guard folded > top + 1 else { continue }
+                    list.setContentOffset(CGPoint(x: list.contentOffset.x, y: folded), animated: false)
+                    return
+                }
+            }
+            return true
+        }
+
+        private var searchBar: UISearchBar? {
+            var next: UIResponder? = self
+            while let n = next {
+                if let c = n as? UIViewController, let s = c.navigationItem.searchController { return s.searchBar }
+                next = n.next
+            }
+            return nil
+        }
+    }
+}
+
 struct WeeksView: View {
     @Environment(Store.self) private var store
     @State private var week = ""
@@ -117,7 +176,6 @@ struct WeeksView: View {
     @AppStorage("userName") private var userName = ""
     @AppStorage("filmsMode") private var modeRaw = "now"
     @AppStorage("hideSeen") private var hideSeen = true
-    @State private var didScroll = false
     @State private var showSeenResults = false
     @State private var found = FilmsFound()
     /// How many films each part of the results shows ("Show more" adds a page).
@@ -186,14 +244,14 @@ struct WeeksView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            ScrollViewReader { proxy in
             List {
                 if query.isEmpty {
-                    // Above the fold: scroll up to see the stage and the week.
+                    // The app opens here; the search bar is just above, a small pull down away.
                     Section {
                         StageHeader(name: userName, cinemaCount: store.seenThisYear.cinema, homeCount: store.seenThisYear.home, advent: true)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
+                            .background(SearchBarTuck())
                     }
                     Section {
                         Picker("Show", selection: $modeRaw) {
@@ -213,7 +271,6 @@ struct WeeksView: View {
                     Section {
                         filterBar
                             .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
-                            .id("filters")
                     }
                     Section {
                         if visible.isEmpty {
@@ -270,13 +327,6 @@ struct WeeksView: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .task {
-                // Open on the filters, with the stage and week just above.
-                guard !didScroll else { return }
-                didScroll = true
-                try? await Task.sleep(for: .milliseconds(120))
-                proxy.scrollTo("filters", anchor: .top)
-            }
             .onChange(of: query) { _, q in
                 shown = Self.page
                 allPeople = false
@@ -288,7 +338,6 @@ struct WeeksView: View {
                 guard !Task.isCancelled else { return }
                 let answer = await store.findEverywhere(query)
                 if !Task.isCancelled { found = answer }
-            }
             }
             .refreshable { await store.refreshFromFeed(force: true) }
             .navigationTitle("Sloth Cinema")
