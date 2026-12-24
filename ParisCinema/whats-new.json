@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-whole-body",
+   "date": "2026-12-24",
+   "emoji": "🦊",
+   "en": {
+    "title": "The fox and the sloth, whole",
+    "text": "The fox now sits on the stage and the sloth hangs from the rod by its four paws. They eat, stretch, sleep at night and dress for the season: tap yours to say hello. The other animals now wait on the boards. My profile has a switch for each place."
+   },
+   "fr": {
+    "title": "Le renard et le paresseux en entier",
+    "text": "Le renard s’assoit maintenant sur la scène et le paresseux s’accroche à la tringle par ses quatre pattes. Ils mangent, s’étirent, dorment la nuit et s’habillent selon la saison : touchez le vôtre pour lui dire bonjour. Les autres animaux attendent désormais sur les planches. Mon profil a un réglage pour chaque endroit."
+   },
+   "image": "WhatsNew-wholebody"
+  },
+  {
    "id": "2026-12-inside-the-app",
    "date": "2026-12-24",
    "emoji": "🕐",

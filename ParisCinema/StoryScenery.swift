@@ -1793,7 +1793,13 @@ struct StoryCoverLogo: View {
     var body: some View {
         StoryLogo(size: size)
             .overlay(alignment: .bottomTrailing) {
-                DressedAnimal(size: size * 0.56, outfit: .of(month: month, birthday: birthday))
+                Group {
+                    if BodyKind.at(.stories, StoryAnimal.emoji) != nil {
+                        AnimalPicture(emoji: StoryAnimal.emoji, place: .stories, size: size * 0.44, outfit: .of(month: month, birthday: birthday), still: true)
+                    } else {
+                        DressedAnimal(size: size * 0.56, outfit: .of(month: month, birthday: birthday))
+                    }
+                }
                     .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
                     .offset(x: size * 0.42, y: size * 0.16)
             }
@@ -2010,12 +2016,18 @@ struct StoryStageFrame: View {
                     Capsule()
                         .fill(LinearGradient(colors: [Color(hex: 0xF6D46B), Color(hex: 0xB8871A)], startPoint: .top, endPoint: .bottom))
                         .frame(width: w * 0.5, height: 3).position(x: w / 2, y: h * 0.1)
-                    // Your animal from the profile hangs from the rod, as on the Films page
-                    let animal = StoryAnimal.emoji
+                    // The sloth hangs from the rod, as on the Films page; any other animal sits on top of it
+                    let animal = StoryAnimal.emoji, kind = BodyKind.at(.stories, animal)
                     if animal == Animal.sloth {
-                        HangingSloth().frame(width: 40, height: 48).position(x: w * 0.7, y: h * 0.1 + 23)
+                        if kind != nil {
+                            BodyFigure(kind: .sloth, hanging: true).frame(width: 48, height: 60).position(x: w * 0.7, y: h * 0.1 - 4.8 + 30)
+                        } else {
+                            HangingSloth().frame(width: 40, height: 48).position(x: w * 0.7, y: h * 0.1 + 23)
+                        }
+                    } else if let kind {
+                        BodyFigure(kind: kind).frame(width: 52, height: 65).position(x: w * 0.7, y: h * 0.1 - 28)
                     } else {
-                        HangingAnimal(emoji: animal).frame(width: 40, height: 48).position(x: w * 0.7, y: h * 0.1 + 22)
+                        Text(animal).font(.system(size: 34)).position(x: w * 0.7, y: h * 0.1 - 18)
                     }
                 }
             }

@@ -162,6 +162,14 @@ struct ContentView: View {
             }
         }
         .onAppear { theme.apply(); theme.scheduleIcon() }
+        #if DEBUG
+        // SLOTH_MILESTONE=25: that celebration at launch, nothing saved
+        .onAppear {
+            if let n = ProcessInfo.processInfo.environment["SLOTH_MILESTONE"].flatMap(Int.init) {
+                store.milestone = Milestone(id: "debug-\(n)", count: n, year: 2027, level: Milestones.level(n, yearly: true))
+            }
+        }
+        #endif
         .sheet(item: $model.checkIn) { c in
             CheckInView(checkIn: c).environment(store).tint(Color.themeInk)
         }

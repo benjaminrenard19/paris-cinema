@@ -267,6 +267,14 @@
           "added": "2026-12-23",
           "en": { "title": "The stage", "text": "Your animal waits on the stage at the top of Films. Its scenery follows the seasons and the time of day, and it dresses up for Halloween, Christmas and its advent calendar, New Year, Valentine's, Cannes, the Fête du Cinéma, 14 July and your birthday. A lit sign counts the films you've seen at the cinema this year, with a smaller one for home. Settings › Colours and stage › Film count hides the home sign, changes its colour or adds everything up." },
           "fr": { "title": "La scène", "text": "Votre animal attend sur la scène en haut de Films. Son décor suit les saisons et l’heure, et elle se pare pour Halloween, Noël et son calendrier de l’Avent, le Nouvel An, la Saint-Valentin, Cannes, la Fête du Cinéma, le 14 Juillet et votre anniversaire. Un panneau lumineux compte vos films vus au cinéma cette année, avec un plus petit pour la maison. Réglages › Couleurs et scène › Nombre de films permet de masquer celui de la maison, de changer sa couleur ou de tout additionner." }
+        },
+        {
+          "id": "whole-body",
+          "emoji": "🦊",
+          "notes": ["2026-12-whole-body"],
+          "added": "2026-12-24",
+          "en": { "title": "The fox and the sloth, whole", "text": "If your animal is the fox or the sloth, it has its whole body: the fox sits on the boards, the sloth hangs from the rod by its four paws. It stretches in the morning, eats its popcorn, plays with the season and sleeps late at night, dressed for the occasion. Tap it to say hello. My profile › Your animal and birthday has a switch for the stage, the celebrations, the calendars, and the stories and shared pictures." },
+          "fr": { "title": "Le renard et le paresseux en entier", "text": "Si votre animal est le renard ou le paresseux, il a tout son corps : le renard s’assoit sur les planches, le paresseux s’accroche à la tringle par ses quatre pattes. Il s’étire le matin, mange son pop-corn, joue avec la saison et dort tard le soir, habillé pour l’occasion. Touchez-le pour lui dire bonjour. Mon profil › Votre animal et votre anniversaire a un réglage pour la scène, les célébrations, les calendriers, et les stories et images partagées." }
         }
       ]
     },

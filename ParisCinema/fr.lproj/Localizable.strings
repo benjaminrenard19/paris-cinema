@@ -861,7 +861,7 @@
 "On the stage" = "Sur scène";
 "Hanging from the curtain rod" = "Accroché à la tringle";
 "Waiting on the stage" = "Qui attend sur scène";
-"It's your profile picture, and it can take the sloth's place on the stage of the Films page: hanging from the curtain rod, or sitting on the boards with its popcorn, waiting for the film." = "C’est votre photo de profil, et il peut prendre la place du paresseux sur la scène de la page Films : accroché à la tringle, ou assis sur les planches avec son pop-corn, en attendant le film.";
+"It's your profile picture, and it can take the sloth's place on the stage of the Films page. The sloth can hang from the curtain rod; the other animals wait on the boards." = "C’est votre photo de profil, et il peut prendre la place du paresseux sur la scène de la page Films. Le paresseux peut s’accrocher à la tringle ; les autres animaux attendent sur les planches.";
 "Your sign earns a star as your year fills up: at 10, 25, 50, 75, 100 and 150 films." = "Votre panneau gagne une étoile au fil de votre année : à 10, 25, 50, 75, 100 et 150 films.";
 
 /* Slides, Hall of Fame ties */
@@ -2136,3 +2136,11 @@
 "%lld at home" = "%lld à la maison";
 "Hours of films" = "Heures de films";
 "%lld with no place entered" = "%lld sans lieu indiqué";
+
+/* The fox and the sloth, whole */
+"Whole body" = "Corps entier";
+"Films page stage" = "Scène de la page Films";
+"Celebrations" = "Célébrations";
+"Advent and awards calendars" = "Calendriers de l’Avent et des prix";
+"Stories and shared pictures" = "Stories et images partagées";
+"The fox and the sloth are drawn from head to paws: they eat, stretch, sleep at night and dress for the season. Tap yours on the stage to say hello. Turn a switch off for the simpler look." = "Le renard et le paresseux sont dessinés de la tête aux pattes : ils mangent, s’étirent, dorment la nuit et s’habillent selon la saison. Touchez le vôtre sur la scène pour lui dire bonjour. Désactivez un réglage pour retrouver le dessin plus simple.";

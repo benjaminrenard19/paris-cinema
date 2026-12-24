@@ -18,6 +18,9 @@ struct StageHeader: View {
     @AppStorage("animal") private var animal = Animal.sloth
     @AppStorage("animalOnStage") private var animalOnStage = true
     @AppStorage("animalPose") private var pose = "rod"
+    @AppStorage("fullBodyStage") private var wholeBody = true
+    /// Your animal was tapped: the fox leaps, the sloth waves.
+    @State private var poked: Date?
     @AppStorage("stageCount") private var showCount = true
     @AppStorage(StageCount.homeKey) private var showHome = true
     @AppStorage(StageCount.totalKey) private var grandTotal = false
@@ -35,7 +38,13 @@ struct StageHeader: View {
 
     private var mood: StageMood { preview?.mood ?? StageMood.now(birthday: birthday, date: D.date(D.today) ?? Date()) }
 
-    private var hour: Int { preview?.hour ?? D.cal.component(.hour, from: Date()) }
+    private var hour: Int {
+        #if DEBUG
+        // SLOTH_HOUR=23: pretend it's that hour, to try the stage by day and by night in the simulator
+        if let h = ProcessInfo.processInfo.environment["SLOTH_HOUR"].flatMap(Int.init) { return h }
+        #endif
+        return preview?.hour ?? D.cal.component(.hour, from: Date())
+    }
 
     /// Valentine's week, Cannes, 14 July… on the Films page (StageBackdrop.swift). Your birthday comes first.
     private var event: StageEvent? {
@@ -52,6 +61,39 @@ struct StageHeader: View {
 
     /// The night of the ceremony.
     private var awardsNight: Bool { awards.map { $0.door == $0.ceremony.calendarDays.count } ?? false }
+
+    /// Who's on stage: your animal, or the sloth.
+    private var actor: String { animalOnStage ? animal : Animal.sloth }
+    /// Only the sloth hangs from the rod; everyone else is on the boards.
+    private var hangs: Bool { actor == Animal.sloth && pose == "rod" }
+    private var bodyKind: BodyKind? { wholeBody ? BodyKind(actor) : nil }
+    /// A whole animal sits on the boards: the words stay in the middle, but above its ears.
+    private var makesRoom: Bool { bodyKind != nil && !hangs && !halloween }
+
+    /// Where the whole animal goes on a stage of this size.
+    private func bodyFrame(_ w: CGFloat, _ h: CGFloat) -> CGRect {
+        if hangs {
+            // Smaller among the doors of a calendar, not to hide them
+            let s: CGFloat = adventDay != nil || awards != nil ? 50 : 62
+            return CGRect(x: w / 2 - s / 2, y: h * 0.205 - s * 0.1, width: s, height: s * 1.25)
+        }
+        let s: CGFloat = halloween ? 66 : calendarOnStage ? 64 : 78
+        return CGRect(x: w * (halloween ? 0.76 : 0.69) - s / 2, y: h * (halloween ? 0.87 : 0.985) - s * 1.18, width: s, height: s * 1.25)
+    }
+
+    /// The middle of the greeting: always centred on the stage, and higher when an animal is on the boards.
+    private func wordsY(_ h: CGFloat) -> CGFloat {
+        if halloween { return h * (hangs ? 0.58 : 0.54) }
+        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * 0.75 - 27 }
+        return h * (calendarOnStage ? (hangs ? 0.73 : 0.715) : hangs ? 0.69 : 0.64)
+    }
+
+    private var bodyWear: BodyWear? { event == .feteCinema && awards == nil ? .feteCinema : outfit.map(BodyWear.init) }
+
+    /// Nobody sleeps on a birthday, on the 24th and 25th, at New Year or on the night of a ceremony.
+    private var upLate: Bool {
+        mood == .birthday || halloween || awardsNight || event == .newYear || [24, 25].contains(adventDay ?? 0)
+    }
 
     /// What your animal wears.
     private var outfit: Outfit? {
@@ -134,7 +176,7 @@ struct StageHeader: View {
                 }
                 // December: the advent calendar's doors on the back wall
                 if let d = adventDay, calendarWall {
-                    AdventWall(today: d, opened: Advent.opened(adventOpened), tall: pose == "stage")
+                    AdventWall(today: d, opened: Advent.opened(adventOpened), tall: !hangs)
                         .frame(width: w * 0.52, height: h * 0.37)
                         .position(x: w / 2, y: h * 0.425)
                 } else if let a = awards {
@@ -184,15 +226,17 @@ struct StageHeader: View {
                 ForEach([w * 0.17, w * 0.83], id: \.self) { x in
                     Circle().fill(Color(hex: 0xE8B931)).frame(width: 9, height: 9).position(x: x, y: h * 0.205)
                 }
-                if pose == "stage" {
+                if let kind = bodyKind {
+                    let r = bodyFrame(w, h)
+                    LivingAnimal(kind: kind, hanging: hangs, wear: bodyWear, hat: outfit, hour: hour, awake: upLate,
+                                 crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, tapped: poked)
+                        .frame(width: r.width, height: r.height)
+                        .position(x: r.midX, y: r.midY)
+                } else if !hangs {
                     // Waiting on the boards, by the right-hand curtain
-                    StageWaitingAnimal(emoji: animal != Animal.sloth && animalOnStage ? animal : Animal.sloth, outfit: outfit)
+                    StageWaitingAnimal(emoji: actor, outfit: outfit)
                         // (at the front of the stage, clear of your name and the signs; at Halloween behind the graves)
                         .position(x: w * (halloween ? 0.76 : 0.7), y: h * (halloween ? 0.86 : 0.98) - 19)
-                } else if animal != Animal.sloth && animalOnStage {
-                    HangingAnimal(emoji: animal, outfit: outfit)
-                        .frame(width: 54, height: 64)
-                        .position(x: w / 2, y: h * 0.205 - 1 + 30)
                 } else {
                     HangingSloth(outfit: outfit)
                         .frame(width: 54, height: 64)
@@ -261,15 +305,31 @@ struct StageHeader: View {
                         .lineLimit(1).minimumScaleFactor(0.5)
                         .frame(maxWidth: w * (halloween ? 0.68 : awards != nil ? 0.46 : 0.5))
                 }
-                .position(x: w / 2, y: h * (halloween ? 0.58 : calendarOnStage ? 0.73 : 0.69))
+                .position(x: w / 2, y: wordsY(h))
             }
         }
-        .frame(height: halloween ? 240 : calendarOnStage ? 212 : 186)   // room for the graveyard, or the calendar's doors
+        // Room for the graveyard, or the calendar's doors (and a whole animal under the words)
+        .frame(height: halloween ? 240 : calendarOnStage ? (makesRoom ? 250 : 212) : 186)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             if adventDay != nil || awards != nil {
                 Button { if awards != nil { showAwards = true } else { showAdvent = true } } label: { Color.clear.contentShape(Rectangle()) }
                     .buttonStyle(.plain)
+            }
+        }
+        .overlay {
+            // Tap your animal: it answers
+            if bodyKind != nil {
+                GeometryReader { g in
+                    let r = bodyFrame(g.size.width, g.size.height)
+                    Color.clear.contentShape(Rectangle())
+                        .frame(width: r.width * 0.9, height: r.height * 0.7)
+                        .onTapGesture {
+                            poked = Date()
+                            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                        }
+                        .position(x: r.midX, y: hangs ? r.minY + r.height * 0.45 : r.maxY - r.height * 0.4)
+                }
             }
         }
         .sheet(isPresented: $showAdvent) { AdventView() }

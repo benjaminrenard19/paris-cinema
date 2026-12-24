@@ -237,7 +237,13 @@ private struct PremiereStreet<Poster: View>: View {
                 Photographers(top: ground)
                 PaparazziFlashes(points: flashes)
                 // The animal, in its bow tie, walking up to the doors
-                DressedAnimal(size: 112 - walk * 78, outfit: cesar ? .bowTie : .topHat)
+                Group {
+                    if BodyKind.at(.calendars, StoryAnimal.emoji) != nil {
+                        AnimalPicture(emoji: StoryAnimal.emoji, place: .calendars, size: 84 - walk * 58, outfit: cesar ? .bowTie : .topHat, act: .walk)
+                    } else {
+                        DressedAnimal(size: 112 - walk * 78, outfit: cesar ? .bowTie : .topHat)
+                    }
+                }
                     .shadow(color: .black.opacity(0.5), radius: 6, y: 4)
                     .position(x: w / 2, y: h * 0.9 - walk * (h * 0.9 - ground - 16))
             }

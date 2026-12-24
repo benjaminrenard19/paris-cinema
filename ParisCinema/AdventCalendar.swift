@@ -297,11 +297,12 @@ struct AdventView: View {
                 .onTapGesture { withAnimation { shown = nil } }
             VStack(spacing: 14) {
                 // Your animal brings the fact (or the Christmas wishes)
-                ZStack(alignment: .bottomTrailing) {
-                    Text(animal).font(.system(size: 64))
+                // A tail takes the right side: the badge goes to the left
+                ZStack(alignment: BodyKind.at(.calendars, animal) != nil ? .bottomLeading : .bottomTrailing) {
+                    AnimalPicture(emoji: animal, place: .calendars, size: 64, outfit: .santa)
                     Text(christmas ? "🎄" : Advent.ornament(n)).font(.system(size: 30))
                         .padding(6).background(Circle().fill(Advent.red)).overlay(Circle().strokeBorder(Advent.gold, lineWidth: 1.5))
-                        .offset(x: 14, y: 6)
+                        .offset(x: BodyKind.at(.calendars, animal) != nil ? -14 : 14, y: 6)
                 }
                 Text(christmas ? String(localized: "25 December") : String(localized: "Door \(n)"))
                     .font(.caption.weight(.bold)).textCase(.uppercase).tracking(2.5)
@@ -377,11 +378,15 @@ struct AdventShareCard: View {
                 // Your animal peeking out of the opened door, in a Santa hat, holding what was behind it
                 ZStack {
                     AdventDoorInside(corner: 16)
-                    Text(animal).font(.system(size: 76))
-                        .overlay(alignment: .top) {
-                            SantaHat().frame(width: 46, height: 34).rotationEffect(.degrees(-14)).offset(x: 6, y: -20)
-                        }
-                        .offset(y: 8)
+                    if BodyKind.at(.stories, animal) != nil {
+                        AnimalPicture(emoji: animal, place: .stories, size: 76, outfit: .santa, still: true).offset(y: 2)
+                    } else {
+                        Text(animal).font(.system(size: 76))
+                            .overlay(alignment: .top) {
+                                SantaHat().frame(width: 46, height: 34).rotationEffect(.degrees(-14)).offset(x: 6, y: -20)
+                            }
+                            .offset(y: 8)
+                    }
                     Text(Advent.ornament(n)).font(.system(size: 40))
                         .rotationEffect(.degrees(12))
                         .shadow(color: Color(hex: 0xFFD27A).opacity(0.8), radius: 8)

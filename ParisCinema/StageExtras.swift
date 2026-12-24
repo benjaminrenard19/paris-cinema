@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Your animal, your birthday, and the stage through the seasons
 
-/// Your animal: your profile picture and, if you like, it hangs from the curtain rod instead of the sloth.
+/// Your animal: your profile picture and, if you like, it takes the stage instead of the sloth.
 enum Animal {
     static let all = [
         // The first 18, shown straight away
@@ -161,37 +161,20 @@ struct StageEffects: View {
     }
 }
 
-/// Your animal hanging from the curtain rod by two little paws, swaying like the sloth.
-struct HangingAnimal: View {
-    let emoji: String
-    /// The season's or the event's outfit.
-    var outfit: Outfit? = nil
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var swing = false
-
-    var body: some View {
-        VStack(spacing: -6) {
-            Canvas { ctx, size in
-                var arms = Path()
-                arms.move(to: CGPoint(x: size.width * 0.3, y: 1))
-                arms.addLine(to: CGPoint(x: size.width * 0.38, y: size.height))
-                arms.move(to: CGPoint(x: size.width * 0.7, y: 1))
-                arms.addLine(to: CGPoint(x: size.width * 0.62, y: size.height))
-                ctx.stroke(arms, with: .color(Color(hex: 0xE8B931)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
-            }
-            .frame(width: 40, height: 16)
-            HonouredAnimal(emoji: emoji, size: 38, crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, outfit: outfit)
-        }
-        .rotationEffect(.degrees(swing ? 4 : -4), anchor: .top)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 2.4).repeatForever(autoreverses: true)) { swing = true }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
 // MARK: - Choosing them (first launch and My profile)
+
+/// One place's switch for the whole body.
+private struct BodySwitch: View {
+    let place: BodyPlace
+    @AppStorage private var on: Bool
+
+    init(place: BodyPlace) {
+        self.place = place
+        _on = AppStorage(wrappedValue: true, place.key)
+    }
+
+    var body: some View { Toggle(place.title, isOn: $on) }
+}
 
 /// Pick your animal, whether it replaces the sloth on the stage, and your birthday.
 struct AnimalAndBirthdayFields: View {
@@ -207,6 +190,11 @@ struct AnimalAndBirthdayFields: View {
         if allAnimals { return Animal.all }
         let first = Array(Animal.all.prefix(18))
         return first.contains(animal) ? first : first + [animal]
+    }
+
+    /// The places where the fox or the sloth would show: everywhere if it's yours, the stage if the sloth stands in.
+    private var bodyPlaces: [BodyPlace] {
+        BodyKind(animal) != nil ? BodyPlace.allCases : onStage ? [] : [.stage]
     }
 
     var body: some View {
@@ -230,9 +218,12 @@ struct AnimalAndBirthdayFields: View {
             if animal != Animal.sloth {
                 Toggle("Put it on the stage instead of the sloth", isOn: $onStage)
             }
-            Picker("On the stage", selection: $pose) {
-                Text("Hanging from the curtain rod").tag("rod")
-                Text("Waiting on the stage").tag("stage")
+            // Only the sloth hangs from the rod
+            if animal == Animal.sloth || !onStage {
+                Picker("On the stage", selection: $pose) {
+                    Text("Hanging from the curtain rod").tag("rod")
+                    Text("Waiting on the stage").tag("stage")
+                }
             }
             Toggle("My film count on the stage", isOn: $stageCount)
             Text("Your sign earns a star as your year fills up: at 10, 25, 50, 75, 100 and 150 films.")
@@ -240,7 +231,16 @@ struct AnimalAndBirthdayFields: View {
         } header: {
             Text("Your animal")
         } footer: {
-            Text("It's your profile picture, and it can take the sloth's place on the stage of the Films page: hanging from the curtain rod, or sitting on the boards with its popcorn, waiting for the film.")
+            Text("It's your profile picture, and it can take the sloth's place on the stage of the Films page. The sloth can hang from the curtain rod; the other animals wait on the boards.")
+        }
+        if !bodyPlaces.isEmpty {
+            Section {
+                ForEach(bodyPlaces) { BodySwitch(place: $0) }
+            } header: {
+                Text("Whole body")
+            } footer: {
+                Text("The fox and the sloth are drawn from head to paws: they eat, stretch, sleep at night and dress for the season. Tap yours on the stage to say hello. Turn a switch off for the simpler look.")
+            }
         }
         Section {
             Toggle("Tell Sloth Cinema my birthday", isOn: Binding(get: { !birthday.isEmpty }, set: { birthday = $0 ? (birthday.isEmpty ? "01-01" : birthday) : "" }))

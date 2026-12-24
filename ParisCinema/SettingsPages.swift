@@ -567,6 +567,7 @@ private struct SettingsEntry: Identifiable {
         .init(String(localized: "Your first name"), .profile, "name nom prénom"),
         .init(String(localized: "My cinemas"), .profile, "favourite favorite star favoris préférés étoile"),
         .init(String(localized: "Your animal and birthday"), .profile, "sloth avatar date paresseux anniversaire"),
+        .init(String(localized: "Whole body"), .profile, "animal full fox sloth stage renard paresseux corps entier scène"),
         .init(String(localized: "People you go with"), .profile, "friends companions amis accompagnants"),
         .init(String(localized: "Films page shows"), .profile, "list week liste semaine"),
         .init(String(localized: "Films page order"), .profile, "sort sorting tri trier classement"),

@@ -368,12 +368,13 @@ struct AwardsDoorContent: View {
         case .fact(let i):
             let fact = c.fact(i)
             VStack(spacing: 12) {
-                ZStack(alignment: .bottomTrailing) {
-                    Text(animal).font(.system(size: 60))
+                // A tail takes the right side: the badge goes to the left
+                ZStack(alignment: BodyKind.at(still ? .stories : .calendars, animal) != nil ? .bottomLeading : .bottomTrailing) {
+                    AnimalPicture(emoji: animal, place: still ? .stories : .calendars, size: 60, outfit: .bowTie, still: still)
                     Text(fact.emoji).font(.system(size: 28)).padding(6)
                         .background(Circle().fill(Color.black.opacity(0.7)))
                         .overlay(Circle().strokeBorder(AwardsLook.gold, lineWidth: 1.5))
-                        .offset(x: 14, y: 6)
+                        .offset(x: BodyKind.at(still ? .stories : .calendars, animal) != nil ? -14 : 14, y: 6)
                 }
                 Text(fact.text).font(.system(.title3, design: .serif)).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
