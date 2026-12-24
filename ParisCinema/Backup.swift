@@ -288,6 +288,7 @@ extension Store {
     func restoreCloudOffer() -> Bool {
         guard let o = cloudOffer, restoreBackup(o.data) else { return false }
         cloudOffer = nil
+        syncCommunity()     // your shared ratings waited for this
         Task { await cloudBackupIfDue(force: true) }
         return true
     }
@@ -309,6 +310,7 @@ extension Store {
     func declineCloudOffer() {
         cloudOffer = nil
         UserDefaults.standard.set(true, forKey: "cloudReplaceOK")
+        syncCommunity()
         Task { await cloudBackupIfDue(force: true) }
     }
 

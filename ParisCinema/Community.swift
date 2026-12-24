@@ -65,7 +65,7 @@ final class Community {
     var hasIdentity: Bool { uid != nil }
 
     /// Syncs a few seconds after the last change, so a burst of ratings makes one upload.
-    func scheduleSync(_ mine: [String: Double], delay: Double = 3) {
+    func scheduleSync(_ mine: [String: Double], keep: Bool = false, delay: Double = 3) {
         guard FirebaseConfig.isSet else { return }
         // Nothing new to send and fresh enough: no need to call
         if mine == lastSent, let d = lastSync, Date().timeIntervalSince(d) < 600 { return }
@@ -73,17 +73,20 @@ final class Community {
         pending = Task {
             try? await Task.sleep(for: .seconds(delay))
             guard !Task.isCancelled else { return }
-            await sync(mine)
+            await sync(mine, keep: keep)
         }
     }
 
     /// Sends your ratings (or removes them when you stopped sharing), then reads everyone's.
-    func sync(_ mine: [String: Double]) async {
+    /// `keep`: your lists aren't settled on this iPhone, so what you shared before stays as it is.
+    func sync(_ mine: [String: Double], keep: Bool = false) async {
         guard FirebaseConfig.isSet else { return }
         do {
             let token = try await signIn()
             guard let uid else { return }
-            if CommunityCache.sharing, !mine.isEmpty {
+            if keep {
+                // Only read
+            } else if CommunityCache.sharing, !mine.isEmpty {
                 try await upload(mine, uid: uid, token: token)
                 lastSent = mine
             } else {
@@ -436,13 +439,17 @@ extension Store {
     }
 
     func syncCommunity(now: Bool = false) {
-        // Without your lists there's nothing to send: it would take your shared ratings away
-        guard FirebaseConfig.isSet, !listsUnsure || !CommunityCache.sharing else { return }
+        guard FirebaseConfig.isSet else { return }
+        // Without your lists (damaged, or a new install whose backup is still to be restored), sending would take
+        // your shared ratings away
+        let mine = ratingsToShare
+        let newInstall = Backup.cloudOn && Backup.cloudBackupAt == nil && !UserDefaults.standard.bool(forKey: "cloudReplaceOK")
+        let keep = CommunityCache.sharing && (listsUnsure || newInstall && (mine.isEmpty || cloudOffer != nil)
+                                              || mine.isEmpty && seen.values.contains { $0.value > 0 })
         if now {
-            let mine = ratingsToShare
-            Task { await Community.shared.sync(mine) }
+            Task { await Community.shared.sync(mine, keep: keep) }
         } else {
-            Community.shared.scheduleSync(ratingsToShare)
+            Community.shared.scheduleSync(mine, keep: keep)
         }
     }
 
