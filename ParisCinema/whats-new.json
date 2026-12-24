@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-share-fact",
+   "date": "2026-12-24",
+   "emoji": "💡",
+   "en": {
+    "title": "Share the fun facts",
+    "text": "On a film's page, \"Did you know?\" now has a share button: send one fact, or all of them, as a picture with the film's poster or as text."
+   },
+   "fr": {
+    "title": "Partagez les anecdotes",
+    "text": "Sur la page d’un film, « Le saviez-vous ? » a maintenant un bouton de partage : envoyez une anecdote, ou toutes, en image avec l’affiche du film ou en texte."
+   },
+   "image": "WhatsNew-sharefacts"
+  },
+  {
    "id": "2026-12-wait-and-messages",
    "date": "2026-12-24",
    "emoji": "💬",

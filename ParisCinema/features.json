@@ -49,10 +49,10 @@
         {
           "id": "fun-facts",
           "emoji": "💡",
-          "notes": ["2026-12-fun-facts"],
-          "added": "2026-12-23",
-          "en": {"title": "Did you know?", "text": "On a film's page, below the cast and producers: stories from the shoot for the best-known films, and for thousands of others their prizes and nominations, the book they come from or where they were filmed."},
-          "fr": {"title": "Le saviez-vous ?", "text": "Sur la page d’un film, sous les acteurs et la production : des histoires de tournage pour les films les plus connus et, pour des milliers d’autres, leurs prix et nominations, le livre dont ils sont tirés ou leurs lieux de tournage."}
+          "notes": ["2026-12-fun-facts", "2026-12-share-fact"],
+          "added": "2026-12-24",
+          "en": {"title": "Did you know?", "text": "On a film's page, below the cast and producers: stories from the shoot for the best-known films, and for thousands of others their prizes and nominations, the book they come from or where they were filmed. Tap the share button to send one fact, or all of them, as a picture with the poster or as text."},
+          "fr": {"title": "Le saviez-vous ?", "text": "Sur la page d’un film, sous les acteurs et la production : des histoires de tournage pour les films les plus connus et, pour des milliers d’autres, leurs prix et nominations, le livre dont ils sont tirés ou leurs lieux de tournage. Touchez le bouton de partage pour envoyer une anecdote, ou toutes, en image avec l’affiche ou en texte."}
         },
         {
           "id": "versions",
