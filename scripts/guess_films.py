@@ -739,11 +739,21 @@ def faces_of(films):
     return {a: cache[a] if cache[a].startswith("https:") else cache[a].strip("/").removesuffix(".jpg") for a in sorted({a for f in films for a in f["c"]}) if cache.get(a)}
 
 
+def bare(s):
+    """Lower case without accents, letter for letter: the same length as the text."""
+    return "".join(unicodedata.normalize("NFD", c)[0].lower()[:1] or c for c in s.replace("’", "'"))
+
+
 def hide_title(text, *titles):
-    """Hides the film's title (and each part of a two-part title) in its synopsis."""
-    for t in sorted({x.strip() for t in titles if t for x in [t, *re.split(r"\s*[:–-]\s+", t)] if len(x.strip()) >= 3},
+    """Hides the film's title (and each part of a two-part title) in its synopsis, accents and capitals aside.
+    A title of two characters only when it's written the same way."""
+    text = unicodedata.normalize("NFC", text)
+    for t in sorted({x.strip() for t in titles if t for x in [t, *re.split(r"\s*[:–-]\s+", t)] if len(x.strip()) >= 2},
                     key=len, reverse=True):
-        text = re.sub(r"(?<!\w)" + re.escape(t) + r"(?!\w)", "•••", text, flags=re.I)
+        t = unicodedata.normalize("NFC", t)
+        look, name = (text, t) if len(t) == 2 else (bare(text), bare(t))
+        for m in reversed(list(re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", look))):
+            text = text[:m.start()] + "•••" + text[m.end():]
     return text
 
 
