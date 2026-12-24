@@ -44,8 +44,7 @@ extension Store {
         }
         let last = UserDefaults.standard.double(forKey: "factsCheckedAt")
         guard Date().timeIntervalSince1970 - last > 86_400,
-              let (data, response) = try? await URLSession.shared.data(from: Self.factsRemote),
-              (response as? HTTPURLResponse)?.statusCode == 200, let book = await read(data), !book.films.isEmpty else { return }
+              let data = await Feed.big(Self.factsRemote, have: !facts.films.isEmpty, checked: last), let book = await read(data), !book.films.isEmpty else { return }
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "factsCheckedAt")
         guard book.built > facts.built else { return }
         try? data.write(to: Self.factsURL, options: .atomic)

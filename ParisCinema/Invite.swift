@@ -107,7 +107,7 @@ extension Store {
     private func route(_ url: URL) {
         if openFriendLink(url) { return }
         if let show = Tournaments.shared.open(url) {
-            if !show.isEmpty { openTournaments = EditTarget(id: show) }
+            if !show.isEmpty { openTournaments = EditTarget(id: show) } else if Tournaments.shared.linkInvite == nil { badLink = true }
             return
         }
         let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "guess"
@@ -130,12 +130,15 @@ extension Store {
         let fromApp = url.scheme?.lowercased() == Store.inviteScheme && url.host?.lowercased() == "invite"
         let fromWeb = url.absoluteString.hasPrefix(Store.inviteWeb)
         guard fromApp || fromWeb,
-              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return }
+              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else {
+            if url.scheme?.lowercased() == Store.inviteScheme || fromWeb { badLink = true }
+            return
+        }
         func value(_ k: String) -> String? {
             guard let v = items.first(where: { $0.name == k })?.value?.trimmingCharacters(in: .whitespaces), !v.isEmpty else { return nil }
             return v
         }
-        guard let day = value("d"), let time = value("h"), let cinema = value("c") else { return }
+        guard let day = value("d"), let time = value("h"), let cinema = value("c") else { badLink = true; return }
         let title = value("t") ?? ""
         var id: String? = nil
         if let f = value("f"), index[f] != nil { id = f }

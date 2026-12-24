@@ -72,9 +72,16 @@ enum RatingPart: String, CaseIterable, Identifiable {
 
 /// One row of stars per category, then the overall rating they average to.
 /// Tapping the same value again clears a category; unrated ones don't count in the average.
+/// A film rated without categories keeps that rating (`previous`) until you agree to replace it.
 struct CategoryRatingPicker: View {
     @Binding var parts: [String: Double]
+    /// The overall rating given without categories, 0 if none.
+    var previous: Double = 0
     var size: CGFloat = 20
+    /// The first category you tapped, waiting for your answer.
+    @State private var asking: [String: Double]?
+
+    private var showsPrevious: Bool { parts.isEmpty && previous > 0 }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -87,7 +94,7 @@ struct CategoryRatingPicker: View {
                                                   set: { v in
                                                       var n = parts
                                                       n[p.rawValue] = v > 0 ? v : nil
-                                                      parts = n
+                                                      if showsPrevious, !n.isEmpty { asking = n } else { parts = n }
                                                   }),
                                    size: size, label: p.label)
                 }
@@ -101,16 +108,32 @@ struct CategoryRatingPicker: View {
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(.secondary)
                     RatingStars(value: RatingPart.overall(parts), size: size * 0.8)
+                } else if showsPrevious {
+                    Text(previous.formatted(.number.precision(.fractionLength(1))))
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    RatingStars(value: previous, size: size * 0.8)
                 } else {
                     Text("Rate a category").font(.subheadline).foregroundStyle(.secondary)
                 }
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Overall"))
-            .accessibilityValue(RatingPart.average(parts).map { String(localized: "\(String(format: "%.1f", $0)) out of 5") }
+            .accessibilityValue((RatingPart.average(parts) ?? (showsPrevious ? previous : nil)).map { String(localized: "\(String(format: "%.1f", locale: StoryText.locale, $0)) out of 5") }
                                 ?? String(localized: "Not rated"))
+            if showsPrevious {
+                Text("You rated this film without categories. That rating stays until you replace it.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         }
         .padding(.vertical, 4)
+        .alert("Replace your rating?", isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }),
+               presenting: asking) { new in
+            Button("Replace") { parts = new }
+            Button("Keep my rating", role: .cancel) {}
+        } message: { _ in
+            Text("Your rating of \(previous.formatted(.number.precision(.fractionLength(1)))) out of 5 will become the average of the categories you rate.")
+        }
     }
 }
 
@@ -128,7 +151,7 @@ struct RatingModeChoice: View {
                         .frame(width: 28)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(m.label).foregroundStyle(.primary)
-                        Text(m.detail).font(.footnote).foregroundStyle(.secondary)
+                        Text(m.detail).font(.footnote).foregroundStyle(Color.secondary)
                     }
                     Spacer()
                     if mode == m.rawValue { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
@@ -138,6 +161,11 @@ struct RatingModeChoice: View {
             .accessibilityAddTraits(mode == m.rawValue ? .isSelected : [])
         }
     }
+}
+
+extension SeenEntry {
+    /// The rating given without categories, 0 when there's none.
+    var plainRating: Double { (cr ?? [:]).isEmpty ? value : 0 }
 }
 
 extension Store {

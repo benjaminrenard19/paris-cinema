@@ -1097,7 +1097,7 @@ struct GuessStatsView: View {
                         HStack {
                             Label("Leaderboard", systemImage: "trophy")
                             Spacer()
-                            Text("\(total) pts").monospacedDigit().foregroundStyle(.secondary)
+                            Text("\(total) pts").monospacedDigit().foregroundStyle(Color.secondary)
                             if lb.iLeadMonth { Text("👑") }
                             if lb.iLeadYear { Text("🏆") }
                         }

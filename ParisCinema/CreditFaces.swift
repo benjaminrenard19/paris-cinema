@@ -78,8 +78,7 @@ extension Store {
         let checked = "\(name)CheckedAt"
         guard self[keyPath: kept].isEmpty || Date().timeIntervalSince1970 - UserDefaults.standard.double(forKey: checked) > 2 * 86_400,
               let remote = URL(string: "https://raw.githubusercontent.com/\(Feed.repo)/main/data/\(name).json"),
-              let (data, response) = try? await URLSession.shared.data(from: remote),
-              (response as? HTTPURLResponse)?.statusCode == 200, let book = await read(data), !book.isEmpty else { return }
+              let data = await Feed.big(remote, have: !self[keyPath: kept].isEmpty, checked: UserDefaults.standard.double(forKey: checked)), let book = await read(data), !book.isEmpty else { return }
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: checked)
         guard book.built > self[keyPath: kept].built else { return }
         try? data.write(to: copy, options: .atomic)

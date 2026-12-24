@@ -225,7 +225,7 @@ struct CinemaPickerView: View {
 
 func distanceText(_ m: CLLocationDistance) -> String {
     if m < 1000 { return "\(Int((m / 50).rounded()) * 50) m" }
-    return String(format: "%.1f km", m / 1000)
+    return String(format: "%.1f km", locale: StoryText.locale, m / 1000)
 }
 
 // MARK: - Current location (asks permission the first time)

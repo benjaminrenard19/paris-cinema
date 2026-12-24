@@ -472,7 +472,7 @@ struct AddHomeWishView: View {
                                     PosterTile(title: f.title, cat: f.category, width: 36, url: f.poster, year: f.year, orig: f.orig)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(f.title).font(.headline).foregroundStyle(Color.primary)
-                                        Text([f.year, f.dir].compactMap { $0 }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+                                        Text([f.year, f.dir].compactMap { $0 }.joined(separator: " · ")).font(.caption).foregroundStyle(Color.secondary)
                                         if store.seen[f.id] != nil { Text("Already watched").font(.caption2).foregroundStyle(.green) }
                                     }
                                     Spacer()

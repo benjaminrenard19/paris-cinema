@@ -40,6 +40,7 @@ final class Community {
     private var idToken: String?
     private var tokenExpiry = Date.distantPast
     private var pending: Task<Void, Never>?
+    private var signingIn: Task<String, Error>?
     private var lastSent: [String: Double]?
 
     private let defaults = UserDefaults.standard
@@ -64,7 +65,7 @@ final class Community {
     var hasIdentity: Bool { uid != nil }
 
     /// Syncs a few seconds after the last change, so a burst of ratings makes one upload.
-    func scheduleSync(_ mine: [String: Double], delay: Double = 3) {
+    func scheduleSync(_ mine: [String: Double], keep: Bool = false, delay: Double = 3) {
         guard FirebaseConfig.isSet else { return }
         // Nothing new to send and fresh enough: no need to call
         if mine == lastSent, let d = lastSync, Date().timeIntervalSince(d) < 600 { return }
@@ -72,17 +73,20 @@ final class Community {
         pending = Task {
             try? await Task.sleep(for: .seconds(delay))
             guard !Task.isCancelled else { return }
-            await sync(mine)
+            await sync(mine, keep: keep)
         }
     }
 
     /// Sends your ratings (or removes them when you stopped sharing), then reads everyone's.
-    func sync(_ mine: [String: Double]) async {
+    /// `keep`: your lists aren't settled on this iPhone, so what you shared before stays as it is.
+    func sync(_ mine: [String: Double], keep: Bool = false) async {
         guard FirebaseConfig.isSet else { return }
         do {
             let token = try await signIn()
             guard let uid else { return }
-            if CommunityCache.sharing, !mine.isEmpty {
+            if keep {
+                // Only read
+            } else if CommunityCache.sharing, !mine.isEmpty {
                 try await upload(mine, uid: uid, token: token)
                 lastSent = mine
             } else {
@@ -98,22 +102,29 @@ final class Community {
 
     // MARK: Anonymous sign-in
 
+    /// One sign-in at a time: everything that asks meanwhile waits for the same answer (two at once on a
+    /// first launch would make two accounts).
     private func signIn() async throws -> String {
         if let t = idToken, tokenExpiry > Date().addingTimeInterval(60) { return t }
-        let key = FirebaseConfig.apiKey
-        if let r = refreshToken {
-            var req = URLRequest(url: URL(string: "https://securetoken.googleapis.com/v1/token?key=\(key)")!)
-            req.httpMethod = "POST"
-            req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-            req.httpBody = "grant_type=refresh_token&refresh_token=\(r)".data(using: .utf8)
-            if let j = try? await json(req), let t = j["id_token"] as? String {
-                idToken = t
-                refreshToken = j["refresh_token"] as? String ?? r
-                if let u = j["user_id"] as? String { uid = u }
-                tokenExpiry = Date().addingTimeInterval(Double(j["expires_in"] as? String ?? "3600") ?? 3600)
-                return t
-            }
+        if let signingIn { return try await signingIn.value }
+        let task = Task { try await openSession() }
+        signingIn = task
+        defer { signingIn = nil }
+        return try await task.value
+    }
+
+    /// Signs in to your account. A new one is made only when there is none yet, or when Firebase says yours no
+    /// longer exists: a server error or a bad connection throws instead, and the next call tries again. A new
+    /// account would lose the cloud backup, the friends and the leaderboard entry kept under the old id.
+    private func openSession() async throws -> String {
+        var known: [String] = []
+        for r in [refreshToken, Keychain.get("communityRefresh")] {
+            if let r, !known.contains(r) { known.append(r) }
         }
+        for r in known {
+            if let t = try await refreshSession(r) { return t }
+        }
+        let key = FirebaseConfig.apiKey
         var req = URLRequest(url: URL(string: "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=\(key)")!)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -124,6 +135,30 @@ final class Community {
         uid = u
         refreshToken = j["refreshToken"] as? String
         tokenExpiry = Date().addingTimeInterval(Double(j["expiresIn"] as? String ?? "3600") ?? 3600)
+        // The old account's cloud backup is out of reach: this one needs its own
+        if !known.isEmpty { Backup.cloudBackupAt = nil }
+        return t
+    }
+
+    /// What Firebase answers when an account can't come back (deleted, or its token is no longer valid).
+    private static let accountGone = ["USER_NOT_FOUND", "TOKEN_EXPIRED", "INVALID_REFRESH_TOKEN"]
+
+    /// A new session for a saved account: nil when Firebase says that account is gone, an error for anything else.
+    private func refreshSession(_ r: String) async throws -> String? {
+        var req = URLRequest(url: URL(string: "https://securetoken.googleapis.com/v1/token?key=\(FirebaseConfig.apiKey)")!)
+        req.httpMethod = "POST"
+        req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        req.httpBody = "grant_type=refresh_token&refresh_token=\(r)".data(using: .utf8)
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 400, let m = (j["error"] as? [String: Any])?["message"] as? String,
+           Self.accountGone.contains(where: { m.hasPrefix($0) }) { return nil }
+        guard (200..<300).contains(status), let t = j["id_token"] as? String else { throw URLError(.badServerResponse) }
+        idToken = t
+        refreshToken = j["refresh_token"] as? String ?? r
+        if let u = j["user_id"] as? String { uid = u }
+        tokenExpiry = Date().addingTimeInterval(Double(j["expires_in"] as? String ?? "3600") ?? 3600)
         return t
     }
 
@@ -189,15 +224,16 @@ final class Community {
 
     // MARK: Film of the day
 
-    /// guess/<day>/<your anonymous id> = tries (0 when you gave up). Only while you share anonymously.
-    func postGuess(day: String, tries: Int) async {
-        guard FirebaseConfig.isSet, CommunityCache.sharing, let token = try? await signIn(), let uid,
-              let u = url("guess/\(day)/\(uid)", token: token) else { return }
+    /// guess/<day>/<your anonymous id> = tries (0 when you gave up). Only while you share anonymously. False when it couldn't be sent.
+    func postGuess(day: String, tries: Int) async -> Bool {
+        guard FirebaseConfig.isSet, CommunityCache.sharing else { return true }
+        guard let token = try? await signIn(), let uid,
+              let u = url("guess/\(day)/\(uid)", token: token) else { return false }
         var req = URLRequest(url: u)
         req.httpMethod = "PUT"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try? JSONSerialization.data(withJSONObject: tries, options: .fragmentsAllowed)
-        _ = try? await json(req)
+        return (try? await json(req)) != nil
     }
 
     /// Every player's result for a day: tries, or 0 for those who gave up.
@@ -209,14 +245,15 @@ final class Community {
 
     /// guessAt/<day>/<your anonymous id> = the server's time when you found the film, written once,
     /// and only when you found it on the day itself: it says in what order players found it.
-    func postFound(day: String) async {
-        guard FirebaseConfig.isSet, CommunityCache.sharing, let token = try? await signIn(), let uid,
-              let u = url("guessAt/\(day)/\(uid)", token: token) else { return }
+    func postFound(day: String) async -> Bool {
+        guard FirebaseConfig.isSet, CommunityCache.sharing else { return true }
+        guard let token = try? await signIn(), let uid,
+              let u = url("guessAt/\(day)/\(uid)", token: token) else { return false }
         var req = URLRequest(url: u)
         req.httpMethod = "PUT"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try? JSONSerialization.data(withJSONObject: [".sv": "timestamp"])
-        _ = try? await json(req)
+        return (try? await json(req)) != nil
     }
 
     /// Takes your result for a day back (its film was replaced): guess/<day>/<id> and guessAt/<day>/<id>.
@@ -280,14 +317,17 @@ final class Community {
         return (try? await json(req)) != nil
     }
 
-    /// Your cloud backup and when it was made, if there is one. Never creates an id.
-    func downloadBackup() async -> (data: Data, date: Date)? {
-        guard FirebaseConfig.isSet, hasIdentity, let token = try? await signIn(), let uid,
-              let u = url("backups/" + uid, token: token),
-              let j = try? await json(URLRequest(url: u)),
-              let text = j["j"] as? String, let data = text.data(using: .utf8) else { return nil }
+    /// failed: the server couldn't be asked, so there may well be a backup.
+    enum CloudBackup { case found(data: Data, date: Date), none, failed }
+
+    /// Your cloud backup and when it was made, if there is one. Never creates an id when there was none.
+    func downloadBackup() async -> CloudBackup {
+        guard FirebaseConfig.isSet, hasIdentity else { return .none }
+        guard let token = try? await signIn(), let uid, let u = url("backups/" + uid, token: token),
+              let j = try? await json(URLRequest(url: u)) else { return .failed }
+        guard let text = j["j"] as? String, let data = text.data(using: .utf8) else { return .none }
         let ms = (j["ts"] as? NSNumber)?.doubleValue ?? 0
-        return (data, Date(timeIntervalSince1970: ms / 1000))
+        return .found(data: data, date: Date(timeIntervalSince1970: ms / 1000))
     }
 
     func removeBackup() async {
@@ -332,6 +372,27 @@ final class Community {
     func sendMail(to id: String, _ doc: [String: Any]) async -> Bool {
         guard Self.validId(id), id != uid else { return false }
         return await post("mail/" + id, doc.merging(["ts": Int(Date().timeIntervalSince1970 * 1000)]) { a, _ in a })
+    }
+
+    /// Like `sendMail`, kept and sent again at the next launches when it can't leave now (two weeks at most).
+    func sendMailSurely(to id: String, _ doc: [String: Any]) async {
+        guard Self.validId(id), id != uid, !(await sendMail(to: id, doc)) else { return }
+        let waiting = UserDefaults.standard.array(forKey: Self.mailKey) as? [[String: Any]] ?? []
+        UserDefaults.standard.set(Array((waiting + [["to": id, "doc": doc, "at": Date()]]).suffix(50)), forKey: Self.mailKey)
+    }
+
+    private static let mailKey = "mailUnsent"
+
+    func sendWaitingMail() async {
+        guard let waiting = UserDefaults.standard.array(forKey: Self.mailKey) as? [[String: Any]], !waiting.isEmpty else { return }
+        UserDefaults.standard.removeObject(forKey: Self.mailKey)
+        for m in waiting {
+            guard let id = m["to"] as? String, let doc = m["doc"] as? [String: Any], let at = m["at"] as? Date,
+                  Date().timeIntervalSince(at) < 14 * 86_400 else { continue }
+            if await sendMail(to: id, doc) { continue }
+            let left = UserDefaults.standard.array(forKey: Self.mailKey) as? [[String: Any]] ?? []
+            UserDefaults.standard.set(left + [m], forKey: Self.mailKey)
+        }
     }
 
     /// What's in your mailbox, by key. Never creates an id.
@@ -379,11 +440,16 @@ extension Store {
 
     func syncCommunity(now: Bool = false) {
         guard FirebaseConfig.isSet else { return }
+        // Without your lists (damaged, or a new install whose backup is still to be restored), sending would take
+        // your shared ratings away
+        let mine = ratingsToShare
+        let newInstall = Backup.cloudOn && Backup.cloudBackupAt == nil && !UserDefaults.standard.bool(forKey: "cloudReplaceOK")
+        let keep = CommunityCache.sharing && (listsUnsure || newInstall && (mine.isEmpty || cloudOffer != nil)
+                                              || mine.isEmpty && seen.values.contains { $0.value > 0 })
         if now {
-            let mine = ratingsToShare
-            Task { await Community.shared.sync(mine) }
+            Task { await Community.shared.sync(mine, keep: keep) }
         } else {
-            Community.shared.scheduleSync(ratingsToShare)
+            Community.shared.scheduleSync(mine, keep: keep)
         }
     }
 
@@ -427,7 +493,7 @@ struct CommunityLine: View {
                 }
                 Spacer()
                 if let r {
-                    Text(String(format: "%.1f", r.average))
+                    Text(String(format: "%.1f", locale: StoryText.locale, r.average))
                         .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
                     RatingStars(value: r.average, size: 11)
                 }

@@ -26,7 +26,7 @@ struct HalfStarPicker: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(label))
-        .accessibilityValue(value == 0 ? String(localized: "Not rated") : String(localized: "\(String(format: "%.1f", value)) out of 5"))
+        .accessibilityValue(value == 0 ? String(localized: "Not rated") : String(localized: "\(String(format: "%.1f", locale: StoryText.locale, value)) out of 5"))
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: value = min(5, value + 0.5)
@@ -200,7 +200,7 @@ struct HallOfFameView: View {
                     LabeledContent("Films watched", value: "\(list.count)")
                     let rated = list.map { $0.1.value }.filter { $0 > 0 }
                     if !rated.isEmpty {
-                        LabeledContent("Average rating", value: String(format: "%.1f ★", rated.reduce(0, +) / Double(rated.count)))
+                        LabeledContent("Average rating", value: String(format: "%.1f ★", locale: StoryText.locale, rated.reduce(0, +) / Double(rated.count)))
                     }
                 }
                 if list.isEmpty {
@@ -287,13 +287,13 @@ struct HallOfFameView: View {
                     ForEach(Array(stars.dropFirst(3).enumerated()), id: \.element.id) { i, star in
                         Button { person = star } label: {
                             HStack(spacing: 12) {
-                                Text("\(i + 4)").font(.headline.weight(.heavy)).foregroundStyle(.secondary).frame(width: 24)
+                                Text("\(i + 4)").font(.headline.weight(.heavy)).foregroundStyle(Color.secondary).frame(width: 24)
                                 ActorStar(star: star, size: 58, color: Color(hex: 0xE0A800), line: 2)
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(star.name).font(.headline)
-                                    Text(star.summary).font(.caption).foregroundStyle(.secondary)
+                                    Text(star.summary).font(.caption).foregroundStyle(Color.secondary)
                                     if let title = star.bestTitle {
-                                        Text(title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                        Text(title).font(.caption).foregroundStyle(Color.secondary).lineLimit(1)
                                     }
                                 }
                             }

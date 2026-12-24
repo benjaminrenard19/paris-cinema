@@ -90,7 +90,7 @@ struct WeekPlanView: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.0.title).font(.headline).foregroundStyle(.primary)
                                         Text("Planned \(D.fmt(item.1.d, "EEE d MMM")) · \(item.1.t) · \(item.1.cn)")
-                                            .font(.caption).foregroundStyle(.secondary)
+                                            .font(.caption).foregroundStyle(Color.secondary)
                                     }
                                     Spacer()
                                     Text("Rate").font(.subheadline.weight(.semibold))
@@ -104,7 +104,7 @@ struct WeekPlanView: View {
                     weekHeader
                     HStack(spacing: 10) {
                         Button { planningWeek = true } label: {
-                            Label("Plan my week", systemImage: "wand.and.stars")
+                            Label("Plan my week", systemImage: "wand.and.stars").labelStyle(.titleAndIcon)
                                 .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 8)
                         }
                         .buttonStyle(.borderedProminent)
@@ -304,7 +304,7 @@ struct AddPlanView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(f.title).font(.headline)
                                     Text([String(localized: "In cinemas from \(D.fmt(f.date, "d MMM"))"), f.durationText].compactMap { $0 }.joined(separator: " · "))
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).foregroundStyle(Color.secondary)
                                 }
                             }
                         } else {
@@ -453,7 +453,7 @@ struct PlanPicker: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(cinemaName.isEmpty ? String(localized: "Choose a cinema") : cinemaName).font(.headline)
                         let a = address(cinemaName)
-                        if !a.isEmpty { Text(a).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
+                        if !a.isEmpty { Text(a).font(.caption2).foregroundStyle(Color.secondary).lineLimit(1) }
                     }
                 }
             }
@@ -547,7 +547,9 @@ struct PlanPicker: View {
     @ViewBuilder
     private var noSession: some View {
         Label(cinemaName.isEmpty ? String(localized: "Choose a cinema to see its sessions.")
-                                 : String(localized: "No session at \(cinemaName) on \(D.fmt(day, "EEEE d MMMM")).") ,
+                                 : store.timesKnown(at: cinemaName, on: day)
+                                 ? String(localized: "No session at \(cinemaName) on \(D.fmt(day, "EEEE d MMMM")).")
+                                 : String(localized: "The times at \(cinemaName) on \(D.fmt(day, "EEEE d MMMM")) aren't known yet."),
               systemImage: "calendar.badge.exclamationmark")
             .foregroundStyle(.orange)
         if let next = sessionDays(cinemaName).first(where: { $0 > day }) ?? sessionDays(cinemaName).first,
@@ -765,7 +767,7 @@ struct FilmChooserView: View {
                 PosterTile(title: f.title, cat: f.category, width: 40, url: f.poster, year: f.year, orig: f.orig)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(f.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
-                    Text("\(D.fmt(f.date, "d MMM")) · \(f.category.short)").font(.caption).foregroundStyle(.secondary)
+                    Text("\(D.fmt(f.date, "d MMM")) · \(f.category.short)").font(.caption).foregroundStyle(Color.secondary)
                 }
                 Spacer()
                 if selected == f.id { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
@@ -821,7 +823,7 @@ struct CheckInView: View {
                     if watched {
                         Section("How was it?") {
                             if byCategory {
-                                CategoryRatingPicker(parts: $parts, size: 22)
+                                CategoryRatingPicker(parts: $parts, previous: previous, size: 22)
                             } else {
                                 HStack {
                                     Spacer()
@@ -878,19 +880,26 @@ struct CheckInView: View {
         cinemaName = p?.cn ?? ""
         with = p?.w ?? []
         words = store.seen[checkIn.id]?.k ?? []
+        // Watched before: its rating stays unless you change it
+        rating = store.seen[checkIn.id]?.value ?? 0
         parts = store.seen[checkIn.id]?.cr ?? [:]
     }
 
     private var byCategory: Bool { ratingMode == RatingMode.categories.rawValue }
-    private var finalRating: Double { byCategory ? RatingPart.overall(parts) : rating }
+    private var saved: SeenEntry? { store.seen[checkIn.id] }
+    private var previous: Double { saved?.plainRating ?? 0 }
+    private var finalRating: Double { byCategory ? (parts.isEmpty ? previous : RatingPart.overall(parts)) : rating }
+    /// With one overall rating, the categories go only if that rating changed.
+    private var finalParts: [String: Double] { byCategory || rating == saved?.value ? parts : [:] }
 
     private func save() {
         guard let f = film else { return }
         if watched {
-            store.setSeen(f, value: finalRating, on: D.str(watchedOn))
-            store.setRatingParts(f.id, byCategory ? parts : [:])
+            let rating = finalRating, parts = finalParts
+            store.setSeen(f, value: rating, on: D.str(watchedOn))
+            store.setRatingParts(f.id, parts)
             store.setCompanions(f.id, with)
-            store.setWords(f.id, finalRating > 0 ? words : [])
+            store.setWords(f.id, rating > 0 ? words : [])
         } else {
             if let q = store.requestPlan(f, day: newDay, time: newTime, cinemaName: cinemaName) {
                 clashAsk = q

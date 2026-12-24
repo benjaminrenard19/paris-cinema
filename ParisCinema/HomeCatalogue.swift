@@ -26,7 +26,12 @@ struct HomePackage: Decodable, Hashable {
     }
 }
 
-struct HomeFilm: Decodable, Identifiable, Hashable {
+/// A class, so that the lists made from the catalogue (by year, A to Z, by id…) share each film instead of
+/// copying it: there are nearly 90,000.
+final class HomeFilm: Decodable, Identifiable, Hashable, Sendable {
+    static func == (a: HomeFilm, b: HomeFilm) -> Bool { a === b }
+    func hash(into h: inout Hasher) { h.combine(id) }
+
     let id: String
     let jw: Int?
     let tm: Int?          // TMDB id
@@ -118,7 +123,7 @@ struct HomeFilm: Decodable, Identifiable, Hashable {
     }
     /// "IMDb 7.4" in the lists; a TMDB score only from 5 votes, as there's no room there to say how few.
     var listRating: String? {
-        rating.flatMap { $0.source == "IMDb" || $0.votes >= 5 ? "\($0.source) " + String(format: "%.1f", $0.score) : nil }
+        rating.flatMap { $0.source == "IMDb" || $0.votes >= 5 ? "\($0.source) " + String(format: "%.1f", locale: StoryText.locale, $0.score) : nil }
     }
     var imdbURL: URL? { i.flatMap { URL(string: "https://www.imdb.com/title/\($0)/") } }
     var page: URL? {
@@ -188,12 +193,17 @@ extension Store {
 
     static let homeRemote = URL(string: "https://raw.githubusercontent.com/benjaminrenard19/paris-cinema/main/data/home-films.json")!
 
+    private static var homeBusy = false
+
     private var homeURL: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("home-films.json")
     }
 
     /// The copy on this iPhone, then a fresh one from GitHub every 3 days (platforms change every week).
     func loadHome(force: Bool = false) async {
+        guard !Self.homeBusy else { return }
+        Self.homeBusy = true
+        defer { Self.homeBusy = false }
         let url = homeURL
         if home.isEmpty, let data = try? Data(contentsOf: url),
            let file = await Task.detached(priority: .utility, operation: { try? JSONDecoder().decode(HomeFile.self, from: data) }).value {
@@ -201,8 +211,7 @@ extension Store {
         }
         let last = UserDefaults.standard.double(forKey: "homeCheckedAt")
         guard force || home.isEmpty || Date().timeIntervalSince1970 - last > 3 * 86_400 else { return }
-        guard let (data, response) = try? await URLSession.shared.data(from: Store.homeRemote),
-              (response as? HTTPURLResponse)?.statusCode == 200,
+        guard let data = await Feed.big(Store.homeRemote, have: !home.isEmpty, checked: last, asked: force),
               let file = await Task.detached(priority: .utility, operation: { try? JSONDecoder().decode(HomeFile.self, from: data) }).value,
               !file.films.isEmpty else { return }
         try? data.write(to: url, options: .atomic)
@@ -306,7 +315,7 @@ struct HomeCatalogueView: View {
                           VStack(alignment: .leading, spacing: 8) {
                             Text("My platforms")
                             if mine.isEmpty {
-                                Text("Choose").foregroundStyle(.secondary)
+                                Text("Choose").foregroundStyle(Color.secondary)
                             } else {
                                 let codes = mine.sorted { (store.homePackages[$0]?.name ?? $0) < (store.homePackages[$1]?.name ?? $1) }
                                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 30, maximum: 30), spacing: 8, alignment: .leading)],
@@ -418,7 +427,14 @@ struct HomeCatalogueView: View {
         .onChange(of: period) { shown = 200 }
         .onChange(of: genre) { shown = 200 }
         .onChange(of: onlyMine) { shown = 200 }
-        .task { await store.loadHome() }
+        .task {
+            await store.loadHome()
+            // Nothing yet (no connection, or Low Data Mode): asked for by opening this screen, tried until it comes
+            while store.home.isEmpty, !Task.isCancelled {
+                await store.loadHome(force: true)
+                if store.home.isEmpty { try? await Task.sleep(for: .seconds(4)) }
+            }
+        }
     }
 
     /// 0: a word of the title (or original title) starts with each word typed; 1: the title has them;
@@ -547,13 +563,13 @@ struct PlatformChooser: View {
                 } label: {
                     HStack(spacing: 12) {
                         AsyncImage(url: store.homePackages[code]?.iconURL) { img in img.resizable().scaledToFit() } placeholder: {
-                            Image(systemName: "play.tv").foregroundStyle(.secondary)
+                            Image(systemName: "play.tv").foregroundStyle(Color.secondary)
                         }
                         .frame(width: 30, height: 30)
                         .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(store.homePackages[code]?.name ?? code).foregroundStyle(Color.primary)
-                            Text(String(localized: "\(counts[code] ?? 0) films")).font(.caption).foregroundStyle(.secondary)
+                            Text(String(localized: "\(counts[code] ?? 0) films")).font(.caption).foregroundStyle(Color.secondary)
                         }
                         Spacer()
                         Image(systemName: mine.contains(code) ? "checkmark.circle.fill" : "circle")

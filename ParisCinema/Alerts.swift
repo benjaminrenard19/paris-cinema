@@ -567,14 +567,14 @@ private struct SlideRatings: View {
     private func tile(_ title: String, _ value: Double?) -> some View {
         VStack(spacing: 3) {
             Text(LocalizedStringKey(title)).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.7))
-            Text(value.map { String(format: "%.1f", $0) } ?? "–")
+            Text(value.map { String(format: "%.1f", locale: StoryText.locale, $0) } ?? "–")
                 .font(.system(size: 22, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(value == nil ? .white.opacity(0.4) : .white)
             RatingStars(value: value ?? 0, size: 9).opacity(value == nil ? 0.35 : 1)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(value.map { String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", $0)) out of 5") }
+        .accessibilityLabel(value.map { String(localized: "\(NSLocalizedString(title, comment: "")): \(String(format: "%.1f", locale: StoryText.locale, $0)) out of 5") }
                             ?? String(localized: "\(NSLocalizedString(title, comment: "")): no rating yet"))
     }
 }

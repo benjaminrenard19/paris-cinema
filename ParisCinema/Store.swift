@@ -3,7 +3,7 @@ import Observation
 
 /// Holds the film database and your lists (favourites, watched, plans).
 /// Film data comes from the export of the Claude page "Paris Cinema Weeks";
-/// your lists are saved on the phone in Documents/user.json.
+/// your lists are saved on the phone in Documents/user.json (ListsFile.swift).
 struct ScreeningRow {
     let cinema: String
     let times: [String]
@@ -33,6 +33,8 @@ final class Store {
     /// The studios' logos and the films' countries (FilmLabels.swift).
     var studios = StudioBook()
     /// Films to watch at home since 1930 (HomeCatalogue.swift): also in `index`, so their pages open.
+    /// A Sloth Cinema link that couldn't be read was opened.
+    var badLink = false
     private(set) var home: [HomeFilm] = []
     private(set) var homePackages: [String: HomePackage] = [:]
     private(set) var homeUpdatedAt: String?
@@ -111,6 +113,10 @@ final class Store {
     @ObservationIgnored var lastBackupContent: Data?
     /// A cloud backup bigger than what's on this phone, offered at first launch and in My profile › Backup.
     var cloudOffer: CloudBackupInfo?
+    /// Your lists' file (ListsFile.swift) can't be opened for now: nothing is saved until it can.
+    var listsLocked = false
+    /// Your lists' file was damaged and so was its copy: true until you restore a backup or go on without them.
+    var listsLost = UserDefaults.standard.bool(forKey: "listsLost")
 
     init() {
         loadUser()
@@ -119,7 +125,7 @@ final class Store {
         seedDemoStory()
         #endif
         refreshFromLinkedFile()
-        syncNotifications()
+        if !listsLocked { syncNotifications() }
         scheduleReleaseAlerts()
         watchSettingsForBackup()
     }
@@ -313,18 +319,6 @@ final class Store {
 
     // MARK: Your lists
 
-    private func loadUser() {
-        guard let data = try? Data(contentsOf: userURL), let u = try? JSONDecoder().decode(UserData.self, from: data) else { return }
-        favs = Set(u.favs ?? [])
-        seen = u.seen ?? [:]
-        plans = u.plans ?? [:]
-        myCinemas = u.myCinemas ?? []
-        extraCinemas = u.extraCinemas ?? []
-        homeWishes = u.home ?? []
-        // A film you've seen leaves One To Watch (also for lists saved before that rule)
-        favs.subtract(seen.keys)
-    }
-
     /// Adds anything from the page's lists that the phone doesn't have yet.
     private func merge(_ u: UserData) {
         for id in u.favs ?? [] { favs.insert(id) }
@@ -338,11 +332,15 @@ final class Store {
         #if DEBUG
         if demoStory { return }  // sample films are never saved
         #endif
+        if listsLocked {
+            unlockLists()   // saves too, once the file can be read
+            return
+        }
         let u = UserData(favs: favs.sorted(), seen: seen, plans: plans, myCinemas: myCinemas, extraCinemas: extraCinemas,
                          home: homeWishes.isEmpty ? nil : homeWishes)
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
-        if let data = try? enc.encode(u) { try? data.write(to: userURL, options: .atomic) }
+        if let data = try? enc.encode(u) { writeLists(data) }
         backupSoon()
         syncCommunity()
         syncNotifications()
@@ -607,19 +605,44 @@ final class Store {
         saveUser()
     }
 
-    /// A favourite you haven't seen gets a provisional plan: the day and time you usually go
-    /// (Saturday evening until the app knows your habits), at your usual cinema.
+    /// A favourite you haven't seen gets a provisional plan: a session still to come at one of your cinemas,
+    /// on the day and near the time you usually go (Saturday evening until the app knows your habits).
+    /// Without any known session, a guess for that day at your usual cinema, never one already past.
     func ensurePlan(_ f: Film) {
         guard seen[f.id] == nil, plans[f.id] == nil else { return }
-        let start = f.date > D.today ? f.date : D.today
-        let c = defaultCinema(for: f)
         let h = habits
-        let day = h.nextUsualDay(from: start)
-        var time = h.usualTime ?? "20:00"
-        // A known session close to your usual time beats a guess.
-        let times = showtimes(for: f.id, at: c.name)[day] ?? []
-        if let best = Habits.closest(times, to: time) { time = best }
-        plans[f.id] = Plan(d: day, t: time, cn: c.name, ca: c.address, title: f.title, fd: f.date)
+        let usual = h.usualTime ?? "20:00"
+        let start = f.date > D.today ? f.date : D.today
+        var day = h.nextUsualDay(from: start)
+        if day == D.today, usual <= D.stampString(Date()).time { day = h.nextUsualDay(from: D.addDays(day, 1)) }
+        if let s = plannable(f, day: day, near: usual, h) {
+            plans[f.id] = Plan(d: s.day, t: s.time, cn: s.cinema.name, ca: s.cinema.address, title: f.title, fd: f.date)
+        } else {
+            let c = defaultCinema(for: f)
+            plans[f.id] = Plan(d: day, t: usual, cn: c.name, ca: c.address, title: f.title, fd: f.date)
+        }
+    }
+
+    /// The session to suggest: at your starred cinemas, then the ones you go to most; on your usual day if one of
+    /// them shows the film then, otherwise on the first day one does.
+    private func plannable(_ f: Film, day: String, near usual: String, _ h: Habits) -> (cinema: Cinema, day: String, time: String)? {
+        let mine = myCinemas.compactMap { cinema(named: $0) }
+        let suited = mine.filter { $0.type == f.venueType } + mine.filter { $0.type != f.venueType }
+        for list in [suited, h.cinemas.compactMap { cinema(named: $0) }] {
+            for c in list {
+                if let t = Habits.closest(sessions(f.id, at: c.name, on: day).map(\.time), to: usual) { return (c, day, t) }
+            }
+            let next = list.compactMap { c in nextSessions(f.id, at: c.name).map { (c, $0.day, $0.sessions) } }
+            if let (c, d, s) = next.min(by: { $0.1 < $1.1 }), let t = Habits.closest(s.map(\.time), to: usual) { return (c, d, t) }
+        }
+        return nil
+    }
+
+    /// Whether a cinema's programme for a day is out: some only give the current day's sessions.
+    func timesKnown(at cinemaName: String, on day: String) -> Bool {
+        showtimes.values.contains { s in
+            (s.cinemas ?? []).contains { sameCinema($0.name ?? "", cinemaName) && !($0.times?[day] ?? []).isEmpty }
+        }
     }
 
     /// Any change you make to a plan confirms it.
@@ -634,6 +657,8 @@ final class Store {
     func setSeen(_ f: Film, rating: Int, on day: String) {
         // Where and when you went (from your plan) teaches the app your habits.
         let p = plans[f.id]
+        // A suggestion you never confirmed doesn't say where you went
+        let went = p?.ok == true ? p : nil
         let old = seen[f.id]
         // Already seen, and back from a plan on another day: a rewatch, the first viewing stays as it was
         if let old, let p, day != old.d {
@@ -643,7 +668,7 @@ final class Store {
         plans[f.id] = nil
         favs.remove(f.id)          // seen: it leaves One To Watch
         seen[f.id] = SeenEntry(d: day, r: max(0, min(5, rating)), t: f.title, fd: f.date, c: f.cat, dir: f.dir, o: f.origin, orig: f.orig,
-                               cn: p?.cn ?? old?.cn, tm: p?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w, k: old?.k, cr: old?.cr, hm: p != nil ? false : old?.hm)
+                               cn: went?.cn ?? old?.cn, tm: went?.t ?? old?.tm, h: old?.r == rating ? old?.h : nil, w: old?.w ?? p?.w, k: old?.k, cr: old?.cr, hm: went != nil ? false : old?.hm)
         seen[f.id]?.ag = old?.ag
         saveUser()
         if old == nil { checkMilestones() }

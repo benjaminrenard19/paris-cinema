@@ -740,5 +740,12 @@
   "address": "rue Poissonnière, 76270 Neufchâtel-en-Bray",
   "lat": 49.7339,
   "lng": 1.4402
+ },
+ {
+  "name": "Gaumont Disney Village - IMAX",
+  "type": "Multiplex",
+  "address": "Disney Village, 77700 Chessy",
+  "lat": 48.8689,
+  "lng": 2.7852
  }
 ]

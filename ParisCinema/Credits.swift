@@ -269,14 +269,17 @@ struct CreditBook: Decodable, Sendable {
 
     /// The people whose name has these words, the best known first: `votes` gives how many people rated a film.
     /// One line for each person, in the role they're best known for.
-    func people(matching words: [String], limit: Int, votes: (String) -> Int) -> [PersonFound] {
+    func people(matching words: [String], limit: Int, current: Set<String> = [], votes: (String) -> Int) -> [PersonFound] {
         var out: [(person: PersonFound, fame: Double)] = []
         for one in Dictionary(grouping: entries { $0.places(with: words) }, by: \.who).values {
             guard let main = one.max(by: { $0.films * $0.role.weight < $1.films * $1.role.weight }), let book = roles[main.role.rawValue] else { continue }
             // Someone with one film, for one word: the film itself is in the results
             if words.count == 1, main.films < 2 { continue }
             // Fewer people know a film's producers than its actors
-            let fame = ids(book.films(main.place)).reduce(0.0) { $0 + 1 + Double(votes($1)).squareRoot() } * (main.role == .producer ? 0.3 : 1)
+            let theirs = ids(book.films(main.place))
+            // A film is its director's more than a supporting actor's. A film out this year brings them forward: votes come mostly from abroad, long after
+            let now = main.role != .producer && theirs.contains(where: current.contains)
+            let fame = theirs.reduce(0.0) { $0 + 1 + Double(votes($1)).squareRoot() } * (main.role == .producer ? 0.3 : main.role == .director ? 5 : 1) * (now ? 2 : 1)
             out.append((PersonFound(name: book.names.name(main.place), role: main.role, namesake: main.namesake), fame))
         }
         return out.sorted { ($0.fame, $1.person.id) > ($1.fame, $0.person.id) }.prefix(limit).map(\.person)
@@ -318,8 +321,7 @@ extension Store {
         if credits.isEmpty, let data = try? Data(contentsOf: Self.creditsURL), let book = await read(data) { credits = book }
         let last = UserDefaults.standard.double(forKey: "creditsCheckedAt")
         guard credits.isEmpty || Date().timeIntervalSince1970 - last > 7 * 86_400,
-              let (data, response) = try? await URLSession.shared.data(from: Self.creditsRemote),
-              (response as? HTTPURLResponse)?.statusCode == 200, let book = await read(data), !book.isEmpty else { return }
+              let data = await Feed.big(Self.creditsRemote, have: !credits.isEmpty, checked: last), let book = await read(data), !book.isEmpty else { return }
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "creditsCheckedAt")
         guard book.built > credits.built else { return }
         try? data.write(to: Self.creditsURL, options: .atomic)
@@ -342,7 +344,7 @@ extension Store {
                 list.map { ($0, search.rank($0.title + " " + ($0.orig ?? ""))) }
                     .sorted { $0.1 != $1.1 ? $0.1 < $1.1 : ($0.0.date, $1.0.id) > ($1.0.date, $0.0.id) }.map(\.0)
             }
-            let people = credits.people(matching: words, limit: 20) { byId[$0]?.v ?? 0 }
+            let people = credits.people(matching: words, limit: 20, current: current) { byId[$0]?.v ?? 0 }
             let lists = [ordered(matches(films)), ordered(matches(history.filter { !current.contains($0.id) })),
                     ordered(home.filter { h in
                         !current.contains(h.id) && !past.contains(h.id)

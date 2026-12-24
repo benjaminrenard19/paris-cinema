@@ -222,14 +222,14 @@ struct PersonView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(f.title).font(.headline).lineLimit(2)
                                 Text([f.firstYear, f.genres.first.map { Film.genreLabel($0) }].compactMap { $0 }.joined(separator: " · "))
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .font(.caption).foregroundStyle(Color.secondary)
                                 HStack(spacing: 6) {
-                                    if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", a))")) }
+                                    if let a = f.spect { Text(String(localized: "Audience \(String(format: "%.1f", locale: StoryText.locale, a))")) }
                                     if let w = store.boxOffice[f.id]?.last {
                                         Text(String(localized: "\(w.total.grouped) admissions"))
                                     }
                                 }
-                                .font(.caption2).foregroundStyle(.secondary)
+                                .font(.caption2).foregroundStyle(Color.secondary)
                             }
                             Spacer()
                             if store.seen[f.id] != nil {
@@ -293,7 +293,7 @@ struct PeopleLinks: View {
                 PersonView(name: n, role: role)
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    if i == 0 { Text(LocalizedStringKey(label)).font(.caption).foregroundStyle(.secondary) }
+                    if i == 0 { Text(LocalizedStringKey(label)).font(.caption).foregroundStyle(Color.secondary) }
                     Text(n)
                 }
             }

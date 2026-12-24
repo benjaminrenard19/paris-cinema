@@ -1054,7 +1054,7 @@ struct PeriodListView: View {
             HStack {
                 Text(p.title).foregroundStyle(.primary)
                 Spacer()
-                Text(n == 1 ? String(localized: "1 film") : String(localized: "\(n) films")).foregroundStyle(.secondary)
+                Text(n == 1 ? String(localized: "1 film") : String(localized: "\(n) films")).foregroundStyle(Color.secondary)
                 if p == selected { Image(systemName: "checkmark").foregroundStyle(Color.themeInk) }
             }
         }
@@ -1093,7 +1093,7 @@ struct StatsList: View {
             Section {
                 LabeledContent("Films watched", value: "\(stats.count)")
                 LabeledContent("Hours at the cinema", value: "\(stats.hours)")
-                if let a = stats.averageRating { LabeledContent("Average rating", value: String(format: "%.1f ★", a)) }
+                if let a = stats.averageRating { LabeledContent("Average rating", value: String(format: "%.1f ★", locale: StoryText.locale, a)) }
                 if stats.planned > 0 { LabeledContent("Planned, still to see", value: "\(stats.planned)") }
                 if let t = stats.topRated { LabeledContent("Favourite", value: t.title) }
                 if let c = stats.cinemas.first { LabeledContent("Your cinema", value: c.name) }
@@ -1699,7 +1699,7 @@ struct StoryNotes: View {
                     // Both start just inside the left curtain, whatever their length; a long one is written smaller
                     HandNote(text: numbersHeadline, hand: .marker, size: (numbersHeadline.count > 12 ? 18 : 23) * k, color: ink.headline, angle: -6, underline: true)
                         .frame(width: w * 0.5, alignment: .leading).position(x: w * 0.4, y: h * 0.16)
-                    if stats.hours >= 10 {
+                    if stats.hours >= 10, stats.planned == 0 {
                         HandNote(text: String(localized: "that's a lot\nof popcorn 🍿"), hand: .pen, size: 17 * k, color: ink.comment, angle: -6)
                             .frame(width: w * 0.5, alignment: .leading).position(x: w * 0.36, y: h * 0.395)
                     }
