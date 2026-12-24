@@ -20,6 +20,7 @@ struct ParisCinemaApp: App {
         WindowGroup {
             ContentView()
                 .environment(store)
+                .environment(\.openURL, InAppWeb.action)     // web pages open over the app (InApp.swift)
                 #if DEBUG
                 .task { try? await Task.sleep(for: .seconds(3)); await StoryDump.run(store); await LandmarkDump.run() }
                 .task {

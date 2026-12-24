@@ -2,6 +2,19 @@
  "format": 1,
  "items": [
   {
+   "id": "2026-12-inside-the-app",
+   "date": "2026-12-24",
+   "emoji": "🕐",
+   "en": {
+    "title": "Every showtime, without leaving",
+    "text": "On a film's page, \"All showtimes in Paris\" now opens in the app: pick a day, see every cinema with its times, and tap one to plan it. Trailers, AlloCiné, IMDb and JustWatch open in the app too: close the page to come back."
+   },
+   "fr": {
+    "title": "Toutes les séances, sans quitter l’app",
+    "text": "Sur la page d’un film, « Toutes les séances à Paris » s’ouvre maintenant dans l’app : choisissez un jour, voyez chaque cinéma avec ses horaires, et touchez-en un pour le prévoir. Les bandes-annonces, AlloCiné, IMDb et JustWatch s’ouvrent aussi dans l’app : fermez la page pour revenir."
+   }
+  },
+  {
    "id": "2026-12-stage-first",
    "date": "2026-12-24",
    "emoji": "🎭",

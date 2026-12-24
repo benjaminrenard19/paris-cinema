@@ -34,9 +34,10 @@
         {
           "id": "film-page",
           "emoji": "🎞️",
-          "notes": ["2026-12-cast-photos"],
-          "en": { "title": "Everything about a film", "text": "Tap a film for its poster full screen, ratings, story and the cinemas showing it. The credits show the well-known cast, the director and the producers with their photos and, for an animated film, the original and French voices of its main characters. Swipe a row for its cinemas, trailer or details." },
-          "fr": { "title": "Tout sur un film", "text": "Touchez un film pour son affiche en grand, ses notes, son histoire et les cinémas qui le passent. Le générique montre les acteurs connus, la réalisation et les producteurs avec leur photo et, pour un film d’animation, les voix originales et françaises de ses personnages principaux. Balayez une ligne pour ses cinémas, sa bande-annonce ou ses infos." }
+          "notes": ["2026-12-cast-photos", "2026-12-inside-the-app"],
+          "added": "2026-12-24",
+          "en": { "title": "Everything about a film", "text": "Tap a film for its poster full screen, ratings, story and the cinemas showing it. The credits show the well-known cast, the director and the producers with their photos and, for an animated film, the original and French voices of its main characters. All showtimes in Paris lists every cinema and time, day by day. Trailers, AlloCiné and IMDb open without leaving the app. Swipe a row for its cinemas, trailer or details." },
+          "fr": { "title": "Tout sur un film", "text": "Touchez un film pour son affiche en grand, ses notes, son histoire et les cinémas qui le passent. Le générique montre les acteurs connus, la réalisation et les producteurs avec leur photo et, pour un film d’animation, les voix originales et françaises de ses personnages principaux. Toutes les séances à Paris montre chaque cinéma et chaque horaire, jour par jour. Les bandes-annonces, AlloCiné et IMDb s’ouvrent sans quitter l’app. Balayez une ligne pour ses cinémas, sa bande-annonce ou ses infos." }
         },
         {
           "id": "studio-logos",

@@ -281,8 +281,6 @@ struct Film: Identifiable, Hashable, Codable {
         if let ac { return URL(string: "https://www.allocine.fr/film/fichefilm_gen_cfilm=\(ac).html") }
         return URL.with("https://www.allocine.fr/rechercher/", ["q": title])
     }
-
-    var showtimesSearchURL: URL? { URL.with("https://www.google.com/search", ["q": title + " séances Paris"]) }
 }
 
 // MARK: - Showtimes, cinemas, user data

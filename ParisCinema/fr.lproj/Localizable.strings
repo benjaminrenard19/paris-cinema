@@ -2114,3 +2114,7 @@
 "Play the quiz" = "Jouer";
 "Only this fact" = "Seulement celle-ci";
 "All the facts" = "Toutes les anecdotes";
+"1 cinema" = "1 cinéma";
+"%lld cinemas" = "%lld cinémas";
+"Only sessions in your version are listed. Change this in Settings." = "Seules les séances dans votre version sont affichées. Changez-le dans les Réglages.";
+"Some cinemas only give their times on the day itself." = "Certains cinémas ne donnent leurs horaires que le jour même.";

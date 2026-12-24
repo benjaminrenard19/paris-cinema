@@ -143,7 +143,11 @@ struct FilmDetailView: View {
                 }
                 if let u = f.allocineURL { Link(destination: u) { Label("Poster and reviews on AlloCiné", systemImage: "photo.on.rectangle") } }
                 if let u = store.homeById[f.id]?.imdbURL { Link(destination: u) { Label("Ratings and reviews on IMDb", systemImage: "star.bubble") } }
-                if store.inCinemasNow(f), let u = f.showtimesSearchURL { Link(destination: u) { Label("All showtimes in Paris", systemImage: "clock") } }
+                if store.inCinemasNow(f) {
+                    NavigationLink { ParisShowtimesView(film: f) } label: {
+                        Label("All showtimes in Paris", systemImage: "clock").foregroundStyle(.tint)
+                    }
+                }
             } header: {
                 Text("Watch")
             } footer: {
@@ -598,7 +602,6 @@ struct FilmDetailView: View {
         var lines: [String] = []
         if let d = f.dir, !d.isEmpty { lines.append(String(localized: "Directed by \(d)")) }
         if let s = f.story, !s.isEmpty { lines.append(s) }
-        if let u = f.showtimesSearchURL { lines.append(String(localized: "Showtimes: \(u.absoluteString)")) }
         return lines.joined(separator: "\n\n")
     }
 
