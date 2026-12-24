@@ -118,7 +118,7 @@ struct MilestoneCelebration: View {
                     if let kind = BodyKind.at(.celebrations, animal) {
                         // The fox leaps, the sloth throws its arms up
                         BodyFigure(kind: kind, act: .leap, since: kind == .sloth ? 1 : reduceMotion ? 0.5 : t.truncatingRemainder(dividingBy: 1),
-                                   length: kind == .sloth ? .infinity : 1, t: reduceMotion ? 0 : t, joyful: true, spooky: StageEvent.nearHalloween)
+                                   length: kind == .sloth ? .infinity : 1, t: reduceMotion ? 0 : t, joyful: true, spooky: StageEvent.nearHalloween, snowy: StageEvent.snowySeason)
                             .frame(width: 160, height: 200)
                             .offset(y: reduceMotion || kind == .fox || kind.hasWheel ? 0 : -abs(sin(t * 6)) * 12)
                     } else {

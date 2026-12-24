@@ -107,6 +107,8 @@ struct ContentView: View {
     @AppStorage("guessIntroShown") private var guessIntroShown = false
     /// What's new since the last update (WhatsNew.swift), shown once the first-launch screens are done.
     @State private var whatsNew: [WhatsNewItem] = []
+    /// Camille's present (CorgiSurprise.swift), before what's new.
+    @State private var corgiGift = false
     /// Settings › Colours and stage › App icon, opened from its What's new note.
     @State private var showIcons = false
     /// Your lists were damaged (ListsFile.swift): the question, then what the restore did.
@@ -157,6 +159,15 @@ struct ContentView: View {
             if let m = store.milestone {
                 MilestoneCelebration(milestone: m) {
                     withAnimation(.easeOut(duration: 0.3)) { if store.milestone?.id == m.id { store.milestone = nil } }
+                }
+                .transition(.opacity)
+            }
+        }
+        .overlay {
+            if corgiGift {
+                CorgiSurpriseView {
+                    withAnimation(.easeOut(duration: 0.35)) { corgiGift = false }
+                    Task { try? await Task.sleep(for: .milliseconds(1800)); whatsNew = WhatsNew.unseen(firstLaunch: false) }
                 }
                 .transition(.opacity)
             }
@@ -291,6 +302,8 @@ struct ContentView: View {
                 Task { try? await Task.sleep(for: .milliseconds(600)); askListsLost = true }
                 return
             }
+            // Camille's present comes before everything else that opens by itself: what's new follows once it's open
+            if ready, CorgiSurprise.due { corgiGift = true; return }
             // A fresh install has just been through the welcome: its notes are marked as seen, not shown
             // Nomination day: the red carpet first; what's new waits for the next launch
             if ready, guessIntroShown, let c = Awards.shared.premiereDue {
@@ -304,7 +317,7 @@ struct ContentView: View {
             Task { try? await Task.sleep(for: .milliseconds(700)); store.openGuess = EditTarget(id: D.today) }
         }
         .onChange(of: Awards.shared.premiereDue?.key) { _, key in
-            guard let key, cover == nil, guessIntroShown, store.openPremiere == nil else { return }
+            guard let key, !corgiGift, cover == nil, guessIntroShown, store.openPremiere == nil else { return }
             store.openPremiere = EditTarget(id: key)
         }
         .onChange(of: store.inboxBadge, initial: true) { _, n in store.updateIconBadge(n) }

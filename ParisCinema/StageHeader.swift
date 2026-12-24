@@ -77,7 +77,7 @@ struct StageHeader: View {
             let s: CGFloat = adventDay != nil || awards != nil ? 50 : 62
             return CGRect(x: w / 2 - s / 2, y: h * 0.205 - s * 0.1, width: s, height: s * 1.25)
         }
-        let s: CGFloat = halloween ? 66 : calendarOnStage ? 64 : 78
+        let s: CGFloat = halloween ? 66 : calendarOnStage ? 64 : event == .newYear ? 66 : 78   // (the top hat stays clear of the words)
         return CGRect(x: w * (halloween ? 0.76 : 0.69) - s / 2, y: h * (halloween ? 0.87 : 0.985) - s * 1.18, width: s, height: s * 1.25)
     }
 
@@ -263,7 +263,7 @@ struct StageHeader: View {
                 if let kind = bodyKind {
                     let r = bodyFrame(w, h)
                     LivingAnimal(kind: kind, hanging: hangs, wear: bodyWear, hat: outfit, hour: hour, awake: upLate,
-                                 crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, tapped: poked)
+                                 crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, snowy: StageEvent.snowySeason, tapped: poked)
                         .frame(width: r.width, height: r.height)
                         .position(x: r.midX, y: r.midY)
                 } else if tuckedIn {

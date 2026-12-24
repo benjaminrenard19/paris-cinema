@@ -204,7 +204,10 @@ struct AnimalAndBirthdayFields: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 10) {
                 ForEach(shown, id: \.self) { a in
                     Button { animal = a } label: {
-                        Text(a).font(.system(size: 30))
+                        Group {
+                            // The corgi has no emoji of its own
+                            if a == CorgiSurprise.corgi, let k = BodyKind(a) { BodyFigure(kind: k).frame(width: 40, height: 50).offset(y: -6) } else { Text(a).font(.system(size: 30)) }
+                        }
                             .frame(width: 46, height: 46)
                             .background(Circle().fill(a == animal ? Color.theme.opacity(0.25) : Color.secondary.opacity(0.1)))
                             .overlay(Circle().stroke(a == animal ? Color.theme : .clear, lineWidth: 2))
@@ -241,7 +244,7 @@ struct AnimalAndBirthdayFields: View {
             } header: {
                 Text("Whole body")
             } footer: {
-                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear, the tiger, the polar bear, the lion, the dog, the cat, the rabbit, the hamster, the mouse, the monkey, the wolf and the cow are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
+                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear, the tiger, the polar bear, the lion, the dog, the cat, the rabbit, the hamster, the mouse, the monkey, the wolf, the cow and the corgi are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
             }
         }
         Section {
