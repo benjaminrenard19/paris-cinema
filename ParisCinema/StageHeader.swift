@@ -258,6 +258,8 @@ struct StageHeader: View {
                 ForEach([w * 0.17, w * 0.83], id: \.self) { x in
                     Circle().fill(Color(hex: 0xE8B931)).frame(width: 9, height: 9).position(x: x, y: h * 0.205)
                 }
+                // (behind your animal: the strings don't hang over it)
+                if mood == .birthday { BirthdayParty(cake: adventDay != nil ? 0.36 : 0.27) }
                 if let kind = bodyKind {
                     let r = bodyFrame(w, h)
                     LivingAnimal(kind: kind, hanging: hangs, wear: bodyWear, hat: outfit, hour: hour, awake: upLate,
@@ -291,7 +293,6 @@ struct StageHeader: View {
                     AwardsMarquee(ceremony: a.ceremony, door: a.door)
                         .position(x: w * 0.86, y: h * 0.9 - 22)
                 }
-                if mood == .birthday { BirthdayParty(cake: adventDay != nil ? 0.36 : 0.27) }
                 // The season (or your birthday) on stage.
                 if halloween {
                     HalloweenFront()

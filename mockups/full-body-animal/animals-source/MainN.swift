@@ -14,6 +14,6 @@ func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<row
     func boards<V: View>(_ v: V) -> some View { v.frame(width: 554.5, height: 262, alignment: .bottom).padding(.bottom, 14)
       .background { ZStack(alignment: .bottom) { LinearGradient(colors: [Color(hex: 0x3A2A5A), Color(hex: 0x6B3A5E)], startPoint: .top, endPoint: .bottom); RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.35), .clear], center: .center, startRadius: 5, endRadius: 260); floor.frame(height: 50) } }
       .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous)) }
-    if CommandLine.arguments.count > 1 { save(VStack(spacing: 14) { boards(HStack(spacing: 6) { a("🐻‍❄️", .eat, .scarf); a("🦁", .idle, .topHat); a("🐶", .eat, .party) }); boards(HStack(spacing: 30) { a("🐱", .eat, .beret); a("🐰", .idle, .sunglasses) }) }, CommandLine.arguments[1]); return }
+    if CommandLine.arguments.count > 1 { save(VStack(spacing: 14) { boards(HStack(spacing: 6) { a("🐹", .idle, .party); a("🐭", .eat, .beret); a("🐵", .idle, .sunglasses) }); boards(HStack(spacing: 30) { a("🐺", .eat, .topHat); a("🐮", .idle, .flower) }) }, CommandLine.arguments[1]); return }
     save(VStack(spacing: 14) { boards(HStack(spacing: 6) { a("🧸", .eat); a("🐼", .idle); a("🐨", .idle) }); boards(HStack(spacing: 24) { a("🐻", .eat); a("🐯", .idle) }) }, "news.png")
   } }
