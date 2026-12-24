@@ -81,10 +81,35 @@ struct StageHeader: View {
         return CGRect(x: w * (halloween ? 0.76 : 0.69) - s / 2, y: h * (halloween ? 0.87 : 0.985) - s * 1.18, width: s, height: s * 1.25)
     }
 
+    /// The lettering of the season or of the day.
+    private var titleLook: StageTitle.Look {
+        if halloween || event == .halloweenWeek { return .halloween }
+        if mood == .birthday { return .party }
+        if awards != nil { return .gold }
+        if event == .newYear { return .gold }
+        if adventDay != nil { return .christmas }
+        switch event {
+        case .valentine: return .valentine
+        case .cannes: return .gold
+        case .bastille: return .bastille
+        case .feteCinema: return .party
+        default: break
+        }
+        guard advent else { return .plain }
+        switch mood {
+        case .summer: return .projected
+        case .spring: return .spring
+        case .autumn: return .autumn
+        case .winter: return .winter
+        default: return .plain
+        }
+    }
+
     /// The middle of the greeting: always centred on the stage, and higher when an animal is on the boards.
     private func wordsY(_ h: CGFloat) -> CGFloat {
         if halloween { return h * (hangs ? 0.58 : 0.54) }
-        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * 0.75 - 27 }
+        if titleLook == .projected { return StageBackdrop.screen(0, h, low: hangs).midY }   // the very middle of the cinema screen
+        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * (bodyKind?.sitsUp == true ? 0.82 : 0.75) - (titleLook == .christmas ? 24 : 27) }   // the tall script stays clear of the doors
         return h * (calendarOnStage ? (hangs ? 0.73 : 0.715) : hangs ? 0.69 : 0.64)
     }
 
@@ -94,6 +119,9 @@ struct StageHeader: View {
     private var upLate: Bool {
         mood == .birthday || halloween || awardsNight || event == .newYear || [24, 25].contains(adventDay ?? 0)
     }
+
+    /// An animal without its own body yet is tucked in from 23:00 to 6:00, like the others.
+    private var tuckedIn: Bool { wholeBody && bodyKind == nil && !hangs && !upLate && (hour >= 23 || hour < 6) }
 
     /// What your animal wears.
     private var outfit: Outfit? {
@@ -172,7 +200,11 @@ struct StageHeader: View {
                     RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.28), .clear],
                                    center: UnitPoint(x: 0.5, y: 0.42), startRadius: 2, endRadius: w * 0.42)
                 } else {
-                    StageBackdrop(mood: mood, event: event, light: StageLight.at(hour: hour, mood: mood))
+                    StageBackdrop(mood: mood, event: event, light: StageLight.at(hour: hour, mood: mood), lowScreen: hangs)
+                    if titleLook == .projected {
+                        let screen = StageBackdrop.screen(w, h, low: hangs)
+                        OldFilm().frame(width: screen.width, height: screen.height).position(x: screen.midX, y: screen.midY)
+                    }
                 }
                 // December: the advent calendar's doors on the back wall
                 if let d = adventDay, calendarWall {
@@ -232,6 +264,10 @@ struct StageHeader: View {
                                  crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, tapped: poked)
                         .frame(width: r.width, height: r.height)
                         .position(x: r.midX, y: r.midY)
+                } else if tuckedIn {
+                    // No body of its own yet, but a bed for the night
+                    let r = bodyFrame(w, h)
+                    TuckedIn(emoji: actor).frame(width: r.width, height: r.height).position(x: r.midX, y: r.midY)
                 } else if !hangs {
                     // Waiting on the boards, by the right-hand curtain
                     StageWaitingAnimal(emoji: actor, outfit: outfit)
@@ -291,25 +327,14 @@ struct StageHeader: View {
                         .position(x: w / 2, y: h * 0.1)
                 }
                 // On stage.
-                VStack(spacing: 2) {
-                    Text(greeting)
-                        .font(.system(.title2, design: .serif).weight(.bold))
-                        .foregroundStyle(.white)
-                        .lineLimit(1).minimumScaleFactor(0.3)
-                        .shadow(color: .black.opacity(0.9), radius: 4)
-                        .padding(.horizontal, w * (halloween ? 0.16 : 0.235))
-                    Text(subtitle)
-                        .font(.caption2.weight(.semibold)).textCase(.uppercase).tracking(2.5)
-                        .foregroundStyle(Color(hex: 0xF6CF55))
-                        .shadow(color: .black.opacity(0.9), radius: 3)
-                        .lineLimit(1).minimumScaleFactor(0.5)
-                        .frame(maxWidth: w * (halloween ? 0.68 : awards != nil ? 0.46 : 0.5))
-                }
+                StageTitle(greeting: greeting, subtitle: subtitle, look: titleLook,
+                           width: w * (halloween ? 0.68 : titleLook == .projected ? 0.45 : 0.53),
+                           subWidth: w * (halloween ? 0.68 : awards != nil ? 0.46 : titleLook == .projected ? 0.45 : 0.5))
                 .position(x: w / 2, y: wordsY(h))
             }
         }
         // Room for the graveyard, or the calendar's doors (and a whole animal under the words)
-        .frame(height: halloween ? 240 : calendarOnStage ? (makesRoom ? 250 : 212) : 186)
+        .frame(height: halloween ? 240 : calendarOnStage ? (makesRoom ? (bodyKind?.sitsUp == true ? 264 : 250) : 212) : 186)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             if adventDay != nil || awards != nil {

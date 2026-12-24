@@ -271,10 +271,18 @@
         {
           "id": "whole-body",
           "emoji": "🦊",
-          "notes": ["2026-12-whole-body"],
+          "notes": ["2026-12-five-animals", "2026-12-bedtime", "2026-12-whole-body"],
           "added": "2026-12-24",
-          "en": { "title": "The fox and the sloth, whole", "text": "If your animal is the fox or the sloth, it has its whole body: the fox sits on the boards, the sloth hangs from the rod by its four paws. It stretches in the morning, eats its popcorn, plays with the season and sleeps late at night, dressed for the occasion. Tap it to say hello. My profile › Your animal and birthday has a switch for the stage, the celebrations, the calendars, and the stories and shared pictures." },
-          "fr": { "title": "Le renard et le paresseux en entier", "text": "Si votre animal est le renard ou le paresseux, il a tout son corps : le renard s’assoit sur les planches, le paresseux s’accroche à la tringle par ses quatre pattes. Il s’étire le matin, mange son pop-corn, joue avec la saison et dort tard le soir, habillé pour l’occasion. Touchez-le pour lui dire bonjour. Mon profil › Votre animal et votre anniversaire a un réglage pour la scène, les célébrations, les calendriers, et les stories et images partagées." }
+          "en": { "title": "Animals with their whole body", "text": "If your animal is the fox, the sloth, the teddy bear 🧸, the panda, the koala, the bear or the tiger, it has its whole body: they sit on the boards, the sloth hangs from the rod by its four paws. It stretches in the morning, eats its popcorn (bamboo for the panda, eucalyptus for the koala, honey for the bear), plays with the season, dressed for the occasion. It curls up from 9 pm to 11 pm and from 6 am to 9 am, and nods off with its snack when you leave the app alone for a while. From 11 pm to 6 am, every animal is tucked in, the sloth in a hammock. Tap it to say hello. My profile › Your animal and birthday has a switch for the stage, the celebrations, the calendars, and the stories and shared pictures." },
+          "fr": { "title": "Des animaux avec tout leur corps", "text": "Si votre animal est le renard, le paresseux, l’ours en peluche 🧸, le panda, le koala, l’ours ou le tigre, il a tout son corps : ils s’assoient sur les planches, le paresseux s’accroche à la tringle par ses quatre pattes. Il s’étire le matin, mange son pop-corn (du bambou pour le panda, de l’eucalyptus pour le koala, du miel pour l’ours), joue avec la saison, habillé pour l’occasion. Il se roule en boule de 21 h à 23 h et de 6 h à 9 h, et s’assoupit avec son goûter quand vous laissez l’app tranquille un moment. De 23 h à 6 h, tous les animaux sont bordés dans leur lit, le paresseux dans un hamac. Touchez-le pour lui dire bonjour. Mon profil › Votre animal et votre anniversaire a un réglage pour la scène, les célébrations, les calendriers, et les stories et images partagées." }
+        },
+        {
+          "id": "season-titles",
+          "emoji": "🎞️",
+          "notes": ["2026-12-season-titles"],
+          "added": "2026-12-24",
+          "en": { "title": "A title for every season", "text": "The greeting on the stage changes its lettering with the season and the day: projected like an old silent film on the summer's open-air screen, in dancing colours in spring, icy in winter, golden for the ceremonies, spooky at Halloween." },
+          "fr": { "title": "Un titre pour chaque saison", "text": "Le mot d’accueil sur la scène change de lettrage selon la saison et le jour : projeté comme un vieux film muet sur l’écran en plein air de l’été, en couleurs dansantes au printemps, glacé en hiver, doré pour les cérémonies, effrayant à Halloween." }
         }
       ]
     },

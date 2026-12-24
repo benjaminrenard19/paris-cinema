@@ -7,6 +7,8 @@ enum Animal {
     static let all = [
         // The first 18, shown straight away
         "🦥", "🐼", "🦊", "🐨", "🐯", "🦁", "🐸", "🐵", "🐧", "🦉", "🐙", "🐶", "🐱", "🐰", "🦄", "🐢", "🦦", "🐻",
+        // Soft toys
+        "🧸",
         // Forest and countryside
         "🐻‍❄️", "🐹", "🐭", "🐿️", "🦔", "🦝", "🦡", "🦨", "🦫", "🐺", "🦌", "🫎", "🐗", "🦇",
         // Farm
@@ -192,7 +194,7 @@ struct AnimalAndBirthdayFields: View {
         return first.contains(animal) ? first : first + [animal]
     }
 
-    /// The places where the fox or the sloth would show: everywhere if it's yours, the stage if the sloth stands in.
+    /// The places where a whole animal would show: everywhere if it's yours, the stage if the sloth stands in.
     private var bodyPlaces: [BodyPlace] {
         BodyKind(animal) != nil ? BodyPlace.allCases : onStage ? [] : [.stage]
     }
@@ -239,7 +241,7 @@ struct AnimalAndBirthdayFields: View {
             } header: {
                 Text("Whole body")
             } footer: {
-                Text("The fox and the sloth are drawn from head to paws: they eat, stretch, sleep at night and dress for the season. Tap yours on the stage to say hello. Turn a switch off for the simpler look.")
+                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear and the tiger are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
             }
         }
         Section {

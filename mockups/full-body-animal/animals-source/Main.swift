@@ -1,0 +1,19 @@
+import SwiftUI
+import AppKit
+enum Animal { static let sloth = "🦥" }
+struct Cell: View { let n: String; var kind: BodyKind; var act = BodyAct.idle; var o: Outfit? = nil; var wear: BodyWear? = nil; var w: CGFloat = 130
+  var body: some View { VStack(spacing: 2) { BodyFigure(kind: kind, act: act, since: 1, length: 2, t: 1, wear: wear ?? o.map(BodyWear.init), hat: o).frame(width: w, height: w * 1.25)
+    if !n.isEmpty { Text(n).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.9)).fixedSize() } }.padding(.horizontal, 12) } }
+let bg = LinearGradient(colors: [Color(hex: 0x3A2A5A), Color(hex: 0x1C1230)], startPoint: .top, endPoint: .bottom)
+func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<rows.count, id: \.self) { r in HStack(spacing: 0) { ForEach(0..<rows[r].count, id: \.self) { rows[r][$0] } } } }.padding(18).background(bg) }
+@main struct M { @MainActor static func save<V: View>(_ v: V, _ n: String) { let r = ImageRenderer(content: v); r.scale = 2
+    try! NSBitmapImageRep(cgImage: r.cgImage!).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: n)) }
+  @MainActor static func main() {
+    let a = CommandLine.arguments
+    if a[1] == "all" { for (i, set) in a[2...].enumerated() { save(grid(set.split(separator: ",").map { e in let k = BodyKind(String(e))!
+        return [Cell(n: "", kind: k), Cell(n: "", kind: k, act: .eat), Cell(n: "", kind: k, act: .stretch), Cell(n: "", kind: k, act: .leap), Cell(n: "", kind: k, act: .walk), Cell(n: "", kind: k, act: .sleep, wear: .pyjamas), Cell(n: "", kind: k, act: .prop, o: .santa)] }), "all\(i).png") } ; return }
+    let k = BodyKind(a[1])!
+    save(grid([[Cell(n: "Sitting", kind: k, w: 160), Cell(n: "Eating", kind: k, act: .eat, w: 160), Cell(n: "Morning stretch", kind: k, act: .stretch, w: 160), Cell(n: "Tapped", kind: k, act: .leap, w: 160), Cell(n: "Walking", kind: k, act: .walk, w: 160), Cell(n: "Curled up", kind: k, act: .curl, wear: .pyjamas, w: 160), Cell(n: "Tucked in", kind: k, act: .sleep, wear: .pyjamas, w: 160), Cell(n: "Nodded off", kind: k, act: .nod, w: 160)]]), a[2] + "-1-poses.png")
+    let o: [(String, Outfit?, BodyWear?)] = [("Winter", .scarf, nil), ("Spring", .flower, nil), ("Summer", .sunglasses, nil), ("Autumn", .cap, nil), ("Birthday", .party, nil), ("Valentine's", .bow, nil), ("Christmas", .santa, nil), ("New Year", .topHat, nil), ("14 July", .beret, nil), ("Halloween", .witch, nil), ("Cannes", .starGlasses, nil), ("César, Oscars", .bowTie, nil), ("Fête du Cinéma", nil, .feteCinema), ("Night", nil, .pyjamas)]
+    save(grid([o[0..<7], o[7..<14]].map { $0.map { Cell(n: $0.0, kind: k, act: $0.0 == "Winter" ? .idle : $0.0 == "Night" ? .curl : .prop, o: $0.1, wear: $0.2) } }), a[2] + "-2-clothes.png")
+  } }

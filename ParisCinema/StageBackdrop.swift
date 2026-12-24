@@ -71,6 +71,13 @@ struct StageBackdrop: View {
     var event: StageEvent? = nil
     let light: StageLight
 
+    /// The summer's screen stands lower, under the sloth, when it hangs from the rod: it never covers the title.
+    var lowScreen = false
+
+    static func screen(_ w: CGFloat, _ h: CGFloat, low: Bool) -> CGRect {
+        CGRect(x: w * 0.24, y: h * (low ? 0.52 : 0.225), width: w * 0.52, height: h * (low ? 0.32 : 0.435))
+    }
+
     /// The big evenings are always at night.
     private var sky: StageLight { event == .newYear || event == .bastille || event == .halloweenWeek ? .night : light }
 
@@ -229,7 +236,7 @@ struct StageBackdrop: View {
                 }
                 ctx.fill(Path(CGRect(x: 0, y: floor - 16, width: w, height: 20)), with: .color(Color(hex: sky.lamps ? 0x1B4227 : 0x4C8F45)))
                 // The screen on its posts
-                let screen = CGRect(x: w * 0.3, y: h * 0.23, width: w * 0.4, height: h * 0.4)
+                let screen = Self.screen(w, h, low: lowScreen)
                 for x in [screen.minX + 8, screen.maxX - 8] {
                     ctx.fill(Path(CGRect(x: x - 1.5, y: screen.maxY, width: 3, height: floor - screen.maxY - 8)), with: .color(Color(hex: 0x15151B)))
                 }
