@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
     {
+      "id": "2026-12-tall-friends",
+      "date": "2026-12-24",
+      "emoji": "🦒",
+      "en": {
+        "title": "A giraffe and four friends",
+        "text": "The llama, the camel, the giraffe, the leopard and the black cat now have their whole body, each with its treat: a flower, a cactus, some leaves, a piece of meat, a ball of wool. The black cat keeps its green eyes all year round. Choose yours in My profile."
+      },
+      "fr": {
+        "title": "Une girafe et quatre amis",
+        "text": "Le lama, le dromadaire, la girafe, le léopard et le chat noir ont maintenant tout leur corps, chacun avec son petit plaisir : une fleur, un cactus, des feuilles, un morceau de viande, une pelote. Le chat noir garde ses yeux verts toute l’année. Choisissez le vôtre dans Mon profil."
+      },
+      "image": "WhatsNew-tallfriends"
+    },
+    {
       "id": "2026-12-red-nose",
       "date": "2026-12-24",
       "emoji": "🦌",
