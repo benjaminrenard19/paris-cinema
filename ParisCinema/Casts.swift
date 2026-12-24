@@ -531,7 +531,7 @@ struct YearFaces: Hashable {
 
 extension StatsSummary {
     /// Every actor whose photo a page of the story shows.
-    var portraits: [YearStar] { stars + allStars + (duo?.stars ?? []) + (faces?.wall ?? []) + loyal.map(\.star) + (ever.map { $0.stars + $0.allStars } ?? []) }
+    var portraits: [YearStar] { stars + allStars + (duo?.stars ?? []) + (faces?.wall ?? []) + loyal.map(\.star) + places.values.flatMap(\.stars) + (ever.map { $0.stars + $0.allStars } ?? []) }
 }
 
 extension Store {

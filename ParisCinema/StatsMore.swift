@@ -209,10 +209,12 @@ extension Store {
         if let n = x.niche, n.total < 60_000 {
             out.append(String(localized: "Only \(n.total.grouped) people in France saw \(StoryText.quoted(n.film.title)). You were one of them 💎"))
         }
-        if let late = x.lateShare, late >= 50 {
+        // Times are only known for sessions planned in the app: "your sessions" needs them for half the films
+        let timesKnown = x.timed * 2 >= s.count
+        if timesKnown, let late = x.lateShare, late >= 50 {
             let share = "\(late)%"
             out.append(String(localized: "\(share) of your sessions start at 20:00 or later. A true night owl 🦉"))
-        } else if x.timed >= 3, x.slots[0] * 2 >= x.timed {
+        } else if timesKnown, x.timed >= 3, x.slots[0] * 2 >= x.timed {
             out.append(String(localized: "Half your sessions start before 14:00. Morning cinema, the best kind ☀️"))
         }
         if x.languages.count >= 3, let n = x.notInFrenchShare {

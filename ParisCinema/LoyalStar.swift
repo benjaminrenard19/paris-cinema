@@ -99,7 +99,8 @@ struct LoyalStoryPage: View {
                         HStack(spacing: 5) {
                             ActorStar(star: s.star, faces: pictures, size: 40, color: StudioStoryPage.metals[i], line: 2)
                             VStack(alignment: .leading, spacing: 1) {
-                                Text(s.star.name).font(.system(size: 11, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                                Text(s.star.name).font(.system(size: 11, weight: .bold)).lineLimit(2).minimumScaleFactor(0.7)
+                                    .fixedSize(horizontal: false, vertical: true)
                                 Text("since \(String(s.since))").font(.system(size: 10.5, weight: .bold, design: .rounded))
                                     .foregroundStyle(StudioStoryPage.metals[i]).lineLimit(1)
                             }

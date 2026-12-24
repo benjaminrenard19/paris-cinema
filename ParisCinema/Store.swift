@@ -17,6 +17,10 @@ final class Store {
     private(set) var weeks: [String] = []
     private(set) var byWeek: [String: [Film]] = [:]
     private(set) var index: [String: Film] = [:]
+    /// One more each time `index` changes: tells quickly whether figures worked out from it still hold.
+    private(set) var indexVersion = 0
+    /// The story's last figures (Stats.swift).
+    @ObservationIgnored var keptStats: (key: StatsKey, stats: StatsSummary)?
     /// Films since 2015 (History.swift): in `index` for pages, search and imports, never on the Films page.
     private(set) var history: [Film] = []
     @ObservationIgnored var historyIds: Set<String> = []
@@ -189,6 +193,7 @@ final class Store {
         }
         for h in home where idx[h.id] == nil { idx[h.id] = h.film }
         index = idx
+        indexVersion += 1
     }
 
     func setHome(_ file: HomeFile?) {

@@ -7,6 +7,9 @@ import SwiftUI
 struct YearFigures: Hashable, Identifiable {
     let year: Int
     let count: Int
+    /// Of these, those entered as seen at the cinema and as watched at home; the others have no place.
+    let cinemaCount: Int
+    let homeCount: Int
     /// Your average rating, once 3 of its films are rated.
     let average: Double?
     /// Nil when the length of more than one film in ten isn't known: the total would be wrong.
@@ -73,7 +76,7 @@ struct LookBack: Hashable {
         }
         func month(_ m: Int?) -> String? { m.map { D.fmtCap(String(format: "2026-%02d-01", $0), "LLLL") } }
         return [
-            row(String(localized: "Hours in the dark"), a.hours.map { "\($0)" }, b.hours.map { "\($0)" }),
+            row(String(localized: "Hours of films"), a.hours.map { "\($0)" }, b.hours.map { "\($0)" }),
             !a.top.isEmpty && !b.top.isEmpty && a.fives + b.fives > 0 ? row(String(localized: "Films you gave 5★"), "\(a.fives)", "\(b.fives)") : nil,
             row(String(localized: "Favourite kind of film"), a.category, b.category),
             row(String(localized: "Most-seen actor"), a.actor, b.actor),
@@ -164,6 +167,8 @@ extension Store {
             let actor = Store.rankedNames(list.map { actors(in: $0) }, billing: true).first
             return YearFigures(
                 year: y, count: list.count,
+                cinemaCount: list.filter { enteredPlace($0.entry, in: String(y)) == .cinema }.count,
+                homeCount: list.filter { enteredPlace($0.entry, in: String(y)) == .home }.count,
                 average: rated.count >= 3 ? rated.reduce(0, +) / Double(rated.count) : nil,
                 hours: lengths.count * 10 >= list.count * 9 ? Int((Double(lengths.reduce(0, +)) / 60).rounded()) : nil,
                 fives: rated.filter { $0 == 5 }.count,
@@ -258,7 +263,15 @@ struct YearPodiumPage: View {
             Text(String(y.year)).font(.system(size: y.year == year ? 19 : 16, weight: .black, design: .rounded))
                 .foregroundStyle(y.year == year ? StudioStoryPage.metals[0] : .white)
             Text(y.count == 1 ? String(localized: "1 film") : String(localized: "\(y.count) films"))
-                .font(.system(size: 11.5, weight: .bold, design: .rounded)).padding(.bottom, 2)
+                .font(.system(size: 11.5, weight: .bold, design: .rounded))
+            // The places entered, once a year has films at home; a year with none keeps the line's room
+            if podium.contains(where: { $0.homeCount > 0 }) {
+                let known = [y.cinemaCount > 0 ? "🍿\(y.cinemaCount)" : nil, y.homeCount > 0 ? "🛋️\(y.homeCount)" : nil].compactMap { $0 }
+                Text(known.isEmpty ? " " : known.joined(separator: " ")).font(.system(size: 10.5, weight: .bold, design: .rounded)).opacity(0.9)
+                    .lineLimit(1).fixedSize()
+                    .accessibilityLabel("\(String(localized: "\(y.cinemaCount) at the cinema")), \(String(localized: "\(y.homeCount) at home"))")
+            }
+            Color.clear.frame(height: 2)
             Group {
                 if alone {
                     HStack(spacing: 8) { ForEach(y.top) { RatedPoster(film: $0, posters: posters, width: 58) } }
@@ -330,7 +343,7 @@ struct EverNumbersPage: View {
                 Text("films watched").font(.system(size: 16, weight: .medium))
             }
             HStack(spacing: 22) {
-                figure(ever.hours.grouped, String(localized: "hours in the dark"))
+                figure(ever.hours.grouped, String(localized: "hours of films"))
                 if let a = ever.average { figure(StoryText.one(a) + "★", String(localized: "your average rating")) }
             }
             VStack(spacing: 4) {
