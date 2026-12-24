@@ -32,6 +32,12 @@ enum BodyKind: Equatable {
 
     /// Sits up tall, like the teddy: the words on the stage leave it more room.
     var sitsUp: Bool { if case .beast(let s) = self { return s.upright }; return self == .teddy }
+    /// How high it reaches on the stage, hat included, for a figure 1 wide: the words go above it.
+    var reach: CGFloat {
+        if case .beast(let s) = self, let tall = Self.tall[s.emoji] { return tall }
+        return sitsUp ? 0.82 : 0.75
+    }
+    private static let tall: [String: CGFloat] = ["🐴": 1.01, "🦄": 1.04, "🫎": 0.97, "🦌": 1.05, "🫏": 1, "🦓": 1, "🦙": 1.04, "🐪": 1, "🦒": 1.2, "🦩": 1.04, "🦕": 1.08]
 
     var isCorgi: Bool { if case .beast(let s) = self { return s.corgi }; return false }
     /// The hamster, for the joyful days.
@@ -55,10 +61,60 @@ enum BodyKind: Equatable {
 /// What makes an animal itself, below the head.
 struct Species: Equatable {
     enum Tail { case none, bushy, long, tuft, ringed, puff, curl, mane }
+    /// The build of an animal on four legs: how high its back is and how low its belly, its legs, its neck and where its head is.
+    struct Build: Equatable {
+        var top: CGFloat = 152, low: CGFloat = 212
+        var leg: CGFloat = 13
+        var hoof = true
+        /// How wide its feet are, next to its legs.
+        var sole: CGFloat = 1.7
+        /// The head in the resting pose, and its size.
+        var head = CGPoint(x: 70, y: 120)
+        var grow: CGFloat = 1
+        var neck: CGFloat = 16
+        /// How much the back rises over the shoulders, and the belly behind.
+        var hump: CGFloat = 0, tuck: CGFloat = 0
+        /// A rounded back.
+        var arch: CGFloat = 0
+        /// The colour of the lower legs, when it changes.
+        var sock: UInt32? = nil
+        var tail = Tail.none
+        enum Tail { case none, flow, tuft, puff, ring, brush, thin, cat, plume, paddle, pompon, taper }
+        var hair: [UInt32] = [0x7A5B47, 0x4F3426, 0x2A1810]
+        var hide = Hide.plain
+        enum Hide { case plain, bristles, stripes, rosettes, tiles, wool, shaggy, skunk, plates, quills, pompons, spikes, scutes, shell, bands, silver }
+        /// Those with fins, tentacles, a shell or six legs, each drawn its own way; `low` is where the body rests when asleep.
+        var odd = false, float = false
+        /// On two legs, with wings and a beak.
+        var bird: Bird? = nil
+        struct Bird: Equatable {
+            var at = CGPoint(x: 128, y: 178), size = CGSize(width: 84, height: 64), tilt: Double = -8
+            /// Seen from the front, like the penguin.
+            var upright = false
+            var wing: [UInt32] = [0xFFFFFF, 0xE8E6E2, 0x9A968E]
+            var foot: [UInt32] = [0xF7B24A, 0xE08A1E, 0x8A4A08]
+            var shank: CGFloat = 4.4, web = false
+            var tail = Tail.short, plume: [UInt32] = [0xFFFFFF, 0xE8E6E2, 0x9A968E]
+            enum Tail { case none, short, sickle, fan, peacock, long, flame, squirrel, thick }
+            /// Arms and round feet, for those who stand up without being birds.
+            var arms = false
+            /// The colour of its breast, when it is not its belly's.
+            var breast: UInt32? = nil
+        }
+        /// What it holds in its mouth: an emoji, its size and how far down.
+        var treat = "🍎"
+        /// How far down its eyes are, for the glasses.
+        var specs: CGFloat = -5
+        /// What hangs below its face, off the floor when it lies down.
+        var chin: CGFloat = 0
+        /// A camel's hump.
+        var dome: CGFloat = 0
+        var bite: CGFloat = 26, biteAt = CGPoint(x: 0, y: 36)
+    }
     enum Marks { case none, stripes, patches, vest }
     /// What it eats at the cinema.
     enum Snack {
-        case popcorn, honey, fish, bone, ball, yarn, carrot, seed, cheese, banana, ham, daisy, stick, bamboo, eucalyptus
+        case popcorn, honey, fish, bone, ball, yarn, carrot, seed, cheese, banana, ham, daisy, stick, corn, bamboo, eucalyptus
         var emoji: String { self == .honey ? "🍯" : self == .fish ? "🐟" : self == .bone ? "🦴" : self == .ball ? "🎾" : self == .yarn ? "🧶" : self == .carrot ? "🥕" : "🍿" }
         /// Kept in its paws most of the time.
         var plant: Bool { self == .bamboo || self == .eucalyptus }
@@ -102,6 +158,11 @@ struct Species: Equatable {
     var wolf = false
     /// A cow: a big barrel on four sturdy legs, brown patches, a tufted tail and a bell round its neck.
     var cow = false
+    var quad: Build? = nil
+    /// The black cat, all year round.
+    var black = false
+    /// A pig: a round, low barrel on four short trotters, and a corkscrew tail.
+    var pig = false
     /// A corgi: long and low on very short legs, a white bib and socks, big ears and a fluffy rump.
     var corgi = false
     /// The little ones, low on the boards.
@@ -125,9 +186,16 @@ struct Species: Equatable {
             "🐰": Species(coat: [0xD8CCCC, 0xBDB1B1, 0x7E7373, 0xA09494], belly: 0xFFFFFF, feet: [0xFFFFFF, 0xEDE6E7, 0xA2979A], tail: .puff, drop: -4, snack: .carrot, bunny: true),
             "🐭": Species(coat: [0xF6F0FA, 0xDCD2DE, 0x8D828B, 0xB9AEB8], belly: 0xFFFBFF, feet: [0xFFDCCB, 0xF6B69C, 0xA8654B], tail: .none, snack: .cheese, mouse: true),
             "🐺": Species(coat: [0xB5B4B2, 0x868685, 0x343536, 0x5C5D5E], belly: 0xD6D3CE, feet: [0xD2D0CD, 0xA6A5A3, 0x4C4C4D], tail: .none, snack: .ham, wolf: true),
+            "🐗": Species(coat: [0xA0826C, 0x745946, 0x35261B, 0x54402F], belly: nil, feet: [0x5A4A40, 0x352A24, 0x17110E], tail: .none, quad: Build(top: 158, low: 212, leg: 12, head: CGPoint(x: 68, y: 166), neck: 25, hump: 12, tuck: 5, tail: .tuft, hair: [0x6E5442, 0x41301F, 0x1F150C], hide: .bristles, treat: "🌰", bite: 27, biteAt: CGPoint(x: 0, y: 33))),
             "🐮": Species(coat: [0xFCF9EF, 0xF0EBDF, 0x9A9284, 0xCFC8BA], belly: nil, feet: [0x7A6A60, 0x4A3D37, 0x241B17], tail: .none, mark: 0x8A4A26, snack: .daisy, cow: true),
+            "🐷": Species(coat: [0xFEDDD1, 0xF6C2B4, 0xB06F60, 0xE0A596], belly: nil, feet: [0xB9796A, 0x8F5648, 0x55291F], tail: .none, snack: .corn, pig: true),
+            "🐴": Species(coat: [0xD2BF7C, 0xAF9B52, 0x5E4F24, 0x8A7839], belly: nil, feet: [0x6A5A48, 0x3F3328, 0x1E1711], tail: .none, quad: Build(top: 124, low: 174, leg: 13, head: CGPoint(x: 68, y: 92), neck: 17, tuck: 7, tail: .flow, treat: "🍎", bite: 27, biteAt: CGPoint(x: 1, y: 45))),
+            "🦄": Species(coat: [0xFFFFFF, 0xF0EDF8, 0xA79AC8, 0xD3CAE6], belly: nil, feet: [0xF5B8EC, 0xD77FD2, 0x8E4590], tail: .none, quad: Build(top: 125, low: 174, leg: 12.5, head: CGPoint(x: 68, y: 94), neck: 16, tuck: 7, tail: .flow, hair: [0xF07BF5, 0xC33CD6, 0x7A1C94], treat: "🍭", bite: 31, biteAt: CGPoint(x: 3, y: 46))),
+            "🫎": Species(coat: [0xAE7450, 0x85503A, 0x43261A, 0x653B2A], belly: nil, feet: [0x5A4338, 0x35241C, 0x170E0A], tail: .none, quad: Build(top: 120, low: 170, leg: 12.5, head: CGPoint(x: 70, y: 100), grow: 1.36, neck: 14, hump: 13, tuck: 6, sock: 0xC9A883, tail: .puff, hair: [0xC9A883, 0x9A6B4B, 0x5A3420], treat: "🌿", specs: 7, bite: 28, biteAt: CGPoint(x: 0, y: 31))),
         ]
-        return Dictionary(uniqueKeysWithValues: list.map { k, v in var v = v; v.emoji = k; return (k, v) })
+        var known = Dictionary(uniqueKeysWithValues: list.map { k, v in var v = v; v.emoji = k; return (k, v) })
+        // The black cat is the cat in its Halloween coat
+        return known
     }()
 }
 
@@ -389,11 +457,11 @@ struct BodyFigure: View {
 
     // MARK: Pose
 
-    private enum Stance { case sit, eat, stand, stretch, leap, foxSleep, hang, hangSleep, slothSit, crawl, nap, bearSit, bearWalk, bearJump, bearNap, bearNod, bed, hammock, heavy, heavyEat, heavyStretch, heavyLeap, heavyNod, bun, bunNod, bunStretch, bunHop, bunSleep, ham, hamNod, hamStretch, hamHop, hamSleep, mouse, mouseNod, mouseStretch, mouseHop, mouseSleep, monkey, monkeyNod, monkeyStretch, monkeyHop, monkeySleep, wolf, wolfNod, wolfStretch, wolfHop, wolfSleep, cow, cowNod, cowStretch, cowHop, cowSleep, corgi, corgiNod, corgiStretch, corgiHop, corgiSleep }
+    private enum Stance { case sit, eat, stand, stretch, leap, foxSleep, hang, hangSleep, slothSit, crawl, nap, bearSit, bearWalk, bearJump, bearNap, bearNod, bed, hammock, heavy, heavyEat, heavyStretch, heavyLeap, heavyNod, bun, bunNod, bunStretch, bunHop, bunSleep, ham, hamNod, hamStretch, hamHop, hamSleep, mouse, mouseNod, mouseStretch, mouseHop, mouseSleep, monkey, monkeyNod, monkeyStretch, monkeyHop, monkeySleep, wolf, wolfNod, wolfStretch, wolfHop, wolfSleep, cow, cowNod, cowStretch, cowHop, cowSleep, corgi, corgiNod, corgiStretch, corgiHop, corgiSleep, quad, quadNod, quadStretch, quadHop, quadSleep, pig, pigNod, pigStretch, pigHop, pigSleep }
 
     private var species: Species? {
         guard case .beast(var s) = kind else { return nil }
-        if s.emoji == "🐱", spooky || hat == .witch {
+        if s.emoji == "🐱", s.black || spooky || hat == .witch {
             // Black from head to tail, for Halloween
             s.coat = [0x5A5768, 0x34323F, 0x100E16, 0x262430]; s.feet = [0x625F72, 0x3A3846, 0x15131C]
             s.belly = nil; s.tailTip = nil; s.tint = 0x67647A
@@ -448,6 +516,24 @@ struct BodyFigure: View {
             case .stretch: return .corgiStretch
             case .leap, .wave: return .corgiHop
             default: return .corgi
+            }
+        }
+        if species?.pig == true {
+            switch act {
+            case .curl: return .pigSleep
+            case .nod: return .pigNod
+            case .stretch: return .pigStretch
+            case .leap, .wave: return .pigHop
+            default: return .pig
+            }
+        }
+        if species?.quad != nil {
+            switch act {
+            case .curl: return .quadSleep
+            case .nod: return .quadNod
+            case .stretch: return .quadStretch
+            case .leap, .wave: return .quadHop
+            default: return .quad
             }
         }
         if species?.cow == true {
@@ -539,6 +625,18 @@ struct BodyFigure: View {
         case .corgiStretch: return p(78, 208)
         case .corgiHop: return p(86, 160)
         case .corgiSleep: return p(86, 212)
+        case .pig, .pigNod: return p(86, 178)
+        case .pigStretch: return p(80, 208)
+        case .pigHop: return p(86, 158)
+        case .pigSleep: return p(88, 212)
+        case .quad where build.odd, .quadNod where build.odd, .quadStretch where build.odd, .quadHop where build.odd, .quadSleep where build.odd: return p(build.head.x + 8, build.head.y + drift + 27 * build.grow)
+        case .quad where build.bird != nil, .quadNod where build.bird != nil, .quadStretch where build.bird != nil, .quadHop where build.bird != nil, .quadSleep where build.bird != nil: return p(birdHead.x + 5, birdHead.y + 27 * build.grow)
+        // the moose has a long muzzle: its bow goes under it, not on its cheek
+        case .quad where species?.emoji == "🫎": return p(build.head.x + 14, build.top + 32)
+        case .quad, .quadNod: return p(build.head.x + 17, min(build.head.y + 36, build.top + 26))
+        case .quadStretch: return p(80, 208)
+        case .quadHop: return p(build.head.x + 17, min(build.head.y + 36, build.top + 26) + 2 - spring)
+        case .quadSleep: return p(88, 212)
         case .cow, .cowNod: return p(88, 168)
         case .cowStretch: return p(80, 204)
         case .cowHop: return p(88, 152)
@@ -597,6 +695,18 @@ struct BodyFigure: View {
         case .corgiStretch: return (p(60, 184 + bob * 2), -6)
         case .corgiHop: return (p(70, 126), -8)
         case .corgiSleep: return (p(68, 192 + wave(1.4, 0.8)), -7)
+        case .pig: return (p(70 - 3 * CGFloat(propping), 154 + bob + CGFloat(propping) * (8 + wave(7, 1.6)) + (act == .walk ? wave(10, 1.6) : 0) + (act == .eat ? wave(9, 1.3) * ease : 0)), sway - 5 * propping)
+        case .pigNod: return (p(69, 168 + wave(1.4, 1.6)), 7)
+        case .pigStretch: return (p(60, 187 + bob * 2), -5)
+        case .pigHop: return (p(69, 130), -8)
+        case .pigSleep: return (p(69, 194 + wave(1.4, 0.8)), -6)
+        case .quad: return (p(build.head.x - 3 * CGFloat(propping), build.head.y + bob + CGFloat(propping) * (9 + wave(7, 1.5)) + (act == .walk ? wave(9, 1.6) : 0) + (act == .eat ? wave(8, 1.3) * ease : 0)), sway - 5 * propping)
+        case .quadNod: return (p(build.head.x - 1, build.head.y + 13 + wave(1.4, 1.6)), 7)
+        case .quad where build.odd, .quadNod where build.odd, .quadStretch where build.odd, .quadHop where build.odd, .quadSleep where build.odd: return (p(build.head.x, build.head.y + drift + (stance == .quad ? propping * 5 : 0) + (act == .eat ? wave(8, 1.3) * ease : 0)), stance == .quad ? sway : asleep ? -4 : 0)
+        case .quadStretch where build.bird != nil, .quadSleep where build.bird != nil: return (p(birdHead.x, birdHead.y + wave(1.4, 0.8)), asleep ? -5 : 0)
+        case .quadStretch: return (p(60, 190 - 8 * build.grow + bob * 2 - (build.head.y < 118 ? 5 : 0) - build.chin), -5)
+        case .quadHop: return (p(build.head.x + 2, build.head.y + 1 - spring), -7)
+        case .quadSleep: return (p(68, 206 - 14 * build.grow - (build.head.y < 118 ? 5 : 0) - build.chin + wave(1.4, 0.8)), -6)
         case .cow: return (p(72 - 3 * CGFloat(propping), 136 + bob + CGFloat(propping) * (10 + wave(6, 1.4)) + (act == .walk ? wave(7, 1.4) : 0) + (act == .eat ? wave(7, 1.2) * ease : 0)), sway - 5 * propping)
         case .cowNod: return (p(70, 152 + wave(1.4, 1.6)), 7)
         case .cowStretch: return (p(62, 182 + bob * 2), -5)
@@ -645,7 +755,7 @@ struct BodyFigure: View {
     private var lift: CGFloat { small ? (236 - neck.y) * (1 - shrink.y) : 0 }
 
     /// The whole figure's own movements: the leap, the shiver, and a little squash when it changes pose.
-    private var jump: CGFloat { if species?.bunny == true, act == .walk { return -abs(wave(5, 11)) }; return stance == .bunHop || stance == .hamHop || stance == .mouseHop || stance == .monkeyHop || stance == .wolfHop || stance == .cowHop || stance == .corgiHop || stance == .leap || stance == .bearJump || stance == .heavyLeap ? -CGFloat(sin(.pi * min(1, max(0, since / length)))) * 26 : 0 }
+    private var jump: CGFloat { if species?.bunny == true, act == .walk { return -abs(wave(5, 11)) }; return stance == .bunHop || stance == .hamHop || stance == .mouseHop || stance == .monkeyHop || stance == .wolfHop || stance == .cowHop || stance == .quadHop || stance == .pigHop || stance == .corgiHop || stance == .leap || stance == .bearJump || stance == .heavyLeap ? -CGFloat(sin(.pi * min(1, max(0, since / length)))) * 26 : 0 }
     private func stagger(_ c: inout GraphicsContext) {
         if act == .shiver { c.translateBy(x: CGFloat(sin(since * 42)) * 1.1 * ease * CGFloat(max(0, sin(since * 2.5))), y: 0) }
         c.translateBy(x: 0, y: jump)
@@ -676,9 +786,9 @@ struct BodyFigure: View {
 
     /// Beside the fox: the season's treat on the boards, a leaf coming down in autumn, a balloon tugging at its string.
     private func floorProp(_ c: inout GraphicsContext, _ e: String) {
-        var at = p(inWheel ? -2 : species?.heavy == true || species?.small == true || species?.monkey == true || species?.wolf == true || species?.cow == true || species?.corgi == true ? 8 : 24, 214)
+        var at = p(inWheel ? -2 : species?.heavy == true || species?.small == true || species?.monkey == true || species?.wolf == true || species?.cow == true || species?.corgi == true || species?.pig == true || species?.quad != nil ? 8 : 24, 214)
         if e == "🍁" { let k = CGFloat(min(1, since / 2.6)); at = p(26 + CGFloat(sin(since * 3)) * 12 * (1 - k), 120 + 96 * k) }
-        if e == "🎈" { at = p((species?.heavy == true || species?.small == true || species?.monkey == true || species?.wolf == true || species?.cow == true || species?.corgi == true ? -12 : 26) + wave(1.3, 3), 176 + wave(1.9, 3)) }
+        if e == "🎈" { at = p((species?.heavy == true || species?.small == true || species?.monkey == true || species?.wolf == true || species?.cow == true || species?.corgi == true || species?.pig == true || species?.quad != nil ? -12 : 26) + wave(1.3, 3), 176 + wave(1.9, 3)) }
         c.drawLayer { l in l.opacity = Double(ease); l.draw(Text(verbatim: e).font(.system(size: 40)), at: at) }
     }
 
@@ -693,9 +803,13 @@ struct BodyFigure: View {
         case .monkeyNod: return p(124, 112)
         case .wolfNod: return p(128, 110)
         case .cowNod: return p(126, 112)
+        case .quadNod: return p(build.head.x + 54, build.head.y - 24)
+        case .pigNod: return p(124, 126)
         case .corgiNod: return p(124, 124)
         case .hamNod, .mouseNod: return p(122, 128)
-        case .hamSleep, .mouseSleep, .monkeySleep, .wolfSleep, .cowSleep, .corgiSleep: return p(118, 148)
+        case .quadSleep where build.odd: return p(build.head.x + 34 * build.grow, build.head.y + drift - 24)
+        case .quadSleep where build.bird?.upright == true: return p(birdHead.x + 34, birdHead.y - 24)
+        case .hamSleep, .mouseSleep, .monkeySleep, .wolfSleep, .cowSleep, .corgiSleep, .pigSleep, .quadSleep: return p(118, 148)
         case .bunSleep: return p(114, 146)
         case .eat: return p(146, 104)
         default: return hanging ? p(118, 96) : p(96, 150)
@@ -809,6 +923,10 @@ struct BodyFigure: View {
             wolf(&c)
         case .cow, .cowNod, .cowStretch, .cowHop, .cowSleep:
             cow(&c)
+        case .quad, .quadNod, .quadStretch, .quadHop, .quadSleep:
+            quad(&c)
+        case .pig, .pigNod, .pigStretch, .pigHop, .pigSleep:
+            pig(&c)
         case .corgi, .corgiNod, .corgiStretch, .corgiHop, .corgiSleep:
             corgi(&c)
         case .crawl, .nap:
@@ -1302,6 +1420,1163 @@ struct BodyFigure: View {
         }
     }
 
+    // MARK: The animals on four legs, each with its build
+
+    /// How high it jumps: less for the tall ones, to keep their heads on the stage.
+    private var spring: CGFloat { build.head.y < 60 ? 1 : build.head.y < 80 ? 8 : build.head.y < 100 ? 14 : 22 }
+    private var build: Species.Build { species?.quad ?? Species.Build() }
+
+    private func quad(_ c: inout GraphicsContext) {
+        if build.odd { odd(&c); return }
+        if let b = build.bird { bird(&c, b); return }
+        let B = build, T = B.top, L = B.low, H = (T + L) / 2, R = (L - T) / 2
+        let breath = wave(asleep ? 1.4 : 2.1, 1.1), run = act == .walk ? wave(8.5, 8) : 0, wag = wave(act == .prop ? 8 : 3, act == .prop ? 5 : 2)
+        let hair = (Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2])), legs = species?.legs.map { $0.map { Color(hex: $0) } }
+        func leg(_ a: P, _ b: P, _ w: CGFloat, far: Bool = false, _ deg: Double = 0) {
+            if B.hoof {
+                var h = Path(); h.move(to: p(-w * 0.46, -7)); h.addLine(to: p(w * 0.46, -7)); h.addLine(to: p(w * 0.62, 5)); h.addQuadCurve(to: p(-w * 0.7, 5), control: p(-1, 7)); h.closeSubpath()
+                volume(&c, h.applying(CGAffineTransform(translationX: b.x, y: b.y).rotated(by: deg * .pi / 180)), far ? feet.base : feet.light, far ? feet.dark : feet.base, feet.dark, rim: 2.4)
+            } else {
+                let o = p(b.x - 3, b.y); volume(&c, oval(o, w * B.sole, 12, deg), far ? feet.base : feet.light, far ? feet.dark : feet.base, feet.dark, rim: 3)
+                if !far { var t = Path(); for q in [-0.42, -0.14, 0.14] as [CGFloat] { t.move(to: p(o.x + q * w * 1.3 - 2, o.y + 0.5)); t.addLine(to: p(o.x + q * w * 1.3 - 2.6, o.y + 4.4)) }; c.stroke(t, with: .color(feet.dark.opacity(0.8)), style: StrokeStyle(lineWidth: 1.2, lineCap: .round)) }
+            }
+            let l = limb([a, mix(a, b, 0.52), p(b.x, b.y - 6)], bend: 0) { t in B.low < 190 ? w * (1 - 0.56 * min(1, t * 1.7) + 0.11 * exp(-pow((t - 0.6) / 0.09, 2))) : w - (w * 0.44) * min(1, t * 1.25) }
+            if let q = legs { volume(&c, l, far ? q[3] : q[0], far ? q[3] : q[1], q[2], rim: 4) } else if far { volume(&c, l, coat.far, coat.far, coat.dark, rim: 3) } else { soft(&c, l, 4.5, joint: (a, mix(a, b, 0.55))) }
+            if let k = B.sock { c.drawLayer { q in q.clip(to: l); q.addFilter(.blur(radius: 2)); q.fill(oval(p(b.x, b.y), 40, 40), with: .color(Color(hex: k).opacity(far ? 0.55 : 0.9))) } }
+            if B.hide == .pompons { volume(&c, fleece(p(b.x, b.y - 12), 13, 11, 8).union(oval(p(b.x, b.y - 12), 18, 16)), far ? coat.far : .white, far ? coat.far : coat.base, coat.dark, rim: 3) }
+            if B.hide == .rosettes { c.drawLayer { q in q.clip(to: l); for i in 0..<7 { let m = mix(a, b, 0.08 + 0.12 * CGFloat(i)); q.fill(oval(p(m.x + (i % 2 == 0 ? -3.4 : 3), m.y), 3.6, 3), with: .color(Color(hex: 0x6B4318).opacity(far ? 0.5 : 0.85))) } } }
+            if B.hide == .stripes { c.drawLayer { q in q.clip(to: l); for i in 0..<5 { let m = mix(a, b, 0.25 + 0.15 * CGFloat(i)); q.fill(oval(m, 40, 3.4, 8), with: .color(Color(hex: 0x1E1E22).opacity(far ? 0.7 : 0.95))) } } }
+        }
+        func tail(_ o: P, _ deg: Double) {
+            c.drawLayer { l in
+                l.translateBy(x: o.x, y: o.y); l.rotate(by: .degrees(deg + Double(wag) * 2))
+                switch B.tail {
+                case .none: break
+                case .flow:
+                    let len = min(62, 226 - o.y)
+                    for (i, dx) in [8.0, 2.0, -3.0].enumerated() {
+                        var t = Path(); t.move(to: p(-6, -3)); t.addCurve(to: p(12 + dx, len - CGFloat(i) * 7), control1: p(15 + dx, -10), control2: p(20 + dx, len * 0.45)); t.addCurve(to: p(-6, 7), control1: p(3 + dx, len * 0.7), control2: p(4 + dx, 14)); t.closeSubpath()
+                        volume(&l, t, hair.0, hair.1, hair.2, rim: 3)
+                    }
+                case .tuft: volume(&l, limb([p(-3, 0), p(9, 3), p(14, 17), p(13, 28)]) { t in 3.8 - 1.2 * t }, coat.light, coat.base, coat.dark, rim: 2); volume(&l, oval(p(13, 34), 10, 17, 4), hair.0, hair.1, hair.2, rim: 2.6)
+                case .puff: volume(&l, oval(p(4, 0), 17, 13, -28), hair.0, hair.1, hair.2, rim: 3)
+                case .cat: volume(&l, limb([p(-6, 4), p(12, 4), p(24, -10), p(20, -34)]) { t in 6 - 1.4 * t }, coat.light, coat.base, coat.dark, rim: 3); volume(&l, oval(p(20, -36), 10, 15, -8), hair.0, hair.1, hair.2, rim: 2.4)
+                case .plume:
+                    let q = limb([p(-8, 6), p(20, 2), p(2, -52), p(27, -62)]) { t in 8 + 10 * sin(.pi * min(1, t * 0.8 + 0.2)) }
+                    volume(&l, q, hair.0, hair.1, hair.2, rim: 5)
+                    l.drawLayer { k in k.clip(to: q); k.addFilter(.blur(radius: 1.4)); k.fill(limb([p(-8, 9), p(28, 2), p(10, -46), p(36, -52)]) { _ in 7 }, with: .color(Color(hex: 0x24231F))) }
+                case .paddle:
+                    let lift: CGFloat = min(0, 222 - o.y), a: CGFloat = 30
+                    var q = Path(); q.move(to: p(-8, a - 9)); q.addCurve(to: p(48, a + 1 + lift * 0), control1: p(14, a - 11), control2: p(47, a - 12)); q.addCurve(to: p(-8, a + 9), control1: p(48, a + 11), control2: p(14, a + 11)); q.closeSubpath()
+                    volume(&l, q, hair.0, hair.1, hair.2, rim: 3)
+                    l.drawLayer { k in k.clip(to: q); var g = Path(); for i in -2..<9 { let x = CGFloat(i) * 7; g.move(to: p(x, a - 14)); g.addLine(to: p(x + 16, a + 14)); g.move(to: p(x + 16, a - 14)); g.addLine(to: p(x, a + 14)) }; k.stroke(g, with: .color(hair.2.opacity(0.4)), lineWidth: 1) }
+                case .pompon: volume(&l, limb([p(-3, 2), p(6, -2), p(10, -12), p(12, -22)]) { _ in 3 }, coat.light, coat.base, coat.dark, rim: 1.6); volume(&l, fleece(p(13, -31), 15, 14, 9).union(oval(p(13, -31), 24, 22)), hair.0, hair.1, hair.2, rim: 3)
+                case .taper:
+                    let d = min(32, 226 - o.y), q = limb([p(-14, -2), p(18, d * 0.5), p(38, d + 3), p(58, d - 9 + wave(3, 1.3))]) { t in max(2, min(19, (L - T) * 0.36) * (1 - t * 0.9)) }
+                    volume(&l, q, coat.light, coat.base, coat.dark, rim: 5)
+                    if B.hide == .bands { l.drawLayer { k in k.clip(to: q); for i in 0..<6 { k.fill(oval(p(CGFloat(i) * 11, d * 0.5), 4.6, 80, -20), with: .color(Color(hex: 0x146A34).opacity(0.85))) } } }
+                case .thin: volume(&l, limb([p(-3, 0), p(9, 3), p(15, 16), p(12, 30)]) { t in 4 - 2 * t }, coat.light, coat.base, coat.dark, rim: 2)
+                case .ring, .brush:
+                    let q = limb([p(-4, 2), p(14, -2), p(26, -20), p(22, -42)]) { t in 7 + 7 * sin(.pi * min(1, t * 0.72 + 0.16)) }
+                    volume(&l, q, hair.0, hair.1, hair.2, rim: 5)
+                    if B.tail == .ring { l.drawLayer { k in k.clip(to: q); for (x, y, a) in [(9.0, 0.0, 70.0), (20.0, -10.0, 40.0), (26.0, -22.0, 12.0), (24.0, -36.0, -6.0)] { k.fill(oval(p(x, y), 40, 5.6, a), with: .color(Color(hex: 0x24252B))) } } }
+                }
+            }
+        }
+        func neck(_ from: P) {
+            guard head.at.y < from.y - 20 else { return }
+            let to = p(head.at.x + 5, head.at.y + 12 * B.grow), q = limb([from, mix(from, to, 0.5), to], bend: -0.1) { t in B.neck + 4 - 5 * t }
+            if B.tail == .flow {
+                // The mane, down the back of the neck
+                for i in 0..<5 { let m = mix(to, from, CGFloat(i) / 4.4); volume(&c, oval(p(m.x + B.neck * 0.8 + 3, m.y - 4 + wave(2, 0.8, Double(i))), 21, 27, -24), hair.0, hair.1, hair.2, rim: 3.4) }
+            }
+            soft(&c, q, 7, joint: (p(from.x - 2, from.y + 6), mix(from, to, 0.75))); hide(&c, q, neck: true)
+        }
+        func dress(_ b: Path) { soft(&c, b, 12); hide(&c, b, neck: false); if let k = species?.belly { c.drawLayer { l in l.clip(to: b); l.addFilter(.blur(radius: 4)); l.fill(oval(p(118, asleep || stance == .quadStretch ? 236 : L + 3), 112, 20), with: .color(Color(hex: k).opacity(0.9))) } }; cloth(&c, b, Path(CGRect(x: 100, y: 0, width: 36, height: 260))) }
+        switch stance {
+        case .quadStretch:
+            tail(p(170, T + 26), -26)
+            leg(p(148, T + 46), p(146, 230), B.leg * 1.05, far: true); leg(p(90, 210), p(60, 230), B.leg * 0.95, far: true)
+            dress(limb([p(84, 206), p(118, (206 + T + 32) / 2 - 2), p(152, T + 32)]) { t in R * (0.8 + 0.18 * t) })
+            leg(p(160, T + 46), p(164, 230), B.leg * 1.2); leg(p(86, 212), p(44, 230), B.leg)
+        case .quadHop:
+            var k = c; k.translateBy(x: 0, y: -spring); k.translateBy(x: 120, y: H); k.rotate(by: .degrees(-6)); k.translateBy(x: -120, y: -H)
+            let keep = c; c = k
+            tail(p(176, T + 18), -24)
+            leg(p(146, L - 18), p(166, 222), B.leg * 1.05, far: true, -24); leg(p(98, L - 18), p(66, 214), B.leg * 0.95, far: true, 38)
+            let b = barrel(T, L, 0, 0); if B.hide == .bristles || B.hide == .spikes { ridge(&c, T, 0) }; dress(b)
+            leg(p(160, L - 20), p(188, 214), B.leg * 1.2, -34); leg(p(86, L - 18), p(50, 206), B.leg, 50)
+            c = keep; neck(p(88, T + 4)); return
+        case .quadSleep:
+            let up = 236 - (L - T) * 1.12 - B.arch * 0.7 - breath
+            switch B.tail {
+            case .tuft, .thin: tail(p(181, 218), -76)
+            case .paddle: tail(p(172, 197), 0)
+            case .taper: tail(p(170, 216), 0)
+            case .plume: tail(p(172, 214), -8)
+            case .pompon: tail(p(174, 210), 6)
+            default: tail(p(180, 208), 34)
+            }
+            var b = Path(); b.move(to: p(60, 215)); b.addCurve(to: p(124, up), control1: p(63, up + 14), control2: p(92, up)); b.addCurve(to: p(185, 209), control1: p(164, up), control2: p(185, up + 18))
+            b.addCurve(to: p(122, 236), control1: p(185, 231), control2: p(156, 236)); b.addCurve(to: p(60, 215), control1: p(84, 236), control2: p(56, 230)); b.closeSubpath()
+            dress(b); leg(p(154, 214), p(126, 230), B.leg * 1.05, 12)
+        default:
+            let d: CGFloat = stance == .quadNod ? 3 : 0
+            tail(p(175, T + 16 + d), -4)
+            leg(p(147, L - 20 + d), p(144 - run, 230), B.leg * 1.05, far: true); leg(p(104, L - 18 + d), p(107 + run, 230), B.leg * 0.95, far: true)
+            if B.hide == .bristles || B.hide == .spikes { ridge(&c, T, d) }
+            let b = barrel(T, L, d, breath); dress(b); badge(&c, p(118, H + d))
+            leg(p(161, L - 22 + d), p(163 + run, 230), B.leg * 1.2); leg(p(86, L - 18 + d), p(84 - run, 230), B.leg)
+            neck(p(88, T + 24 + d))
+        }
+    }
+
+    /// The body from the side: chest, back, rump and belly.
+    private func barrel(_ T: CGFloat, _ L: CGFloat, _ d: CGFloat, _ breath: CGFloat) -> Path {
+        let B = build, H = (T + L) / 2 + d, t = T + d - breath, l = L + d * 0.6
+        var b = Path(); b.move(to: p(63, H + 2)); b.addCurve(to: p(96, t - B.hump), control1: p(62, t + 10 - B.hump * 0.5), control2: p(76, t - B.hump))
+        b.addCurve(to: p(152, t + 1), control1: p(116, t - B.hump), control2: p(132, t + 2)); b.addCurve(to: p(179, H - 1), control1: p(170, t), control2: p(179, t + 12))
+        b.addCurve(to: p(152, l - B.tuck), control1: p(179, H + (l - H) * 0.62), control2: p(168, l - B.tuck)); b.addCurve(to: p(94, l + 2), control1: p(134, l - B.tuck + 2), control2: p(114, l + 4)); b.addCurve(to: p(63, H + 2), control1: p(75, l), control2: p(63, l - 12)); b.closeSubpath()
+        if B.dome > 0 { var h = Path(); h.move(to: p(94, t + 8)); h.addCurve(to: p(124, t - B.dome), control1: p(104, t + 2), control2: p(106, t - B.dome)); h.addCurve(to: p(156, t + 8), control1: p(142, t - B.dome), control2: p(144, t + 2)); h.closeSubpath(); b = b.union(h) }
+        if B.arch > 0 { b = b.union(oval(p(124, H - B.arch / 2), 112, l - t + B.arch)) }
+        if B.hide == .wool { b = b.union(fleece(p(121, H), 62, (l - t) / 2 + 1, 17)) }
+        if B.hide == .pompons { b = b.union(fleece(p(90, H - 2), 31, (l - t) / 2 + 7, 13)) }
+        return b
+    }
+
+    private func limbLine(_ a: P, _ b: P, _ d: P) -> Path { var q = Path(); q.move(to: a); q.addQuadCurve(to: d, control: b); return q }
+
+    /// The curly outline of a fleece.
+    private func fleece(_ o: P, _ rx: CGFloat, _ ry: CGFloat, _ n: Int) -> Path {
+        var b = Path(); for i in 0..<n { let a = CGFloat(i) / CGFloat(n) * 2 * .pi; b = b.union(oval(p(o.x + cos(a) * (rx - 6), o.y + sin(a) * (ry - 4)), 24, 21)) }
+        return b
+    }
+
+    /// A boar's bristles, along its back.
+    private func ridge(_ c: inout GraphicsContext, _ T: CGFloat, _ d: CGFloat) {
+        let B = build
+        if B.hide == .spikes {
+            for i in 0..<8 { let k = CGFloat(i) / 7, x = 82 + 86 * k, y = T + d - B.arch * sin(.pi * k) * 0.9 + 7 + (k > 0.85 ? 5 : 0)
+                var h = Path(); h.move(to: p(x - 7, y)); h.addQuadCurve(to: p(x + 5, y - 19), control: p(x - 3, y - 12)); h.addQuadCurve(to: p(x + 8, y), control: p(x + 8, y - 8)); h.closeSubpath(); volume(&c, h, Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2]), rim: 2.2) }
+            return
+        }
+        for i in 0..<15 {
+            let k = CGFloat(i) / 14, x = 84 + 74 * k, y = T + d - B.hump * (1 - min(1, k * 1.7)) + 4
+            var h = Path(); h.move(to: p(x - 5, y + 6)); h.addQuadCurve(to: p(x + 7, y - 9 + 4 * k), control: p(x - 2, y - 5)); h.addQuadCurve(to: p(x + 6, y + 6), control: p(x + 6, y)); h.closeSubpath()
+            volume(&c, h, Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2]), rim: 1.6)
+        }
+    }
+
+    /// The markings of its coat.
+    private func hide(_ c: inout GraphicsContext, _ b: Path, neck: Bool) {
+        switch build.hide {
+        case .bristles:
+            var h = Path(); for i in 0..<34 { let x = 70 + CGFloat((i * 37) % 108), y = build.top + 6 + CGFloat((i * 23) % 50); h.move(to: p(x, y)); h.addLine(to: p(x + 5, y + 4)) }
+            c.drawLayer { l in l.clip(to: b); l.stroke(h, with: .color(coat.dark.opacity(0.32)), style: StrokeStyle(lineWidth: 1.3, lineCap: .round)) }
+        case .stripes:
+            c.drawLayer { l in l.clip(to: b); let ink = GraphicsContext.Shading.color(Color(hex: 0x1E1E22))
+                if neck { for i in 0..<9 { l.fill(oval(p(82, head.at.y + 8 + CGFloat(i) * 9.5), 60, 4.6, -20), with: ink) } }
+                else { for i in 0..<9 { let x = 76 + CGFloat(i) * 12.5, t = build.top - 6, k = build.low
+                    var q = Path(); q.move(to: p(x - 3.6, t)); q.addQuadCurve(to: p(x - 1 - CGFloat(i % 2) * 3, k - 9), control: p(x + 7, (t + k) / 2)); q.addQuadCurve(to: p(x + 4, t), control: p(x + 13, (t + k) / 2)); q.closeSubpath(); l.fill(q, with: ink) } } }
+        case .tiles:
+            c.drawLayer { l in l.clip(to: b)
+                let y0 = neck ? head.at.y + 4 : build.top - 4
+                for j in 0..<(neck ? 8 : 5) { for i in 0..<9 {
+                    let x = 60 + CGFloat(i) * 14.5 + (j % 2 == 0 ? 0 : 7), y = y0 + CGFloat(j) * 12.5, w = 11 + CGFloat((i * 3 + j) % 3), h = 9.5 + CGFloat((i + j * 2) % 3) * 0.8
+                    l.fill(Path(roundedRect: CGRect(x: x - w / 2, y: y - h / 2, width: w, height: h), cornerRadius: 3.6).applying(CGAffineTransform(translationX: x, y: y).rotated(by: CGFloat((i * 5 + j * 7) % 5 - 2) * 0.13).translatedBy(x: -x, y: -y)), with: .color(Color(hex: 0xA9621F).opacity(0.92)))
+                } } }
+        case .rosettes:
+            c.drawLayer { l in l.clip(to: b)
+                for j in 0..<5 { for i in 0..<11 { let x = 66 + CGFloat(i) * 11.5 + (j % 2 == 0 ? 0 : 5.5), y = build.top + 4 + CGFloat(j) * 10.5, k = CGFloat((i * 7 + j * 3) % 3)
+                    l.fill(oval(p(x, y), 5.4 - k * 0.5, 4.4), with: .color(Color(hex: 0xB9741E))); l.stroke(oval(p(x, y), 6.6 - k * 0.6, 5.4).trimmedPath(from: 0.08, to: 0.86), with: .color(Color(hex: 0x3A230C)), style: StrokeStyle(lineWidth: 1.7, lineCap: .round, dash: [3.6, 2.4])) } } }
+        case .silver:
+            if !neck { let k = b.boundingRect; patch(&c, b, oval(p(k.midX + 18, k.minY + 8), k.width * 0.6, k.height * 0.6), 0xC9CACF, 7, 0.75) }
+        case .spikes:
+            let k = b.boundingRect; var g = Path(); for j in 0..<6 { for i in 0..<12 { let x = k.minX + CGFloat(i) * 10 + (j % 2 == 0 ? 0 : 5), y = k.minY + 8 + CGFloat(j) * 9; g.move(to: p(x - 3.4, y)); g.addQuadCurve(to: p(x + 3.4, y), control: p(x, y + 6)) } }
+            if species?.emoji != "🦕" { c.drawLayer { l in l.clip(to: b); l.stroke(g, with: .color(coat.dark.opacity(0.28)), style: StrokeStyle(lineWidth: 1.4, lineCap: .round)) } }
+            else if !neck { c.drawLayer { l in l.clip(to: b); for i in 0..<9 { l.fill(oval(p(k.minX + 20 + CGFloat((i * 37) % 100), k.minY + 8 + CGFloat((i * 17) % 26)), 9, 7), with: .color(Color(hex: 0x23627A).opacity(0.5))) } } }
+        case .scutes:
+            if !neck { let k = b.boundingRect
+                c.drawLayer { l in l.clip(to: b); for j in 0..<3 { for i in 0..<11 { let x = k.minX + 12 + CGFloat(i) * 10.4 + CGFloat(j % 2) * 5, y = k.minY + 9 + CGFloat(j) * 8; let q = oval(p(x, y), 8, 6); l.fill(q, with: .color(coat.dark.opacity(0.4))); l.fill(oval(p(x - 0.6, y - 1.2), 6, 3.6), with: .color(coat.light.opacity(0.75))) } } }
+                for i in 0..<9 { let x = k.minX + 20 + CGFloat(i) * (k.width - 38) / 8; guard let top = stride(from: k.minY - 2, to: k.maxY, by: 1).first(where: { b.contains(p(x, $0)) }) else { continue }; var q = Path(); q.move(to: p(x - 6, top + 4)); q.addQuadCurve(to: p(x + 2, top - 7), control: p(x - 1, top - 3)); q.addQuadCurve(to: p(x + 6, top + 4), control: p(x + 6, top - 1)); q.closeSubpath(); volume(&c, q, Color(hex: build.hair[0]), Color(hex: build.hair[1]), Color(hex: build.hair[2]), rim: 1.6) } }
+        case .bands:
+            let k = b.boundingRect; c.drawLayer { l in l.clip(to: b); let ink = GraphicsContext.Shading.color(Color(hex: 0x146A34).opacity(0.85)); if neck { return }
+                for i in 0..<9 { let x = k.minX + 22 + CGFloat(i) * 11.5; l.fill(oval(p(x, k.minY + 6), 5.4, k.height * 0.9, i % 2 == 0 ? 16 : -6), with: ink); l.fill(oval(p(x + 5.7, k.minY + 7), 4.4, 4.4), with: .color(Color(hex: 0xF0F07A))) } }
+        case .shell:
+            guard !neck else { return }
+            let k = b.boundingRect, x0 = k.minX + 14, x1 = k.maxX + 3, y1 = k.minY + k.height * 0.7, top = k.minY - 13, m = (x0 + x1) / 2
+            var q = Path(); q.move(to: p(x0 - 2, y1)); q.addCurve(to: p(m, top), control1: p(x0 + 2, top + 16), control2: p(m - 34, top)); q.addCurve(to: p(x1 + 2, y1), control1: p(m + 34, top), control2: p(x1 - 2, top + 16)); q.addQuadCurve(to: p(x0 - 2, y1), control: p(m, y1 + 11)); q.closeSubpath()
+            volume(&c, q, Color(hex: 0x8CC492), Color(hex: 0x4F8F62), Color(hex: 0x1C4A2C), rim: 8)
+            c.drawLayer { l in l.clip(to: q)
+                for (x, y, w) in [(0.0, 0.42, 34.0), (-31.0, 0.5, 28.0), (31.0, 0.5, 28.0), (-16.0, 0.12, 25.0), (16.0, 0.12, 25.0), (-48.0, 0.85, 22.0), (-16.0, 0.92, 27.0), (16.0, 0.92, 27.0), (48.0, 0.85, 22.0)] {
+                    let o = p(m + x, top + (y1 - top) * y); var h = Path(); for i in 0..<6 { let a = CGFloat(i) / 6 * 2 * .pi, v = p(o.x + cos(a) * w * 0.52, o.y + sin(a) * w * 0.44); i == 0 ? h.move(to: v) : h.addLine(to: v) }; h.closeSubpath()
+                    l.fill(h, with: .linearGradient(Gradient(colors: [Color(hex: 0xA2D49A), Color(hex: 0x5FA070)]), startPoint: p(o.x, o.y - w * 0.4), endPoint: p(o.x, o.y + w * 0.4))); l.stroke(h, with: .color(Color(hex: 0x24573A).opacity(0.75)), style: StrokeStyle(lineWidth: 1.8, lineJoin: .round)) } }
+            c.stroke(limbLine(p(x0 - 2, y1), p(m, y1 + 11), p(x1 + 2, y1)), with: .color(Color(hex: 0xD6E08C)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+        case .skunk:
+            if !neck { let k = b.boundingRect; c.drawLayer { l in l.clip(to: b); l.addFilter(.blur(radius: 1.6)); l.fill(b.applying(CGAffineTransform(translationX: k.midX, y: k.minY).scaledBy(x: 1, y: 0.3).translatedBy(x: -k.midX, y: -k.minY)), with: .color(Color(hex: 0xF7EFE3))) } }
+        case .plates:
+            if !neck { c.drawLayer { l in l.clip(to: b); let k = b.boundingRect; var g = Path()
+                for x in [102.0, 146.0] as [CGFloat] { g.move(to: p(x, k.minY - 2)); g.addQuadCurve(to: p(x + 2, k.maxY - 8), control: p(x + 11, k.midY)) }
+                l.stroke(g, with: .color(coat.dark.opacity(0.35)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round)); l.stroke(g.applying(CGAffineTransform(translationX: 2.6, y: 0)), with: .color(coat.light.opacity(0.5)), style: StrokeStyle(lineWidth: 1.8, lineCap: .round)) } }
+        case .shaggy:
+            let k = b.boundingRect; var h = Path()
+            for i in 0..<46 { let x = k.minX + CGFloat((i * 37) % 100) / 100 * k.width, y = k.minY + 6 + CGFloat((i * 53) % 90) / 100 * k.height; h.move(to: p(x, y)); h.addQuadCurve(to: p(x + 1, y + 13), control: p(x + 4, y + 6)) }
+            if !neck, k.maxY < 232 { for i in 0..<13 { let x = k.minX + k.width * (0.17 + 0.055 * CGFloat(i)); var f = Path(); f.move(to: p(x - 6, k.maxY - 9)); f.addQuadCurve(to: p(x + 1, k.maxY + 6 + CGFloat(i % 3) * 2), control: p(x - 4, k.maxY + 2)); f.addQuadCurve(to: p(x + 6, k.maxY - 9), control: p(x + 5, k.maxY)); f.closeSubpath(); c.fill(f, with: .linearGradient(Gradient(colors: [coat.base, coat.far]), startPoint: p(x, k.maxY - 9), endPoint: p(x, k.maxY + 7))) } }
+            c.drawLayer { l in l.clip(to: b); l.stroke(h, with: .color(coat.dark.opacity(0.2)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round)) }
+        case .quills:
+            guard !neck else { return }
+            let k = b.boundingRect, ink = [Color(hex: build.hair[0]), Color(hex: build.hair[1]), Color(hex: build.hair[2])]
+            c.drawLayer { l in l.clip(to: b); l.fill(oval(p(k.midX + 10, k.minY + k.height * 0.36), k.width * 1.02, k.height * 1.02), with: .color(ink[2])) }
+            // Row after row, from the back to the front
+            for j in 0..<9 { for i in 0..<15 {
+                let x = k.maxX - 2 - CGFloat(i) * k.width / 15 - (j % 2 == 0 ? 0 : 4), y = k.minY + 3 + CGFloat(j) * k.height * 0.088
+                guard b.contains(p(x, y + 3)), pow((x - k.midX - 10) / (k.width * 0.53), 2) + pow((y - k.minY - k.height * 0.36) / (k.height * 0.5), 2) < 1 else { continue }
+                let a = -1.25 + 1.25 * (x - k.minX) / k.width + CGFloat((i * 5 + j * 3) % 5 - 2) * 0.07, e = p(x + cos(a) * 15, y + sin(a) * 15), n = p(-sin(a) * 2.5, cos(a) * 2.5)
+                var q = Path(); q.move(to: p(x - n.x, y - n.y)); q.addLine(to: e); q.addLine(to: p(x + n.x, y + n.y)); q.closeSubpath()
+                c.fill(q, with: .linearGradient(Gradient(stops: [.init(color: ink[1], location: 0), .init(color: ink[0], location: 0.45), .init(color: Color(hex: 0xF3E4CB), location: 0.8)]), startPoint: p(x, y), endPoint: e))
+            } }
+        case .pompons:
+            guard !neck else { return }
+            var h = Path(); for i in 0..<9 { let x = 74 + CGFloat((i * 13) % 34), y = build.top + 6 + CGFloat((i * 17) % 40); h.move(to: p(x, y)); h.addArc(center: p(x + 4, y), radius: 4, startAngle: .degrees(180), endAngle: .degrees(20), clockwise: true) }
+            c.drawLayer { l in l.clip(to: b); l.stroke(h, with: .color(coat.dark.opacity(0.4)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round)) }
+        case .wool:
+            var h = Path(); for i in 0..<16 { let x = 76 + CGFloat((i * 41) % 92), y = (neck ? head.at.y + 12 : build.top + 6) + CGFloat((i * 19) % 46); h.move(to: p(x, y)); h.addArc(center: p(x + 4, y), radius: 4, startAngle: .degrees(180), endAngle: .degrees(20), clockwise: true) }
+            c.drawLayer { l in l.clip(to: b); l.stroke(h, with: .color(coat.dark.opacity(0.42)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round)) }
+        default: break
+        }
+    }
+
+    /// What it holds in its mouth, before its muzzle is drawn over it.
+    private func treat(_ c: inout GraphicsContext) {
+        guard mouthful else { return }
+        let gnaw = act == .eat ? ease : 0
+        c.drawLayer { l in
+            l.opacity = act == .prop ? Double(1 - ease) : 1
+            l.translateBy(x: build.biteAt.x, y: build.biteAt.y); l.rotate(by: .degrees(Double(wave(6, 6) * gnaw) + Double(wave(1.3, 1.5))))
+            l.draw(Text(verbatim: build.treat).font(.system(size: build.bite)), at: .zero)
+        }
+    }
+
+    /// Two eyes, open and shining or closed with a smile.
+    private func gaze(_ c: inout GraphicsContext, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ iris: UInt32 = 0x6B3A1E, lash: Bool = false) {
+        for s in [-1, 1] as [CGFloat] {
+            let o = p(s * x, y), ink = Color(hex: 0x1C100A)
+            if asleep {
+                var a = Path(); a.move(to: p(o.x - w * 0.55, o.y)); a.addQuadCurve(to: p(o.x + w * 0.55, o.y), control: p(o.x, o.y + h * 0.52)); c.stroke(a, with: .color(ink), style: StrokeStyle(lineWidth: 2.2, lineCap: .round)); continue
+            }
+            c.fill(oval(o, w, h), with: .color(ink)); c.fill(oval(p(o.x, o.y + h * 0.25), w * 0.66, h * 0.38), with: .color(Color(hex: iris).opacity(0.85)))
+            c.fill(oval(p(o.x - w * 0.17, o.y - h * 0.22), w * 0.42, h * 0.4), with: .color(.white)); c.fill(oval(p(o.x + w * 0.22, o.y + h * 0.24), w * 0.19, h * 0.17), with: .color(.white.opacity(0.9)))
+            if lash { var a = Path(); for k in 0..<3 { let q = -0.9 + 0.42 * CGFloat(k), e = p(o.x + s * cos(q) * w * 0.5, o.y + sin(q) * h * 0.5); a.move(to: e); a.addLine(to: p(e.x + s * 3.4, e.y - 2.6 + CGFloat(k))) }; c.stroke(a, with: .color(ink), style: StrokeStyle(lineWidth: 1.4, lineCap: .round)) }
+        }
+    }
+    private func blush(_ c: inout GraphicsContext, _ x: CGFloat, _ y: CGFloat, _ k: Double = 0.4) {
+        c.drawLayer { l in l.addFilter(.blur(radius: 2)); for s in [-1, 1] as [CGFloat] { l.fill(oval(p(s * x * 0.86, y), 7.6, 5), with: .color(Color(hex: 0xFF8C78).opacity(k))) } }
+    }
+    private func smile(_ c: inout GraphicsContext, _ y: CGFloat, _ w: CGFloat, _ ink: UInt32 = 0x3A2218) {
+        var m = Path(); m.move(to: p(-w, y)); m.addQuadCurve(to: p(w, y), control: p(0, y + w * 0.75)); c.stroke(m, with: .color(Color(hex: ink)), style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
+    }
+    /// An ear on each side, a leaf from its base to its tip, with its inside.
+    private func ears(_ c: inout GraphicsContext, _ base: P, _ tip: P, _ w: CGFloat, _ inside: UInt32) {
+        for s in [-1, 1] as [CGFloat] {
+            func leaf(_ w: CGFloat, _ from: CGFloat, _ to: CGFloat) -> Path {
+                let a = mix(base, tip, from), b = mix(base, tip, to), dx = tip.x - base.x, dy = tip.y - base.y, n = hypot(dx, dy), ox = -dy / n * w, oy = dx / n * w, m = mix(a, b, 0.42)
+                var e = Path(); e.move(to: p(s * (a.x - ox * 0.6), a.y - oy * 0.6)); e.addQuadCurve(to: p(s * b.x, b.y), control: p(s * (m.x - ox * 1.35), m.y - oy * 1.35)); e.addQuadCurve(to: p(s * (a.x + ox * 0.6), a.y + oy * 0.6), control: p(s * (m.x + ox * 1.35), m.y + oy * 1.35)); e.closeSubpath(); return e
+            }
+            soft(&c, leaf(w, 0, 1), 4)
+            c.drawLayer { l in l.addFilter(.blur(radius: 0.8)); l.fill(leaf(w * 0.55, 0.2, 0.86), with: .color(Color(hex: inside))) }
+        }
+    }
+
+    private func quadHead(_ c: inout GraphicsContext) {
+        if build.odd { oddHead(&c); return }
+        if let b = build.bird { b.arms ? standHead(&c) : beakHead(&c); return }
+        switch species?.emoji {
+        case "🐴", "🦄": horseHead(&c, unicorn: species?.emoji == "🦄")
+        case "🫏", "🦓": equineHead(&c, zebra: species?.emoji == "🦓")
+        case "🐗": boarHead(&c)
+        case "🦌": deerHead(&c)
+        case "🐐": goatHead(&c)
+        case "🐑": sheepHead(&c)
+        case "🦙": llamaHead(&c)
+        case "🐪": camelHead(&c)
+        case "🦒": giraffeHead(&c)
+        case "🐆": leopardHead(&c)
+        case "🦝": raccoonHead(&c)
+        case "🦦": otterHead(&c)
+        case "🦍", "🦧": apeHead(&c, red: species?.emoji == "🦧")
+        case "🦕", "🐢", "🦎": smoothHead(&c)
+        case "🐉", "🐲": dragonHead(&c, gold: species?.emoji == "🐲")
+        case "🐊": crocHead(&c)
+        case "🦡", "🦨": stripedHead(&c, skunk: species?.emoji == "🦨")
+        case "🦫": beaverHead(&c)
+        case "🦔": hedgehogHead(&c)
+        case "🐘", "🦣": elephantHead(&c, mammoth: species?.emoji == "🦣")
+        case "🦏": rhinoHead(&c)
+        case "🦛": hippoHead(&c)
+        case "🐩": poodleHead(&c)
+        case "🫎":
+            treat(&c)
+            c.draw(Text(verbatim: "🫎").font(.system(size: 76)), at: p(0, 0))
+            if asleep {
+                c.drawLayer { l in l.addFilter(.blur(radius: 1.2)); for s in [-1, 1] as [CGFloat] { l.fill(oval(p(s * 8.4, 5.6), 9.5, 12), with: .color(Color(hex: 0x7F4A35))) } }
+                gaze(&c, 8.4, 6, 8, 9)
+            }
+        default: break
+        }
+    }
+
+    /// Seen from the front: a long gentle face, a forelock between the ears.
+    private func horseHead(_ c: inout GraphicsContext, unicorn: Bool) {
+        let B = build, hair = (Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2]))
+        // The mane falls on one side
+        for (x, y, h, a) in [(20.0, -16.0, 34.0, -28.0), (26.0, 0.0, 34.0, -14.0), (25.0, 16.0, 30.0, 4.0)] { volume(&c, oval(p(x, y + wave(1.8, 0.7, y)), 19, h, a), hair.0, hair.1, hair.2, rim: 3.4) }
+        ears(&c, p(14, -23), p(21, -47), 8, unicorn ? 0xF3B4EA : 0x8C6E4A)
+        var h = Path(); h.move(to: p(0, -31)); h.addCurve(to: p(25, -8), control1: p(17, -31), control2: p(25, -21)); h.addCurve(to: p(17, 20), control1: p(25, 4), control2: p(18, 10)); h.addCurve(to: p(0, 41), control1: p(21, 34), control2: p(13, 41))
+        h.addCurve(to: p(-17, 20), control1: p(-13, 41), control2: p(-21, 34)); h.addCurve(to: p(-25, -8), control1: p(-18, 10), control2: p(-25, 4)); h.addCurve(to: p(0, -31), control1: p(-25, -21), control2: p(-17, -31)); h.closeSubpath()
+        soft(&c, h, 8)
+        treat(&c)
+        // The muzzle: white for the horse, lilac for the unicorn
+        let m = oval(p(0, 27), 37, 26), tone: (Color, Color, Color) = unicorn ? (Color(hex: 0xF3D2F4), Color(hex: 0xD9A6E4), Color(hex: 0x8E5AAE)) : (Color(hex: 0xF6F8F8), Color(hex: 0xD5DADC), Color(hex: 0x7F8588))
+        c.drawLayer { l in l.clip(to: h.union(m)); l.addFilter(.blur(radius: 1.6)); l.fill(m, with: .linearGradient(Gradient(colors: [tone.0, tone.1]), startPoint: p(0, 14), endPoint: p(0, 40)))
+            if !unicorn { var b = Path(); b.move(to: p(-3, -22)); b.addQuadCurve(to: p(3, -22), control: p(0, -27)); b.addLine(to: p(8, 20)); b.addLine(to: p(-8, 20)); b.closeSubpath(); l.fill(b, with: .color(tone.0)) } }
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 8.5, 23), 4.6, 6.4, Double(s) * 24), with: .color(Color(hex: unicorn ? 0x7A3F8E : 0x4A4038))) }
+        if !mouthful || asleep { smile(&c, 32, 7, unicorn ? 0x7A3F8E : 0x4A4038) }
+        gaze(&c, 15.5, -5, 11.5, 15, unicorn ? 0x7E4BC4 : 0x6B3A1E, lash: unicorn); blush(&c, 18, 9, 0.35)
+        // The forelock, and the unicorn's horn growing through it
+        if unicorn {
+            var k = Path(); k.move(to: p(-6, -26)); k.addLine(to: p(0, -62)); k.addLine(to: p(6, -26)); k.addQuadCurve(to: p(-6, -26), control: p(0, -21)); k.closeSubpath()
+            volume(&c, k, .white, Color(hex: 0xFFE9A8), Color(hex: 0xB98508), rim: 1.6)
+            c.drawLayer { l in l.clip(to: k); l.fill(k, with: .linearGradient(Gradient(colors: [0xFF5C8A, 0xFFB03A, 0xFFE45C, 0x5EDB8A, 0x4FB8FF, 0xB16BFF].map { Color(hex: $0) }), startPoint: p(0, -62), endPoint: p(0, -24)))
+                for i in 0..<6 { var g = Path(); let y = -29 - CGFloat(i) * 6; g.move(to: p(-8, y + 2)); g.addLine(to: p(8, y - 3)); l.stroke(g, with: .color(.white.opacity(0.7)), lineWidth: 1.3) } }
+        }
+        for (x, y, w, t, a) in [(-6.0, -22.0, 12.0, 19.0, 24.0), (7.0, -23.0, 13.0, 21.0, -22.0), (0.0, -20.0, 11.0, 24.0, 2.0)] where !(unicorn && x == 0) { volume(&c, oval(p(x, y), w, t, a), hair.0, hair.1, hair.2, rim: 2.8) }
+    }
+
+    /// A face, wide at the eyes and narrower at the muzzle: half-widths at the brow, the cheeks and the nose, top and bottom.
+    private func face(_ brow: CGFloat, _ cheek: CGFloat, _ nose: CGFloat, _ top: CGFloat, _ low: CGFloat) -> Path {
+        let e = top + (low - top) * 0.34, m = top + (low - top) * 0.7
+        var h = Path(); h.move(to: p(0, top)); h.addCurve(to: p(brow, e), control1: p(brow * 0.68, top), control2: p(brow, top + (e - top) * 0.4)); h.addCurve(to: p(cheek, m), control1: p(brow, e + 9), control2: p(cheek + 1, m - 9)); h.addCurve(to: p(0, low), control1: p(nose + 2, low - 4), control2: p(nose * 0.75, low))
+        h.addCurve(to: p(-cheek, m), control1: p(-nose * 0.75, low), control2: p(-nose - 2, low - 4)); h.addCurve(to: p(-brow, e), control1: p(-cheek - 1, m - 9), control2: p(-brow, e + 9)); h.addCurve(to: p(0, top), control1: p(-brow, top + (e - top) * 0.4), control2: p(-brow * 0.68, top)); h.closeSubpath(); return h
+    }
+    private func patch(_ c: inout GraphicsContext, _ inside: Path, _ q: Path, _ k: UInt32, _ blur: CGFloat = 1.6, _ a: Double = 1) { c.drawLayer { l in l.clip(to: inside); l.addFilter(.blur(radius: blur)); l.fill(q, with: .color(Color(hex: k).opacity(a))) } }
+    private func nose(_ c: inout GraphicsContext, _ y: CGFloat, _ w: CGFloat, _ tone: [UInt32] = [0x5E5350, 0x2B2220, 0x100A08]) {
+        var n = Path(); n.move(to: p(-w, y - w * 0.5)); n.addQuadCurve(to: p(w, y - w * 0.5), control: p(0, y - w * 1.1)); n.addQuadCurve(to: p(0, y + w * 0.6), control: p(w * 0.95, y + w * 0.35)); n.addQuadCurve(to: p(-w, y - w * 0.5), control: p(-w * 0.95, y + w * 0.35)); n.closeSubpath()
+        volume(&c, n, Color(hex: tone[0]), Color(hex: tone[1]), Color(hex: tone[2]), rim: 1.7); c.fill(oval(p(-w * 0.28, y - w * 0.45), w * 0.7, w * 0.3), with: .color(.white.opacity(0.55)))
+    }
+    private func grin(_ c: inout GraphicsContext, _ y: CGFloat, _ w: CGFloat, _ ink: UInt32 = 0x43291A) {
+        var m = Path(); m.move(to: p(0, y - 4)); m.addLine(to: p(0, y)); m.move(to: p(-w, y + 0.6)); m.addQuadCurve(to: p(0, y), control: p(-w * 0.4, y + w * 0.6)); m.addQuadCurve(to: p(w, y + 0.6), control: p(w * 0.4, y + w * 0.6))
+        c.stroke(m, with: .color(Color(hex: ink)), style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+    }
+
+    private func equineHead(_ c: inout GraphicsContext, zebra: Bool) {
+        let B = build, hair = (Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2]))
+        if zebra { for i in -2...2 { volume(&c, oval(p(CGFloat(i) * 5, -33 + abs(CGFloat(i)) * 2), 8, 22, Double(i) * 12), i % 2 == 0 ? hair.0 : .white, i % 2 == 0 ? hair.1 : Color(hex: 0xE6E6EA), hair.2, rim: 2) } }
+        ears(&c, p(14, -22), zebra ? p(24, -44) : p(27, -63), zebra ? 9 : 11, zebra ? 0x6A6A72 : 0xE9D3CB)
+        let h = face(25, 18, 20, -31, 40); soft(&c, h, 8); treat(&c)
+        if zebra {
+            c.drawLayer { l in l.clip(to: h); let ink = GraphicsContext.Shading.color(Color(hex: 0x1E1E22))
+                for s in [-1, 1] as [CGFloat] { for (y, w, a) in [(-22.0, 16.0, 38.0), (-13.0, 15.0, 22.0), (7.0, 17.0, -8.0), (14.5, 14.0, -18.0)] { l.fill(oval(p(s * 23, y), w * 1.5, 4.4, Double(s) * -a), with: ink) } }
+                for (x, a) in [(-5.0, 6.0), (0.0, 0.0), (5.0, -6.0)] { l.fill(oval(p(x, -20), 2.6, 21, a), with: ink) } }
+        } else { for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 15.5, -5), 21, 23), 0xF1ECE4, 2.4, 0.9) } }
+        patch(&c, h, oval(p(0, 30), 46, 31), zebra ? 0x3A3A41 : 0xF7F3EC)
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 8.5, 25), 4.6, 6.2, Double(s) * 24), with: .color(Color(hex: zebra ? 0x0E0E11 : 0x55565E))) }
+        if !mouthful || asleep { smile(&c, 33, 7, zebra ? 0xD8D8DE : 0x4A4B52) }
+        gaze(&c, 15.5, -5, 11.5, 14.5); blush(&c, 20, 9, 0.3)
+        if !zebra { for (x, a) in [(-4.0, 20.0), (4.0, -18.0), (0.0, 0.0)] { volume(&c, oval(p(x, -29), 9, 17, a), hair.0, hair.1, hair.2, rim: 2.4) } }
+    }
+
+    private func deerHead(_ c: inout GraphicsContext) {
+        let horn = (Color(hex: 0xE9D2AC), Color(hex: 0xBF9A66), Color(hex: 0x6B4E28))
+        for s in [-1, 1] as [CGFloat] {
+            volume(&c, limb([p(s * 8, -24), p(s * 20, -42), p(s * 19, -62)], bend: 0.3) { t in 3.4 - 1.6 * t }, horn.0, horn.1, horn.2, rim: 1.8)
+            volume(&c, limb([p(s * 17, -40), p(s * 27, -46), p(s * 31, -56)], bend: 0.3) { t in 2.7 - 1.3 * t }, horn.0, horn.1, horn.2, rim: 1.5); volume(&c, limb([p(s * 12, -31), p(s * 9, -40), p(s * 10, -47)], bend: 0.3) { t in 2.4 - 1.1 * t }, horn.0, horn.1, horn.2, rim: 1.4)
+        }
+        ears(&c, p(17, -17), p(42, -28), 10, 0xF6DCCB)
+        let h = face(25, 17, 14, -30, 34); soft(&c, h, 8); treat(&c)
+        for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 14.5, -3), 19, 21), 0xF6E6CF, 2.6, 0.75) }
+        patch(&c, h, oval(p(0, 28), 34, 24), 0xFFF8EC)
+        nose(&c, 20, 6.6); if !mouthful || asleep { grin(&c, 28, 6) }
+        gaze(&c, 14.5, -2, 12, 15, lash: true); blush(&c, 19, 11, 0.35)
+    }
+
+    private func goatHead(_ c: inout GraphicsContext) {
+        let horn = (Color(hex: 0xD8CDBB), Color(hex: 0xA3937C), Color(hex: 0x57493A))
+        for s in [-1, 1] as [CGFloat] { volume(&c, limb([p(s * 8, -22), p(s * 13, -42), p(s * 27, -52)], bend: -0.3) { t in 5 - 3.6 * t }, horn.0, horn.1, horn.2, rim: 2.4) }
+        ears(&c, p(20, -12), p(45, -4), 9, 0xF3CDBD)
+        var b = Path(); b.move(to: p(-8, 27)); b.addQuadCurve(to: p(1, 53), control: p(-8, 43)); b.addQuadCurve(to: p(8, 27), control: p(9, 43)); b.closeSubpath(); volume(&c, b, Color(hex: 0xFFFDF6), Color(hex: 0xEADFCB), Color(hex: 0xA08E70), rim: 3)
+        let h = face(25, 17, 14, -29, 33); soft(&c, h, 8); treat(&c)
+        var q = Path(); q.move(to: p(-4, -32)); q.addQuadCurve(to: p(-10, 40), control: p(-3, 4)); q.addLine(to: p(10, 40)); q.addQuadCurve(to: p(4, -32), control: p(3, 4)); q.closeSubpath(); patch(&c, h, q, 0xFFFAF0); patch(&c, h, oval(p(0, 27), 32, 22), 0xFFFAF0)
+        for (x, a) in [(-4.0, 16.0), (4.0, -16.0), (0.0, 0.0)] { volume(&c, oval(p(x, -26), 8, 14, a), Color(hex: 0xFFFDF6), Color(hex: 0xEADFCB), Color(hex: 0xA08E70), rim: 2) }
+        nose(&c, 19, 5.4, [0xF6B7A6, 0xDB8272, 0x7E3E34]); if !mouthful || asleep { grin(&c, 27, 6) }
+        gaze(&c, 14.5, -4, 11, 13.5, 0x9A6A1E); blush(&c, 19, 9, 0.35)
+    }
+
+    private func sheepHead(_ c: inout GraphicsContext) {
+        for s in [-1, 1] as [CGFloat] { let e = oval(p(s * 33, -2), 26, 13, Double(s) * 18); volume(&c, e, Color(hex: 0xF6E4D0), Color(hex: 0xDDC4AA), Color(hex: 0x8A6E54), rim: 3); c.fill(oval(p(s * 34, -1.4), 16, 6.4, Double(s) * 18), with: .color(Color(hex: 0xF3B9AC))) }
+        let h = face(23, 19, 15, -26, 34); volume(&c, h, Color(hex: 0xFBEEDD), Color(hex: 0xEAD5BC), Color(hex: 0x9A7E62), rim: 7); treat(&c)
+        // A woolly cap
+        let w = fleece(p(0, -23), 25, 13, 11).union(oval(p(0, -23), 38, 20)); soft(&c, w, 5)
+        nose(&c, 17, 5, [0xF6B7A6, 0xDB8272, 0x7E3E34]); if !mouthful || asleep { grin(&c, 25, 6) }
+        gaze(&c, 12.5, 2, 10.5, 13); blush(&c, 17, 12, 0.45)
+    }
+
+    private func llamaHead(_ c: inout GraphicsContext) {
+        ears(&c, p(12, -24), p(17, -55), 8, 0xF6CDBF)
+        let h = face(24, 18, 15, -30, 33); soft(&c, h, 8); treat(&c)
+        volume(&c, oval(p(0, 21), 29, 23), .white, Color(hex: 0xF6ECD8), Color(hex: 0xB09A74), rim: 3)
+        nose(&c, 16, 4.6, [0xB98E86, 0x7E5850, 0x3E2824]); if !mouthful || asleep { grin(&c, 24, 6.5) }
+        gaze(&c, 14.5, -3, 11, 14, lash: true); blush(&c, 18.5, 10, 0.45)
+        let w = fleece(p(0, -26), 19, 12, 9).union(oval(p(0, -26), 28, 18)); soft(&c, w, 4)
+    }
+
+    private func camelHead(_ c: inout GraphicsContext) {
+        ears(&c, p(17, -22), p(28, -36), 8, 0xF0C8A4)
+        let h = face(23, 18, 21, -29, 37); soft(&c, h, 8); treat(&c)
+        volume(&c, oval(p(0, 23), 40, 27), Color(hex: 0xF3CFA2), Color(hex: 0xDCA972), Color(hex: 0x7E5228), rim: 4)
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 6.5, 17), 6, 3, Double(s) * -24), with: .color(Color(hex: 0x4E2E14))) }
+        if !mouthful || asleep { grin(&c, 27, 9) }
+        gaze(&c, 14, -5, 11.5, 13.5, lash: true)
+        // Its dreamy, half-shut lids
+        if !asleep { for s in [-1, 1] as [CGFloat] { c.drawLayer { l in l.clip(to: oval(p(s * 14, -5), 12.6, 14.6)); l.fill(Path(CGRect(x: s * 14 - 8, y: -14, width: 16, height: 5.6)), with: .color(Color(hex: 0xB87F46))) } } }
+        blush(&c, 21, 7, 0.35)
+        let w = fleece(p(0, -29), 15, 9, 8).union(oval(p(0, -29), 20, 12)); volume(&c, w, Color(hex: 0xB9814A), Color(hex: 0x8E5D2D), Color(hex: 0x4A2C10), rim: 3)
+    }
+
+    private func giraffeHead(_ c: inout GraphicsContext) {
+        for s in [-1, 1] as [CGFloat] { volume(&c, limb([p(s * 8, -24), p(s * 9.5, -36), p(s * 11, -46)], bend: 0) { _ in 3.2 }, coat.light, coat.base, coat.dark, rim: 2); volume(&c, oval(p(s * 11.4, -48), 12, 11), Color(hex: 0x9A5A2A), Color(hex: 0x6B3818), Color(hex: 0x321808), rim: 2.4) }
+        ears(&c, p(20, -17), p(45, -25), 9, 0xFBE6C8)
+        let h = face(25, 18, 17, -30, 36); soft(&c, h, 8); treat(&c)
+        for (x, y, w) in [(0.0, -20.0, 13.0), (-20.0, -14.0, 9.0), (20.0, -14.0, 9.0), (-19.0, 9.0, 8.0), (19.0, 9.0, 8.0)] { patch(&c, h, oval(p(x, y), w, w * 0.84, x), 0xB06A24, 0.7, 0.9) }
+        volume(&c, oval(p(0, 23), 35, 26), Color(hex: 0xFFF3D8), Color(hex: 0xF3D9A6), Color(hex: 0xA07838), rim: 4)
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 7, 18), 4, 5, Double(s) * 20), with: .color(Color(hex: 0x6B3E18))) }
+        if !mouthful || asleep { smile(&c, 27, 8) }
+        gaze(&c, 14.5, -4, 11.5, 15, lash: true); blush(&c, 21, 6, 0.3)
+    }
+
+    private func leopardHead(_ c: inout GraphicsContext) {
+        for s in [-1, 1] as [CGFloat] { soft(&c, oval(p(s * 24, -24), 21, 21), 4); c.fill(oval(p(s * 23.4, -22.4), 11, 11), with: .color(Color(hex: 0xF9DDC4))) }
+        var h = Path(); h.addEllipse(in: CGRect(x: -34, y: -30, width: 68, height: 62)); soft(&c, h, 9)
+        c.drawLayer { l in l.clip(to: h); for (x, y) in [(0.0, -23.0), (-8.0, -18.0), (8.0, -18.0), (-17.0, -20.0), (17.0, -20.0), (0.0, -13.0), (-29.0, -4.0), (29.0, -4.0), (-30.0, 6.0), (30.0, 6.0), (-26.0, 15.0), (26.0, 15.0)] { l.fill(oval(p(x, y), 5, 4), with: .color(Color(hex: 0x4A2E10))) } }
+        for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 14, -9), 13, 9), 0xFFF6E2, 1.6, 0.9) }
+        treat(&c)
+        for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 7.5, 17), 21, 16), .white, Color(hex: 0xFBEFD8), Color(hex: 0xB9965A), rim: 2.8) }
+        patch(&c, h, oval(p(0, 12), 12, 13), 0xFFFFFF, 1.4)
+        nose(&c, 10, 5.6, [0xF6A79A, 0xD8695C, 0x74241C]); grin(&c, 18, 7); gaze(&c, 14.5, 0, 12, 14, 0xB9861E); blush(&c, 24, 11, 0.35)
+        var w = Path(); for s in [-1, 1] as [CGFloat] { for y in [15.0, 19.0] { w.move(to: p(s * 14, y)); w.addLine(to: p(s * 33, y - 2 + (y - 15) * 1.2)) } }; c.stroke(w, with: .color(.white.opacity(0.75)), lineWidth: 0.9)
+    }
+
+    private func round(_ c: inout GraphicsContext, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ inside: UInt32) {
+        for s in [-1, 1] as [CGFloat] { soft(&c, oval(p(s * x, y), w, w), 4); c.drawLayer { l in l.addFilter(.blur(radius: 0.8)); l.fill(oval(p(s * x * 0.98, y + 1.4), w * 0.58, w * 0.58), with: .color(Color(hex: inside))) } }
+    }
+    /// A round head with fuller cheeks, for the small ones.
+    private func ball(_ w: CGFloat, _ cheek: CGFloat, _ top: CGFloat, _ low: CGFloat) -> Path {
+        var h = Path(); h.move(to: p(0, top)); h.addCurve(to: p(cheek, low * 0.32), control1: p(w * 0.86, top), control2: p(cheek * 0.98, top * 0.42)); h.addCurve(to: p(0, low), control1: p(cheek, low * 0.78), control2: p(cheek * 0.55, low))
+        h.addCurve(to: p(-cheek, low * 0.32), control1: p(-cheek * 0.55, low), control2: p(-cheek, low * 0.78)); h.addCurve(to: p(0, top), control1: p(-cheek * 0.98, top * 0.42), control2: p(-w * 0.86, top)); h.closeSubpath(); return h
+    }
+
+    private func raccoonHead(_ c: inout GraphicsContext) {
+        round(&c, 23, -24, 21, 0xEFE8DC)
+        let h = ball(30, 36, -30, 33); soft(&c, h, 9)
+        for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 16, -11), 27, 11, Double(s) * 14), 0xF5F0E6, 1.6) ; patch(&c, h, oval(p(s * 24, 16), 24, 20), 0xEFE8DC, 3) }
+        treat(&c)
+        // Its little bandit's mask
+        for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 18, 2), 29, 20, Double(s) * 22), 0x37332D, 1.4) }
+        patch(&c, h, oval(p(0, -14), 6, 32), 0x4A453D, 1.6); patch(&c, h, oval(p(0, 18), 30, 24), 0xFBF7EF, 1.8)
+        gaze(&c, 14.5, 1, 12.5, 14.5); if !asleep { for s in [-1, 1] as [CGFloat] { c.stroke(oval(p(s * 14.5, 1), 12.9, 14.9), with: .color(.white.opacity(0.22)), lineWidth: 1) } } else { lids(&c, 14.5, 1) }
+        nose(&c, 13, 6); if !mouthful || asleep { grin(&c, 21, 6) }
+    }
+    /// Closed eyes drawn in white, on a dark mask.
+    private func lids(_ c: inout GraphicsContext, _ x: CGFloat, _ y: CGFloat) { for s in [-1, 1] as [CGFloat] { var a = Path(); a.move(to: p(s * x - 6, y)); a.addQuadCurve(to: p(s * x + 6, y), control: p(s * x, y + 7)); c.stroke(a, with: .color(Color(hex: 0xF5F0E6)), style: StrokeStyle(lineWidth: 2.2, lineCap: .round)) } }
+
+    private func stripedHead(_ c: inout GraphicsContext, skunk: Bool) {
+        round(&c, 23, -22, 16, skunk ? 0x8A6A62 : 0xF3EEE6)
+        let h = ball(28, 32, -29, 33)
+        if skunk {
+            soft(&c, h, 9)
+            var q = Path(); q.move(to: p(-10, -34)); q.addQuadCurve(to: p(0, 9), control: p(-5, -10)); q.addQuadCurve(to: p(10, -34), control: p(5, -10)); q.closeSubpath(); patch(&c, h, q, 0xFBF5EA, 0.9)
+            patch(&c, h, oval(p(0, 20), 27, 19), 0x6A665E, 3)
+        } else {
+            volume(&c, h, Color(hex: 0xFFFDF8), Color(hex: 0xECE6DB), Color(hex: 0x8A857A), rim: 8)
+            for s in [-1, 1] as [CGFloat] { var q = Path(); q.move(to: p(s * 7, -34)); q.addQuadCurve(to: p(s * 7.5, 12), control: p(s * 4, -6)); q.addQuadCurve(to: p(s * 24, -4), control: p(s * 20, 11)); q.addQuadCurve(to: p(s * 21, -34), control: p(s * 25, -22)); q.closeSubpath(); patch(&c, h, q, 0x2B2926, 1) }
+        }
+        treat(&c)
+        gaze(&c, 14, -1, 11.5, 14); if asleep { lids(&c, 14, -1) } else { for s in [-1, 1] as [CGFloat] { c.stroke(oval(p(s * 14, -1), 12, 14.5), with: .color(.white.opacity(0.28)), lineWidth: 1.1) } }
+        nose(&c, 14, 6.4, skunk ? [0xE8A79C, 0xB97468, 0x5A2A22] : [0x5E5350, 0x2B2220, 0x100A08]); if !mouthful || asleep { grin(&c, 23, 6.5, skunk ? 0xE6DED0 : 0x43291A) }
+        blush(&c, 25, 11, 0.4)
+    }
+
+    private func beaverHead(_ c: inout GraphicsContext) {
+        round(&c, 25, -21, 15, 0x6E4632)
+        let h = ball(30, 36, -30, 33); soft(&c, h, 9)
+        for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 24, 13), 26, 26), 0xE2C294, 3.4, 0.9) }
+        treat(&c)
+        // Two fine front teeth, over the log
+        for s in [-1, 1] as [CGFloat] { let t = Path(roundedRect: CGRect(x: s > 0 ? 0.3 : -6.3, y: 20, width: 6, height: 11.5), cornerRadius: 2); volume(&c, t, .white, Color(hex: 0xFBF1D8), Color(hex: 0xB99A5E), rim: 1.3) }
+        for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 8.5, 15), 21, 16), Color(hex: 0xF3DAB2), Color(hex: 0xDDBB8C), Color(hex: 0x7E5C38), rim: 3) }
+        nose(&c, 7, 7.6); gaze(&c, 15, -6, 11, 13.5); blush(&c, 26, 7, 0.4)
+    }
+
+    private func otterHead(_ c: inout GraphicsContext) {
+        round(&c, 27, -17, 13, 0x5C4029); let h = ball(30, 35, -28, 31); soft(&c, h, 9)
+        patch(&c, h, oval(p(0, 25), 64, 38), 0xE6D0B0, 4, 0.95); treat(&c)
+        for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 7.5, 14), 19, 14), Color(hex: 0xFBF0DE), Color(hex: 0xEAD6B8), Color(hex: 0x8E7250), rim: 2.8) }
+        nose(&c, 7, 7); smile(&c, 18, 5); var w = Path(); for s in [-1, 1] as [CGFloat] { for y in [12.0, 16.0] { w.move(to: p(s * 13, y)); w.addLine(to: p(s * 33, y - 2 + (y - 12) * 1.3)) } }; c.stroke(w, with: .color(.white.opacity(0.7)), lineWidth: 1)
+        gaze(&c, 15.5, -4, 11.5, 14); blush(&c, 25, 9, 0.5)
+    }
+
+    private func hedgehogHead(_ c: inout GraphicsContext) {
+        // A crown of quills round the face
+        for ring in 0..<2 { for i in 0..<19 {
+            let a = -CGFloat.pi * (0.04 + 0.92 * (CGFloat(i) + (ring == 0 ? 0 : 0.5)) / 18.6), b: CGFloat = ring == 0 ? 25 : 21, e: CGFloat = ring == 0 ? 43 : 36, n = p(-sin(a) * 4, cos(a) * 4)
+            var q = Path(); q.move(to: p(cos(a) * b - n.x, sin(a) * b - n.y)); q.addLine(to: p(cos(a) * e, sin(a) * e)); q.addLine(to: p(cos(a) * b + n.x, sin(a) * b + n.y)); q.closeSubpath()
+            c.fill(q, with: .linearGradient(Gradient(stops: [.init(color: Color(hex: 0x4E2A12), location: 0), .init(color: Color(hex: 0x8A6243), location: 0.6), .init(color: Color(hex: 0xF3E4CB), location: 0.95)]), startPoint: p(cos(a) * b, sin(a) * b), endPoint: p(cos(a) * e, sin(a) * e)))
+        } }
+        c.fill(oval(p(0, -5), 56, 50), with: .color(Color(hex: 0x4E2A12)))
+        round(&c, 23, -14, 14, 0xE0A294)
+        var h = Path(); h.move(to: p(0, -13)); h.addCurve(to: p(28, 4), control1: p(10, -24), control2: p(27, -16)); h.addCurve(to: p(0, 29), control1: p(28, 19), control2: p(14, 29)); h.addCurve(to: p(-28, 4), control1: p(-14, 29), control2: p(-28, 19)); h.addCurve(to: p(0, -13), control1: p(-27, -16), control2: p(-10, -24)); h.closeSubpath()
+        soft(&c, h, 7); treat(&c)
+        gaze(&c, 12.5, 1, 11, 13.5); nose(&c, 12, 6); if !mouthful || asleep { grin(&c, 20, 6) }; blush(&c, 23, 11, 0.6)
+    }
+
+    private func elephantHead(_ c: inout GraphicsContext, mammoth: Bool) {
+        let flap = wave(4, 0.9)
+        for s in [-1, 1] as [CGFloat] {
+            c.drawLayer { l in
+                l.translateBy(x: s * 20, y: -8); l.rotate(by: .degrees(Double(s * flap))); let k: CGFloat = mammoth ? 0.72 : 1
+                var e = Path(); e.move(to: p(-s * 6, -13)); e.addCurve(to: p(s * 29 * k, -14 * k), control1: p(s * 5, -27 * k), control2: p(s * 25 * k, -27 * k)); e.addCurve(to: p(s * 12 * k, 27 * k), control1: p(s * 33 * k, 3), control2: p(s * 25 * k, 25 * k)); e.addQuadCurve(to: p(-s * 6, 10), control: p(s * 2, 26 * k)); e.closeSubpath()
+                soft(&l, e, 5); l.drawLayer { q in q.clip(to: e); q.addFilter(.blur(radius: 2)); q.fill(e.applying(CGAffineTransform(translationX: s * 5, y: 1).scaledBy(x: 0.7, y: 0.72)), with: .color(Color(hex: mammoth ? 0xC79A7C : 0xD3A9A4).opacity(0.75))) }
+            }
+        }
+        let h = face(28, 20, 14, -31, 24); soft(&c, h, 9)
+        for s in [-1, 1] as [CGFloat] { let L: CGFloat = mammoth ? 1.35 : 1; volume(&c, limb([p(s * 12, 13), p(s * 18, 24 * L), p(s * 24, 23 * L)], bend: 0.5) { t in 4.2 - 2.8 * t }, .white, Color(hex: 0xF6EEDC), Color(hex: 0xA6987C), rim: 1.8) }
+        treat(&c)
+        // The trunk, curling round its treat
+        let q = limb([p(0, 4), p(-7, 25), p(-2, 45), p(13, 41)]) { t in 10.5 - 5 * t }
+        volume(&c, q, coat.light, coat.base, coat.dark, rim: 4, joint: (p(0, 2), p(-2, 14)))
+        c.drawLayer { l in l.clip(to: q); var g = Path(); for i in 0..<7 { let y = 14 + CGFloat(i) * 4.4; g.move(to: p(-18, y + 1)); g.addQuadCurve(to: p(12, y - 2), control: p(-4, y + 4)) }; l.stroke(g, with: .color(coat.dark.opacity(0.35)), lineWidth: 1.1) }
+        gaze(&c, 14.5, mammoth ? -4 : -6, 11, 14, lash: !mammoth); blush(&c, 20, 6, 0.45)
+        if mammoth { for (x, y, w, t, a) in [(-14.0, -26.0, 13.0, 18.0, 34.0), (14.0, -26.0, 13.0, 18.0, -34.0), (-7.0, -28.0, 14.0, 23.0, 16.0), (7.0, -28.0, 14.0, 23.0, -16.0), (0.0, -30.0, 14.0, 25.0, 0.0)] { volume(&c, oval(p(x, y), w, t, a), Color(hex: build.hair[0]), Color(hex: build.hair[1]), Color(hex: build.hair[2]), rim: 3) } }
+    }
+
+    private func rhinoHead(_ c: inout GraphicsContext) {
+        ears(&c, p(18, -24), p(28, -43), 9, 0xCDAFA6)
+        let h = face(28, 24, 26, -30, 37); soft(&c, h, 9); treat(&c)
+        volume(&c, oval(p(0, 24), 49, 27), Color(hex: 0xC9C3BD), Color(hex: 0x9D9791), Color(hex: 0x4A4643), rim: 5)
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 14, 24), 5, 6.6, Double(s) * 20), with: .color(Color(hex: 0x3F3B38))) }
+        for (y, w, t) in [(-2.0, 11.0, 17.0), (17.0, 18.0, 36.0)] as [(CGFloat, CGFloat, CGFloat)] {
+            var k = Path(); k.move(to: p(-w / 2, y)); k.addQuadCurve(to: p(1, y - t), control: p(-w * 0.2, y - t * 0.5)); k.addQuadCurve(to: p(w / 2, y), control: p(w * 0.36, y - t * 0.45)); k.addQuadCurve(to: p(-w / 2, y), control: p(0, y + 4)); k.closeSubpath()
+            volume(&c, k, Color(hex: 0xEDE6DA), Color(hex: 0xC4B9A8), Color(hex: 0x6B6154), rim: 2.6)
+        }
+        if !mouthful || asleep { smile(&c, 29, 9, 0x3F3B38) }
+        gaze(&c, 17.5, -9, 10.5, 13); blush(&c, 23, 4, 0.4)
+    }
+
+    private func hippoHead(_ c: inout GraphicsContext) {
+        round(&c, 22, -28, 13, 0xD9A29C)
+        let h = face(27, 26, 26, -29, 32); soft(&c, h, 9); treat(&c)
+        if !mouthful || asleep { for s in [-1, 1] as [CGFloat] { volume(&c, Path(roundedRect: CGRect(x: s * 11 - 3, y: 27, width: 6, height: 9), cornerRadius: 2.6), .white, Color(hex: 0xFBF4E2), Color(hex: 0xA99B78), rim: 1.3) } }
+        var m = oval(p(-13, 16), 38, 31).union(oval(p(13, 16), 38, 31)); m = m.union(oval(p(0, 18), 50, 29))
+        volume(&c, m, Color(hex: 0xD3CBCA), Color(hex: 0xAFA5A5), Color(hex: 0x5A4E50), rim: 6)
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 11, 7), 6, 7.4, Double(s) * 14), with: .color(Color(hex: 0x544B4C))) }
+        blush(&c, 28, 15, 0.7); smile(&c, 21, 13, 0x544B4C); gaze(&c, 14.5, -11, 11, 14)
+    }
+
+    private func poodleHead(_ c: inout GraphicsContext) {
+        for s in [-1, 1] as [CGFloat] { let e = fleece(p(s * 30, 6), 13, 25, 11).union(oval(p(s * 30, 6), 20, 42)); volume(&c, e, .white, Color(hex: 0xDFE0E6), Color(hex: 0x9294A0), rim: 4) }
+        let h = face(23, 17, 13, -25, 33); volume(&c, h, .white, Color(hex: 0xE4E5EA), Color(hex: 0x8E8F98), rim: 6); treat(&c)
+        volume(&c, oval(p(0, 20), 27, 20), .white, Color(hex: 0xF1F1F4), Color(hex: 0x9A9BA5), rim: 3)
+        let w = fleece(p(0, -29), 25, 19, 11).union(oval(p(0, -29), 40, 30)); volume(&c, w, .white, Color(hex: 0xECECEF), Color(hex: 0x9A9BA5), rim: 5)
+        nose(&c, 14, 6); if !mouthful || asleep { grin(&c, 22, 6) }
+        gaze(&c, 12.5, 0, 11, 13.5, lash: true); blush(&c, 17.5, 10, 0.45)
+    }
+
+    // MARK: From the sea and the garden
+
+    /// How far the whole animal has moved from where it is drawn: afloat, hopping, or lying on the floor.
+    private var drift: CGFloat {
+        switch stance {
+        case .quadSleep: return 236 - build.low
+        case .quadHop: return -22
+        case .quadStretch: return -4
+        case .quadNod: return build.float ? 6 : 3
+        default: return build.float ? wave(3.4, 1.5) : 0
+        }
+    }
+
+    private func odd(_ c: inout GraphicsContext) {
+        let keep = c; c.translateBy(x: 0, y: drift); defer { c = keep }
+        let e = species?.emoji ?? "", C = coat, F = feet, breath = wave(asleep ? 1.2 : 1.6, 1.1), awake = stance != .quadSleep, up = stance == .quadHop || stance == .quadStretch
+        let flick = wave(act == .walk || up ? 9 : 4, act == .walk || up ? 8 : 1.8), run = act == .walk ? wave(5, 9) : 0
+        let h = p(build.head.x, build.head.y), black = (Color(hex: 0x5C5C62), Color(hex: 0x2A2A2F), Color(hex: 0x0C0C0F))
+        func fin(_ o: P, _ deg: Double, _ len: CGFloat, _ w: CGFloat, _ bend: CGFloat = 0) { volume(&c, plume(o, deg, len, w, bend), F.light, F.base, F.dark, rim: 3) }
+        /// A pointed fin, swept back.
+        func blade(_ o: P, _ deg: Double, _ len: CGFloat, _ w: CGFloat, _ sweep: CGFloat) {
+            c.drawLayer { l in l.translateBy(x: o.x, y: o.y); l.rotate(by: .degrees(deg)); var f = Path(); f.move(to: p(0, -w * 0.5)); f.addCurve(to: p(len, sweep), control1: p(len * 0.42, -w * 0.42), control2: p(len * 0.86, sweep - w * 0.1)); f.addCurve(to: p(0, w * 0.5), control1: p(len * 0.66, sweep + w * 0.16), control2: p(len * 0.28, w * 0.22)); f.closeSubpath(); volume(&l, f, F.light, F.base, F.dark, rim: 3) }
+        }
+        func dressed(_ b: Path, _ x: CGFloat, _ w: CGFloat, _ y: CGFloat) { cloth(&c, b, Path(CGRect(x: x - w / 2, y: 0, width: w, height: 260))); badge(&c, p(x, y)) }
+        func belly(_ b: Path, _ q: Path, _ soft: CGFloat = 4) { if let k = species?.belly { patch(&c, b, q, k, soft) } }
+        /// A thin leg with a knee.
+        func leg(_ a: P, _ k: P, _ z: P, _ w: CGFloat = 4, far: Bool = false) {
+            guard awake else { return }
+            let q = p(z.x + (far ? run : -run), z.y); var l = Path(); l.move(to: a); l.addQuadCurve(to: k, control: p((a.x + k.x) / 2, min(a.y, k.y) - 2)); l.addQuadCurve(to: q, control: p(k.x + (q.x - k.x) * 0.2, (k.y + q.y) / 2))
+            c.stroke(l, with: .color(F.dark), style: StrokeStyle(lineWidth: w + 1.2, lineCap: .round, lineJoin: .round)); c.stroke(l, with: .color(far ? F.base : F.light), style: StrokeStyle(lineWidth: w - 0.8, lineCap: .round, lineJoin: .round))
+            c.fill(oval(q, w * 1.9, w * 1.3), with: .color(F.base))
+        }
+        func claw(_ from: P, _ elbow: P, _ o: P, _ deg: Double, _ k: CGFloat) {
+            volume(&c, limb([from, elbow, o], bend: 0.3) { _ in 4.6 * k }, C.light, C.base, C.dark, rim: 2)
+            let snap = Double(wave(up || act == .eat ? 12 : 5, 5))
+            for (d, w) in [(-27.0 - snap, 21.0), (27.0 + snap, 17.0)] { volume(&c, plume(p(o.x, o.y), deg + d, 34 * k, w * k, d < 0 ? 9 : -9), C.light, C.base, C.dark, rim: 3) }
+            volume(&c, oval(o, 19 * k, 18 * k), C.light, C.base, C.dark, rim: 3)
+        }
+        switch e {
+        case "🐳", "🐬", "🦈":
+            let whale = e == "🐳", shark = e == "🦈", R: CGFloat = whale ? 41 : shark ? 29 : 27, end = whale ? p(196, 142 + flick) : p(196, 176 + flick)
+            let b = limb([p(h.x + 4, h.y + 8), p(h.x + 48, h.y + (whale ? 12 : 4)), p(170, whale ? 196 : 188), end]) { t in max(4.5, R * (t < 0.3 ? 1 : 1 - pow((t - 0.3) / 0.7, 1.15) * 0.95)) }
+            if shark { blade(p(end.x - 5, end.y), -58, 44, 17, 5); blade(p(end.x - 5, end.y), 52, 30, 14, -4) } else { blade(p(end.x - 4, end.y + 2), whale ? -134 : -62, whale ? 38 : 34, 20, whale ? -6 : 5); blade(p(end.x - 4, end.y + 2), whale ? -26 : 40, whale ? 38 : 34, 20, whale ? 6 : -5) }
+            if !whale { blade(p(136, h.y - 12), -78, shark ? 42 : 36, 34, 15) }
+            blade(p(120, h.y + R * 0.6), 56 + Double(flick), whale ? 40 : 40, 20, 5)
+            soft(&c, b, 10); belly(b, limb([p(h.x, h.y + R * 0.98), p(h.x + 44, h.y + R * 1.02), p(166, h.y + R * 0.9), p(184, h.y + 22)]) { t in R * 0.5 * (1 - t * 0.7) })
+            if shark { var g = Path(); for i in 0..<3 { let x = 118 + CGFloat(i) * 6; g.move(to: p(x, h.y - 5)); g.addQuadCurve(to: p(x, h.y + 13), control: p(x - 5, h.y + 4)) }; if wear == nil { c.stroke(g, with: .color(C.dark.opacity(0.6)), style: StrokeStyle(lineWidth: 1.8, lineCap: .round)) } }
+            dressed(b, whale ? 142 : 134, 32, h.y + 8); blade(p(112, h.y + R * 0.55), 78 + Double(flick), whale ? 42 : 40, 21, 6)
+            if whale, awake, hat == nil, act != .nod {
+                // Its fountain
+                for (a, l) in [(-122.0, 19.0), (-58.0, 19.0), (-90.0, 25.0)] { let k = CGFloat(l) + wave(3, 3, a); let o = p(h.x + 4, h.y - 34); var w = Path(); let q = CGFloat(a) * .pi / 180; w.move(to: o); w.addQuadCurve(to: p(o.x + cos(q) * k * 1.25, o.y + sin(q) * k * 0.72), control: p(o.x + cos(q) * k * 0.4, o.y + sin(q) * k * 1.3)); c.stroke(w, with: .color(Color(hex: 0xA9E6FF)), style: StrokeStyle(lineWidth: 4, lineCap: .round)); c.fill(oval(p(o.x + cos(q) * k * 1.3, o.y + sin(q) * k * 0.55), 5.4, 6.4), with: .color(Color(hex: 0xD2F3FF))) }
+            }
+        case "🦭":
+            for d in [-16.0, 14.0] { fin(p(192, 219), d + Double(flick), 30, 15) }
+            fin(p(112, 200), 62, 38, 18)
+            let b = limb([p(h.x + 6, h.y + 6), p(104, 186), p(140, 202), p(196, 219)]) { t in 25 + 9 * sin(.pi * min(1, t * 1.5)) - 20 * t * t }
+            soft(&c, b, 10); belly(b, oval(p(92, 206), 46, 60)); c.drawLayer { l in l.clip(to: b); for i in 0..<8 { l.fill(oval(p(124 + CGFloat((i * 23) % 56), 186 + CGFloat((i * 13) % 24)), 5, 3.6), with: .color(C.dark.opacity(0.22))) } }
+            dressed(b, 134, 32, 200); fin(p(98, 206), 112 - Double(up ? 40 : 0), 34, 19)
+        case "🐠", "🐟", "🐡":
+            let puff = e == "🐡", b = puff ? oval(p(114, 176), 104, 82 + breath) : oval(p(120, 176), 100, e == "🐠" ? 70 : 60), tail = p(puff ? 160 : 162, 176)
+            for i in 0..<4 { let a = -42 + Double(i) * 28; volume(&c, plume(tail, a + Double(flick), puff ? 34 : 42, 21), F.light, F.base, F.dark, rim: 3) }
+            if puff { for i in 0..<26 { let a = CGFloat(i) / 26 * 2 * .pi; let o = p(114 + cos(a) * 49, 176 + sin(a) * 38); volume(&c, plume(o, Double(a) * 180 / .pi, 13, 7), Color(hex: 0xFFE2B4), Color(hex: 0xE2A04A), Color(hex: 0x7E4406), rim: 1.4) } }
+            else { for i in 0..<5 { fin(p(112 + CGFloat(i) * 9, 148 + CGFloat(i) * CGFloat(i) * 0.8), -70 + Double(i) * 10, e == "🐠" ? 36 : 25, 17, 5); fin(p(116 + CGFloat(i) * 7, 202 - CGFloat(i)), 66 - Double(i) * 9, 20, 13) } }
+            soft(&c, b, 10)
+            if e == "🐠" { patch(&c, b, oval(p(122, 208), 130, 56), 0xF6E03A, 5); c.drawLayer { l in l.clip(to: b); for x in [118.0, 137.0, 154.0] { l.fill(oval(p(x, 164), 6.5, 62, 8), with: .color(.white.opacity(0.92))) } } } else { belly(b, oval(p(116, 208), 100, 48), 5) }
+            if puff { c.drawLayer { l in l.clip(to: b); for i in 0..<10 { l.fill(oval(p(126 + CGFloat((i * 19) % 34), 148 + CGFloat((i * 11) % 34)), 5, 5), with: .color(Color(hex: 0x9A5410).opacity(0.65))) } } }
+            else if e == "🐟" { var g = Path(); for j in 0..<4 { for i in 0..<5 { let x = 116 + CGFloat(i) * 10 + (j % 2 == 0 ? 0 : 5), y = 160 + CGFloat(j) * 9; g.move(to: p(x, y - 3.5)); g.addQuadCurve(to: p(x, y + 3.5), control: p(x + 5, y)) } }; c.drawLayer { l in l.clip(to: b); l.stroke(g, with: .color(C.dark.opacity(0.35)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round)) } }
+            dressed(b, puff ? 136 : 134, 26, 178); fin(p(puff ? 140 : 124, 190), 28 + Double(flick) * 2, 27, 18)
+        case "🦀":
+            for s in [-1, 1] as [CGFloat] { for i in 0..<3 { let y = 194 + CGFloat(i) * 6; leg(p(112 + s * 38, y), p(112 + s * (64 - CGFloat(i) * 5), y - 6 + CGFloat(i) * 6), p(112 + s * (76 - CGFloat(i) * 12), 232), 6) }; claw(p(112 + s * 38, 184), p(112 + s * 62, 178), p(112 + s * 64, up ? 134 : 148), s > 0 ? -72 : -108, 1.1) }
+            let b = oval(p(112, 192), 106, 64 + breath); soft(&c, b, 10); cloth(&c, b, Path(CGRect(x: 0, y: 190, width: 240, height: 60)))
+        case "🦞":
+            for (x, k) in [(112.0, 0.0), (126.0, 5.0), (140.0, 9.0)] { leg(p(x, 208), p(x + k + 5, 214), p(x + k, 232), 4.4, far: true); leg(p(x - 6, 208), p(x - 9, 216), p(x - 13, 232), 4.4) }
+            for i in 0..<5 { fin(p(192, 190), -58 + Double(i) * 29, 30, 16) }
+            claw(p(104, 192), p(124, 172), p(134, up ? 136 : 146), -62, 0.95)
+            let b = limb([p(92, 188), p(124, 184), p(158, 196), p(192, 190)]) { t in 28 - 15 * t }; soft(&c, b, 8)
+            var g = Path(); for i in 0..<5 { let x = 134 + CGFloat(i) * 12; g.move(to: p(x, 160)); g.addQuadCurve(to: p(x, 220), control: p(x + 9, 190)) }; c.drawLayer { l in l.clip(to: b); l.stroke(g, with: .color(C.dark.opacity(0.55)), lineWidth: 2) }
+            dressed(b, 122, 28, 190); claw(p(84, 204), p(60, 212), p(46, 194), -100, 1)
+        case "🦐":
+            for i in 0..<4 { fin(p(190 - CGFloat(i) * 5, 206), 34 + Double(i) * 24, 25, 13) }
+            for i in 0..<5 { let x = 106 + CGFloat(i) * 13; leg(p(x, 200), p(x - 2, 210), p(x - 9, 220), 3.6) }
+            let b = limb([p(92, 176), p(130, 138), p(188, 164), p(188, 206)]) { t in 26 - 15 * t }; soft(&c, b, 8)
+            var g = Path(); for i in 0..<6 { let t = 0.28 + CGFloat(i) * 0.12, o = mix4([p(92, 176), p(130, 138), p(188, 164), p(188, 206)], t), u = mix4([p(92, 176), p(130, 138), p(188, 164), p(188, 206)], t + 0.02), d = hypot(u.x - o.x, u.y - o.y), n = p(-(u.y - o.y) / d * 26, (u.x - o.x) / d * 26); g.move(to: p(o.x - n.x, o.y - n.y)); g.addQuadCurve(to: p(o.x + n.x, o.y + n.y), control: p(o.x + (u.x - o.x) / d * 9, o.y + (u.y - o.y) / d * 9)) }
+            c.drawLayer { l in l.clip(to: b); l.stroke(g, with: .color(C.dark.opacity(0.45)), lineWidth: 2) }; dressed(b, 126, 24, 176)
+        case "🦑", "🐙", "🪼":
+            let jelly = e == "🪼", squid = e == "🦑", base: CGFloat = awake ? (squid || jelly ? 222 : 232) : build.low - 5, top = h.y + (jelly ? 24 : squid ? 24 : 34)
+            func arm(_ i: Int, _ n: Int, _ w: CGFloat) {
+                let t = CGFloat(i) / CGFloat(n - 1) * 2 - 1, x = 112 + t * (jelly ? 26 : 20), z = wave(jelly ? 6 : 4, 1.7, Double(i) * 1.3) * (up ? 2 : 1), spread: CGFloat = jelly ? 30 : squid ? 42 : 66
+                let q = limb([p(x, top), p(112 + t * spread * 0.9, (top + base) / 2 + 6), p(112 + t * spread + z, base + 2), p(112 + t * (spread + (jelly ? 4 : 17)) + z, base - (jelly ? -6 : 15 * abs(t) + 2))]) { t in w * (1 - 0.66 * t) }
+                volume(&c, q, C.light, C.base, C.dark, rim: 3)
+                if !jelly { c.drawLayer { l in l.clip(to: q); for j in 0..<4 { l.fill(oval(p(112 + t * (spread * 0.86 + CGFloat(j) * 6) + z, base + 3 - CGFloat(j)), 4, 3.4), with: .color(.white.opacity(0.4))) } } }
+            }
+            let n = jelly ? 7 : squid ? 6 : 8
+            for i in stride(from: 1, to: n, by: 2) { arm(i, n, jelly ? 4.6 : squid ? 6.5 : 10) }; for i in stride(from: 0, to: n, by: 2) { arm(i, n, jelly ? 4.6 : squid ? 6.5 : 10) }
+            let b = oval(p(112, top + (jelly ? 6 : 10)), jelly ? 58 : squid ? 52 : 62, jelly ? 28 : 44); soft(&c, b, 6); cloth(&c, b, Path(CGRect(x: 0, y: 0, width: 240, height: 260)))
+            if jelly { for x in [96.0, 112.0, 128.0] { volume(&c, limb([p(x, top), p(x + 6, top + 16), p(x - 6 + wave(3, 1.4, x), top + 30), p(x + wave(5, 1.4, x), top + 48)]) { t in 8 - 6 * t }, .white, Color(hex: 0x9CD8FF), Color(hex: 0x2E8CF4), rim: 3) } }
+        case "🐍":
+            volume(&c, limb([p(150, 222), p(186, 226), p(198, 212), p(210, 196 + flick)]) { t in 9 - 7.4 * t }, C.light, C.base, C.dark, rim: 3)
+            var all = Path(); for (x, y, w, t) in [(122.0, 219.0, 118.0, 30.0), (120.0, 200.0, 94.0, 28.0), (116.0, 183.0, 66.0, 25.0)] { let o = oval(p(x, y - breath * 0.4), w, t); all = all.union(o); soft(&c, o, 7); c.drawLayer { l in l.clip(to: o); for i in 0..<9 { l.fill(oval(p(x - w / 2 + 6 + CGFloat(i) * w / 8.4, y - t * 0.22), 8, 9), with: .color(C.dark.opacity(0.35))) } } }
+            cloth(&c, all, Path(CGRect(x: 104, y: 0, width: 34, height: 260))); badge(&c, p(121, 200))
+            let q = limb([p(110, 184), p(122, 172), p(h.x + 6, h.y + 14)], bend: 0.3) { _ in 12 }; soft(&c, q, 5); belly(q, limb([p(102, 186), p(110, 174), p(h.x - 2, h.y + 16)], bend: 0.3) { _ in 5 }, 1.6)
+        case "🦇":
+            let beat = Double(wave(up || act == .walk ? 22 : 7, up || act == .walk ? 9 : 2)), open = awake
+            for s in [-1, 1] as [CGFloat] { c.drawLayer { l in
+                l.translateBy(x: 112 + s * 18, y: 176); l.scaleBy(x: s, y: 1); l.rotate(by: .degrees(open ? -beat * 0.6 - 6 : 58)); let k: CGFloat = open ? 1 : 0.7; l.scaleBy(x: k, y: k)
+                var w = Path(); w.move(to: p(-6, -6)); w.addQuadCurve(to: p(38, -40), control: p(12, -36)); w.addQuadCurve(to: p(82, 4), control: p(72, -30)); w.addQuadCurve(to: p(56, 12), control: p(68, -4)); w.addQuadCurve(to: p(32, 19), control: p(44, 4)); w.addQuadCurve(to: p(6, 24), control: p(19, 9)); w.addLine(to: p(-6, 18)); w.closeSubpath()
+                volume(&l, w, F.light, F.base, F.dark, rim: 5); var g = Path(); for z in [p(56, 12), p(32, 19), p(6, 24)] { g.move(to: p(38, -40)); g.addQuadCurve(to: z, control: p((38 + z.x) / 2 + 5, -14)) }; l.stroke(g, with: .color(C.light.opacity(0.65)), lineWidth: 2)
+            } }
+            for s in [-1, 1] as [CGFloat] { if awake { volume(&c, oval(p(112 + s * 10, 212), 13, 10), F.light, F.base, F.dark, rim: 2) } }
+            let b = oval(p(112, 186), 52, 58 + breath); soft(&c, b, 8); belly(b, oval(p(112, 192), 34, 46), 3); cloth(&c, b, Path(CGRect(x: 0, y: 0, width: 240, height: 200))); badge(&c, p(112, 188))
+        case "🐝", "🐞", "🐜", "🦗":
+            let bee = e == "🐝", bug = e == "🐞", ant = e == "🐜", floor: CGFloat = bee ? 218 : 232, y0: CGFloat = bee ? 194 : bug ? 212 : 204
+            for (i, x) in [104.0, 126.0, 146.0].enumerated() { leg(p(x + 4, y0 - 4), p(x + 12, y0 + 2), p(x + 13, floor), ant ? 4 : 4.6, far: true); _ = i }
+            func wings() { let z = Double(wave(up || act == .walk || bee ? 9 : 2, bee ? 26 : 9)); for (d, len) in [(-74.0, 56.0), (-42.0, 52.0)] { let f = plume(p(124, 160), d + z, CGFloat(len), 34); c.fill(f, with: .linearGradient(Gradient(colors: [.white.opacity(0.85), Color(hex: 0xCFE6F6).opacity(0.6)]), startPoint: p(124, 160), endPoint: p(150, 106))); c.stroke(f, with: .color(.white.opacity(0.9)), lineWidth: 1.6) } }
+            if bee, awake { wings() }
+            if ant {
+                let a = oval(p(166, 186), 58, 46 + breath, 14), m = oval(p(116, 188), 46, 32); volume(&c, oval(p(138, 190), 15, 13), C.light, C.base, C.dark, rim: 3); soft(&c, a, 8); c.drawLayer { l in l.clip(to: a); var g = Path(); for i in 0..<3 { let x = 158 + CGFloat(i) * 11; g.move(to: p(x, 156)); g.addQuadCurve(to: p(x - 4, 216), control: p(x + 9, 188)) }; l.stroke(g, with: .color(C.dark.opacity(0.4)), lineWidth: 2) }
+                soft(&c, m, 6); dressed(m, 118, 24, 189)
+            } else if bug {
+                let b = oval(p(134, 206), 100, 74 + breath).intersection(Path(CGRect(x: 60, y: 140, width: 160, height: 80))); volume(&c, oval(p(132, 214), 92, 18), black.0, black.1, black.2, rim: 4); soft(&c, b, 10)
+                c.drawLayer { l in l.clip(to: b); var g = Path(); g.move(to: p(106, 172)); g.addQuadCurve(to: p(188, 206), control: p(156, 172)); if wear == nil { l.stroke(g, with: .color(black.1), lineWidth: 2.4) }; for (x, y, w) in [(122.0, 196.0, 15.0), (148.0, 202.0, 16.0), (134.0, 176.0, 11.0), (158.0, 183.0, 13.0), (172.0, 206.0, 13.0)] { l.fill(oval(p(x, y), w, w * 0.92), with: .color(black.1)); l.fill(oval(p(x - 2, y - 2), w * 0.4, w * 0.3), with: .color(.white.opacity(0.25))) } }
+                dressed(b, 128, 26, 194)
+            } else if bee {
+                volume(&c, plume(p(178, 182), 8, 15, 8), black.0, black.1, black.2, rim: 1.4)
+                let b = oval(p(132, 178), 104, 58 + breath, 6); soft(&c, b, 10); c.drawLayer { l in l.clip(to: b); for x in [118.0, 142.0, 165.0] { l.fill(oval(p(x, 178), 13, 90, 6), with: .color(Color(hex: 0x33260E))) } }
+                patch(&c, b, oval(p(92, 176), 34, 60), 0xF2C24A, 4); dressed(b, 122, 28, 180)
+            } else {
+                for i in 0..<2 { volume(&c, limb([p(178, 184 + CGFloat(i) * 4), p(198, 180), p(218, 172 - CGFloat(i) * 6)], bend: 0) { t in 1.6 - 0.8 * t }, C.light, C.base, C.dark, rim: 0.8) }
+                let b = limb([p(92, 188), p(124, 184), p(154, 188), p(186, 190)]) { t in 20 - 10 * t }; soft(&c, b, 7); c.drawLayer { l in l.clip(to: b); var g = Path(); for i in 0..<5 { let x = 134 + CGFloat(i) * 10; g.move(to: p(x, 160)); g.addQuadCurve(to: p(x, 212), control: p(x + 7, 188)) }; l.stroke(g, with: .color(C.dark.opacity(0.4)), lineWidth: 1.8) }
+                volume(&c, plume(p(112, 176), 9, 76, 20), C.light, C.base, C.dark, rim: 3); dressed(b, 122, 26, 188)
+                // The big jumping leg
+                if awake { let k = up ? p(178, 180) : p(176, 144), z = up ? p(204, 226) : p(188, 231); volume(&c, limb([p(140, 196), mix(p(140, 196), k, 0.5), k], bend: 0) { t in 8.4 - 5.4 * t }, C.light, C.base, C.dark, rim: 3); volume(&c, limb([k, mix(k, z, 0.5), z], bend: 0) { t in 3 - 0.6 * t }, C.light, C.base, C.dark, rim: 1.4); volume(&c, oval(p(z.x - 3, z.y), 13, 6), F.light, F.base, F.dark, rim: 1.4) }
+            }
+            for x in bee || bug || ant ? [98.0, 118.0, 140.0] : [98.0, 116.0] { leg(p(x, y0), p(x - 5, y0 + 7), p(x - 9, floor + 1), ant ? 4 : 4.6) }
+        case "🦋":
+            let z = CGFloat(1 - 0.16 * abs(sin(t * (up || act == .walk ? 7 : 1.8)))) * (awake ? 1 : 0.62)
+            for s in [-1, 1] as [CGFloat] { c.drawLayer { l in
+                l.translateBy(x: 112, y: 178); l.scaleBy(x: s * z, y: 1)
+                var a = Path(); a.move(to: p(4, -4)); a.addCurve(to: p(76, -58), control1: p(14, -40), control2: p(48, -66)); a.addCurve(to: p(62, 0), control1: p(92, -50), control2: p(80, -12)); a.addQuadCurve(to: p(4, 4), control: p(34, 10)); a.closeSubpath()
+                var b = Path(); b.move(to: p(4, 2)); b.addCurve(to: p(58, 16), control1: p(24, -2), control2: p(54, -2)); b.addCurve(to: p(28, 46), control1: p(62, 36), control2: p(44, 50)); b.addQuadCurve(to: p(4, 10), control: p(10, 38)); b.closeSubpath()
+                for q in [b, a] { volume(&l, q, Color(hex: 0x3A3A44), Color(hex: 0x1C1C24), Color(hex: 0x08080C), rim: 3); let k = q.boundingRect, u = q.applying(CGAffineTransform(translationX: k.midX - 3, y: k.midY).scaledBy(x: 0.8, y: 0.8).translatedBy(x: -k.midX, y: -k.midY)); l.fill(u, with: .linearGradient(Gradient(colors: [Color(hex: 0x9CE4FF), Color(hex: 0x36AEF6), Color(hex: 0x1272D0)]), startPoint: p(10, 0), endPoint: p(72, -30))) ; l.drawLayer { m in m.clip(to: u); var g = Path(); for d in [-58.0, -36.0, -12.0, 14.0, 44.0] { g.move(to: p(4, 0)); g.addLine(to: p(96 * cos(d * .pi / 180), 96 * sin(d * .pi / 180))) }; m.stroke(g, with: .color(Color(hex: 0x0C4C94).opacity(0.5)), lineWidth: 1.6) } }
+                for (x, y) in [(70.0, -48.0), (74.0, -36.0), (72.0, -24.0), (52.0, 26.0), (43.0, 36.0)] { l.fill(oval(p(x, y), 4, 4), with: .color(.white)) }
+            } }
+            let b = limb([p(112, 158), p(112, 180), p(112, 208)], bend: 0) { t in 11 - 4 * t }; soft(&c, b, 5); cloth(&c, b, Path(CGRect(x: 0, y: 0, width: 240, height: 196)))
+        case "🐌":
+            let f = limb([p(h.x + 4, h.y + 16), p(82, 216), p(122, 226), p(214, 231)]) { t in max(2.6, 15 - 11 * t * t) }; soft(&c, f, 6)
+            let o = p(138, 184), sh = oval(o, 92, 88); volume(&c, sh, Color(hex: 0xE0B47C), Color(hex: 0xB4803E), Color(hex: 0x54300C), rim: 9)
+            c.drawLayer { l in l.clip(to: sh); var g = Path(); for i in 0...90 { let a = CGFloat(i) / 90 * 5.2 * .pi + 0.5, d = 2 + 42 * pow(CGFloat(i) / 90, 0.9), q = p(o.x + 3 + cos(a) * d, o.y + 3 + sin(a) * d * 0.96); i == 0 ? g.move(to: q) : g.addLine(to: q) }; l.stroke(g, with: .color(Color(hex: 0x6E4214).opacity(0.85)), style: StrokeStyle(lineWidth: 3.4, lineCap: .round)); l.stroke(g.applying(CGAffineTransform(translationX: 1.8, y: 2.2)), with: .color(Color(hex: 0xF4D6A4).opacity(0.7)), style: StrokeStyle(lineWidth: 2, lineCap: .round)) }
+            dressed(sh, 138, 32, 184)
+        case "🐛":
+            for i in (0..<6).reversed() {
+                let x = 98 + CGFloat(i) * 20, y = 211 - (act == .walk || up ? abs(wave(9, 6, Double(i) * 0.9)) : i == 2 || i == 3 ? 5 : 0), o = p(x, y), w = 40 - CGFloat(i) * 1.8
+                if awake { for d in [-6.0, 6.0] { volume(&c, oval(p(x + d, y + 19), 8, 8), F.light, F.base, F.dark, rim: 2) } }
+                for a in [-122.0, -90.0, -58.0] { c.fill(plume(p(x, y - w * 0.36), a, 15, 3.4), with: .color(Color(hex: 0xF4F8D8))) }
+                let b = oval(o, w, w); soft(&c, b, 6); c.drawLayer { l in l.clip(to: b); l.fill(oval(p(x + 13, y), 9, 50), with: .color(Color(hex: 0x2E3A0A).opacity(0.85))); l.fill(oval(p(x - 3, y - 7), 5, 5), with: .color(Color(hex: 0x4E6A08))) }
+                if i == 1 || i == 2 { cloth(&c, b, Path(CGRect(x: 0, y: 0, width: 240, height: 260))) }
+            }
+        case "🕷️":
+            for s in [-1, 1] as [CGFloat] { for i in 0..<4 { let a = CGFloat(i); leg(p(112 + s * 18, 186 + a * 4), p(112 + s * (52 - abs(a - 1) * 4 + a * 2), 160 + a * 12), p(112 + s * (74 - a * 13), 232), 5) } }
+            let b = oval(p(112, 180), 76, 70 + breath); soft(&c, oval(p(112, 162), 74, 64), 8); soft(&c, b, 8); cloth(&c, b, Path(CGRect(x: 0, y: 188, width: 240, height: 60)))
+        default:
+            // The scorpion, its tail curled over its back
+            for x in [112.0, 128.0, 144.0] { leg(p(x + 3, 208), p(x + 12, 212), p(x + 13, 232), 4.4, far: true); leg(p(x - 4, 208), p(x - 8, 216), p(x - 11, 232), 4.4) }
+            claw(p(108, 196), p(128, 180), p(126, up ? 142 : 152), -84, 0.8)
+            var z: [(P, CGFloat)] = []; for i in 0..<7 { let t = CGFloat(i) / 6; let q = mix4([p(166, 198), p(214, 196), p(214, 128 + flick), p(168, 134 + flick)], t); z.append((q, 23 - 9 * t)) }
+            for (q, w) in z { volume(&c, oval(q, w, w), C.light, C.base, C.dark, rim: 3.4) }
+            if let q = z.last?.0 { volume(&c, plume(p(q.x - 2, q.y), 150, 21, 13, -5), Color(hex: 0xA87A3A), Color(hex: 0x6E4610), Color(hex: 0x2E1A02), rim: 2) }
+            let b = limb([p(98, 200), p(124, 196), p(146, 198), p(168, 200)]) { t in 23 - 8 * t }; soft(&c, b, 7); var g = Path(); for i in 0..<4 { let x = 134 + CGFloat(i) * 11; g.move(to: p(x, 170)); g.addQuadCurve(to: p(x, 226), control: p(x + 8, 198)) }; c.drawLayer { l in l.clip(to: b); l.stroke(g, with: .color(C.dark.opacity(0.45)), lineWidth: 1.8) }
+            dressed(b, 128, 26, 198); claw(p(90, 210), p(66, 220), p(52, 204), -100, 0.85)
+        }
+    }
+
+    private func feelers(_ c: inout GraphicsContext, _ x: CGFloat, _ tip: P, _ k: (Color, Color, Color), _ knob: CGFloat = 8, _ w: CGFloat = 1.8) {
+        for s in [-1, 1] as [CGFloat] { let z = p(s * (tip.x + wave(2, 1.6)), tip.y); volume(&c, limb([p(s * x, -22), p(s * x * 1.1, (tip.y - 22) / 2 - 4), z], bend: -0.4) { _ in w }, k.0, k.1, k.2, rim: 1); if knob > 0 { volume(&c, oval(z, knob, knob), k.0, k.1, k.2, rim: 2) } }
+    }
+
+    private func oddHead(_ c: inout GraphicsContext) {
+        let e = species?.emoji ?? "", h = ball(27, 31, -28, 28), black = (Color(hex: 0x6A6A72), Color(hex: 0x33333A), Color(hex: 0x0E0E12)), own = (coat.light, coat.base, coat.dark), ink: UInt32 = 0x3A1E14
+        func mouth(_ y: CGFloat, _ w: CGFloat, _ k: UInt32 = 0x3A1E14) { treat(&c); smile(&c, y, w, k) }
+        switch e {
+        case "🐳", "🐬", "🦈":
+            soft(&c, h, 9); patch(&c, h, oval(p(0, 25), 58, 27), 0xF4FAFC, 3)
+            if e == "🐬" { treat(&c); volume(&c, oval(p(0, 13), 25, 19), own.0, own.1, own.2, rim: 4); patch(&c, oval(p(0, 13), 25, 19), oval(p(0, 23), 27, 12), 0xF4FAFC, 2); smile(&c, 14, 11, 0x0E4C70); gaze(&c, 15, -6, 11.5, 14.5) }
+            else { mouth(e == "🐳" ? 10 : 11, 13, 0x23404C); if e == "🦈" { for s in [-1, 1] as [CGFloat] { var t = Path(); t.move(to: p(s * 7 - 2.6, 15.4)); t.addLine(to: p(s * 7, 21)); t.addLine(to: p(s * 7 + 2.6, 15.4)); t.closeSubpath(); c.fill(t, with: .color(.white)); c.fill(oval(p(s * 4, 3), 2.6, 3), with: .color(coat.dark)) } }; gaze(&c, 15.5, -4, 11.5, 14.5) }
+            blush(&c, 24, 8, 0.6)
+        case "🦭":
+            soft(&c, h, 9); treat(&c); for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 7, 14), 18, 14), .white, Color(hex: 0xDEDEE0), Color(hex: 0x77777B), rim: 3) }; nose(&c, 7, 5.6); smile(&c, 18, 5)
+            var w = Path(); for s in [-1, 1] as [CGFloat] { for y in [12.0, 16.0] { w.move(to: p(s * 11, y)); w.addLine(to: p(s * 29, y - 2 + (y - 12) * 1.3)) } }; c.stroke(w, with: .color(Color(hex: 0x55555A).opacity(0.8)), lineWidth: 1); gaze(&c, 14, -5, 13, 16); blush(&c, 22, 7, 0.5)
+        case "🐠", "🐟", "🐡":
+            soft(&c, h, 8); patch(&c, h, oval(p(0, 26), 72, e == "🐠" ? 48 : 34), e == "🐠" ? 0xF6E03A : e == "🐡" ? 0xFFF6E4 : 0xE6F1FB, 5)
+            if e == "🐡" { for (x, y) in [(-10.0, -20.0), (0.0, -23.0), (10.0, -20.0), (0.0, -14.0)] { c.fill(oval(p(x, y), 4, 4), with: .color(Color(hex: 0x9A5410).opacity(0.65))) } }
+            // Two round lips
+            treat(&c); if e != "🐡" { smile(&c, 11, 8, 0x16365E) } else { smile(&c, 11.5, 9, 0x7E4406); for (y, t) in [(10.6, 5.0)] { volume(&c, oval(p(0, y), 11, t), Color(hex: 0xFFC9A0), Color(hex: 0xF0A06C), Color(hex: 0x9A5020), rim: 1.6) } }; gaze(&c, 16, -4, 13, 16); blush(&c, 24, 9, 0.65)
+        case "🦀":
+            for s in [-1, 1] as [CGFloat] { volume(&c, limb([p(s * 12, -16), p(s * 13, -28), p(s * 14, -34)], bend: 0) { _ in 3 }, own.0, own.1, own.2, rim: 1.6) }
+            let b = ball(29, 37, -23, 25); soft(&c, b, 9); mouth(8, 9); gaze(&c, 14, -5, 12, 15); blush(&c, 24, 6, 0.6)
+        case "🦞", "🦐":
+            for s in [-1, 1] as [CGFloat] { var f = Path(); f.move(to: p(s * 8, -22)); f.addCurve(to: p(s * 46, -44 + wave(4, 1.5)), control1: p(s * 10, -52), control2: p(s * 30, -60)); c.stroke(f, with: .color(coat.dark), style: StrokeStyle(lineWidth: 3.4, lineCap: .round)); c.stroke(f, with: .color(coat.light), style: StrokeStyle(lineWidth: 2, lineCap: .round)) }
+            soft(&c, h, 8); volume(&c, plume(p(0, -12), -90, 25, 13), own.0, own.1, own.2, rim: 2); mouth(11, 8); gaze(&c, 14.5, -3, 12, 15); blush(&c, 22, 8, 0.6)
+        case "🦑":
+            for s in [-1, 1] as [CGFloat] { volume(&c, plume(p(s * 5, -37), s > 0 ? 16 : 164, 30, 21), own.0, own.1, own.2, rim: 3) }
+            var b = Path(); b.move(to: p(0, -66)); b.addCurve(to: p(28, -4), control1: p(13, -54), control2: p(26, -30)); b.addCurve(to: p(0, 28), control1: p(31, 18), control2: p(17, 28)); b.addCurve(to: p(-28, -4), control1: p(-17, 28), control2: p(-31, 18)); b.addCurve(to: p(0, -66), control1: p(-26, -30), control2: p(-13, -54)); b.closeSubpath(); soft(&c, b, 8)
+            for (x, y) in [(-6.0, -34.0), (6.0, -28.0), (0.0, -44.0), (-9.0, -22.0)] { c.fill(oval(p(x, y), 4.4, 4.4), with: .color(coat.dark.opacity(0.28))) }; mouth(12, 8); gaze(&c, 13.5, -1, 12, 15); blush(&c, 21, 10, 0.65)
+        case "🐙": let b = ball(33, 34, -34, 29); soft(&c, b, 9); c.drawLayer { l in l.clip(to: b); l.addFilter(.blur(radius: 3)); l.fill(oval(p(-12, -21), 20, 11, -24), with: .color(.white.opacity(0.4))) }; mouth(12, 9); gaze(&c, 13.5, 0, 12.5, 15.5); blush(&c, 23, 10, 0.7)
+        case "🪼":
+            var b = Path(); b.move(to: p(-34, 15)); b.addCurve(to: p(0, -33), control1: p(-36, -15), control2: p(-20, -33)); b.addCurve(to: p(34, 15), control1: p(20, -33), control2: p(36, -15)); for i in 0..<5 { let x = 34 - 13.6 * CGFloat(i); b.addQuadCurve(to: p(x - 13.6, 15), control: p(x - 6.8, 27)) }; b.closeSubpath(); soft(&c, b, 9)
+            for (x, a) in [(-9.0, -34.0), (9.0, 34.0)] { c.stroke(oval(p(x, -20), 9, 13, a), with: .color(.white.opacity(0.55)), lineWidth: 2.4) }; mouth(8, 7, 0x08328E); gaze(&c, 13.5, -1, 11.5, 14.5, 0x2A6AD8); blush(&c, 23, 8, 0.75)
+        case "🐍": let b = ball(26, 34, -24, 25); soft(&c, b, 8); for (x, y) in [(-8.0, -17.0), (8.0, -17.0), (0.0, -20.0)] { patch(&c, b, oval(p(x, y), 8, 6), 0x5E7E1C, 1, 0.7) }; patch(&c, b, oval(p(0, 24), 54, 21), 0xF1F0BC, 4); treat(&c); for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 4, 5), 2.6, 3), with: .color(coat.dark)) }; smile(&c, 10, 17, 0x384E08); gaze(&c, 17, -6, 12.5, 15, 0x9A7A1E); blush(&c, 26, 8, 0.6)
+        case "🦇":
+            ears(&c, p(17, -17), p(30, -55), 14, 0xD9AFA0); soft(&c, h, 8); patch(&c, h, oval(p(0, 14), 46, 32), 0xBE9A84, 5, 0.8); treat(&c)
+            for s in [-1, 1] as [CGFloat] { var t = Path(); t.move(to: p(s * 6 - 2, 15)); t.addLine(to: p(s * 6, 20)); t.addLine(to: p(s * 6 + 2, 15)); t.closeSubpath(); c.fill(t, with: .color(.white)) }; nose(&c, 7, 5, [0xE09A8E, 0xA8685C, 0x542A22]); smile(&c, 14, 9); gaze(&c, 14, -4, 12.5, 15.5); blush(&c, 22, 8, 0.6)
+        case "🐝": feelers(&c, 8, p(20, -48), black); soft(&c, h, 8); patch(&c, h, oval(p(0, -29), 58, 17), 0x4A3814, 2); mouth(10, 9); gaze(&c, 14, -3, 12, 15); blush(&c, 23, 8, 0.75)
+        case "🐞": feelers(&c, 8, p(19, -46), black); volume(&c, h, black.0, black.1, black.2, rim: 8); for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 14.5, -3), 23, 27), .white, Color(hex: 0xF2EEE6), Color(hex: 0x9A948A), rim: 3) }; mouth(13, 8, 0xF2EEE6); gaze(&c, 13.5, -2, 12, 15); blush(&c, 22, 12, 0.75)
+        case "🦋": feelers(&c, 6, p(20, -52), (Color(hex: 0x6A6A72), Color(hex: 0x2A2A30), Color(hex: 0x0C0C10)), 7); soft(&c, h, 8); for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 13, 3), 27, 32), 0xCDAE9A, 3) }; mouth(11, 8); gaze(&c, 13.5, -2, 12, 15, 0x2A6AC8, lash: true); blush(&c, 21, 9, 0.7)
+        case "🐌": feelers(&c, 10, p(20, -50), own, 13, 3.4); for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * (20 + wave(2, 1.6)), -50), 5, 6), with: .color(Color(hex: 0x3A2414))) }; soft(&c, h, 8); mouth(10, 10); gaze(&c, 14, -3, 12, 15); blush(&c, 23, 8, 0.7)
+        case "🐛": feelers(&c, 9, p(19, -44), black, 7); volume(&c, h, Color(hex: 0xFFB45A), Color(hex: 0xF28A1C), Color(hex: 0x8A4204), rim: 8); mouth(10, 10); gaze(&c, 14, -3, 12, 15); blush(&c, 23, 8, 0.7)
+        case "🐜": feelers(&c, 9, p(27, -47), own, 7); soft(&c, h, 8); patch(&c, h, oval(p(0, 14), 44, 28), 0xB49A90, 5, 0.75); mouth(12, 9); gaze(&c, 14, -3, 12, 15); blush(&c, 22, 9, 0.65)
+        case "🦗": feelers(&c, 7, p(33, -58), own, 0, 1.6); soft(&c, h, 8); patch(&c, h, oval(p(0, 18), 42, 24), 0xE4CB98, 5, 0.85); mouth(11, 9); gaze(&c, 14.5, -4, 12.5, 15.5); blush(&c, 23, 8, 0.6)
+        case "🕷️": soft(&c, h, 8); for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 13, 1), 27, 31), 0xD8D4E2, 2.4, 0.95); if !asleep { c.fill(oval(p(s * 7, -18), 5.6, 6), with: .color(Color(hex: 0x111116))); c.fill(oval(p(s * 7 - 0.8, -19), 2, 2.2), with: .color(.white)) } }; mouth(12, 8, 0xE6E2EE); gaze(&c, 13, 0, 12, 15); blush(&c, 22, 10, 0.7)
+        default: soft(&c, h, 8); patch(&c, h, oval(p(0, 18), 42, 24), 0xF4D89A, 5, 0.8); mouth(11, 9, ink); gaze(&c, 14, -3, 12, 15); blush(&c, 22, 9, 0.65)
+        }
+    }
+
+    // MARK: The birds
+
+    /// Where the bird's body is: lower when it lies down to sleep, with the head tucked near its breast.
+    private var perch: P { guard let b = build.bird else { return .zero }; return stance == .quadSleep ? p(b.at.x, 236 - b.size.height * 0.5) : p(b.at.x, b.at.y + (stance == .quadNod ? 3 : 0) - (stance == .quadHop ? 22 : 0)) }
+    private var birdHead: P {
+        guard let b = build.bird else { return .zero }
+        let d = perch.y - b.at.y
+        switch stance {
+        case .quadSleep: return b.upright ? p(build.head.x, build.head.y + d + 5) : p(b.at.x - b.size.width * 0.36, max(build.head.y + d, 236 - max(b.size.height * 0.86, 40)))
+        case .quadStretch: return p(build.head.x, build.head.y - 5)
+        case .quadHop: return p(build.head.x + 2, build.head.y - 22)
+        default: return build.head
+        }
+    }
+
+    /// A feather, from its root towards an angle.
+    private func plume(_ o: P, _ deg: Double, _ len: CGFloat, _ w: CGFloat, _ bend: CGFloat = 0) -> Path {
+        let a = CGFloat(deg) * .pi / 180, u = p(cos(a), sin(a)), n = p(-sin(a), cos(a))
+        func at(_ t: CGFloat, _ k: CGFloat) -> P { let q = bend * t * t; return p(o.x + u.x * len * t + n.x * (k + q), o.y + u.y * len * t + n.y * (k + q)) }
+        var f = Path(); f.move(to: at(0, -w * 0.16)); f.addCurve(to: at(1, 0), control1: at(0.4, -w * 0.62), control2: at(0.92, -w * 0.62)); f.addCurve(to: at(0, w * 0.16), control1: at(0.92, w * 0.62), control2: at(0.4, w * 0.62)); f.closeSubpath(); return f
+    }
+    private func tones(_ k: [UInt32]) -> (Color, Color, Color) { (Color(hex: k[0]), Color(hex: k[1]), Color(hex: k[2])) }
+
+    private func bird(_ c: inout GraphicsContext, _ b: Species.Build.Bird) {
+        let e = species?.emoji, o = perch, w = b.size.width, h = b.size.height, lean = asleep && stance == .quadSleep ? b.tilt * 0.3 : b.tilt, tilt = lean * .pi / 180, breath = wave(asleep ? 1.4 : 1.8, 1.1)
+        let run = act == .walk ? wave(8, 8) : 0, up = stance == .quadStretch || stance == .quadHop, beat = Double(stance == .quadHop ? wave(16, 13) : wave(3, 1.6)), wingC = tones(b.wing), foot = tones(b.foot)
+        func on(_ x: CGFloat, _ y: CGFloat) -> P { p(o.x + cos(tilt) * x * w / 2 - sin(tilt) * y * h / 2, o.y + sin(tilt) * x * w / 2 + cos(tilt) * y * h / 2) }
+        if b.arms { standing(&c, b, o, breath, run, up); return }
+        // Its feet
+        func leg(_ from: P, _ to: P, far: Bool = false, tucked: Bool = false) {
+            var l = Path(); l.move(to: from); if tucked { l.addLine(to: p(from.x + 14, from.y + 26)); l.addLine(to: p(from.x - 6, from.y + 34)) } else { l.addLine(to: p((from.x + to.x) / 2 + (b.upright ? 0 : 2), (from.y + to.y) / 2)); l.addLine(to: to) }
+            let end = tucked ? p(from.x - 6, from.y + 34) : to
+            c.stroke(l, with: .color(far ? foot.2 : foot.1), style: StrokeStyle(lineWidth: b.shank, lineCap: .round, lineJoin: .round))
+            if !far { c.stroke(l.applying(CGAffineTransform(translationX: -b.shank * 0.2, y: 0)), with: .color(foot.0), style: StrokeStyle(lineWidth: b.shank * 0.35, lineCap: .round, lineJoin: .round)) }
+            let spread: [CGFloat] = b.upright ? [-9, 0, 9] : [-14, -8, -1], drop: [CGFloat] = b.upright ? [5, 7, 5] : [2, 6, 5.5]
+            if b.web { var f = Path(); f.move(to: p(end.x + 2, end.y - 3)); f.addLine(to: p(end.x + spread[0], end.y + drop[0])); f.addQuadCurve(to: p(end.x + spread[1], end.y + drop[1]), control: p(end.x + (spread[0] + spread[1]) / 2, end.y + 3)); f.addQuadCurve(to: p(end.x + spread[2] + 2, end.y + drop[2]), control: p(end.x + (spread[1] + spread[2]) / 2 + 1, end.y + 3.5)); f.closeSubpath()
+                volume(&c, f, far ? foot.1 : foot.0, far ? foot.2 : foot.1, foot.2, rim: 1.6)
+            } else { var f = Path(); for i in 0..<3 { f.move(to: end); f.addLine(to: p(end.x + spread[i], end.y + drop[i])) }; if !b.upright { f.move(to: end); f.addLine(to: p(end.x + 7, end.y + 4)) }; c.stroke(f, with: .color(far ? foot.2 : foot.1), style: StrokeStyle(lineWidth: b.shank * 0.8, lineCap: .round)) }
+        }
+        let hop = stance == .quadHop
+        if stance != .quadSleep, e != "🐣" {
+            let y: CGFloat = hop ? 214 : 228
+            if b.upright { leg(p(o.x - w * 0.2, o.y + h * 0.36), p(o.x - w * 0.2 - run * 0.5, y - max(0, run) * 0.5)); leg(p(o.x + w * 0.2, o.y + h * 0.36), p(o.x + w * 0.2 - run * 0.5, y - max(0, -run) * 0.5)) }
+            else { leg(on(0.12, 0.7), p(o.x + 9 + run, y), far: true, tucked: e == "🦩" && act != .walk && !up); }
+        }
+        // Its tail
+        let rump = on(0.86, -0.1), tc = tones(b.plume), sweep = Double(wave(2.4, 1.4))
+        switch b.tail {
+        case .none, .squirrel, .thick: break
+        case .short: for i in 0..<4 { let k = Double(i); volume(&c, plume(rump, -52 + k * 19 + sweep, 30 - abs(CGFloat(i) - 1.5) * 3, 15), tc.0, tc.1, tc.2, rim: 3) }
+        case .sickle: for i in 0..<6 { let k = Double(i); volume(&c, plume(on(0.76, -0.2), -92 + k * 15 + sweep, 66 - CGFloat(i) * 5, 15, 26), tc.0, tc.1, tc.2, rim: 3) }
+        case .long: for i in 0..<4 { let k = Double(i); volume(&c, plume(on(0.8, 0.05), lean + 24 - k * 11 + sweep, 58 - CGFloat(i) * 4, 14), i == 0 || e != "🦜" ? tc.0 : wingC.0, i == 0 || e != "🦜" ? tc.1 : wingC.1, tc.2, rim: 3) }
+        case .fan:
+            let m = p(o.x + 16, o.y - 2)
+            for i in 0..<15 { let a = -205 + Double(i) * 17 + sweep, f = plume(m, a, 76, 25); volume(&c, f, tc.0, tc.1, tc.2, rim: 3); c.drawLayer { l in l.clip(to: f); let q = a * .pi / 180; func ring(_ r: CGFloat, _ t: CGFloat, _ k: UInt32) { l.stroke(oval(m, r * 2, r * 2), with: .color(Color(hex: k)), lineWidth: t) }; _ = q; ring(74, 11, 0xF6EFE2); ring(64, 5, 0x2A1510); ring(58, 3, 0xC98A54) } }
+        case .peacock:
+            let m = p(o.x + 6, o.y + 2), folded = asleep
+            for row in 0..<3 { let n = folded ? 5 : 15 - row * 2, len: CGFloat = 104 - CGFloat(row) * 23
+                for i in 0..<n {
+                    let a = folded ? -14 + Double(i) * 9 : -196 + 212 * (Double(i) + 0.5) / Double(n) + sweep * 0.6, f = plume(m, a, folded ? len * 0.92 : len, 21), q = a * .pi / 180, s = len * (folded ? 0.92 : 1) - 13, t = p(m.x + cos(q) * s, m.y + sin(q) * s)
+                    volume(&c, f, Color(hex: 0x7ED05A), Color(hex: 0x2E9A4A), Color(hex: 0x0C4A2A), rim: 3)
+                    c.fill(oval(t, 15, 15), with: .color(Color(hex: 0xE2C45A))); c.fill(oval(t, 11.4, 11.4), with: .color(Color(hex: 0x35B8B0))); c.fill(oval(p(t.x - cos(q) * 1.4, t.y - sin(q) * 1.4), 7, 7), with: .color(Color(hex: 0x1B2F9A)))
+                } }
+        case .flame: for i in 0..<6 { let k = Double(i), f = plume(on(0.74, -0.1), -66 + k * 21 + sweep * 2 * (i % 2 == 0 ? 1 : -1), 62 - CGFloat(i % 2) * 14 - CGFloat(i) * 2, 21, i % 2 == 0 ? 14 : -12); c.fill(f, with: .linearGradient(Gradient(colors: [Color(hex: 0xE8380E), Color(hex: 0xFF7A1E), Color(hex: 0xFFD94A)]), startPoint: on(0.74, -0.1), endPoint: p(on(0.74, 0).x + CGFloat(cos((-66 + k * 21) * .pi / 180)) * 58, on(0.74, 0).y + CGFloat(sin((-66 + k * 21) * .pi / 180)) * 58))) }
+        }
+        // Its wings: folded, or open wide to stretch and hop
+        func wing(_ s: P, _ deg: Double, _ len: CGFloat, _ wide: CGFloat, far: Bool = false) {
+            let n = up ? 6 : 4
+            for i in (0..<n).reversed() { let t = Double(i) / Double(n - 1); volume(&c, plume(s, deg + (up ? t * 46 - 12 : t * 15 - 4) * (deg < -90 ? -1 : 1), len * CGFloat(1 - t * (up ? 0.34 : 0.3)), wide * (up ? 0.5 : 0.62)), far ? wingC.1 : wingC.0, wingC.1, wingC.2, rim: 3) }
+            let q = CGFloat(deg) * .pi / 180, root = p(s.x - cos(q) * len * 0.1, s.y - sin(q) * len * 0.1)
+            for k in [0.66, 0.42] as [CGFloat] {
+                var f = Path(); f.move(to: p(root.x + cos(q - 1.57) * wide * 0.1, root.y + sin(q - 1.57) * wide * 0.1))
+                func at(_ x: CGFloat, _ y: CGFloat) -> P { p(root.x + cos(q) * x - sin(q) * y, root.y + sin(q) * x + cos(q) * y) }
+                f = Path(); f.move(to: at(0, -wide * 0.2)); f.addQuadCurve(to: at(len * k, -wide * 0.26), control: at(len * k * 0.5, -wide * 0.62))
+                for n in 0..<3 { let y0 = -wide * 0.26 + CGFloat(n) * wide * 0.24, y1 = y0 + wide * 0.24, x1 = len * k * (1 - 0.13 * CGFloat(n + 1)); f.addQuadCurve(to: at(x1, y1), control: at(len * k * (1.12 - 0.1 * CGFloat(n)), (y0 + y1) / 2 + 1)) }
+                f.addQuadCurve(to: at(0, -wide * 0.2), control: at(-len * 0.06, wide * 0.46)); f.closeSubpath()
+                volume(&c, f, wingC.0, wingC.1, wingC.2, rim: 2.6)
+            }
+        }
+        if up && !b.upright { wing(on(-0.1, -0.55), -118 - beat, w * 0.76, h * 0.5, far: true) }
+        if up && b.upright { wing(p(o.x - w * 0.38, o.y - h * 0.2), -152 - beat, h * 0.62, w * 0.34); wing(p(o.x + w * 0.38, o.y - h * 0.2), -28 + beat, h * 0.62, w * 0.34) }
+        // Its neck and body
+        let body = b.upright ? oval(p(o.x, o.y), w, h + breath) .union(oval(p(o.x, o.y + h * 0.12), w * 1.06, h * 0.76)) : oval(p(o.x, o.y), w, h + breath, lean).union(oval(on(-0.32, 0.04), h * 1.02, h * 0.98 + breath))
+        let to = p(head.at.x + 2, head.at.y + 10 * build.grow), chest = on(-0.42, -0.06), stem = b.upright ? body : limb([chest, mix(p(chest.x + 6, chest.y), p(to.x + 8, to.y), 0.5), to], bend: 0.06) { t in build.neck + 5 - 5 * t }
+        if !b.upright { soft(&c, stem, 6, joint: (p(chest.x, chest.y + 6), mix(chest, to, 0.7))) }
+        if e == "🦆" { c.drawLayer { l in l.clip(to: stem); l.fill(stem, with: .color(Color(hex: 0x1F7A3A))); let y = mix(chest, to, 0.4).y; l.fill(Path(CGRect(x: 0, y: y + 3, width: 240, height: 80)), with: .color(Color(hex: 0x7A3E2C))); l.fill(oval(p(to.x + 5, y + 2), 60, 6, 6), with: .color(.white)) } }
+        if e == "🦅" { patch(&c, stem, oval(to, 70, 46), 0xFBF8F2, 3) }
+        if e == "🦜" { patch(&c, stem, oval(to, 60, 30), 0xD8E04A, 5) }
+        if e == "🦤" { patch(&c, stem, oval(to, 60, 30), 0xE6B79A, 5) }
+        soft(&c, body, 11)
+        if let k = b.breast { patch(&c, body, oval(on(-0.7, 0.05), w * 0.58, h * 1.25), k, 3); }
+        if !b.upright { c.drawLayer { l in l.clip(to: body.intersection(oval(p(chest.x + 2, chest.y - 4), build.neck * 2.3, h * 0.8))); l.addFilter(.blur(radius: 3)); l.fill(stem, with: .color(b.breast.map { Color(hex: $0) } ?? coat.base)) } }
+        if let k = species?.belly { b.upright ? patch(&c, body, oval(p(o.x, o.y + h * 0.1), w * 0.72, h * 0.9), k, 2) : patch(&c, body, oval(on(-0.44, 0.5), w * 0.74, h * 0.72, lean), k, 5, 0.9) }
+        if e == "🦉" { var g = Path(); for j in 0..<4 { for i in 0..<5 { let x = o.x - 20 + CGFloat(i) * 9 + (j % 2 == 0 ? 0 : 4.5), y = o.y - 4 + CGFloat(j) * 9; g.move(to: p(x - 3, y)); g.addQuadCurve(to: p(x + 3, y), control: p(x, y + 5)) } }; c.drawLayer { l in l.clip(to: oval(p(o.x, o.y + h * 0.1), w * 0.66, h * 0.84)); l.stroke(g, with: .color(Color(hex: 0x86603F).opacity(0.75)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round)) } }
+        if b.upright {
+            cloth(&c, body, Path(CGRect(x: 0, y: o.y - h * 0.5, width: 240, height: h * (e == "🐣" ? 0.6 : 0.74)))); badge(&c, p(o.x, o.y + (e == "🐣" ? -4 : 6)))
+            if !up { wing(p(o.x - w * 0.44, o.y - h * 0.2), 104 - beat, h * 0.56, w * 0.3); wing(p(o.x + w * 0.44, o.y - h * 0.2), 76 + beat, h * 0.56, w * 0.3) }
+        } else {
+            let m = on(-0.02, 0); cloth(&c, body, Path(CGRect(x: m.x - 17, y: 0, width: 34, height: 260)))
+            if wear == nil || up || asleep { wing(on(up ? -0.1 : -0.06, up ? -0.5 : -0.12), up ? -52 + beat : lean + 9 + beat * 0.4, up ? w * 0.86 : w * 0.66, up ? h * 0.56 : h * 0.62) } else { wing(on(0.42, -0.14), lean + 10 + beat * 0.4, w * 0.44, h * 0.52); badge(&c, on(-0.02, 0.15)) }
+            if stance != .quadSleep { leg(on(-0.06, 0.8), p(o.x - 5 - run, hop ? 214 : 230)) }
+        }
+        if e == "🐣" {
+            // The half of the shell it is not ready to leave
+            let y = o.y - 2, rx = w * 0.62, bottom: CGFloat = o.y + h * 0.5 + (asleep ? 0 : 11)
+            var q = Path(); q.move(to: p(o.x - rx, y)); let n = 8
+            for i in 1...n * 2 { let x = o.x - rx + rx * 2 * CGFloat(i) / CGFloat(n * 2); q.addLine(to: p(x, y + (i % 2 == 1 ? 9 : -1 + CGFloat((i * 3) % 4)))) }
+            q.addCurve(to: p(o.x, bottom), control1: p(o.x + rx, y + (bottom - y) * 0.75), control2: p(o.x + rx * 0.55, bottom)); q.addCurve(to: p(o.x - rx, y), control1: p(o.x - rx * 0.55, bottom), control2: p(o.x - rx, y + (bottom - y) * 0.75)); q.closeSubpath()
+            volume(&c, q, .white, Color(hex: 0xF4F0E8), Color(hex: 0xA39A8A), rim: 8)
+        }
+        if e == "🐔", stance == .quadSleep { for x in [150.0, 164.0] { volume(&c, oval(p(x, 230), 13, 16, x == 150 ? -8 : 10), .white, Color(hex: 0xF3E4CE), Color(hex: 0xB08E62), rim: 2.6) } }
+    }
+
+    /// Standing up, seen from the front: haunches, round feet, arms and a tail behind.
+    private func standing(_ c: inout GraphicsContext, _ b: Species.Build.Bird, _ o: P, _ breath: CGFloat, _ run: CGFloat, _ up: Bool) {
+        let e = species?.emoji, w = b.size.width, h = b.size.height, tc = tones(b.plume), sweep = wave(3, 1.5), base = min(236, o.y + h * 0.5 + 4)
+        switch b.tail {
+        case .squirrel:
+            let q = limb([p(o.x + w * 0.1, base - 12), p(o.x + 74, base + 4), p(o.x + 38 + sweep, base - 84), p(o.x + 86 + sweep, base - 100)]) { t in 9 + 13 * sin(.pi * min(1, t * 0.85 + 0.1)) }
+            volume(&c, q, tc.0, tc.1, tc.2, rim: 8); c.drawLayer { l in l.clip(to: q); l.addFilter(.blur(radius: 3)); l.fill(limb([p(o.x + 18, base - 8), p(o.x + 82, base + 2), p(o.x + 44 + sweep, base - 78), p(o.x + 94 + sweep, base - 92)]) { _ in 5 }, with: .color(Color(hex: 0xFFD08A).opacity(0.7))) }
+        case .thick:
+            let q = limb([p(o.x + 6, base - 24), p(o.x + 46, base - 14), p(o.x + 70, base - 2), p(o.x + 112, base - 9 + sweep)]) { t in max(2.6, 19 * (1 - t * 0.88)) }
+            volume(&c, q, tc.0, tc.1, tc.2, rim: 6); if e == "🦖" { c.drawLayer { l in l.clip(to: q); for i in 0..<6 { l.fill(oval(p(o.x + 36 + CGFloat(i) * 12, base - 24 + CGFloat(i) * 2.6), 5, 22, 14), with: .color(Color(hex: 0x2E6A16).opacity(0.75))) } } }
+        default: break
+        }
+        let frog = e == "🐸"
+        for s in [-1, 1] as [CGFloat] {
+            if frog { soft(&c, oval(p(o.x + s * w * 0.56, o.y + 6), 34, 44, Double(s) * 24), 5) }
+            else { soft(&c, oval(p(o.x + s * w * 0.36, o.y + h * 0.24), w * 0.44, h * 0.48, Double(s) * -10), 5) }
+        }
+        var body = oval(p(o.x, o.y), w, h + breath); body = body.union(oval(p(o.x, o.y + h * 0.16), w * 1.08, h * 0.68)); if h > 70 { body = body.union(limb([p(o.x, o.y), p(o.x - 1, o.y - h * 0.3), p(head.at.x, head.at.y + 12)], bend: 0.3) { t in w * 0.36 - 9 * t }) }
+        soft(&c, body, 11)
+        if let k = species?.belly { patch(&c, body, oval(p(o.x, o.y + h * 0.1), w * 0.66, h * 0.88), k, 2.4) }
+        if e == "🦖" { c.drawLayer { l in l.clip(to: oval(p(o.x, o.y + h * 0.1), w * 0.62, h * 0.84)); var g = Path(); for i in 0..<7 { let y = o.y - h * 0.24 + CGFloat(i) * 10; g.move(to: p(o.x - 30, y)); g.addQuadCurve(to: p(o.x + 30, y), control: p(o.x, y + 5)) }; l.stroke(g, with: .color(Color(hex: 0x8FB04A).opacity(0.6)), lineWidth: 1.4) } }
+        cloth(&c, body, Path(CGRect(x: 0, y: 0, width: 240, height: o.y + h * (frog ? 0.3 : 0.2)))); badge(&c, p(o.x, o.y - (frog ? -6 : 4)))
+        if e == "🦘" { var q = Path(); q.move(to: p(o.x - 17, o.y + h * 0.2)); q.addQuadCurve(to: p(o.x + 17, o.y + h * 0.2), control: p(o.x, o.y + h * 0.27)); q.addQuadCurve(to: p(o.x - 17, o.y + h * 0.2), control: p(o.x, o.y + h * 0.62)); q.closeSubpath(); volume(&c, q, Color(hex: 0xF0D3A6), Color(hex: 0xDAB27C), Color(hex: 0x7E5A2C), rim: 2.6); var k = Path(); k.move(to: p(o.x - 16, o.y + h * 0.205)); k.addQuadCurve(to: p(o.x + 16, o.y + h * 0.205), control: p(o.x, o.y + h * 0.27)); c.stroke(k, with: .color(Color(hex: 0x6B4A22)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round)) }
+        // Its feet, flat on the floor
+        let long = e == "🦘"
+        for s in [-1, 1] as [CGFloat] {
+            let k = p(o.x + s * (frog ? w * 0.56 : w * 0.3) - (act == .walk ? s * run * 0.4 : 0), base - 7 - (act == .walk ? max(0, s * run) * 0.6 : 0) + (stance == .quadHop ? 4 : 0)), z = oval(k, frog ? 34 : long ? 27 : 31, long ? 19 : 14, Double(s) * (frog ? 6 : 4))
+            volume(&c, z, feet.light, feet.base, feet.dark, rim: 3); var t = Path(); for i in -1...1 { t.move(to: p(k.x + CGFloat(i) * 6.4, k.y + 1.5)); t.addLine(to: p(k.x + CGFloat(i) * 7, k.y + 5.5)) }; c.stroke(t, with: .color(feet.dark.opacity(0.8)), style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
+        }
+        for s in [-1, 1] as [CGFloat] {
+            let tiny = e == "🦖", a = p(o.x + s * w * (frog ? 0.4 : 0.38), o.y - h * (frog ? 0.14 : 0.2)), z: P, m: P
+            if frog && !up { m = p(o.x + s * w * 0.42, o.y + 10); z = p(o.x + s * w * 0.26, base - 8) }
+            else if up { m = p(a.x + s * 13, a.y - 8); z = p(a.x + s * (tiny ? 16 : 23), a.y - (tiny ? 13 : 27) + wave(3, 7) * s) }
+            else { m = p(a.x + s * (tiny ? 3 : 7), a.y + (tiny ? 9 : 17)); z = p(o.x + s * w * (tiny ? 0.3 : mouthful ? 0.14 : 0.2), a.y + (tiny ? 13 : mouthful ? 8 : 22)) }
+            soft(&c, limb([a, m, z], bend: 0.4) { t in (tiny ? 6 : 8) - 2 * t }, 3.4); volume(&c, oval(z, tiny ? 11 : 13, tiny ? 10 : 11), feet.light, feet.base, feet.dark, rim: 2.4)
+        }
+    }
+
+    private func standHead(_ c: inout GraphicsContext) {
+        switch species?.emoji {
+        case "🐿️":
+            round(&c, 19, -26, 15, 0xF6D8B0); let h = ball(27, 33, -28, 30); soft(&c, h, 8)
+            for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 13, -10), 25, 7, Double(s) * 18), 0xFFF3DC, 1); patch(&c, h, oval(p(s * 16, -17), 22, 5, Double(s) * 24), 0x5A2E0C, 1); patch(&c, h, oval(p(s * 21, 13), 26, 22), 0xFFF3DC, 2.4); patch(&c, h, oval(p(s * 21, 2), 26, 6, Double(s) * -8), 0x7A4214, 1.2, 0.8) }
+            patch(&c, h, oval(p(0, -20), 5, 26), 0x5A2E0C, 1.2, 0.85); patch(&c, h, oval(p(0, 19), 30, 22), 0xFFF8EA, 2)
+            treat(&c); nose(&c, 11, 5.4, [0xE09A86, 0xB0604E, 0x5A2418]); if !mouthful || asleep { grin(&c, 19, 6) }; gaze(&c, 14, -2, 12, 14.5); blush(&c, 23, 11, 0.55)
+        case "🦘":
+            ears(&c, p(13, -22), p(24, -58), 10, 0xF3CDB4); let h = face(25, 17, 15, -29, 36); soft(&c, h, 8); patch(&c, h, oval(p(0, 26), 34, 30), 0xF9E9CE, 3); treat(&c)
+            nose(&c, 20, 7); if !mouthful || asleep { grin(&c, 28, 6) }; gaze(&c, 14.5, -4, 11.5, 15, lash: true); blush(&c, 19, 9, 0.5)
+        case "🦖":
+            let h = face(27, 28, 28, -31, 33); soft(&c, h, 9)
+            for i in -1...1 { patch(&c, h, oval(p(CGFloat(i) * 12, -29), 5, 17, Double(i) * -14), 0x2E6A16, 0.8, 0.8) }
+            treat(&c); let m = oval(p(0, 15), 57, 33); volume(&c, m, Color(hex: 0xA8E070), Color(hex: 0x74BE42), Color(hex: 0x204A0C), rim: 6)
+            for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 7, 5), 4.4, 5.6, Double(s) * 20), with: .color(Color(hex: 0x1E460C))) }
+            // A big smile, with little round teeth
+            for x in [-13.0, 13.0] { var t = Path(); let y = 21.5 - abs(x) * 0.2; t.move(to: p(x - 3, y)); t.addQuadCurve(to: p(x + 3, y), control: p(x, y + 11)); t.closeSubpath(); volume(&c, t, .white, Color(hex: 0xFBF6E6), Color(hex: 0xA8A080), rim: 1) }
+            var g = Path(); g.move(to: p(-21, 16)); g.addQuadCurve(to: p(21, 16), control: p(0, 26)); c.stroke(g, with: .color(Color(hex: 0x1E460C)), style: StrokeStyle(lineWidth: 2, lineCap: .round)); gaze(&c, 16, -10, 12, 14.5, 0xB0761E); blush(&c, 28, 7, 0.45)
+        default:
+            // The frog: two big eyes on top of a wide smile
+            for s in [-1, 1] as [CGFloat] { soft(&c, oval(p(s * 17, -20), 27, 27), 6) }
+            var h = Path(); h.addEllipse(in: CGRect(x: -38, y: -22, width: 76, height: 50)); soft(&c, h, 9); for s in [-1, 1] as [CGFloat] { c.drawLayer { l in l.addFilter(.blur(radius: 2)); l.fill(oval(p(s * 17, -14), 18, 14), with: .color(coat.base)) } }
+            patch(&c, h, oval(p(0, 27), 74, 30), 0xDDF29A, 5, 0.9)
+            for s in [-1, 1] as [CGFloat] { if !asleep { volume(&c, oval(p(s * 17, -21), 20, 21), .white, Color(hex: 0xF6F7E8), Color(hex: 0x8AA05A), rim: 2) }; c.fill(oval(p(s * 4, -1), 2.6, 3.2), with: .color(Color(hex: 0x1C5A1C))) }
+            gaze(&c, 16.4, -21, 13.5, 15.5, 0x7E5A14); treat(&c)
+            var g = Path(); g.move(to: p(-24, 5)); g.addQuadCurve(to: p(24, 5), control: p(0, 22)); c.stroke(g, with: .color(Color(hex: 0x1C5A1C)), style: StrokeStyle(lineWidth: 2.3, lineCap: .round)); blush(&c, 32, 6, 0.65)
+        }
+    }
+
+    /// A beak seen from the front.
+    private func beak(_ c: inout GraphicsContext, _ y: CGFloat, _ w: CGFloat, _ len: CGFloat, _ k: [UInt32], flat: Bool = false, hook: Bool = false) {
+        let t = tones(k); var b = Path()
+        if flat { b.move(to: p(-w * 0.34, y - len * 0.4)); b.addQuadCurve(to: p(w * 0.34, y - len * 0.4), control: p(0, y - len * 0.75)); b.addCurve(to: p(0, y + len * 0.6), control1: p(w * 0.72, y + len * 0.36), control2: p(w * 0.36, y + len * 0.6)); b.addCurve(to: p(-w * 0.34, y - len * 0.4), control1: p(-w * 0.36, y + len * 0.6), control2: p(-w * 0.72, y + len * 0.36)) }
+        else if hook { b.move(to: p(-w / 2, y - len * 0.22)); b.addCurve(to: p(w / 2, y - len * 0.22), control1: p(-w * 0.36, y - len * 0.62), control2: p(w * 0.36, y - len * 0.62)); b.addCurve(to: p(0, y + len * 0.62), control1: p(w * 0.54, y + len * 0.16), control2: p(w * 0.16, y + len * 0.3)); b.addCurve(to: p(-w / 2, y - len * 0.22), control1: p(-w * 0.16, y + len * 0.3), control2: p(-w * 0.54, y + len * 0.16)) }
+        else { b.move(to: p(-w / 2, y)); b.addQuadCurve(to: p(w / 2, y), control: p(0, y - len * 0.95)); b.addQuadCurve(to: p(0, y + len * 0.56), control: p(w * 0.3, y + len * 0.4)); b.addQuadCurve(to: p(-w / 2, y), control: p(-w * 0.3, y + len * 0.4)) }
+        b.closeSubpath(); volume(&c, b, t.0, t.1, t.2, rim: 2.6)
+        var m = Path(); if flat { m.move(to: p(-w * 0.4, y + len * 0.16)); m.addQuadCurve(to: p(w * 0.4, y + len * 0.16), control: p(0, y + len * 0.5)); for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * w * 0.12, y - len * 0.2), 2.2, 3.4), with: .color(t.2.opacity(0.75))) } } else if !hook { m.move(to: p(-w * 0.46, y)); m.addQuadCurve(to: p(w * 0.46, y), control: p(0, y + len * 0.3)) } else { for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * w * 0.2, y - len * 0.22), 2.4, 2.8), with: .color(t.2.opacity(0.7))) } }
+        c.stroke(m, with: .color(t.2.opacity(0.75)), style: StrokeStyle(lineWidth: 1.3, lineCap: .round))
+    }
+
+    private func beakHead(_ c: inout GraphicsContext) {
+        let gold: [UInt32] = [0xFFC95A, 0xF09A1E, 0x94540A], red = (Color(hex: 0xF4685E), Color(hex: 0xD93632), Color(hex: 0x7A1010)), h = ball(27, 30, -28, 27)
+        func comb(_ n: Int, _ big: CGFloat) { var k = oval(p(0, -26), 20 * big, 12); for i in 0..<n { let t = CGFloat(i) - CGFloat(n - 1) / 2; k = k.union(oval(p(t * 7.6 * big, -31 * (0.94 + big * 0.06) + abs(t) * 2.6), 9 * big, 17 * big, Double(t) * 14)) }; volume(&c, k, red.0, red.1, red.2, rim: 3) }
+        func wattle() { for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 5, 25), 8.4, 16, Double(s) * -8), red.0, red.1, red.2, rim: 2.4) } }
+        switch species?.emoji {
+        case "🐓", "🐔":
+            let hen = species?.emoji == "🐔"; comb(hen ? 3 : 4, hen ? 0.9 : 1.25); soft(&c, h, 8)
+            for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 19, 7), hen ? 16 : 19, hen ? 17 : 20), 0xEE746A, 2, hen ? 0.75 : 0.95) }
+            wattle(); treat(&c); beak(&c, 9, 15, 17, gold); gaze(&c, 13.5, -3, 10.5, 13)
+        case "🦃":
+            volume(&c, h, Color(hex: 0xA9BCE4), Color(hex: 0x7F93C8), Color(hex: 0x3A4676), rim: 8)
+            for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 22, 14), 22, 26), 0xE08A96, 3, 0.9) }
+            volume(&c, limb([p(3, 24), p(0, 34), p(2, 46)]) { t in 7 - 3 * t }, red.0, red.1, red.2, rim: 3); treat(&c); beak(&c, 8, 15, 16, gold)
+            volume(&c, limb([p(0, -4), p(-7, 6), p(-9, 20)]) { t in 3 + 1.6 * t }, red.0, red.1, red.2, rim: 2); gaze(&c, 13.5, -4, 10.5, 13); blush(&c, 21, 8, 0.4)
+        case "🦆", "🪿":
+            let duck = species?.emoji == "🦆"
+            if duck { volume(&c, h, Color(hex: 0x4FB45E), Color(hex: 0x1F7A3A), Color(hex: 0x0A3A18), rim: 9); c.drawLayer { l in l.clip(to: h); l.addFilter(.blur(radius: 5)); l.fill(oval(p(-9, -17), 22, 12, -24), with: .color(Color(hex: 0xA6F0A0).opacity(0.65))) } } else { soft(&c, h, 8) }
+            treat(&c); beak(&c, 11, 31, 20, duck ? [0xFFE08A, 0xE6B23C, 0x8A6210] : [0xFFB65A, 0xF08A1E, 0x94480A], flat: true); gaze(&c, 14, -5, 11, 13.5); blush(&c, 22, 7, duck ? 0.35 : 0.5)
+        case "🐧":
+            soft(&c, h, 8); for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 27, 6), 15, 27, Double(s) * -12), 0xF7A428, 2); patch(&c, h, oval(p(s * 11.5, 6), 25, 34), 0xFFFFFF, 1) }
+            patch(&c, h, oval(p(0, 20), 36, 24), 0xFFFFFF, 1); treat(&c); beak(&c, 10, 16, 16, [0xFFB66A, 0xEE8430, 0x8E3E0A]); gaze(&c, 12.5, -2, 10.5, 13.5); blush(&c, 20, 9, 0.5)
+        case "🦉":
+            ears(&c, p(17, -20), p(30, -40), 9, 0x6B4A2C); soft(&c, h, 8)
+            for s in [-1, 1] as [CGFloat] { let d = oval(p(s * 12.5, 0), 28, 31); volume(&c, d, Color(hex: 0xF7EAD4), Color(hex: 0xE2CBA6), Color(hex: 0x86603F), rim: 3); if !asleep { c.fill(oval(p(s * 12.5, -1), 21, 21), with: .color(Color(hex: 0x5A3A1C))); volume(&c, oval(p(s * 12.5, -1), 19, 19), Color(hex: 0xFFD65A), Color(hex: 0xF7B21E), Color(hex: 0xB06A00), rim: 3) } }
+            treat(&c); beak(&c, 12, 9, 17, [0xE6D0A0, 0xBE9A5A, 0x5E4418], hook: true); gaze(&c, 12.5, -1, 12, 13, 0x3A2412)
+        case "🐣", "🐥":
+            soft(&c, h, 8); for x in [-4.0, 4.0, 0.0] { volume(&c, plume(p(x * 0.5, -25), -90 + x * 9, 13, 6), coat.light, coat.base, coat.dark, rim: 1.6) }
+            treat(&c); beak(&c, 7, 13, 13, [0xFFB65A, 0xF08A1E, 0x94480A]); gaze(&c, 13, -2, 11, 14); blush(&c, 21, 8, 0.75)
+        case "🦜":
+            soft(&c, h, 8); patch(&c, h, oval(p(0, 6), 62, 40), 0xF4E43E, 4); patch(&c, h, oval(p(0, -24), 34, 17), 0xE8452A, 3); treat(&c); beak(&c, 9, 21, 27, [0x7E8088, 0x46484F, 0x17181C], hook: true); gaze(&c, 15.5, -5, 11.5, 14); blush(&c, 23, 7, 0.5)
+        case "🦩": soft(&c, h, 8); treat(&c); beak(&c, 11, 21, 27, [0xFFE8E4, 0xF6C6C0, 0xA2605E], hook: true)
+            c.drawLayer { l in l.clip(to: oval(p(0, 27), 20, 21)); beak(&l, 11, 21, 27, [0x6A6266, 0x2F2A2D, 0x100D0F], hook: true) }; gaze(&c, 14, -5, 11, 14, lash: true); blush(&c, 22, 6, 0.6)
+        case "🦚":
+            for i in 0..<5 { let a = -90 + Double(i - 2) * 17, q = CGFloat(a) * .pi / 180, t = p(cos(q) * 47, sin(q) * 47); var l = Path(); l.move(to: p(cos(q) * 20, sin(q) * 20)); l.addLine(to: t); c.stroke(l, with: .color(Color(hex: 0x1F56C4)), lineWidth: 1.8); volume(&c, oval(t, 8, 9), Color(hex: 0x7ED6E0), Color(hex: 0x2A9AB0), Color(hex: 0x0A3E58), rim: 2) }
+            soft(&c, h, 8); for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 13.5, -3), 22, 24), 0xF4FAFF, 1.2) }; treat(&c); beak(&c, 9, 13, 15, [0xE4DCCB, 0xB4A88E, 0x5E543E]); gaze(&c, 13.5, -3, 11, 14, lash: true); blush(&c, 21, 9, 0.5)
+        case "🦢": soft(&c, h, 8); let m = oval(p(0, 5), 27, 17).union(oval(p(-10, 1), 13, 7, 30)).union(oval(p(10, 1), 13, 7, -30)); patch(&c, h, m, 0x2A2A2E, 0.7); treat(&c); beak(&c, 13, 23, 23, [0xFFA45A, 0xEE6E22, 0x8E360A], flat: true); volume(&c, oval(p(0, 4), 9, 8), Color(hex: 0x5A5A60), Color(hex: 0x2A2A2E), Color(hex: 0x0C0C0E), rim: 1.8); gaze(&c, 14, -7, 11, 13.5, lash: true); blush(&c, 23, 6, 0.55)
+        case "🦅":
+            volume(&c, h, .white, Color(hex: 0xF2EFE8), Color(hex: 0x98928A), rim: 8); for (x, a) in [(-8.0, -112.0), (8.0, -68.0), (0.0, -90.0)] { volume(&c, plume(p(x, -22), a, 15, 9), .white, Color(hex: 0xEAE6DE), Color(hex: 0x98928A), rim: 2) }
+            treat(&c); beak(&c, 10, 21, 27, [0xFFDC6A, 0xF5B120, 0x946208], hook: true); gaze(&c, 14.5, -4, 11.5, 13.5, 0xC98A1E)
+            if !asleep { var a = Path(); for s in [-1, 1] as [CGFloat] { a.move(to: p(s * 7, -10)); a.addLine(to: p(s * 21, -13)) }; c.stroke(a, with: .color(Color(hex: 0xBDB6A8)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round)) }; blush(&c, 23, 7, 0.45)
+        case "🐦": soft(&c, h, 8); for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 13, -1), 25, 27), 0xE6F4F6, 2) }; treat(&c); beak(&c, 8, 14, 15, [0xC2CBD0, 0x8E999F, 0x47525A]); gaze(&c, 13, -2, 11.5, 14.5); blush(&c, 21, 9, 0.6)
+        case "🐦‍⬛": soft(&c, h, 8); treat(&c); beak(&c, 8, 14, 16, gold); if !asleep { for s in [-1, 1] as [CGFloat] { c.stroke(oval(p(s * 13, -3), 12.6, 15), with: .color(Color(hex: 0xF5B83A)), lineWidth: 2) } } else { lids(&c, 13, -3) }; gaze(&c, 13, -3, 11, 13.5); blush(&c, 21, 8, 0.45)
+        case "🕊️": soft(&c, h, 8); treat(&c); beak(&c, 8, 12, 14, [0xF6C0B4, 0xDC8C80, 0x7E3E38]); gaze(&c, 13, -3, 11, 14, lash: true); blush(&c, 21, 8, 0.65)
+        case "🦤": soft(&c, h, 8); patch(&c, h, oval(p(0, 6), 46, 44), 0xF0C8AE, 4); treat(&c); beak(&c, 16, 25, 37, [0xDCD68A, 0xA8A048, 0x55500E], hook: true); gaze(&c, 15, -7, 11.5, 14); blush(&c, 22, 8, 0.6)
+        default:
+            // The phoenix, with its crest of flames
+            for (x, a, l) in [(-10.0, -122.0, 24.0), (10.0, -58.0, 24.0), (-5.0, -104.0, 32.0), (5.0, -76.0, 32.0), (0.0, -90.0, 38.0)] { let f = plume(p(x, -18), a + Double(wave(4, 3, a)), l, 13); c.fill(f, with: .linearGradient(Gradient(colors: [Color(hex: 0xE8380E), Color(hex: 0xFF8A1E), Color(hex: 0xFFE05A)]), startPoint: p(x, -18), endPoint: p(x * 2, -18 - l))) }
+            soft(&c, h, 8); for s in [-1, 1] as [CGFloat] { patch(&c, h, oval(p(s * 13, 0), 25, 27), 0xFFB23A, 4, 0.85) }; treat(&c); beak(&c, 9, 15, 19, [0xFFE27A, 0xF7B21E, 0x9A5E00], hook: true); gaze(&c, 13.5, -3, 11.5, 14, 0xC9480E); blush(&c, 22, 9, 0.5)
+        }
+    }
+
+    private func apeHead(_ c: inout GraphicsContext, red: Bool) {
+        let skin = red ? (Color(hex: 0xF3C4AA), Color(hex: 0xD79A7C), Color(hex: 0x7A4028)) : (Color(hex: 0x8E8C90), Color(hex: 0x5E5C61), Color(hex: 0x1C1B1E))
+        for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 31, 0), 13, 17), skin.0, skin.1, skin.2, rim: 3) }
+        var h = ball(27, 33, -38, 32); if red { for (x, a) in [(-9.0, -108.0), (9.0, -72.0), (-4.0, -98.0), (4.0, -82.0)] { h = h.union(plume(p(x, -25), a, 20, 11)) }; for s in [-1, 1] as [CGFloat] { for i in 0..<3 { h = h.union(plume(p(s * 24, 4 + CGFloat(i) * 7), s > 0 ? 40 + Double(i) * 18 : 140 - Double(i) * 18, 19, 12)) } } }
+        soft(&c, h, 9)
+        let f = oval(p(-11.5, -4), 29, 28).union(oval(p(11.5, -4), 29, 28)).union(oval(p(0, 13), 45, 33)); volume(&c, f, skin.0, skin.1, skin.2, rim: 5)
+        if !red { var a = Path(); a.move(to: p(-22, -13)); a.addQuadCurve(to: p(22, -13), control: p(0, -19)); c.stroke(a, with: .color(Color(hex: 0x3A393D)), style: StrokeStyle(lineWidth: 4, lineCap: .round)) }
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 4.6, 8), 5.4, 4.4, Double(s) * 20), with: .color(skin.2)) }
+        treat(&c); if mouthful && !asleep { smile(&c, 19, 9, red ? 0x6E3018 : 0x111113) } else { smile(&c, 18, 11, red ? 0x6E3018 : 0x111113) }
+        gaze(&c, 12.5, -3, 11, 13.5); if !red, !asleep { for s in [-1, 1] as [CGFloat] { c.stroke(oval(p(s * 12.5, -3), 11.6, 14), with: .color(.white.opacity(0.3)), lineWidth: 1) } }; blush(&c, 21, 10, red ? 0.55 : 0.4)
+    }
+
+    private func smoothHead(_ c: inout GraphicsContext) {
+        let lizard = species?.emoji == "🦎", h = lizard ? ball(27, 35, -26, 28) : ball(27, 32, -28, 29)
+        soft(&c, h, 9)
+        if lizard { for (x, a) in [(-11.0, 12.0), (0.0, 0.0), (11.0, -12.0)] { patch(&c, h, oval(p(x, -21), 4.4, 17, a), 0x146A34, 0.8, 0.85) }; patch(&c, h, oval(p(0, 26), 58, 22), 0xE6F59A, 4, 0.9) }
+        else if species?.emoji == "🦕" { for (x, y) in [(-9.0, -21.0), (0.0, -24.0), (9.0, -21.0)] { patch(&c, h, oval(p(x, y), 7, 5.4), 0x23627A, 0.8, 0.6) }; patch(&c, h, oval(p(0, 24), 48, 26), 0xD8F0F2, 4, 0.8) }
+        else { patch(&c, h, oval(p(0, 25), 48, 22), 0xF0EDB6, 4, 0.9) }
+        treat(&c); for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 4.4, 7), 2.8, 3.4), with: .color(coat.dark)) }
+        var g = Path(); let w: CGFloat = lizard ? 20 : 13; g.move(to: p(-w, 12)); g.addQuadCurve(to: p(w, 12), control: p(0, 12 + w * 0.7)); c.stroke(g, with: .color(coat.dark), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+        gaze(&c, lizard ? 18 : 15, lizard ? -7 : -4, 12.5, 15.5, lizard ? 0xC4681A : 0x6B3A1E); blush(&c, 25, 9, 0.6)
+    }
+
+    private func dragonHead(_ c: inout GraphicsContext, gold: Bool) {
+        let mane = (Color(hex: build.hair[0]), Color(hex: build.hair[1]), Color(hex: build.hair[2])), horn = (Color(hex: 0xFFF0C0), Color(hex: 0xE2BE68), Color(hex: 0x7E5A18))
+        // The mane, all round its cheeks
+        for s in [-1, 1] as [CGFloat] { for i in 0..<5 { let a = -38 + Double(i) * 24; volume(&c, plume(p(s * 18, -4 + CGFloat(i) * 4), s > 0 ? a : 180 - a, gold ? 30 : 25, 15), mane.0, mane.1, mane.2, rim: 2.8) } }
+        for s in [-1, 1] as [CGFloat] { volume(&c, limb([p(s * 11, -23), p(s * 15, -42), p(s * 29, -56)], bend: -0.2) { t in 5 - 3.2 * t }, horn.0, horn.1, horn.2, rim: 2.2); volume(&c, limb([p(s * 17, -42), p(s * 25, -43), p(s * 33, -39)], bend: 0) { t in 3 - 1.6 * t }, horn.0, horn.1, horn.2, rim: 1.5) }
+        let h = ball(27, 31, -29, 28); soft(&c, h, 8)
+        for (x, y) in [(-6.0, -22.0), (0.0, -18.0), (6.0, -22.0), (0.0, -25.0)] { c.fill(oval(p(x, y), 5, 4), with: .color(mane.1.opacity(0.75))) }
+        treat(&c)
+        volume(&c, oval(p(-9, 13), 26, 21).union(oval(p(9, 13), 26, 21)), coat.light, coat.base, coat.dark, rim: 4.4)
+        for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 7.4, 8), 8, 7), Color(hex: 0xFFC8A8), Color(hex: 0xE8946E), Color(hex: 0x7E3A1C), rim: 1.8); c.fill(oval(p(s * 7.2, 8.6), 3.4, 3.4), with: .color(Color(hex: 0x5A2410))) }
+        for s in [-1, 1] as [CGFloat] { let v = wave(3, 1.4); var w = Path(); w.move(to: p(s * 17, 13)); w.addCurve(to: p(s * 45, 27 + v), control1: p(s * 30, 8), control2: p(s * 33, 34)); c.stroke(w, with: .color(mane.2), style: StrokeStyle(lineWidth: 4, lineCap: .round)); c.stroke(w, with: .color(mane.0), style: StrokeStyle(lineWidth: 2.6, lineCap: .round))
+            volume(&c, plume(p(s * 7, -13), s > 0 ? -22 : 202, 20, 7), mane.0, mane.1, mane.2, rim: 1.6) }
+        smile(&c, 17, 11, 0x1A4408); gaze(&c, 14.5, -3, 12, 14.5, gold ? 0xB0601E : 0x9A4A1E); blush(&c, 23, 6, 0.5)
+    }
+
+    private func crocHead(_ c: inout GraphicsContext) {
+        for s in [-1, 1] as [CGFloat] { soft(&c, oval(p(s * 15, -21), 23, 22), 5) }
+        let h = face(27, 23, 23, -24, 38); soft(&c, h, 9); treat(&c)
+        volume(&c, oval(p(0, 20), 53, 34), Color(hex: 0xA6D8B4), Color(hex: 0x74B08A), Color(hex: 0x1E4632), rim: 6)
+        for s in [-1, 1] as [CGFloat] { volume(&c, oval(p(s * 7.5, 8), 10, 8), coat.light, coat.base, coat.dark, rim: 2); c.fill(oval(p(s * 7.5, 8), 4, 3.6), with: .color(coat.dark)) }
+        for x in [-15.0, 15.0] { var t = Path(); let y = 27 - abs(x) * 0.2; t.move(to: p(x - 3, y)); t.addQuadCurve(to: p(x + 3, y), control: p(x, y + 10)); t.closeSubpath(); volume(&c, t, .white, Color(hex: 0xFBF6E6), Color(hex: 0xA8A080), rim: 1) }
+        var g = Path(); g.move(to: p(-23, 20)); g.addQuadCurve(to: p(23, 20), control: p(0, 31)); c.stroke(g, with: .color(coat.dark), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+        gaze(&c, 15, -20, 12, 14.5, 0xB08A1E); blush(&c, 26, 12, 0.55)
+    }
+
+    /// The boar: a wedge of dark fur, a big round snout and two little tusks.
+    private func boarHead(_ c: inout GraphicsContext) {
+        ears(&c, p(19, -20), p(31, -42), 9, 0xB08D78)
+        for i in -3...3 { let x = CGFloat(i) * 5; var h = Path(); h.move(to: p(x - 5, -22)); h.addQuadCurve(to: p(x * 1.25, -41 + abs(x) * 0.5), control: p(x - 3, -34)); h.addQuadCurve(to: p(x + 5, -22), control: p(x + 4, -33)); h.closeSubpath(); volume(&c, h, Color(hex: build.hair[0]), Color(hex: build.hair[1]), Color(hex: build.hair[2]), rim: 1.8) }
+        var h = Path(); h.move(to: p(0, -30)); h.addCurve(to: p(33, 4), control1: p(20, -30), control2: p(32, -16)); h.addQuadCurve(to: p(27, 15), control: p(33, 13)); h.addQuadCurve(to: p(20, 24), control: p(27, 22)); h.addQuadCurve(to: p(0, 34), control: p(14, 34))
+        h.addQuadCurve(to: p(-20, 24), control: p(-14, 34)); h.addQuadCurve(to: p(-27, 15), control: p(-27, 22)); h.addQuadCurve(to: p(-33, 4), control: p(-33, 13)); h.addCurve(to: p(0, -30), control1: p(-32, -16), control2: p(-20, -30)); h.closeSubpath()
+        soft(&c, h, 9)
+        c.drawLayer { l in l.clip(to: h); l.addFilter(.blur(radius: 3)); l.fill(oval(p(0, 20), 46, 30), with: .color(Color(hex: 0xB99A84).opacity(0.75))) }
+        treat(&c)
+        for s in [-1, 1] as [CGFloat] {
+            var k = Path(); k.move(to: p(s * 10, 25)); k.addQuadCurve(to: p(s * 22, 11), control: p(s * 21, 24)); k.addQuadCurve(to: p(s * 16, 28), control: p(s * 25, 24)); k.closeSubpath()
+            volume(&c, k, .white, Color(hex: 0xF3EBDC), Color(hex: 0x9A8C74), rim: 1.8)
+        }
+        volume(&c, oval(p(0, 18), 29, 21), Color(hex: 0xC9A08C), Color(hex: 0x9C705E), Color(hex: 0x4A2C20), rim: 3.4)
+        for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 6, 18), 5.2, 8, Double(s) * 8), with: .color(Color(hex: 0x3A2018))) }
+        if !mouthful || asleep { smile(&c, 29.5, 6, 0x2A160E) }
+        gaze(&c, 16, -5, 11, 13.5); blush(&c, 25, 9, 0.35)
+    }
+
+    // MARK: The pig
+
+    private func pig(_ c: inout GraphicsContext) {
+        let breath = wave(asleep ? 1.4 : 2.2, 1.2), run = act == .walk ? wave(10, 6.5) : 0, wag = wave(act == .prop ? 12 : 4, act == .prop ? 4 : 1.6)
+        // A short leg on its little trotter
+        func leg(_ a: P, _ b: P, _ w: CGFloat, far: Bool = false, _ deg: Double = 0) {
+            var h = Path(); h.move(to: p(-6, -6)); h.addLine(to: p(6, -6)); h.addLine(to: p(8, 5)); h.addQuadCurve(to: p(-9, 5), control: p(-1, 7)); h.closeSubpath()
+            volume(&c, h.applying(CGAffineTransform(translationX: b.x, y: b.y).rotated(by: deg * .pi / 180)), far ? feet.base : feet.light, far ? feet.dark : feet.base, feet.dark, rim: 2.4)
+            if !far { let d = deg * .pi / 180; var cleft = Path(); cleft.move(to: p(b.x - 1.5, b.y - 1)); cleft.addLine(to: p(b.x - 1.5 - sin(d) * 6, b.y - 1 + cos(d) * 6)); c.stroke(cleft, with: .color(feet.dark), lineWidth: 1.2) }
+            let l = limb([a, mix(a, b, 0.5), p(b.x, b.y - 6)], bend: 0) { t in w - (w - 7) * min(1, t * 1.2) }
+            if far { volume(&c, l, coat.far, coat.far, coat.dark, rim: 3) } else { soft(&c, l, 4.5, joint: (a, mix(a, b, 0.6))) }
+        }
+        // One loop and a flick: the corkscrew
+        func tail(_ o: P, _ deg: Double) {
+            c.drawLayer { l in
+                l.translateBy(x: o.x, y: o.y); l.rotate(by: .degrees(deg + Double(wag) * 3))
+                var t = Path(); t.move(to: p(-4, 2)); t.addCurve(to: p(13, -9), control1: p(4, 6), control2: p(15, 2)); t.addCurve(to: p(6, -8), control1: p(11, -17), control2: p(3, -15)); t.addCurve(to: p(23, -8 + wag * 0.6), control1: p(8, -1), control2: p(18, 0))
+                l.stroke(t, with: .color(coat.dark), style: StrokeStyle(lineWidth: 6, lineCap: .round, lineJoin: .round)); l.stroke(t, with: .color(coat.base), style: StrokeStyle(lineWidth: 4.4, lineCap: .round, lineJoin: .round))
+                l.stroke(t.offsetBy(dx: -0.3, dy: -0.9), with: .color(coat.light.opacity(0.9)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+            }
+        }
+        func dress(_ b: Path, _ x: CGFloat, _ w: CGFloat, _ blush: P) {
+            soft(&c, b, 13)
+            c.drawLayer { l in l.clip(to: b); l.addFilter(.blur(radius: 7)); l.fill(oval(blush, 44, 26), with: .color(Color(hex: 0xF08F86).opacity(0.28))) }
+            cloth(&c, b, Path(CGRect(x: x, y: 0, width: w, height: 260)))
+        }
+        switch stance {
+        case .pigStretch:
+            tail(p(178, 174), -30)
+            leg(p(148, 202), p(146, 230), 14, far: true); leg(p(90, 212), p(62, 230), 12, far: true)
+            dress(limb([p(84, 206), p(118, 196), p(154, 186)]) { t in 25 + 5 * t }, 96, 34, p(160, 200))
+            leg(p(160, 204), p(164, 230), 15.5); leg(p(86, 214), p(46, 230), 13)
+        case .pigHop:
+            tail(p(180, 146), -24)
+            leg(p(148, 176), p(154, 202), 14, far: true, 24); leg(p(92, 172), p(72, 192), 12, far: true, 40)
+            dress(limb([p(90, 162), p(120, 152), p(152, 162)]) { t in 29 + 2 * t }, 98, 36, p(158, 172))
+            leg(p(160, 178), p(178, 200), 15.5, 34); leg(p(88, 176), p(54, 182), 13, 62)
+        case .pigSleep:
+            tail(p(184, 204), 10)
+            var b = Path(); b.move(to: p(60, 214)); b.addCurve(to: p(126, 164 - breath), control1: p(62, 180), control2: p(92, 164 - breath)); b.addCurve(to: p(188, 208), control1: p(166, 164 - breath), control2: p(188, 182))
+            b.addCurve(to: p(124, 236), control1: p(188, 231), control2: p(158, 236)); b.addCurve(to: p(60, 214), control1: p(84, 236), control2: p(56, 230)); b.closeSubpath()
+            dress(b, 96, 38, p(158, 214)); leg(p(154, 216), p(130, 230), 13.5, 10)
+        default:
+            let d: CGFloat = stance == .pigNod ? 4 : 0
+            tail(p(180, 176 + d), -10)
+            leg(p(148, 202 + d), p(144 - run, 230), 13.5, far: true); leg(p(104, 204 + d), p(107 + run, 230), 12, far: true)
+            // Round all over: an arched back, full hams and a belly close to the ground
+            var b = Path(); b.move(to: p(60, 186 + d))
+            b.addCurve(to: p(114, 152 + d - breath), control1: p(60, 166 + d), control2: p(82, 153 + d - breath)); b.addCurve(to: p(184, 186 + d), control1: p(154, 150 + d - breath), control2: p(184, 160 + d))
+            b.addCurve(to: p(120, 219 + d * 0.6 + breath * 0.5), control1: p(184, 208 + d), control2: p(158, 219 + d * 0.6)); b.addCurve(to: p(60, 186 + d), control1: p(82, 219 + d * 0.6), control2: p(60, 206 + d)); b.closeSubpath()
+            dress(b, 100, 37, p(160, 196 + d)); badge(&c, p(118, 184 + d))
+            leg(p(162, 204 + d), p(164 + run, 230), 15); leg(p(86, 204 + d), p(83 - run, 230), 13)
+        }
+    }
+
     // MARK: The cow
 
     private func cow(_ c: inout GraphicsContext) {
@@ -1745,6 +3020,7 @@ struct BodyFigure: View {
         "🐱": (11.8, 7.5, 12, 20, 0xA8AEBA, 0x24262C),
         "🐰": (11.8, 5, 12, 19, 0xB9ADAD, 0x33262A),
         "🐹": (11.3, 8, 12.5, 20, 0xFAF8F8, 0x33201A),
+        "🐷": (15.6, -0.5, 13.5, 19, 0xF8CDBF, 0x5A2A20),
         "🐮": (12, -3, 12.5, 19, 0xAA693B, 0x2A150A),
         "🐵": (14.5, 5.5, 14, 21, 0xF1D9B4, 0x3A2412),
         "🐭": (7.4, 6.5, 11.5, 21, 0xEFE3EC, 0x33262C),
@@ -2141,7 +3417,7 @@ struct BodyFigure: View {
         let outer = c, n = neck
         if small { c.translateBy(x: n.x, y: n.y); c.scaleBy(x: 1 / shrink.x, y: 1 / shrink.y); c.translateBy(x: -n.x, y: -n.y) }
         c.translateBy(x: head.at.x, y: head.at.y); c.rotate(by: .degrees(head.tilt)); c.scaleBy(x: 1.12, y: 1.12)
-        if species?.wolf == true { wolfHead(&c) } else if species?.corgi == true { corgiHead(&c) } else if let species {
+        if let b = species?.quad { c.drawLayer { l in l.scaleBy(x: b.grow, y: b.grow); quadHead(&l) } } else if species?.wolf == true { wolfHead(&c) } else if species?.corgi == true { corgiHead(&c) } else if let species {
             c.translateBy(x: 0, y: 30 * (1 - headGrow)); c.scaleBy(x: headGrow, y: headGrow)
             c.drawLayer { l in
                 if let tint = species.tint { l.addFilter(.colorMultiply(Color(hex: tint))); l.addFilter(.grayscale(1)) }
@@ -2223,6 +3499,8 @@ struct BodyFigure: View {
         if snack.plant { return !trophy && [.heavy, .heavyEat, .heavyNod].contains(stance) }
         if snack == .bone { return !trophy && [.sit, .eat, .stand].contains(stance) }
         if snack == .stick { return !trophy && !bare && [.corgi, .corgiNod].contains(stance) }
+        if species?.quad != nil { return !trophy && !bare && [.quad, .quadNod].contains(stance) }
+        if snack == .corn { return !trophy && [.pig, .pigNod].contains(stance) }
         if snack == .daisy { return !trophy && [.cow, .cowNod].contains(stance) }
         if snack == .ham { return !trophy && [.wolf, .wolfNod].contains(stance) }
         if snack == .banana { return !trophy && [.monkey, .monkeyNod].contains(stance) }
@@ -2234,7 +3512,9 @@ struct BodyFigure: View {
 
     /// Its fish, held across its mouth: the lip closes over it, and it still wriggles a little.
     private func catchInMouth(_ c: inout GraphicsContext, _ snack: Species.Snack) {
+        if species?.quad != nil { return }
         if snack == .yarn { return }   // drawn with its ball, on the boards
+        if snack == .corn { c.drawLayer { l in l.opacity = act == .prop ? Double(1 - ease) : 1; cornInMouth(&l) }; return }
         if snack == .daisy { c.drawLayer { l in l.opacity = act == .prop ? Double(1 - ease) : 1; daisyInMouth(&l) }; return }
         if snack == .ham || snack == .stick { return }   // drawn with its head, under its muzzle
         if snack == .banana { c.drawLayer { l in l.opacity = act == .prop ? Double(1 - ease) : 1; bananaInMouth(&l) }; return }
@@ -2294,6 +3574,32 @@ struct BodyFigure: View {
             l.draw(Text(verbatim: species?.emoji ?? "").font(.system(size: species?.head ?? 76)), at: p(0, -2 + (species?.drop ?? 0)))
         }
         if asleep { closedEyes(&c, species?.emoji ?? "") }
+    }
+
+    /// The pig's corn cob, held crossways under its snout.
+    private func cornInMouth(_ c: inout GraphicsContext) {
+        let gnaw = act == .eat ? ease : 0
+        c.drawLayer { l in
+            l.translateBy(x: 1, y: 30); l.scaleBy(x: 0.82, y: 0.82); l.rotate(by: .degrees(-6 + Double(wave(6, 4) * gnaw) + Double(wave(1.3, 1.2))))
+            // The husk, pulled back
+            for (a, w) in [(-24.0, 27.0), (22.0, 26.0), (0.0, 30.0)] {
+                l.drawLayer { k in
+                    k.translateBy(x: 17, y: 0); k.rotate(by: .degrees(a))
+                    var h = Path(); h.move(to: p(-3, 0)); h.addQuadCurve(to: p(w, -1), control: p(w * 0.4, -10)); h.addQuadCurve(to: p(-3, 0), control: p(w * 0.4, 9)); h.closeSubpath()
+                    volume(&k, h, Color(hex: 0xB6E06C), Color(hex: 0x6BAE36), Color(hex: 0x2F6315), rim: 2.6)
+                }
+            }
+            var b = Path(); b.move(to: p(22, -7.4)); b.addCurve(to: p(-36, 0), control1: p(0, -10.5), control2: p(-30, -9.5)); b.addCurve(to: p(22, 7.4), control1: p(-30, 9.5), control2: p(0, 10.5)); b.addQuadCurve(to: p(22, -7.4), control: p(25, 0)); b.closeSubpath()
+            volume(&l, b, Color(hex: 0xFFE680), Color(hex: 0xF5B92E), Color(hex: 0xA3660C), rim: 3)
+            l.drawLayer { k in
+                k.clip(to: b)
+                for row in -2...2 { for i in 0..<13 {
+                    let x = -34 + CGFloat(i) * 4.6 + (row % 2 == 0 ? 0 : 2.3), y = CGFloat(row) * 3.9
+                    let o = Path(roundedRect: CGRect(x: x - 2.1, y: y - 1.8, width: 4.2, height: 3.6), cornerRadius: 1.7)
+                    k.fill(o, with: .linearGradient(Gradient(colors: [Color(hex: 0xFFF2A8), Color(hex: 0xF7BE34)]), startPoint: p(x, y - 2), endPoint: p(x, y + 2))); k.stroke(o, with: .color(Color(hex: 0xC47F14).opacity(0.7)), lineWidth: 0.6)
+                } }
+            }
+        }
     }
 
     /// The cow's daisy, chewed by the stem.
@@ -2583,7 +3889,7 @@ struct BodyFigure: View {
         if let o = hat, o.spot == .eyes || (o.spot == .head && (!(crown || royal) || o == .flower || o == .bow)) {
             OutfitPiece(outfit: o, s: (o.spot == .eyes ? (fox ? 62 : kind == .teddy ? 80 : 78) : 70) * 1.12 * grow * k * headGrow * (inWheel ? 0.7 : 1))
                 .rotationEffect(.degrees(head.tilt))
-                .position(spot(o.spot == .eyes ? (["🐼", "🐨", "🐻"].contains(species?.emoji ?? "") ? 9 : species?.emoji == "🦁" ? -6.5 : species?.emoji == "🐶" ? 6.5 : species?.emoji == "🐱" ? 7.5 : species?.emoji == "🐰" ? 4.5 : species?.emoji == "🐹" ? 8 : species?.emoji == "🐭" ? 6 : species?.wolf == true || species?.corgi == true ? 1.5 : species?.cow == true ? -4 : fox ? 3.4 : 1) : -28))
+                .position(spot(o.spot == .eyes ? (["🐼", "🐨", "🐻"].contains(species?.emoji ?? "") ? 9 : species?.emoji == "🦁" ? -6.5 : species?.emoji == "🐶" ? 6.5 : species?.emoji == "🐱" ? 7.5 : species?.emoji == "🐰" ? 4.5 : species?.emoji == "🐹" ? 8 : species?.emoji == "🐭" ? 6 : species?.wolf == true || species?.corgi == true ? 1.5 : species?.quad != nil ? build.specs : species?.cow == true ? -4 : species?.pig == true ? 3 : fox ? 3.4 : 1) : -28))
         }
         if crown, !asleep {
             Text(verbatim: "👑").font(.system(size: 34 * grow * k * headGrow)).fixedSize().rotationEffect(.degrees(head.tilt - 8)).position(spot(-44))

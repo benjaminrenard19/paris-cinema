@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
     {
+      "id": "2026-12-farm-forest",
+      "date": "2026-12-24",
+      "emoji": "🦄",
+      "en": {
+        "title": "A unicorn, a horse and friends",
+        "text": "The pig, the horse, the unicorn, the boar and the moose now have their whole body, each with its treat: corn, an apple, a lollipop, a chestnut, a leafy twig. They dress for the season, stretch in the morning and are tucked in at night. Choose yours in My profile."
+      },
+      "fr": {
+        "title": "Une licorne, un cheval et leurs amis",
+        "text": "Le cochon, le cheval, la licorne, le sanglier et l’élan ont maintenant tout leur corps, chacun avec son petit plaisir : du maïs, une pomme, une sucette, une châtaigne, un rameau. Ils s’habillent selon la saison, s’étirent le matin et sont bordés la nuit. Choisissez le vôtre dans Mon profil."
+      },
+      "image": "WhatsNew-farmforest"
+    },
+    {
       "id": "2026-12-corgi-snowfox",
       "date": "2026-12-24",
       "emoji": "👑",

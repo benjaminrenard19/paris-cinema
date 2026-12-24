@@ -77,7 +77,8 @@ struct StageHeader: View {
             let s: CGFloat = adventDay != nil || awards != nil ? 50 : 62
             return CGRect(x: w / 2 - s / 2, y: h * 0.205 - s * 0.1, width: s, height: s * 1.25)
         }
-        let s: CGFloat = halloween ? 66 : calendarOnStage ? 64 : event == .newYear ? 66 : 78   // (the top hat stays clear of the words)
+        let full: CGFloat = halloween ? 66 : calendarOnStage ? 64 : event == .newYear ? 66 : 78   // (the top hat stays clear of the words)
+        let s = full * min(1, 1.04 / (bodyKind?.reach ?? 1))   // (the giraffe a little smaller, to leave the words their place)
         return CGRect(x: w * (halloween ? 0.76 : 0.69) - s / 2, y: h * (halloween ? 0.87 : 0.985) - s * 1.18, width: s, height: s * 1.25)
     }
 
@@ -109,7 +110,7 @@ struct StageHeader: View {
     private func wordsY(_ h: CGFloat) -> CGFloat {
         if halloween { return h * (hangs ? 0.58 : 0.54) }
         if titleLook == .projected { return StageBackdrop.screen(0, h, low: hangs).midY }   // the very middle of the cinema screen
-        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * (bodyKind?.sitsUp == true ? 0.82 : 0.75) - (titleLook == .christmas ? 24 : titleLook == .halloween ? 39 : 27) }   // the tall script stays clear of the doors, the witch's hat of the words
+        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * (bodyKind?.reach ?? 0.75) - (titleLook == .christmas ? 24 : titleLook == .halloween ? 39 : 27) }   // the tall script stays clear of the doors, the witch's hat of the words
         return h * (calendarOnStage ? (hangs ? 0.73 : 0.715) : hangs ? 0.69 : 0.64)
     }
 
@@ -335,7 +336,7 @@ struct StageHeader: View {
             }
         }
         // Room for the graveyard, or the calendar's doors (and a whole animal under the words)
-        .frame(height: halloween ? 240 : calendarOnStage ? (makesRoom ? (bodyKind?.sitsUp == true ? 264 : 250) : 212) : 186)
+        .frame(height: halloween ? 240 : calendarOnStage ? (makesRoom ? (bodyKind?.sitsUp == true ? 264 : 250 + ((bodyKind?.reach ?? 0.75) - 0.75) * 165) : 212) : 186)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             if adventDay != nil || awards != nil {
