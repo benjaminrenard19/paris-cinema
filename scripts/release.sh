@@ -47,7 +47,6 @@ echo "▶ Sloth Cinema $VERSION ($NEW)"
 #     NO_NEWS=1 sends a build without one (a fix nobody will notice).
 NEWS=$(python3 -c 'import json; print(json.load(open("ParisCinema/whats-new.json"))["items"][0]["id"])') \
   || { echo "✗ ParisCinema/whats-new.json is missing or broken"; exit 1; }
-NEWS_IMG=$(python3 -c 'import json; print(json.load(open("ParisCinema/whats-new.json"))["items"][0].get("image") or "")')
 NEWS_FILE="$(git rev-parse --git-common-dir)/sloth-last-whats-new"
 if [[ "${NO_NEWS:-0}" != 1 ]]; then
   if [[ "$NEWS" == "$(cat "$NEWS_FILE" 2>/dev/null)" ]]; then
@@ -55,10 +54,30 @@ if [[ "${NO_NEWS:-0}" != 1 ]]; then
     echo "  Add one at the top of the list, with a screenshot in Assets.xcassets, or run with NO_NEWS=1."
     exit 1
   fi
-  if [[ -n "$NEWS_IMG" && ! -d "ParisCinema/Assets.xcassets/$NEWS_IMG.imageset" ]]; then
-    echo "✗ The note \"$NEWS\" shows $NEWS_IMG, which isn't in ParisCinema/Assets.xcassets"; exit 1
-  fi
   echo "  What's new: $NEWS"
+fi
+
+# 1b bis. Every note added since the last build has a picture, NO_NEWS or not: a note never ships without one.
+NO_PICTURE=$(python3 - "$(cat "$NEWS_FILE" 2>/dev/null)" <<'PY'
+import json, pathlib, sys
+items = json.load(open("ParisCinema/whats-new.json"))["items"]
+ids = [i["id"] for i in items]
+# Newest first: the notes above the last one shipped are new (only the newest when we can't tell)
+new = items[:ids.index(sys.argv[1])] if sys.argv[1] in ids else items[:1]
+for i in new:
+    name = i.get("image")
+    folder = pathlib.Path(f"ParisCinema/Assets.xcassets/{name}.imageset")
+    if not name:
+        print(f"    {i['id']}: no \"image\"")
+    elif not any(f.suffix.lower() in (".png", ".jpg", ".jpeg", ".heic", ".pdf") for f in folder.glob("*")):
+        print(f"    {i['id']}: {name} has no picture in Assets.xcassets")
+PY
+) || { echo "✗ Couldn't check the pictures of the What's new notes"; exit 1; }
+if [[ -n "$NO_PICTURE" ]]; then
+  echo "✗ Every What's new note needs a picture. Missing:"
+  echo "$NO_PICTURE"
+  echo "  Add a screenshot to ParisCinema/Assets.xcassets and its name as the note's \"image\"."
+  exit 1
 fi
 
 # 1c. The tour of every feature (ParisCinema/features.json) keeps up: each What's new note belongs to a feature there.
