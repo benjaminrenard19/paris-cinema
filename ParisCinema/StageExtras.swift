@@ -241,7 +241,7 @@ struct AnimalAndBirthdayFields: View {
             } header: {
                 Text("Whole body")
             } footer: {
-                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear and the tiger are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
+                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear, the tiger, the polar bear, the lion, the dog, the cat and the rabbit are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
             }
         }
         Section {

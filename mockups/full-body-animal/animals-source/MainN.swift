@@ -1,0 +1,19 @@
+import SwiftUI
+import AppKit
+enum Animal { static let sloth = "🦥" }
+struct Cell: View { let n: String; var kind: BodyKind; var act = BodyAct.idle; var o: Outfit? = nil; var wear: BodyWear? = nil; var w: CGFloat = 130
+  var body: some View { VStack(spacing: 2) { BodyFigure(kind: kind, act: act, since: 1, length: 2, t: 1, wear: wear ?? o.map(BodyWear.init), hat: o).frame(width: w, height: w * 1.25)
+    if !n.isEmpty { Text(n).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.9)).fixedSize() } }.padding(.horizontal, 12) } }
+let bg = LinearGradient(colors: [Color(hex: 0x3A2A5A), Color(hex: 0x1C1230)], startPoint: .top, endPoint: .bottom)
+func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<rows.count, id: \.self) { r in HStack(spacing: 0) { ForEach(0..<rows[r].count, id: \.self) { rows[r][$0] } } } }.padding(18).background(bg) }
+@main struct M { @MainActor static func save<V: View>(_ v: V, _ n: String) { let r = ImageRenderer(content: v); r.scale = 2
+    try! NSBitmapImageRep(cgImage: r.cgImage!).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: n)) }
+  @MainActor static func main() {
+    let floor = LinearGradient(colors: [Color(hex: 0x4A2512), Color(hex: 0x1E0D05)], startPoint: .top, endPoint: .bottom)
+    func a(_ e: String, _ act: BodyAct) -> some View { BodyFigure(kind: BodyKind(e)!, act: act, since: 1, length: 2, t: 1).frame(width: 162, height: 202) }
+    func boards<V: View>(_ v: V) -> some View { v.frame(width: 554.5, height: 262, alignment: .bottom).padding(.bottom, 14)
+      .background { ZStack(alignment: .bottom) { LinearGradient(colors: [Color(hex: 0x3A2A5A), Color(hex: 0x6B3A5E)], startPoint: .top, endPoint: .bottom); RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.35), .clear], center: .center, startRadius: 5, endRadius: 260); floor.frame(height: 50) } }
+      .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous)) }
+    if CommandLine.arguments.count > 1 { save(VStack(spacing: 14) { boards(HStack(spacing: 6) { a("🐻‍❄️", .eat); a("🦁", .idle); a("🐶", .eat) }); boards(HStack(spacing: 30) { a("🐱", .eat); a("🐰", .idle) }) }, CommandLine.arguments[1]); return }
+    save(VStack(spacing: 14) { boards(HStack(spacing: 6) { a("🧸", .eat); a("🐼", .idle); a("🐨", .idle) }); boards(HStack(spacing: 24) { a("🐻", .eat); a("🐯", .idle) }) }, "news.png")
+  } }

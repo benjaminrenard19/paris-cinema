@@ -109,7 +109,7 @@ struct StageHeader: View {
     private func wordsY(_ h: CGFloat) -> CGFloat {
         if halloween { return h * (hangs ? 0.58 : 0.54) }
         if titleLook == .projected { return StageBackdrop.screen(0, h, low: hangs).midY }   // the very middle of the cinema screen
-        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * (bodyKind?.sitsUp == true ? 0.82 : 0.75) - (titleLook == .christmas ? 24 : 27) }   // the tall script stays clear of the doors
+        if makesRoom { return h * 0.985 - bodyFrame(0, h).width * (bodyKind?.sitsUp == true ? 0.82 : 0.75) - (titleLook == .christmas ? 24 : titleLook == .halloween ? 39 : 27) }   // the tall script stays clear of the doors, the witch's hat of the words
         return h * (calendarOnStage ? (hangs ? 0.73 : 0.715) : hangs ? 0.69 : 0.64)
     }
 

@@ -9,6 +9,9 @@ enum StageEvent: String, CaseIterable {
     /// The Cannes festival's days. Another year without dates here simply has no Cannes stage.
     static let cannesDays: [String: (from: String, to: String)] = ["2027": ("2027-05-11", "2027-05-22")]
 
+    /// The week of Halloween and the day itself: the cat turns black.
+    static var nearHalloween: Bool { ("10-24"..."10-31").contains(String(D.today.suffix(5))) }
+
     static func on(_ day: String) -> StageEvent? {
         let md = String(day.suffix(5)), year = String(day.prefix(4))
         if md == "12-31" || md == "01-01" { return .newYear }
