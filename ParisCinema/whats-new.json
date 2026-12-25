@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
     {
+      "id": "2026-12-hen-chick",
+      "date": "2026-12-25",
+      "emoji": "🐔",
+      "en": {
+        "title": "Tap the hen: an egg hatches",
+        "text": "The rooster, the hen, the turkey, the duck and the goose now have their whole body. Tap them and feathers fly! The rooster makes the sun rise, the hen’s egg hatches, the goose’s is made of gold. Choose yours in My profile."
+      },
+      "fr": {
+        "title": "Touchez la poule : un œuf éclot",
+        "text": "Le coq, la poule, la dinde, le canard et l’oie ont maintenant tout leur corps. Touchez-les : les plumes volent ! Le coq fait lever le soleil, l’œuf de la poule éclot, celui de l’oie est en or. Choisissez le vôtre dans Mon profil."
+      },
+      "image": "WhatsNew-farmbirds"
+    },
+    {
       "id": "2026-12-elephant-shower",
       "date": "2026-12-25",
       "emoji": "🐘",

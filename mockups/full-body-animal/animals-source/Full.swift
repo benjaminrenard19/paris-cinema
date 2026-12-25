@@ -37,7 +37,8 @@ enum BodyKind: Equatable {
         if case .beast(let s) = self, let tall = Self.tall[s.emoji] { return tall }
         return sitsUp ? 0.82 : 0.75
     }
-    private static let tall: [String: CGFloat] = ["🐴": 1.01, "🦄": 1.04, "🫎": 0.97, "🦌": 1.05, "🫏": 1, "🦓": 1, "🦙": 1.04, "🐪": 1, "🦒": 1.2, "🦩": 1.04, "🦕": 1.08]
+    private static let tall: [String: CGFloat] = ["🐴": 1.01, "🦄": 1.04, "🫎": 0.97, "🦌": 1.05, "🫏": 1, "🦓": 1, "🦙": 1.04, "🐪": 1, "🦒": 1.2, "🦩": 1.04, "🦕": 1.08,
+                                                   "🪿": 1, "🐓": 0.89, "🦃": 0.87, "🐔": 0.82, "🦆": 0.82]
 
     var emoji: String? { if case .beast(let s) = self { return s.emoji }; return nil }
 
@@ -402,6 +403,7 @@ struct LivingAnimal: View {
                              quiet: tl.date.timeIntervalSince(LastTouch.at))
             BodyFigure(kind: kind, hanging: hanging, act: now.act, since: now.since, length: now.length, t: t,
                        wear: now.act.inPyjamas ? .pyjamas : wear, hat: now.act.inPyjamas ? nil : hat, crown: crown, trophy: trophy, spooky: spooky, snowy: snowy, rudolph: rudolph, month: month, evening: evening,
+                       touched: reduceMotion ? nil : tapped.map { max(0, tl.date.timeIntervalSince($0)) }.flatMap { $0 < 6 ? $0 : nil },
                        royal: kind.isCorgi && !crown && !now.act.inPyjamas && (hour == 16 || regal) || kind.emoji == "🦫" && !crown && !now.act.inPyjamas && regal)
                 .rotationEffect(.degrees(hanging ? sin(t * 1.2) * 2.5 : 0), anchor: UnitPoint(x: 0.5, y: 0.08))
         }
@@ -507,6 +509,9 @@ struct BodyFigure: View {
     /// The month it is (1…12), for the animals that change with the seasons; and whether night is falling.
     var month = 0
     var evening = false
+    /// Seconds since it was touched: feathers and eggs take longer to fall than it takes to hop.
+    var touched: Double? = nil
+    private var after: Double? { touched ?? (act == .leap ? since : nil) }
     /// The corgi, some days: a royal crown in place of its hat.
     var royal = false
     /// The corgi without its stick, and how hard its fluffy bottom wiggles (0…1).
@@ -682,6 +687,11 @@ struct BodyFigure: View {
     }
 
     private var neck: P {
+        guard pecks, act == .eat, stance == .quad else { return standingNeck }
+        // The scarf comes down with the head
+        let a = standingNeck, z = species?.emoji == "🪿" ? p(80, 172) : p(100, 170); return p(a.x + (z.x - a.x) * ease, a.y + (z.y - a.y) * ease)
+    }
+    private var standingNeck: P {
         switch stance {
         case .sit: return p(100, 134)
         case .eat: return p(100, 152)
@@ -789,6 +799,7 @@ struct BodyFigure: View {
         case .pigStretch: return (p(60, 187 + bob * 2), -5)
         case .pigHop: return (p(69, 130), -8)
         case .pigSleep: return (p(69, 194 + wave(1.4, 0.8)), -6)
+        case .quad where act == .eat && pecks: let low: P = species?.emoji == "🪿" ? p(-34, 192) : species?.emoji == "🦃" ? p(-18, 172) : p(-14, 194); return (p(build.head.x + low.x * ease, build.head.y + (low.y - build.head.y) * ease + abs(wave(5, 9)) * ease), -8 * Double(ease))
         case .quad: return (p(build.head.x - 3 * CGFloat(propping), build.head.y + bob + CGFloat(propping) * (9 + wave(7, 1.5)) + (act == .walk ? wave(9, 1.6) : 0) + (act == .eat ? wave(8, 1.3) * ease : 0)), sway - 5 * propping)
         case .quadNod: return (p(build.head.x - 1, build.head.y + 13 + wave(1.4, 1.6)), 7)
         case .quad where build.odd, .quadNod where build.odd, .quadStretch where build.odd, .quadHop where build.odd, .quadSleep where build.odd: return (p(build.head.x, build.head.y + drift + (stance == .quad ? propping * 5 : 0) + (act == .eat ? wave(8, 1.3) * ease : 0)), stance == .quad ? sway : asleep ? -4 : 0)
@@ -865,6 +876,7 @@ struct BodyFigure: View {
             wheel(&c, front: false)
             c.translateBy(x: 104, y: 219); c.scaleBy(x: 0.7, y: 0.7); c.translateBy(x: -112, y: -236)
         }
+        behind(&c)
         parts(&c)
         c = ground
         around(&c)
@@ -1877,6 +1889,48 @@ struct BodyFigure: View {
         }
     }
 
+    /// Behind the animal: the sun the rooster calls up, the puddle the duck jumps in.
+    private func behind(_ c: inout GraphicsContext) {
+        if pecks, act == .eat { c.drawLayer { l in l.opacity = Double(ease); seeds(&l) } }
+        guard let since = after, since < 4, act == .leap || species?.emoji == "🦆" else { return }
+        let k = CGFloat(min(1, since / 0.7)), rise = 1 - (1 - k) * (1 - k)
+        switch species?.emoji {
+        case "🐓":
+            let o = p(128, 176 - 62 * rise)
+            c.drawLayer { l in
+                l.opacity = Double(min(1, k * 2)); l.fill(oval(o, 150, 150), with: .radialGradient(Gradient(colors: [Color(hex: 0xFFD75E).opacity(0.6), Color(hex: 0xFFB13B).opacity(0)]), center: o, startRadius: 10, endRadius: 75))
+                for i in 0..<14 { let a = CGFloat(i) * .pi / 7 + CGFloat(since) * 0.35, r: CGFloat = i % 2 == 0 ? 60 : 53; var q = Path(); q.move(to: p(o.x + cos(a - 0.1) * 43, o.y + sin(a - 0.1) * 43)); q.addLine(to: p(o.x + cos(a) * r, o.y + sin(a) * r)); q.addLine(to: p(o.x + cos(a + 0.1) * 43, o.y + sin(a + 0.1) * 43)); q.closeSubpath(); l.fill(q, with: .color(Color(hex: 0xFFC23D))) }
+                volume(&l, oval(o, 80, 80), Color(hex: 0xFFF0A0), Color(hex: 0xFFCB45), Color(hex: 0xF08A1E), rim: 7)
+            }
+        case "🦆":
+            let w = 60 + 70 * rise
+            c.opacity = Double(min(1, 4 - since)); defer { c.opacity = 1 }
+            volume(&c, oval(p(124, 234), w, w * 0.14), Color(hex: 0xBDE8FF), Color(hex: 0x6CBDF0), Color(hex: 0x2A78B8), rim: 2.4); c.stroke(oval(p(124, 234), w * 0.62, w * 0.075), with: .color(.white.opacity(0.7)), lineWidth: 1)
+        default: break
+        }
+    }
+    private func chick(_ c: inout GraphicsContext, _ at: P, _ k: CGFloat, sleepy: Bool) {
+        c.drawLayer { l in
+            l.translateBy(x: at.x, y: at.y); l.scaleBy(x: k, y: k); let y = (Color(hex: 0xFFF6B0), Color(hex: 0xFFDB4F), Color(hex: 0xC48A12)), o = (Color(hex: 0xFFB65A), Color(hex: 0xF08A1E), Color(hex: 0x94480A))
+            if !sleepy { var g = Path(); for x in [-2.6, 3] as [CGFloat] { g.move(to: p(x, -4)); g.addLine(to: p(x, 0)); g.addLine(to: p(x - 3, 0.6)) }; l.stroke(g, with: .color(o.1), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round)) }
+            let d: CGFloat = sleepy ? 3.4 : 0
+            volume(&l, oval(p(2, -8 + d), 18, 14.5), y.0, y.1, y.2, rim: 2.6); volume(&l, oval(p(6, -9 + d), 9, 6.4, 14), y.0, Color(hex: 0xF7C634), y.2, rim: 1.6); volume(&l, oval(p(-4.6, -16 + d * 1.6), 14, 13), y.0, y.1, y.2, rim: 2.4)
+            var b = Path(); b.move(to: p(-10, -17.4 + d * 1.6)); b.addLine(to: p(-15, -15 + d * 1.6)); b.addLine(to: p(-10, -13.4 + d * 1.6)); b.closeSubpath(); volume(&l, b, o.0, o.1, o.2, rim: 1)
+            if sleepy { l.stroke(limbLine(p(-9, -17 + d * 1.6), p(-7, -15 + d * 1.6), p(-5, -17 + d * 1.6)), with: .color(Color(hex: 0x3A2410)), style: StrokeStyle(lineWidth: 1.3, lineCap: .round)) } else { l.fill(oval(p(-7, -17.6), 3.4, 4), with: .color(Color(hex: 0x24160A))); l.fill(oval(p(-7.7, -18.5), 1.4, 1.5), with: .color(.white)) }
+        }
+    }
+    private func egg(_ c: inout GraphicsContext, _ at: P, _ deg: Double, _ k: [UInt32], bands: UInt32? = nil) {
+        c.drawLayer { l in
+            l.translateBy(x: at.x, y: at.y); l.rotate(by: .degrees(deg))
+            var q = Path(); q.move(to: p(0, -8.6)); q.addCurve(to: p(6.8, 2), control1: p(4, -8.6), control2: p(6.8, -2.6)); q.addCurve(to: p(-6.8, 2), control1: p(6.8, 9.6), control2: p(-6.8, 9.6)); q.addCurve(to: p(0, -8.6), control1: p(-6.8, -2.6), control2: p(-4, -8.6)); q.closeSubpath()
+            volume(&l, q, Color(hex: k[0]), Color(hex: k[1]), Color(hex: k[2]), rim: 2.4)
+            if let b = bands { l.drawLayer { n in n.clip(to: q); var z = Path(); z.move(to: p(-8, 1)); for i in 0..<9 { z.addLine(to: p(-8 + CGFloat(i) * 2, i % 2 == 0 ? 1 : -1.6)) }; n.stroke(z, with: .color(Color(hex: b)), lineWidth: 1.4); for x in [-4, 0, 4] as [CGFloat] { n.fill(oval(p(x, 4.4), 2, 2), with: .color(Color(hex: b))) } } }
+            l.fill(oval(p(-2.4, -3.6), 2.6, 3.8, 20), with: .color(.white.opacity(0.75)))
+        }
+    }
+    private func sparkle(_ c: inout GraphicsContext, _ o: P, _ z: CGFloat, _ k: UInt32) {
+        var g = Path(); g.move(to: p(o.x, o.y - z)); for (dx, dy) in [(0.22, -0.22), (1, 0), (0.22, 0.22), (0, 1), (-0.22, 0.22), (-1, 0), (-0.22, -0.22)] as [(CGFloat, CGFloat)] { g.addLine(to: p(o.x + dx * z, o.y + dy * z)) }; g.closeSubpath(); c.fill(g, with: .color(Color(hex: k)))
+    }
     private func peanuts(_ c: inout GraphicsContext) {
         for (x, y, a) in [(-5.0, 5.0, -34.0), (6.0, 3.0, 28.0)] as [(CGFloat, CGFloat, Double)] { c.drawLayer { l in
             l.translateBy(x: x, y: y); l.rotate(by: .degrees(a))
@@ -1990,6 +2044,29 @@ struct BodyFigure: View {
         case "🦨" where act == .leap || act == .prop:
             for i in 0..<8 { let k = (since * 0.75 + Double(i) / 8).truncatingRemainder(dividingBy: 1), a = Double(i) * 2.4
                 c.drawLayer { l in l.opacity = sin(k * .pi) * Double(act == .prop ? ease : 1); l.translateBy(x: 196 + CGFloat(cos(a)) * 26 * CGFloat(0.3 + k), y: 158 - 78 * CGFloat(k) + CGFloat(sin(a)) * 8); l.rotate(by: .degrees(sin(k * 5 + a) * 24)); l.draw(Text(verbatim: ["💗", "🌸", "💕", "🌹"][i % 4]).font(.system(size: 13 + 5 * CGFloat(i % 3))), at: .zero) } }
+        case "🐓":
+            if let a = after { feathers(&c, a, 9, [[0xFFFFFF, 0xEFECE4, 0x9C978C], [0xFF9A86, 0xE4503F, 0x8A1A14], [0xFFD98A, 0xF2A93A, 0x9A5E10]]) }
+            if act == .leap { for i in 0..<6 { let k = (since * 0.7 + Double(i) / 6).truncatingRemainder(dividingBy: 1), x = 62 - CGFloat(k) * 48 + CGFloat(sin(k * 7 + Double(i))) * 6, y = 118 - CGFloat(k) * 42 + CGFloat(i % 3) * 13
+                c.drawLayer { l in l.opacity = sin(k * .pi); l.translateBy(x: x, y: y); l.rotate(by: .degrees(sin(k * 6 + Double(i)) * 16)); l.draw(Text(verbatim: i % 2 == 0 ? "♪" : "♫").font(.system(size: 19 + CGFloat(i % 3) * 3, weight: .heavy, design: .rounded)).foregroundStyle(Color(hex: [0xFF6F61, 0xFF9F2E, 0xE85C9C][i % 3])), at: .zero) } } }
+        case "🐔" where act != .sleep:
+            let aside = after.map { CGFloat(max(0, min(1, $0 / 0.5, (6 - $0) / 0.5))) } ?? 0
+            if let a = after { feathers(&c, a, 7, [[0xFFFDF5, 0xEFE4D0, 0xA0937A]]); hatching(&c, a) }
+            // Her chicks: three in spring, one the rest of the year
+            let n = season == .spring ? 3 : 1, hop = act == .leap ? abs(sin(since * 9)) : act == .walk ? abs(sin(since * 8)) * 0.35 : 0
+            for i in 0..<n { chick(&c, p(n == 1 ? 208 + 17 * aside : [184 + 26 * aside, 205 + 16 * aside, 225 + 8 * aside][i], n == 1 ? 233 : [234.0, 232.0, 234.0][i] - CGFloat(hop) * (i == 1 ? 7 : 11)), n == 1 ? 1 : [0.92, 0.84, 0.92][i], sleepy: asleep) }
+        case "🦃":
+            if let a = after { feathers(&c, a, 16, season == .autumn ? [[0xF46A4A, 0xC93420, 0x6E1208], [0xFFA24E, 0xEC7420, 0x8A3A08], [0xFFD86A, 0xF2AE2A, 0x94600A]] : [[0xA86A56, 0x7A4132, 0x2A110C], [0xF6EFE2, 0xDCC9AC, 0x7A5A3A]]) }
+        case "🦆":
+            if let a = after { feathers(&c, a, 8, [[0xE4DEDD, 0xBFB8B7, 0x6C6564], [0x7FD98A, 0x2F9A4C, 0x0A3A18]]) }
+            if act == .leap { for i in 0..<12 { let k = CGFloat((since * 1.3 + Double(i % 3) * 0.12).truncatingRemainder(dividingBy: 1)), v = CGFloat(i) - 5.5, x = 124 + v * (4 + 11 * k), y = 232 - (92 + CGFloat(i * 5 % 4) * 14) * k * (1 - abs(v) * 0.08) + 96 * k * k; if y < 234 { volume(&c, oval(p(x, y), 5.4 + CGFloat(i % 3), 7.4 + CGFloat(i % 3), Double(v) * 8), .white, Color(hex: 0x8FD3FF), Color(hex: 0x2F86CC), rim: 1.1) } } }
+        case "🪿":
+            if let a = after {
+                feathers(&c, a, 10, [[0xFFFFFF, 0xF0EDE6, 0x9C978C]])
+                if a > 0.15 { let (o, lean) = dropped(a); c.drawLayer { l in l.opacity = min(1, (6 - a) * 2)
+                    if a > 0.9 { l.fill(oval(o, 62, 62), with: .radialGradient(Gradient(colors: [Color(hex: 0xFFD75E).opacity(0.5), Color(hex: 0xFFD75E).opacity(0)]), center: o, startRadius: 4, endRadius: 31)) }
+                    l.drawLayer { m in m.translateBy(x: o.x, y: o.y); m.scaleBy(x: 1.35, y: 1.35); m.translateBy(x: -o.x, y: -o.y); egg(&m, o, lean, [0xFFF6BE, 0xF8C93A, 0x9A6408]) }
+                    if a > 0.9 { for i in 0..<5 { let q = CGFloat(i) * 1.257 + 0.4, k = CGFloat(abs(sin(a * 3 + Double(i) * 1.9))); sparkle(&l, p(o.x + cos(q) * 18, o.y - 3 + sin(q) * 16), 1.6 + 4.4 * k, 0xFFE27A) } } } }
+            }
         case "🦏":
             let T = build.top
             switch act {
@@ -2630,6 +2707,59 @@ struct BodyFigure: View {
         }
     }
 
+    /// The birds that peck at seeds on the floor.
+    private var pecks: Bool { build.bird.map { !$0.arms && !$0.upright } ?? false }
+
+    private func seeds(_ c: inout GraphicsContext) {
+        let dx: CGFloat = species?.emoji == "🪿" ? -18 : 0
+        for (i, x) in [36.0, 47.0, 56.0, 66.0, 77.0, 88.0, 42.0, 71.0].enumerated() { let q = oval(p(x + dx, 233 + CGFloat(i % 3) * 1.8), 5.4, 3.6, Double(i * 47)); volume(&c, q, Color(hex: 0xFFE793), Color(hex: 0xF0BC45), Color(hex: 0x9A6A12), rim: 1) }
+    }
+
+    /// Feathers shaken loose: they burst out, then rock gently down to the floor.
+    private func feathers(_ c: inout GraphicsContext, _ s: Double, _ n: Int, _ k: [[UInt32]]) {
+        for i in 0..<n {
+            let q = s - Double(i % 5) * 0.06; guard q > 0, q < 4 else { continue }
+            let a = Double(i) * 2.4 + 0.5, out = CGFloat(1 - exp(-q * 4)), slow = CGFloat(q) * (24 + CGFloat(i * 7 % 5) * 6), rock = CGFloat(sin(q * 3 + a)), t = tones(k[i % k.count])
+            let x = 134 + CGFloat(cos(a)) * (44 + CGFloat(i * 5 % 4) * 15) * out + rock * 11 * out
+            // (never across the face)
+            let y = min(231 + CGFloat(i % 3) * 2, max(x < 122 ? 182 : 0, 164 + CGFloat(sin(a)) * 44 * out - 14 * out) + slow)
+            c.drawLayer { l in
+                l.opacity = min(1, q * 8, (4 - q) * 1.4); l.translateBy(x: x, y: y); l.rotate(by: .degrees(a * 57 + Double(rock) * 32)); let z = 20 + CGFloat(i * 3 % 4) * 2.5
+                volume(&l, plume(p(-z / 2, 0), 0, z, 9.5, 4), t.0, t.1, t.2, rim: 1.6)
+                var r = Path(); r.move(to: p(-z / 2 - 4, 0)); r.addQuadCurve(to: p(z / 2 - 3, 3), control: p(0, 0)); l.stroke(r, with: .color(t.2.opacity(0.65)), style: StrokeStyle(lineWidth: 1, lineCap: .round))
+            }
+        }
+    }
+
+    /// An egg let go in the hop: it falls, bounces and rolls a little. Where it is, and how much it leans.
+    private func dropped(_ s: Double) -> (P, Double) {
+        let q = CGFloat(max(0, s - 0.15)), x = 158 + 26 * min(1, q / 1.1), fall = 176 + 330 * q * q
+        if fall < 227 { return (p(x, fall), Double(q) * 200) }
+        let v = q - 0.393, up = v < 0.34 ? 15 * sin(v / 0.34 * .pi) : v < 0.54 ? 5 * sin((v - 0.34) / 0.2 * .pi) : 0
+        return (p(x, 227 - up), 78 * Double(1 - min(1, v / 0.72)))
+    }
+
+    /// The hen's egg hatches.
+    private func hatching(_ c: inout GraphicsContext, _ s: Double) {
+        guard s > 0.15, s < 6 else { return }
+        let (o, lean) = dropped(s), shell: [UInt32] = [0xFFFFFF, 0xF3E4CE, 0xB08E62], open = CGFloat(min(1, max(0, (s - 2.3) / 0.35))), shake = s > 1.3 && s < 2.3 ? sin(s * 34) * 9 : 0
+        c.drawLayer { l in
+            l.opacity = min(1, (6 - s) * 2)
+            if open == 0 {
+                l.drawLayer { m in m.translateBy(x: o.x, y: o.y); m.scaleBy(x: 1.25, y: 1.25); m.translateBy(x: -o.x, y: -o.y); egg(&m, o, lean + shake, shell) }
+                if s > 1.75 { var z = Path(); for i in 0..<7 { let q = p(o.x - 8 + CGFloat(i) * 2.7, o.y + (i % 2 == 0 ? 1.5 : -2)); i == 0 ? z.move(to: q) : z.addLine(to: q) }; l.stroke(z, with: .color(Color(hex: 0x7A5A34)), style: StrokeStyle(lineWidth: 1.2, lineJoin: .round)) }
+            } else {
+                chick(&l, p(o.x + 2, o.y + 8 - 7 * open - 10 * abs(sin(max(0, CGFloat(s) - 2.6) * 5)) * (s < 4.2 ? 1 : 0)), 0.75 + 0.2 * open, sleepy: false)
+                // Half of the shell in front of it, the other half on its head
+                for top in [false, true] { l.drawLayer { m in
+                    if top { m.translateBy(x: o.x - 4 + 25 * open, y: o.y - 12 * sin(open * .pi) + 3 * open); m.rotate(by: .degrees(Double(open) * 158)) } else { m.translateBy(x: o.x, y: o.y + 1) }
+                    m.scaleBy(x: 1.25, y: 1.25); var z = Path(); z.move(to: p(-7, top ? 1 : 0)); for i in 1..<7 { z.addLine(to: p(-7 + CGFloat(i) * 14 / 6, i % 2 == 0 ? 0 : (top ? 2.6 : -2.6))) }
+                    z.addCurve(to: p(-7, 0), control1: p(top ? 5 : 7, top ? -11.5 : 9), control2: p(top ? -5 : -7, top ? -11.5 : 9)); z.closeSubpath(); volume(&m, z, Color(hex: shell[0]), Color(hex: shell[1]), Color(hex: shell[2]), rim: 1.8)
+                } }
+            }
+        }
+    }
+
     /// A feather, from its root towards an angle.
     private func plume(_ o: P, _ deg: Double, _ len: CGFloat, _ w: CGFloat, _ bend: CGFloat = 0) -> Path {
         let a = CGFloat(deg) * .pi / 180, u = p(cos(a), sin(a)), n = p(-sin(a), cos(a))
@@ -2650,7 +2780,12 @@ struct BodyFigure: View {
             c.stroke(l, with: .color(far ? foot.2 : foot.1), style: StrokeStyle(lineWidth: b.shank, lineCap: .round, lineJoin: .round))
             if !far { c.stroke(l.applying(CGAffineTransform(translationX: -b.shank * 0.2, y: 0)), with: .color(foot.0), style: StrokeStyle(lineWidth: b.shank * 0.35, lineCap: .round, lineJoin: .round)) }
             let spread: [CGFloat] = b.upright ? [-9, 0, 9] : [-14, -8, -1], drop: [CGFloat] = b.upright ? [5, 7, 5] : [2, 6, 5.5]
-            if b.web { var f = Path(); f.move(to: p(end.x + 2, end.y - 3)); f.addLine(to: p(end.x + spread[0], end.y + drop[0])); f.addQuadCurve(to: p(end.x + spread[1], end.y + drop[1]), control: p(end.x + (spread[0] + spread[1]) / 2, end.y + 3)); f.addQuadCurve(to: p(end.x + spread[2] + 2, end.y + drop[2]), control: p(end.x + (spread[1] + spread[2]) / 2 + 1, end.y + 3.5)); f.closeSubpath()
+            if e == "🦆", season != .summer {
+                // Yellow rain boots
+                var q = Path(); q.move(to: p(end.x - 5, end.y - 13)); q.addLine(to: p(end.x + 6, end.y - 13)); q.addLine(to: p(end.x + 6, end.y + 6)); q.addLine(to: p(end.x - 11, end.y + 6)); q.addCurve(to: p(end.x - 5, end.y - 3), control1: p(end.x - 15, end.y), control2: p(end.x - 7, end.y - 3)); q.closeSubpath()
+                let y = far ? (Color(hex: 0xE2AE22), Color(hex: 0xC48E12), Color(hex: 0x7C5406)) : (Color(hex: 0xFFEE8A), Color(hex: 0xFFCB2B), Color(hex: 0xA97008)); volume(&c, q, y.0, y.1, y.2, rim: 2.2)
+                c.fill(Path(roundedRect: CGRect(x: end.x - 13, y: end.y + 4.4, width: 19.4, height: 2.8), cornerRadius: 1.2), with: .color(y.2)); c.stroke(limbLine(p(end.x - 4.6, end.y - 10.4), p(end.x, end.y - 9.6), p(end.x + 5.6, end.y - 10.4)), with: .color(.white.opacity(far ? 0.4 : 0.85)), lineWidth: 1.4)
+            } else if b.web { var f = Path(); f.move(to: p(end.x + 2, end.y - 3)); f.addLine(to: p(end.x + spread[0], end.y + drop[0])); f.addQuadCurve(to: p(end.x + spread[1], end.y + drop[1]), control: p(end.x + (spread[0] + spread[1]) / 2, end.y + 3)); f.addQuadCurve(to: p(end.x + spread[2] + 2, end.y + drop[2]), control: p(end.x + (spread[1] + spread[2]) / 2 + 1, end.y + 3.5)); f.closeSubpath()
                 volume(&c, f, far ? foot.1 : foot.0, far ? foot.2 : foot.1, foot.2, rim: 1.6)
             } else { var f = Path(); for i in 0..<3 { f.move(to: end); f.addLine(to: p(end.x + spread[i], end.y + drop[i])) }; if !b.upright { f.move(to: end); f.addLine(to: p(end.x + 7, end.y + 4)) }; c.stroke(f, with: .color(far ? foot.2 : foot.1), style: StrokeStyle(lineWidth: b.shank * 0.8, lineCap: .round)) }
         }
@@ -2669,7 +2804,8 @@ struct BodyFigure: View {
         case .long: for i in 0..<4 { let k = Double(i); volume(&c, plume(on(0.8, 0.05), lean + 24 - k * 11 + sweep, 58 - CGFloat(i) * 4, 14), i == 0 || e != "🦜" ? tc.0 : wingC.0, i == 0 || e != "🦜" ? tc.1 : wingC.1, tc.2, rim: 3) }
         case .fan:
             let m = p(o.x + 16, o.y - 2)
-            for i in 0..<15 { let a = -205 + Double(i) * 17 + sweep, f = plume(m, a, 76, 25); volume(&c, f, tc.0, tc.1, tc.2, rim: 3); c.drawLayer { l in l.clip(to: f); let q = a * .pi / 180; func ring(_ r: CGFloat, _ t: CGFloat, _ k: UInt32) { l.stroke(oval(m, r * 2, r * 2), with: .color(Color(hex: k)), lineWidth: t) }; _ = q; ring(74, 11, 0xF6EFE2); ring(64, 5, 0x2A1510); ring(58, 3, 0xC98A54) } }
+            for i in 0..<15 { let a = -205 + Double(i) * 17 + sweep, f = plume(m, a, 76, 25); let u: [UInt32]? = season == .autumn ? [[0xF46A4A, 0xC93420, 0x6E1208], [0xFFA24E, 0xEC7420, 0x8A3A08], [0xFFD86A, 0xF2AE2A, 0x94600A]][i % 3] : nil; if let u { volume(&c, f, Color(hex: u[0]), Color(hex: u[1]), Color(hex: u[2]), rim: 3) } else { volume(&c, f, tc.0, tc.1, tc.2, rim: 3) }; c.drawLayer { l in l.clip(to: f); let q = a * .pi / 180; func ring(_ r: CGFloat, _ t: CGFloat, _ k: UInt32) { l.stroke(oval(m, r * 2, r * 2), with: .color(Color(hex: k)), lineWidth: t) }; _ = q; ring(74, 11, 0xF6EFE2); ring(64, 5, 0x2A1510); ring(58, 3, 0xC98A54) } }
+            if season == .christmas { let col: [UInt32] = [0xFF4747, 0xFFD23F, 0x4BD06A, 0x55A8FF, 0xFF7BD0]; for i in 0..<15 { let q = CGFloat(-205 + Double(i) * 17 + sweep) * .pi / 180, z = p(m.x + cos(q) * 62, m.y + sin(q) * 62), k = Color(hex: col[i % 5]), on = 0.5 + 0.5 * sin(t * 2.6 + Double(i) * 2); c.fill(oval(z, 20, 20), with: .radialGradient(Gradient(colors: [k.opacity(0.35 + 0.45 * on), k.opacity(0)]), center: z, startRadius: 1, endRadius: 10)); volume(&c, oval(z, 6.4, 6.4), .white, k, k, rim: 1.2) } }
         case .peacock:
             let m = p(o.x + 6, o.y + 2), folded = asleep
             for row in 0..<3 { let n = folded ? 5 : 15 - row * 2, len: CGFloat = 104 - CGFloat(row) * 23
@@ -2725,7 +2861,7 @@ struct BodyFigure: View {
             q.addCurve(to: p(o.x, bottom), control1: p(o.x + rx, y + (bottom - y) * 0.75), control2: p(o.x + rx * 0.55, bottom)); q.addCurve(to: p(o.x - rx, y), control1: p(o.x - rx * 0.55, bottom), control2: p(o.x - rx, y + (bottom - y) * 0.75)); q.closeSubpath()
             volume(&c, q, .white, Color(hex: 0xF4F0E8), Color(hex: 0xA39A8A), rim: 8)
         }
-        if e == "🐔", stance == .quadSleep { for x in [150.0, 164.0] { volume(&c, oval(p(x, 230), 13, 16, x == 150 ? -8 : 10), .white, Color(hex: 0xF3E4CE), Color(hex: 0xB08E62), rim: 2.6) } }
+        if e == "🐔", stance == .quadSleep { let easter = season == .spring; egg(&c, p(150, 229), -8, easter ? [0xD8F0FF, 0x8CCBF5, 0x3A78A8] : [0xFFFFFF, 0xF3E4CE, 0xB08E62], bands: easter ? 0xFFF3B0 : nil); egg(&c, p(165, 229), 10, easter ? [0xFFE0EE, 0xF9A0C4, 0xA84A78] : [0xFFFFFF, 0xF3E4CE, 0xB08E62], bands: easter ? 0xFFFFFF : nil) }
     }
 
     /// Standing up, seen from the front: haunches, round feet, arms and a tail behind.
@@ -3901,6 +4037,7 @@ struct BodyFigure: View {
         if snack.plant { return !trophy && [.heavy, .heavyEat, .heavyNod].contains(stance) }
         if snack == .bone { return !trophy && [.sit, .eat, .stand].contains(stance) }
         if snack == .stick { return !trophy && !bare && [.corgi, .corgiNod].contains(stance) }
+        if let b = build.bird, !b.arms { return false }
         if species?.quad != nil { return !trophy && !bare && [.quad, .quadNod].contains(stance) }
         if snack == .corn { return !trophy && [.pig, .pigNod].contains(stance) }
         if snack == .daisy { return !trophy && [.cow, .cowNod].contains(stance) }

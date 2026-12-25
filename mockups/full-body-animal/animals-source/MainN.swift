@@ -20,6 +20,9 @@ func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<row
     if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "tall" {
       func f(_ e: String, _ o: Outfit?) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o).frame(width: 160, height: 200) }
       save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🦙", .flower); f("🦒", .scarf); f("🐪", .sunglasses) }); boards(HStack(spacing: 30) { f("🐆", .party); f("🐈‍⬛", .bowTie) }) }, CommandLine.arguments[1]); return }
+    if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "farmbirds" {
+      func f(_ e: String, _ o: Outfit?, _ m: Int, _ d: Double? = nil) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1.3, wear: o.map(BodyWear.init), hat: o, month: m, touched: d).frame(width: 160, height: 200) }
+      save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🐓", .beret, 7); f("🦃", .topHat, 10); f("🦆", .party, 10) }); boards(HStack(spacing: 30) { f("🐔", .flower, 6, 3.1); f("🪿", .bow, 2, 2.2) }) }, CommandLine.arguments[1]); return }
     if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "safari" {
       func f(_ e: String, _ o: Outfit?, _ m: Int) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o, month: m).frame(width: 160, height: 200) }
       save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🐘", .party, 10); f("🦛", .sunglasses, 7); f("🦏", .topHat, 12) }); boards(HStack(spacing: 30) { f("🦣", .scarf, 1); f("🐩", .beret, 4) }) }, CommandLine.arguments[1]); return }

@@ -42,6 +42,19 @@ func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<row
             HStack(spacing: 0) { b("Christmas", "🦔", .idle, .santa, .christmas, m: 12); b("Winter", "🦔", .idle, .scarf, .winter, m: 1); b("Spring", "🦔", .idle, m: 4); b("Summer", "🦔", .idle, m: 7) }
             HStack(spacing: 0) { b("Autumn", "🦔", .idle, m: 10); b("Tapped", "🦔", .leap, m: 12); b("Curled up", "🦔", .curl, nil, .pyjamas, m: 12); b("Stretching", "🦔", .stretch, m: 4) }
         }.padding(18).background(bg), a[2] + ".png"); return }
+    if a[1] == "peck" {
+        func b(_ e: String, _ w: BodyWear, _ h: Outfit) -> some View { BodyFigure(kind: BodyKind(e)!, act: .eat, since: 1, length: 2, t: 1.3, wear: w, hat: h, month: 1).frame(width: 190, height: 237.5).padding(.horizontal, 20) }
+        save(VStack(spacing: 0) { HStack(spacing: 0) { ForEach(["🐓", "🐔", "🦃", "🦆", "🪿"], id: \.self) { b($0, .winter, .scarf) } }; HStack(spacing: 0) { ForEach(["🐓", "🐔", "🦃", "🦆", "🪿"], id: \.self) { b($0, .awards, .bowTie) } } }.background(bg), a[2] + ".png"); return }
+    if a[1] == "six" {
+        func b(_ n: String, _ e: String, _ act: BodyAct, _ hat: Outfit? = nil, _ wear: BodyWear? = nil, m: Int = 10, s: Double = 0.6, d: Double? = nil) -> some View { VStack { BodyFigure(kind: BodyKind(e)!, act: act, since: s, length: 2, t: 1.3, wear: wear, hat: hat, month: m, touched: d).frame(width: 190, height: 237.5); Text(n).font(.system(size: 14, weight: .medium)).foregroundStyle(.white.opacity(0.9)) }.padding(.horizontal, 20) }
+        save(VStack(spacing: 10) {
+            HStack(spacing: 0) { b("The rooster", "🐓", .idle); b("Pecking", "🐓", .eat, s: 1); b("Tapped: it calls the sun", "🐓", .leap); b("Then its feathers fall", "🐓", .idle, d: 1.7) }
+            HStack(spacing: 0) { b("The hen and her chick", "🐔", .idle); b("Tapped: she drops an egg", "🐔", .leap, s: 0.45); b("It cracks…", "🐔", .idle, d: 2.0); b("…and a chick is born", "🐔", .idle, d: 3.0) }
+            HStack(spacing: 0) { b("Spring: three chicks", "🐔", .idle, .flower, .spring, m: 4); b("Spring: painted eggs", "🐔", .curl, nil, .pyjamas, m: 4); b("Pecking", "🐔", .eat, m: 4, s: 1); b("Winter", "🐔", .idle, .scarf, .winter, m: 1) }
+            HStack(spacing: 0) { b("The turkey in autumn", "🦃", .idle); b("Tapped: feathers everywhere", "🦃", .leap); b("They rock down", "🦃", .idle, d: 1.8); b("December", "🦃", .idle, .santa, .christmas, m: 12) }
+            HStack(spacing: 0) { b("The duck's rain boots", "🦆", .idle); b("Tapped: splash", "🦆", .leap); b("In its puddle", "🦆", .idle, d: 1.6); b("Summer: bare feet", "🦆", .walk, .sunglasses, .summer, m: 7) }
+            HStack(spacing: 0) { b("The goose", "🪿", .idle); b("Pecking", "🪿", .eat, s: 1); b("Tapped: it drops an egg", "🪿", .leap, s: 0.45); b("…a golden one!", "🪿", .idle, d: 2.2) }
+        }.padding(18).background(bg), a[2] + ".png"); return }
     if a[1] == "five" {
         func b(_ n: String, _ e: String, _ act: BodyAct, _ hat: Outfit? = nil, _ wear: BodyWear? = nil, m: Int = 10, s: Double = 0.5) -> some View { VStack { BodyFigure(kind: BodyKind(e)!, act: act, since: s, length: 2, t: 1.3, wear: wear, hat: hat, month: m).frame(width: 200, height: 250); Text(n).font(.system(size: 14, weight: .medium)).foregroundStyle(.white.opacity(0.9)) }.padding(.horizontal, 20) }
         save(VStack(spacing: 10) {
