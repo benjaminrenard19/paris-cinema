@@ -972,12 +972,15 @@ RECENT_GAP = 12                                   # days between two of them at 
 COUNTRY_ALIASES = {"USA": "United States", "UK": "United Kingdom"}
 
 
-def recent_films(country_ids, today):
-    """Well-rated or very popular films from data/paris-cinema.json, with the day they may join."""
+def recent_films(country_ids, today, keep=()):
+    """Well-rated or very popular films from data/paris-cinema.json, with the day they may join.
+    Films in `keep` (answers of days that can no longer change) stay even when a cinema shows them again."""
     app = load(DATA / "paris-cinema.json", {})
     box = load(DATA / "boxoffice.json", {})
     showing = set()
     for fid, s in (app.get("showtimes") or {}).items():
+        if fid in keep:
+            continue
         if any(day >= today.isoformat() for c in s.get("cinemas", []) for day in c.get("times", {})):
             showing.add(fid)
     out = []
@@ -1079,14 +1082,16 @@ def build(animation=False, classics=False, replan=False):
     films.sort(key=lambda x: -x["p"])
 
     # Recent films from the app's listings (not already in Wikidata's list)
+    first_free = max(0, day_index(today) + 3)  # a margin for phones still on yesterday's list
+    daily = load(DAILY, [])
     by_name = {v[1]: q for q, v in countries.items()}
-    recent = [(it, join, hit) for it, join, ac, hit in recent_films(by_name, today) if not ac or ac not in acs]
+    locked = {q for q in daily[:first_free] if q}  # a film back in a cinema keeps the day it already has
+    recent = [(it, join, hit) for it, join, ac, hit in recent_films(by_name, today, locked)
+              if not ac or ac not in acs]
     films += [it for it, *_ in recent]
     known = {x["id"] for x in films}
 
     # The plan: past days never change; days from `first_free` on may still be adjusted
-    first_free = max(0, day_index(today) + 3)  # a margin for phones still on yesterday's list
-    daily = load(DAILY, [])
     for n, q in enumerate(daily):
         if q not in known and n >= first_free:
             daily[n] = None  # a film that left the list: re-picked below

@@ -864,7 +864,7 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/41/cf/41cf7861593b6db329d061fbed8e0577.jpg",
   "checked": "2026-12-15",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-1000039911": {
   "ac": 1000039911,
@@ -1306,6 +1306,22 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/82/e2/82e2dc1d0c633d085ed4ec645f9396b7.jpg",
   "checked": "2026-12-12",
   "backfilled": "2026-12-16"
+ },
+ "rep-1000053308": {
+  "ac": 1000053308,
+  "title": "Irandu Vaanam",
+  "duration": 159,
+  "genre": "Drama, romance",
+  "year": "2026",
+  "dir": "Ram Kumar",
+  "cast": "Mamitha Baiju, Vishnu Vishal",
+  "origin": "India",
+  "lang": [
+   "ta"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/img/be/bb/bebb6c6537cc519d63ed3a3b93f247ac.jpg",
+  "checked": "2026-12-25",
+  "backfilled": "2026-12-25"
  },
  "rep-1000053408": {
   "ac": 1000053408,
@@ -2527,6 +2543,24 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-126310": {
+  "ac": 126310,
+  "title": "Le Fils unique",
+  "duration": 87,
+  "genre": "Comedy-drama",
+  "year": "1936",
+  "dir": "Yasujirô Ozu",
+  "cast": "Chôko Iida, Shin'ichi Himori, Masao Hayama",
+  "origin": "Japan",
+  "press": 4.6,
+  "spect": 4.1,
+  "lang": [
+   "de",
+   "ja"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/210/101/21010138_20130604151915479.jpg",
+  "checked": "2026-12-25"
+ },
  "rep-126540": {
   "ac": 126540,
   "title": "L'Homme d'Istanbul",
@@ -3444,7 +3478,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-157": {
   "ac": 157,
@@ -3587,6 +3621,23 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/01/14/08/39/1848157.jpg",
   "checked": "2026-12-14"
+ },
+ "rep-1646": {
+  "ac": 1646,
+  "title": "Cluny Brown (La Folle ingénue)",
+  "duration": 100,
+  "genre": "Comedy, romance",
+  "year": "1946",
+  "dir": "Ernst Lubitsch",
+  "cast": "Jennifer Jones, Peter Lawford, Charles Boyer",
+  "origin": "USA",
+  "press": 4.5,
+  "spect": 4.2,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/20/01/24/14/03/4059573.jpg",
+  "checked": "2026-12-25"
  },
  "rep-166": {
   "ac": 166,
@@ -4231,6 +4282,23 @@
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
  },
+ "rep-190740": {
+  "ac": 190740,
+  "title": "Les Chants de Mandrin",
+  "duration": 97,
+  "genre": "Adventure, drama, historical",
+  "year": "2011",
+  "dir": "Rabah Ameur-Zaïmeche",
+  "cast": "Jacques Nolot, Christian Milia-Darmezin, Kenji Levan",
+  "origin": "France",
+  "press": 3.6,
+  "spect": 2.4,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/87/71/13/19959088.jpg",
+  "checked": "2026-12-25"
+ },
  "rep-19191": {
   "ac": 19191,
   "title": "C'est ma femme",
@@ -4590,7 +4658,7 @@
    "en",
    "ja"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-2043": {
   "ac": 2043,
@@ -5428,6 +5496,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/15/06/09/14/32/425117.jpg",
   "checked": "2026-12-19"
  },
+ "rep-228863": {
+  "ac": 228863,
+  "title": "Krampus",
+  "duration": 98,
+  "genre": "Comedy, horror, fantasy",
+  "year": "2015",
+  "dir": "Michael Dougherty",
+  "cast": "Toni Collette, Adam Scott, David Koechner",
+  "origin": "USA",
+  "press": 3.0,
+  "spect": 2.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/03/22/16/50/312492.jpg",
+  "checked": "2026-12-25"
+ },
  "rep-229182": {
   "ac": 229182,
   "title": "Green Room",
@@ -5846,7 +5931,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-246281": {
   "ac": 246281,
@@ -6642,6 +6727,24 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/61/15/19209170.jpg",
   "checked": "2026-12-12",
   "backfilled": "2026-12-16"
+ },
+ "rep-26663": {
+  "ac": 26663,
+  "title": "Les Misérables, époque 1",
+  "duration": 87,
+  "genre": "Drama",
+  "year": "1957",
+  "dir": "Jean-Paul Le Chanois",
+  "cast": "Jean Gabin, Danièle Delorme, Bernard Blier",
+  "origin": "Italy, France, Allemagne De L'est",
+  "spect": 3.8,
+  "lang": [
+   "fr",
+   "la"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/65/56/18/19649803.jpg",
+  "checked": "2026-12-25",
+  "backfilled": "2026-12-25"
  },
  "rep-26802": {
   "ac": 26802,
@@ -8595,7 +8698,7 @@
   "lang": [
    "tr"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-325263": {
   "ac": 325263,
@@ -9265,6 +9368,23 @@
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
  },
+ "rep-37270": {
+  "ac": 37270,
+  "title": "Le Grand restaurant",
+  "duration": 88,
+  "genre": "Comedy",
+  "year": "1966",
+  "dir": "Jacques Besnard",
+  "cast": "Louis de Funès, Bernard Blier, Maria-Rosa Rodriguez",
+  "origin": "France",
+  "spect": 3.7,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/27/be/27bee0fb590d1210cfba0f16d1e51ab7.jpg",
+  "checked": "2026-12-25",
+  "backfilled": "2026-12-25"
+ },
  "rep-37485": {
   "ac": 37485,
   "title": "Le Voyage de Chihiro",
@@ -9527,7 +9647,7 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/76/76/96/19306127.jpg",
   "checked": "2026-12-18",
-  "backfilled": "2026-12-18"
+  "backfilled": "2026-12-25"
  },
  "rep-3984": {
   "ac": 3984,
@@ -10536,6 +10656,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/03/21/14/47/5791881.jpg",
   "checked": "2026-12-04"
  },
+ "rep-49340": {
+  "ac": 49340,
+  "title": "Le Distrait",
+  "duration": 85,
+  "genre": "Comedy",
+  "year": "1970",
+  "dir": "Pierre Richard",
+  "cast": "Pierre Richard, Marie-Christine Barrault, Maria Pacôme",
+  "origin": "France",
+  "spect": 3.2,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/74/37/53/19255027.jpg",
+  "checked": "2026-12-25",
+  "backfilled": "2026-12-25"
+ },
  "rep-49368": {
   "ac": 49368,
   "title": "L'Heure de la libération a sonné",
@@ -10949,7 +11086,7 @@
    "ja",
    "es"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-5534": {
   "ac": 5534,
@@ -11496,6 +11633,23 @@
   "spect": 3.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/6a/96/6a96af610984f98b3795ac96ab9afe28.jpg",
   "checked": "2026-12-02"
+ },
+ "rep-6260": {
+  "ac": 6260,
+  "title": "Printemps tardif",
+  "duration": 108,
+  "genre": "Drama",
+  "year": "1949",
+  "dir": "Yasujirô Ozu",
+  "cast": "Chishû Ryû, Setsuko Hara, Yumeji Tsukioka",
+  "origin": "Japan",
+  "spect": 4.3,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/07/17/16/53/5341973.jpg",
+  "checked": "2026-12-25",
+  "backfilled": "2026-12-25"
  },
  "rep-6300": {
   "ac": 6300,
@@ -12265,7 +12419,7 @@
    "pl",
    "ro"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-25"
  },
  "rep-8299": {
   "ac": 8299,
