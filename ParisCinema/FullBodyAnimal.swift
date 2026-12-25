@@ -205,6 +205,11 @@ struct Species: Equatable {
             "🦨": Species(coat: [0x55534D, 0x34332E, 0x12110F, 0x24231F], belly: nil, feet: [0x55534D, 0x2E2D29, 0x100F0D], tail: .none, quad: Build(top: 170, low: 214, leg: 11.5, hoof: false, head: CGPoint(x: 69, y: 164), neck: 15, arch: 12, tail: .plume, hair: [0xFFFDF6, 0xEDE5D9, 0x9E9587], hide: .skunk, treat: "🍓", specs: 0, bite: 24, biteAt: CGPoint(x: 0, y: 37))),
             "🦫": Species(coat: [0xC0986C, 0x9A7250, 0x48301F, 0x745239], belly: 0xCBA67A, feet: [0x6B5A50, 0x43362F, 0x1D1613], tail: .none, quad: Build(top: 164, low: 219, leg: 12, hoof: false, head: CGPoint(x: 69, y: 162), neck: 18, arch: 16, tail: .paddle, hair: [0x7E7068, 0x54483F, 0x241D19], treat: "🪵", specs: -2, bite: 30, biteAt: CGPoint(x: 0, y: 37))),
             "🦔": Species(coat: [0xFFF4E0, 0xF5DDB9, 0xB08A5E, 0xD3B187], belly: nil, feet: [0xFFC9B8, 0xEE9F8C, 0xA4604F], tail: .none, quad: Build(top: 168, low: 226, leg: 9, hoof: false, sole: 1.9, head: CGPoint(x: 72, y: 184), neck: 15, arch: 38, hair: [0xA9764A, 0x6B4122, 0x4A2A14], hide: .quills, treat: "🍄", specs: 5, bite: 24, biteAt: CGPoint(x: 0, y: 29))),
+            "🐘": Species(coat: [0xC2C6C2, 0x979B97, 0x4B4D4B, 0x6F726F], belly: nil, feet: [0xAEB2AE, 0x7F827F, 0x3E403E], tail: .none, quad: Build(top: 132, low: 204, leg: 21, hoof: false, sole: 1.2, head: CGPoint(x: 70, y: 136), grow: 1.06, neck: 22, hump: 2, tail: .tuft, hair: [0x5F615F, 0x3D3E3D, 0x1B1C1B], treat: "🥜", specs: -6, chin: 9, bite: 24, biteAt: CGPoint(x: 13, y: 50))),
+            "🦣": Species(coat: [0xBE9470, 0x966D4C, 0x3E2817, 0x6B4A31], belly: nil, feet: [0x8A674A, 0x5C4029, 0x2A1A0E], tail: .none, quad: Build(top: 132, low: 204, leg: 21, hoof: false, sole: 1.2, head: CGPoint(x: 70, y: 134), grow: 1.04, neck: 22, hump: 10, tuck: -2, tail: .tuft, hair: [0x8A6344, 0x5C3E27, 0x2A1A0E], hide: .shaggy, treat: "🌻", specs: -4, chin: 11, bite: 26, biteAt: CGPoint(x: 14, y: 50))),
+            "🦏": Species(coat: [0xB9B3AD, 0x8E8883, 0x3F3B38, 0x64605C], belly: nil, feet: [0x8E8883, 0x5E5955, 0x2B2826], tail: .none, quad: Build(top: 148, low: 207, leg: 19, hoof: false, sole: 1.25, head: CGPoint(x: 68, y: 156), neck: 24, hump: 5, tail: .tuft, hair: [0x5E5955, 0x3A3634, 0x191716], hide: .plates, treat: "🍃", specs: -9, bite: 27, biteAt: CGPoint(x: 1, y: 38))),
+            "🦛": Species(coat: [0xBDBFBE, 0x989A9A, 0x524C4D, 0x757171], belly: 0xB98F8C, feet: [0x989494, 0x6B6565, 0x302B2B], tail: .none, quad: Build(top: 150, low: 217, leg: 18, hoof: false, sole: 1.25, head: CGPoint(x: 70, y: 164), neck: 24, tuck: -2, tail: .puff, hair: [0xBDBFBE, 0x989A9A, 0x524C4D], treat: "🍉", specs: -10, bite: 31, biteAt: CGPoint(x: 0, y: 39))),
+            "🐩": Species(coat: [0xFFFFFF, 0xECECEF, 0x8E8F98, 0xC9CAD1], belly: nil, feet: [0xE2E3E8, 0xB9BAC2, 0x6A6B75], tail: .none, quad: Build(top: 158, low: 202, leg: 9.5, hoof: false, sole: 1.7, head: CGPoint(x: 68, y: 130), neck: 14, tuck: 7, tail: .pompon, hair: [0xFFFFFF, 0xECECEF, 0x9A9BA5], hide: .pompons, treat: "🥐", specs: 0, bite: 30, biteAt: CGPoint(x: 0, y: 31))),
             "🐴": Species(coat: [0xD2BF7C, 0xAF9B52, 0x5E4F24, 0x8A7839], belly: nil, feet: [0x6A5A48, 0x3F3328, 0x1E1711], tail: .none, quad: Build(top: 124, low: 174, leg: 13, head: CGPoint(x: 68, y: 92), neck: 17, tuck: 7, tail: .flow, treat: "🍎", bite: 27, biteAt: CGPoint(x: 1, y: 45))),
             "🦄": Species(coat: [0xFFFFFF, 0xF0EDF8, 0xA79AC8, 0xD3CAE6], belly: nil, feet: [0xF5B8EC, 0xD77FD2, 0x8E4590], tail: .none, quad: Build(top: 125, low: 174, leg: 12.5, head: CGPoint(x: 68, y: 94), neck: 16, tuck: 7, tail: .flow, hair: [0xF07BF5, 0xC33CD6, 0x7A1C94], treat: "🍭", bite: 31, biteAt: CGPoint(x: 3, y: 46))),
             "🫎": Species(coat: [0xAE7450, 0x85503A, 0x43261A, 0x653B2A], belly: nil, feet: [0x5A4338, 0x35241C, 0x170E0A], tail: .none, quad: Build(top: 120, low: 170, leg: 12.5, head: CGPoint(x: 70, y: 100), grow: 1.36, neck: 14, hump: 13, tuck: 6, sock: 0xC9A883, tail: .puff, hair: [0xC9A883, 0x9A6B4B, 0x5A3420], treat: "🌿", specs: 7, bite: 28, biteAt: CGPoint(x: 0, y: 31))),
@@ -1452,7 +1457,7 @@ struct BodyFigure: View {
     // MARK: The animals on four legs, each with its build
 
     /// How high it jumps: less for the tall ones, to keep their heads on the stage.
-    private var spring: CGFloat { build.head.y < 60 ? 1 : build.head.y < 80 ? 8 : build.head.y < 100 ? 14 : 22 }
+    private var spring: CGFloat { species?.emoji == "🐘" || species?.emoji == "🦣" ? 6 : build.head.y < 60 ? 1 : build.head.y < 80 ? 8 : build.head.y < 100 ? 14 : 22 }
     private var build: Species.Build { species?.quad ?? Species.Build() }
 
     private func quad(_ c: inout GraphicsContext) {
@@ -1460,7 +1465,7 @@ struct BodyFigure: View {
         if let b = build.bird { bird(&c, b); return }
         let B = build, T = B.top, L = B.low, H = (T + L) / 2, R = (L - T) / 2
         let breath = wave(asleep ? 1.4 : 2.1, 1.1), run = act == .walk ? wave(8.5, 8) : 0, wag = wave(act == .prop ? 8 : 3, act == .prop ? 5 : 2)
-        let hair = (Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2])), legs = species?.legs.map { $0.map { Color(hex: $0) } }
+        let hair = B.hide == .pompons ? puffs : (Color(hex: B.hair[0]), Color(hex: B.hair[1]), Color(hex: B.hair[2])), legs = species?.legs.map { $0.map { Color(hex: $0) } }
         func leg(_ from: P, _ to: P, _ w: CGFloat, far: Bool = false, _ deg: Double = 0) {
             // A hedgehog's are tiny, just out of its tummy
             let tiny = B.hide == .quills, b = tiny && abs(from.x - to.x) > 18 ? mix(from, to, 0.72) : to, a = tiny ? mix(from, b, max(0, 1 - 12 / max(1, hypot(b.x - from.x, b.y - from.y)))) : from
@@ -1475,7 +1480,7 @@ struct BodyFigure: View {
             let l = limb([a, mix(a, b, 0.52), p(b.x, b.y - 6)], bend: 0) { t in B.low < 190 ? w * (1 - 0.56 * min(1, t * 1.7) + 0.11 * exp(-pow((t - 0.6) / 0.09, 2))) : w - (w * 0.44) * min(1, t * 1.25) }
             if let q = legs { volume(&c, l, far ? q[3] : q[0], far ? q[3] : q[1], q[2], rim: 4) } else if far { volume(&c, l, coat.far, coat.far, coat.dark, rim: 3) } else { soft(&c, l, 4.5, joint: (a, mix(a, b, 0.55))) }
             if let k = B.sock { c.drawLayer { q in q.clip(to: l); q.addFilter(.blur(radius: 2)); q.fill(oval(p(b.x, b.y), 40, 40), with: .color(Color(hex: k).opacity(far ? 0.55 : 0.9))) } }
-            if B.hide == .pompons { volume(&c, fleece(p(b.x, b.y - 12), 13, 11, 8).union(oval(p(b.x, b.y - 12), 18, 16)), far ? coat.far : .white, far ? coat.far : coat.base, coat.dark, rim: 3) }
+            if B.hide == .pompons { volume(&c, fleece(p(b.x, b.y - 12), 13, 11, 8).union(oval(p(b.x, b.y - 12), 18, 16)), far ? puffs.1 : puffs.0, puffs.1, puffs.2, rim: 3); if far { c.fill(fleece(p(b.x, b.y - 12), 13, 11, 8).union(oval(p(b.x, b.y - 12), 18, 16)), with: .color(Color(hex: 0x6A6B85).opacity(0.22))) } }
             if B.hide == .rosettes { c.drawLayer { q in q.clip(to: l); for i in 0..<7 { let m = mix(a, b, 0.08 + 0.12 * CGFloat(i)); q.fill(oval(p(m.x + (i % 2 == 0 ? -3.4 : 3), m.y), 3.6, 3), with: .color(Color(hex: 0x6B4318).opacity(far ? 0.5 : 0.85))) } } }
             if B.hide == .stripes { c.drawLayer { q in q.clip(to: l); for i in 0..<5 { let m = mix(a, b, 0.25 + 0.15 * CGFloat(i)); q.fill(oval(m, 40, 3.4, 8), with: .color(Color(hex: 0x1E1E22).opacity(far ? 0.7 : 0.95))) } } }
         }
@@ -1524,7 +1529,7 @@ struct BodyFigure: View {
             }
             soft(&c, q, 7, joint: (p(from.x - 2, from.y + 6), mix(from, to, 0.75))); hide(&c, q, neck: true)
         }
-        func dress(_ b: Path) { soft(&c, b, 12); hide(&c, b, neck: false); if let k = species?.belly { c.drawLayer { l in l.clip(to: b); l.addFilter(.blur(radius: 4)); l.fill(oval(p(118, asleep || stance == .quadStretch ? 236 : L + 3), 112, 20), with: .color(Color(hex: k).opacity(0.9))) } }; cloth(&c, b, Path(CGRect(x: 100, y: 0, width: 36, height: 260))); if B.hide == .quills { onQuills(&c, b) } }
+        func dress(_ b: Path) { soft(&c, b, 12); hide(&c, b, neck: false); if let k = species?.belly { c.drawLayer { l in l.clip(to: b); l.addFilter(.blur(radius: 4)); l.fill(oval(p(118, asleep || stance == .quadStretch ? 236 : L + 3), 112, 20), with: .color(Color(hex: k).opacity(0.9))) } }; cloth(&c, b, Path(CGRect(x: 100, y: 0, width: 36, height: 260))); if B.hide == .quills { onQuills(&c, b) }; if snowed { snow(&c, b) } }
         switch stance {
         case .quadStretch:
             tail(p(170, T + 26), -26)
@@ -1691,6 +1696,11 @@ struct BodyFigure: View {
             case "🦡": evening ? lantern(&l) : blueberries(&l)
             case "🦨": rose(&l)
             case "🦫": birch(&l)
+            case "🐘": peanuts(&l)
+            case "🦣": season == .summer ? iceLolly(&l) : season == .spring || season == .autumn ? sunflower(&l) : firSprig(&l)
+            case "🦏": leafyBranch(&l)
+            case "🦛": if stance == .quadNod { l.translateBy(x: 0, y: -6) }; melon(&l)
+            case "🐩": baguette(&l)
             case "🦔" where season == .christmas: candyCane(&l)
             case "🦔": if stance == .quadNod { l.translateBy(x: -10, y: -7); l.rotate(by: .degrees(16)) }; forage(&l)
             default: l.draw(Text(verbatim: build.treat).font(.system(size: build.bite)), at: .zero)
@@ -1788,6 +1798,106 @@ struct BodyFigure: View {
             l.fill(oval(p(-11, -14), 5, 9, 32), with: .color(.white.opacity(0.7))) }
     }
 
+    /// The mammoth is at home in winter: snow stays on it.
+    private var snowed: Bool { species?.emoji == "🦣" && (season == .winter || season == .christmas) }
+
+    private func snow(_ c: inout GraphicsContext, _ b: Path) {
+            let k = b.boundingRect
+            func top(_ x: CGFloat) -> CGFloat { var y = k.minY; while y < k.maxY, !b.contains(p(x, y)) { y += 1 }; return y }
+            // Fresh snow, lying on its back in soft heaps
+            var w = Path()
+            for (f, z, h) in [(0.35, 17, 9), (0.45, 25, 12), (0.58, 28, 13), (0.7, 26, 12), (0.8, 21, 10), (0.88, 14, 7)] as [(CGFloat, CGFloat, CGFloat)] { let x = k.minX + k.width * f; w = w.union(oval(p(x, top(x) - 1), z, h, Double(f - 0.5) * 62)) }
+            volume(&c, w, .white, Color(hex: 0xF1F7FF), Color(hex: 0x9DB9D8), rim: 3)
+            for (x, y) in [(0.66, 21.0), (0.8, 25.0), (0.74, 34.0), (0.9, 27.0)] as [(CGFloat, CGFloat)] { let q = k.minX + k.width * x; volume(&c, oval(p(q, top(q) + y), 6, 4.6), .white, Color(hex: 0xF1F7FF), Color(hex: 0x9DB9D8), rim: 1.2) }
+    }
+
+    /// The colour of the poodle's pompons: pink in spring, sky blue in summer, apricot in autumn, white in winter.
+    private var puffs: (Color, Color, Color) {
+        switch season {
+        case .spring: return (Color(hex: 0xFFF1F6), Color(hex: 0xFBC6DA), Color(hex: 0xB8708F))
+        case .summer: return (Color(hex: 0xF0FAFF), Color(hex: 0xBFE1F8), Color(hex: 0x6592B5))
+        case .autumn: return (Color(hex: 0xFFF5E8), Color(hex: 0xF9CFA4), Color(hex: 0xB47C48))
+        default: return (.white, Color(hex: 0xECECEF), Color(hex: 0x9A9BA5))
+        }
+    }
+
+    private func peanuts(_ c: inout GraphicsContext) {
+        for (x, y, a) in [(-5.0, 5.0, -34.0), (6.0, 3.0, 28.0)] as [(CGFloat, CGFloat, Double)] { c.drawLayer { l in
+            l.translateBy(x: x, y: y); l.rotate(by: .degrees(a))
+            var q = Path(); q.move(to: p(0, -13)); q.addCurve(to: p(4.6, 0), control1: p(9, -13), control2: p(7.4, -4)); q.addCurve(to: p(0, 14), control1: p(9.6, 5), control2: p(9, 14)); q.addCurve(to: p(-4.6, 0), control1: p(-9, 14), control2: p(-9.6, 5)); q.addCurve(to: p(0, -13), control1: p(-7.4, -4), control2: p(-9, -13)); q.closeSubpath()
+            volume(&l, q, Color(hex: 0xFBDFA6), Color(hex: 0xE2B469), Color(hex: 0x8E6226), rim: 3)
+            l.drawLayer { k in k.clip(to: q); var g = Path(); for x in [-3.4, 0, 3.4] as [CGFloat] { g.move(to: p(x, -11)); g.addQuadCurve(to: p(x, 12), control: p(x * 0.3, 0)) }; for y in [-7.5, 4, 8.5] as [CGFloat] { g.move(to: p(-6, y)); g.addQuadCurve(to: p(6, y), control: p(0, y + 2.4)) }; k.stroke(g, with: .color(Color(hex: 0x9A6B2C).opacity(0.5)), lineWidth: 0.9) }
+        } }
+    }
+    private func sunflower(_ c: inout GraphicsContext) {
+        let g = (Color(hex: 0x9BDB6B), Color(hex: 0x4FA53A), Color(hex: 0x1F5B1E))
+        c.stroke(limbLine(p(0, 0), p(3, 12), p(-2, 22)), with: .color(g.1), style: StrokeStyle(lineWidth: 3, lineCap: .round)); volume(&c, oval(p(7, 16), 13, 6, -24), g.0, g.1, g.2, rim: 1.6)
+        for ring in 0..<2 { for i in 0..<12 { let a = (CGFloat(i) + CGFloat(ring) * 0.5) * .pi / 6, r: CGFloat = ring == 0 ? 11 : 9.4; volume(&c, oval(p(cos(a) * r, sin(a) * r), 10, 5.4, Double(a) * 180 / .pi), Color(hex: 0xFFE873), Color(hex: ring == 0 ? 0xF7AE1D : 0xFFC928), Color(hex: 0xB0700A), rim: 1.2) } }
+        volume(&c, oval(p(0, 0), 14, 14), Color(hex: 0x9A5F30), Color(hex: 0x663512), Color(hex: 0x331603), rim: 2.6)
+        for i in 0..<10 { let a = CGFloat(i) * 2.4, r = 1.6 * sqrt(CGFloat(i)); c.fill(oval(p(cos(a) * r, sin(a) * r), 1.3, 1.3), with: .color(Color(hex: 0xE9B45C).opacity(0.75))) }
+    }
+    private func iceLolly(_ c: inout GraphicsContext) {
+        volume(&c, Path(roundedRect: CGRect(x: -2.6, y: -12, width: 5.2, height: 16), cornerRadius: 2.4), Color(hex: 0xF7DFB2), Color(hex: 0xDDB87C), Color(hex: 0x94703A), rim: 1.4)
+        let q = Path(roundedRect: CGRect(x: -9, y: -1, width: 18, height: 26), cornerRadius: 8.5)
+        volume(&c, q, Color(hex: 0xFF9DBB), Color(hex: 0xF2588A), Color(hex: 0x9A1F4E), rim: 3)
+        c.drawLayer { l in l.clip(to: q); l.fill(Path(CGRect(x: -10, y: 8, width: 20, height: 8)), with: .color(Color(hex: 0xFFE27A).opacity(0.95))); l.fill(Path(CGRect(x: -10, y: 16, width: 20, height: 12)), with: .color(Color(hex: 0x6FC6F2).opacity(0.95))); l.fill(Path(roundedRect: CGRect(x: -6, y: 2, width: 3, height: 17), cornerRadius: 1.5), with: .color(.white.opacity(0.55))) }
+        let k = CGFloat((t * 0.4).truncatingRemainder(dividingBy: 1)); c.fill(oval(p(3, 26 + 9 * k * k), 3, 4), with: .color(Color(hex: 0x6FC6F2).opacity(Double(1 - k))))
+    }
+    private func firSprig(_ c: inout GraphicsContext) {
+        c.stroke(limbLine(p(-3, -6), p(0, 8), p(6, 22)), with: .color(Color(hex: 0x7A4A22)), style: StrokeStyle(lineWidth: 2.6, lineCap: .round))
+        for i in 0..<7 { let y = -3 + CGFloat(i) * 3.8, x = y * 0.2 + (y > 8 ? (y - 8) * 0.25 : 0); for s in [-1, 1] as [CGFloat] { let a = CGFloat.pi / 2 - s * (0.95 - CGFloat(i) * 0.07), n = 17 - CGFloat(i) * 1.1; leaf(&c, p(x, y), Double(a) * 180 / .pi, n, i % 2 == 0 ? [0x7CC47A, 0x2E8A48, 0x0F4A24] : [0x5FAE66, 0x21713B, 0x0B3A1C]) } }
+        for (x, y) in [(-4.0, 1.0), (2.5, 3.0), (-1.0, 6.5)] as [(CGFloat, CGFloat)] { volume(&c, oval(p(x, y), 6.4, 6.4), Color(hex: 0xFF8A80), Color(hex: 0xDF2A35), Color(hex: 0x7E0A18), rim: 1.4) }
+    }
+    private func leafyBranch(_ c: inout GraphicsContext) {
+        c.stroke(limbLine(p(-29, 2), p(0, -5), p(31, 3)), with: .color(Color(hex: 0x7A4E2A)), style: StrokeStyle(lineWidth: 3.6, lineCap: .round))
+        for (x, y, a, n) in [(-29.0, 1.0, 196.0, 17.0), (-23.0, 0.0, 122.0, 18.0), (-12.0, -1.5, 74.0, 20.0), (0.0, -2.0, 104.0, 18.0), (12.0, -1.0, 62.0, 20.0), (22.0, 1.0, 108.0, 17.0), (30.0, 3.0, 14.0, 18.0), (26.0, 1.0, -48.0, 14.0), (-24.0, 0.0, 238.0, 14.0)] as [(CGFloat, CGFloat, Double, CGFloat)] { leaf(&c, p(x, y), a, n, [0xB4E67C, 0x5DB143, 0x24661F]) }
+    }
+    private func melon(_ c: inout GraphicsContext) {
+        func half(_ r: CGFloat) -> Path { var q = Path(); q.move(to: p(-r, -5)); q.addCurve(to: p(r, -5), control1: p(-r * 0.92, r * 1.18 - 5), control2: p(r * 0.92, r * 1.18 - 5)); q.closeSubpath(); return q }
+        c.rotate(by: .degrees(-7))
+        volume(&c, half(26), Color(hex: 0x6CC06A), Color(hex: 0x2C8A45), Color(hex: 0x0F4A22), rim: 2.6); c.fill(half(22.6), with: .color(Color(hex: 0xEFF9D8)))
+        volume(&c, half(20.6), Color(hex: 0xFF8A86), Color(hex: 0xF4434F), Color(hex: 0xB5192E), rim: 3)
+        for (x, y) in [(-12.0, 0.0), (-4.5, 3.5), (4.5, 3.5), (12.0, 0.0), (0.0, 9.0)] as [(CGFloat, CGFloat)] { c.fill(oval(p(x, y), 2.5, 3.8), with: .color(Color(hex: 0x3A1512))) }
+    }
+    private func baguette(_ c: inout GraphicsContext) {
+        c.rotate(by: .degrees(-8))
+        let q = Path(roundedRect: CGRect(x: -35, y: -6.5, width: 72, height: 13), cornerRadius: 6.5)
+        volume(&c, q, Color(hex: 0xF9D08C), Color(hex: 0xDA9A48), Color(hex: 0x86501A), rim: 3.4)
+        c.drawLayer { l in l.clip(to: q); for x in [-26, -14, -2, 10, 22] as [CGFloat] { l.fill(oval(p(x + 2, -0.8), 12, 4.4, -38), with: .color(Color(hex: 0xFFEBC2))); l.stroke(limbLine(p(x - 3, 3.4), p(x + 3, 1.6), p(x + 7, -4)), with: .color(Color(hex: 0x9A5F20).opacity(0.65)), lineWidth: 1) } }
+    }
+
+    /// The small bird that lives on the rhino's back; it takes off when the rhino jumps.
+    private func oxpecker(_ c: inout GraphicsContext, _ at: P, flying: Bool) {
+        c.drawLayer { l in
+            l.translateBy(x: at.x, y: at.y)
+            let tone = (Color(hex: 0xA5D8FF), Color(hex: 0x4C9BE0), Color(hex: 0x1B4E86))
+            volume(&l, oval(p(11, -5), 13, 5, -24), tone.1, Color(hex: 0x2F78BC), tone.2, rim: 1.4)
+            if !flying { var g = Path(); for x in [-2, 2.5] as [CGFloat] { g.move(to: p(x, -2)); g.addLine(to: p(x, 2)) }; l.stroke(g, with: .color(Color(hex: 0xE08A1E)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round)) }
+            volume(&l, oval(p(0, -9), 18, 15.5, -8), tone.0, tone.1, tone.2, rim: 2.6); l.fill(oval(p(-2.4, -6.4), 11, 8.6), with: .color(Color(hex: 0xFFF1DA).opacity(0.95)))
+            if flying { for s in [-1, 1] as [CGFloat] { volume(&l, oval(p(2 + s * 5, -19 + s * 1.5), 7.5, 17, Double(s) * 24 + Double(wave(20, 16))), tone.0, tone.1, tone.2, rim: 1.8) } } else { volume(&l, oval(p(4.4, -9), 9.5, 7.5, -14), tone.1, Color(hex: 0x2F78BC), tone.2, rim: 1.6) }
+            var b = Path(); b.move(to: p(-8, -13)); b.addLine(to: p(-13.6, -10.6)); b.addLine(to: p(-7.6, -9)); b.closeSubpath(); volume(&l, b, Color(hex: 0xFF9C5E), Color(hex: 0xF0602E), Color(hex: 0x9A2E0C), rim: 1)
+            if asleep { l.stroke(limbLine(p(-6.4, -12.4), p(-4.6, -10.6), p(-2.8, -12.4)), with: .color(Color(hex: 0x14283C)), style: StrokeStyle(lineWidth: 1.2, lineCap: .round)) } else { l.fill(oval(p(-4.6, -12.4), 4, 4.6), with: .color(Color(hex: 0x14202C))); l.fill(oval(p(-5.3, -13.4), 1.6, 1.7), with: .color(.white)) }
+        }
+    }
+    /// A yellow bath duck.
+    private func bathDuck(_ c: inout GraphicsContext, _ at: P, _ k: CGFloat = 1) {
+        c.drawLayer { l in
+            l.translateBy(x: at.x, y: at.y); l.scaleBy(x: k, y: k); let y = (Color(hex: 0xFFF39A), Color(hex: 0xFFD02E), Color(hex: 0xB87C08))
+            var b = Path(); b.move(to: p(-10, -7)); b.addCurve(to: p(3, 0), control1: p(-11, -1), control2: p(-4, 0)); b.addCurve(to: p(14, -12), control1: p(11, 0), control2: p(14, -5)); b.addCurve(to: p(3, -9), control1: p(10, -9), control2: p(7, -10)); b.addCurve(to: p(-10, -7), control1: p(-1, -9), control2: p(-7, -11)); b.closeSubpath()
+            volume(&l, b, y.0, y.1, y.2, rim: 2.4); volume(&l, oval(p(-4, -14), 14, 13), y.0, y.1, y.2, rim: 2.4); volume(&l, oval(p(4.5, -5), 9, 5.4, -16), y.0, Color(hex: 0xF9BE14), y.2, rim: 1.4)
+            volume(&l, oval(p(-11, -12.4), 7, 3.8, 6), Color(hex: 0xFFB071), Color(hex: 0xF4752A), Color(hex: 0x9C3D08), rim: 1); l.fill(oval(p(-5.4, -15.4), 2.8, 3.4), with: .color(Color(hex: 0x241408))); l.fill(oval(p(-6, -16.2), 1.1, 1.2), with: .color(.white))
+        }
+    }
+    private func bubble(_ c: inout GraphicsContext, _ o: P, _ d: CGFloat, _ a: Double) {
+        c.fill(oval(o, d, d), with: .radialGradient(Gradient(colors: [Color(hex: 0xCFF1FF).opacity(0.1 * a), Color(hex: 0xBFE6FF).opacity(0.55 * a)]), center: o, startRadius: d * 0.15, endRadius: d * 0.5))
+        c.stroke(oval(o, d, d), with: .color(.white.opacity(0.75 * a)), lineWidth: 0.9); c.fill(oval(p(o.x - d * 0.2, o.y - d * 0.22), d * 0.24, d * 0.18, -30), with: .color(.white.opacity(0.95 * a)))
+    }
+    /// From a trunk held high: water for the elephant, snow for the mammoth.
+    private func shower(_ c: inout GraphicsContext, _ o: P, snow: Bool) {
+        for i in 0..<22 { let k = CGFloat((since * 1.25 + Double(i) / 22).truncatingRemainder(dividingBy: 1)), v = CGFloat((i * 7) % 11) - 5, x = o.x + v * 9.5 * k, y = o.y - 46 * k + 92 * k * k, z: CGFloat = 4.4 + CGFloat(i % 3) * 1.8, a = Double(min(1, (1 - k) * 3))
+            c.drawLayer { l in l.opacity = a; volume(&l, snow ? oval(p(x, y), z + 1.4, z + 1.4) : oval(p(x, y), z, z * 1.4, Double(v) * 7), .white, Color(hex: snow ? 0xF4F9FF : 0x8FD3FF), Color(hex: snow ? 0x9DB9D8 : 0x2F86CC), rim: 1.1) } }
+    }
+
     /// What the seasons leave on a hedgehog: fairy lights, snow, blossom, strawberries, leaves and an apple.
     private func onQuills(_ c: inout GraphicsContext, _ b: Path) {
         let k = b.boundingRect
@@ -1795,11 +1905,7 @@ struct BodyFigure: View {
         let xs: [CGFloat] = [0.34, 0.45, 0.68, 0.79, 0.9].map { k.minX + k.width * $0 }
         switch season {
         case .winter:
-            // Fresh snow, lying on its back in soft heaps
-            var w = Path()
-            for (f, z, h) in [(0.35, 17, 9), (0.45, 25, 12), (0.58, 28, 13), (0.7, 26, 12), (0.8, 21, 10), (0.88, 14, 7)] as [(CGFloat, CGFloat, CGFloat)] { let x = k.minX + k.width * f; w = w.union(oval(p(x, top(x) - 1), z, h, Double(f - 0.5) * 62)) }
-            volume(&c, w, .white, Color(hex: 0xF1F7FF), Color(hex: 0x9DB9D8), rim: 3)
-            for (x, y) in [(0.66, 21.0), (0.8, 25.0), (0.74, 34.0), (0.9, 27.0)] as [(CGFloat, CGFloat)] { let q = k.minX + k.width * x; volume(&c, oval(p(q, top(q) + y), 6, 4.6), .white, Color(hex: 0xF1F7FF), Color(hex: 0x9DB9D8), rim: 1.2) }
+            snow(&c, b)
         case .christmas:
             let col: [UInt32] = [0xFF4747, 0xFFD23F, 0x4BD06A, 0x55A8FF, 0xFF7BD0]
             for row in 0..<2 {
@@ -1828,6 +1934,18 @@ struct BodyFigure: View {
         case "🦨" where act == .leap || act == .prop:
             for i in 0..<8 { let k = (since * 0.75 + Double(i) / 8).truncatingRemainder(dividingBy: 1), a = Double(i) * 2.4
                 c.drawLayer { l in l.opacity = sin(k * .pi) * Double(act == .prop ? ease : 1); l.translateBy(x: 196 + CGFloat(cos(a)) * 26 * CGFloat(0.3 + k), y: 158 - 78 * CGFloat(k) + CGFloat(sin(a)) * 8); l.rotate(by: .degrees(sin(k * 5 + a) * 24)); l.draw(Text(verbatim: ["💗", "🌸", "💕", "🌹"][i % 4]).font(.system(size: 13 + 5 * CGFloat(i % 3))), at: .zero) } }
+        case "🦏":
+            let T = build.top
+            switch act {
+            case .leap: let k = CGFloat(min(1, since / 0.9)); oxpecker(&c, p(142 + 10 * k, T - 14 - 32 * sin(k * .pi * 0.8)), flying: true)
+            case .stretch: oxpecker(&c, p(150, T + 2), flying: false)
+            case .curl: oxpecker(&c, p(140, 236 - (build.low - T) * 1.12 + 1), flying: false)
+            case .sleep: break
+            default: oxpecker(&c, p(146, T + 2 + (stance == .quadNod ? 3 : 0) + wave(0.8, 2.4)), flying: false)
+            }
+        case "🦛" where act == .leap || act == .prop || act == .eat:
+            for i in 0..<9 { let k = (since * 0.6 + Double(i) / 9).truncatingRemainder(dividingBy: 1), a = Double(i) * 2.4
+                bubble(&c, p(112 + CGFloat(cos(a)) * 62, 182 - 100 * CGFloat(k) + CGFloat(sin(a)) * 14), 7 + CGFloat((i * 5) % 4) * 2.6, sin(k * .pi) * Double(act == .leap ? 1 : ease)) }
         case "🦡" where evening && act == .curl: c.drawLayer { l in l.translateBy(x: 14, y: 213); lantern(&l) }
         default: break
         }
@@ -2175,11 +2293,13 @@ struct BodyFigure: View {
         for s in [-1, 1] as [CGFloat] { let L: CGFloat = mammoth ? 1.35 : 1; volume(&c, limb([p(s * 12, 13), p(s * 18, 24 * L), p(s * 24, 23 * L)], bend: 0.5) { t in 4.2 - 2.8 * t }, .white, Color(hex: 0xF6EEDC), Color(hex: 0xA6987C), rim: 1.8) }
         treat(&c)
         // The trunk, curling round its treat
-        let q = limb([p(0, 4), p(-7, 25), p(-2, 45), p(13, 41)]) { t in 10.5 - 5 * t }
+        let up = act == .leap, q = limb(up ? [p(0, 4), p(-6, 42), p(-50, 34), p(-41, -20)] : [p(0, 4), p(-7, 25), p(-2, 45), p(13, 41)]) { t in 10.5 - 5 * t }
+        if up { c.drawLayer { l in l.addFilter(.blur(radius: 2.4)); l.fill(q.applying(CGAffineTransform(translationX: 1.6, y: 2.4)), with: .color(coat.dark.opacity(0.75))) } }
         volume(&c, q, coat.light, coat.base, coat.dark, rim: 4, joint: (p(0, 2), p(-2, 14)))
-        c.drawLayer { l in l.clip(to: q); var g = Path(); for i in 0..<7 { let y = 14 + CGFloat(i) * 4.4; g.move(to: p(-18, y + 1)); g.addQuadCurve(to: p(12, y - 2), control: p(-4, y + 4)) }; l.stroke(g, with: .color(coat.dark.opacity(0.35)), lineWidth: 1.1) }
+        c.drawLayer { l in l.clip(to: q); var g = Path(); if up { for i in 0..<9 { let k = 0.3 + CGFloat(i) * 0.075, a = mix(mix(p(0, 4), p(-6, 42), k), mix(p(-6, 42), p(-50, 34), k), k), b = mix(mix(p(-6, 42), p(-50, 34), k), mix(p(-50, 34), p(-41, -20), k), k), o = mix(a, b, k), n = max(0.1, hypot(b.x - a.x, b.y - a.y)), u = p(-(b.y - a.y) / n * 9, (b.x - a.x) / n * 9); g.move(to: p(o.x - u.x, o.y - u.y)); g.addLine(to: p(o.x + u.x, o.y + u.y)) } } else { for i in 0..<7 { let y = 14 + CGFloat(i) * 4.4; g.move(to: p(-18, y + 1)); g.addQuadCurve(to: p(12, y - 2), control: p(-4, y + 4)) } }; l.stroke(g, with: .color(coat.dark.opacity(0.35)), lineWidth: 1.1) }; if up { shower(&c, p(-41, -24), snow: mammoth) }
         gaze(&c, 14.5, mammoth ? -4 : -6, 11, 14, lash: !mammoth); blush(&c, 20, 6, 0.45)
         if mammoth { for (x, y, w, t, a) in [(-14.0, -26.0, 13.0, 18.0, 34.0), (14.0, -26.0, 13.0, 18.0, -34.0), (-7.0, -28.0, 14.0, 23.0, 16.0), (7.0, -28.0, 14.0, 23.0, -16.0), (0.0, -30.0, 14.0, 25.0, 0.0)] { volume(&c, oval(p(x, y), w, t, a), Color(hex: build.hair[0]), Color(hex: build.hair[1]), Color(hex: build.hair[2]), rim: 3) } }
+        if snowed, hat == nil { var w = Path(); for (x, y, z) in [(-11.0, -34.0, 15.0), (0.0, -39.0, 19.0), (11.0, -34.0, 15.0)] as [(CGFloat, CGFloat, CGFloat)] { w = w.union(oval(p(x, y), z, 10, Double(x) * 1.6)) }; volume(&c, w, .white, Color(hex: 0xF1F7FF), Color(hex: 0x9DB9D8), rim: 2.6) }
     }
 
     private func rhinoHead(_ c: inout GraphicsContext) {
@@ -2198,18 +2318,20 @@ struct BodyFigure: View {
     private func hippoHead(_ c: inout GraphicsContext) {
         round(&c, 22, -28, 13, 0xD9A29C)
         let h = face(27, 26, 26, -29, 32); soft(&c, h, 9); treat(&c)
-        if !mouthful || asleep { for s in [-1, 1] as [CGFloat] { volume(&c, Path(roundedRect: CGRect(x: s * 11 - 3, y: 27, width: 6, height: 9), cornerRadius: 2.6), .white, Color(hex: 0xFBF4E2), Color(hex: 0xA99B78), rim: 1.3) } }
         var m = oval(p(-13, 16), 38, 31).union(oval(p(13, 16), 38, 31)); m = m.union(oval(p(0, 18), 50, 29))
         volume(&c, m, Color(hex: 0xD3CBCA), Color(hex: 0xAFA5A5), Color(hex: 0x5A4E50), rim: 6)
         for s in [-1, 1] as [CGFloat] { c.fill(oval(p(s * 11, 7), 6, 7.4, Double(s) * 14), with: .color(Color(hex: 0x544B4C))) }
+        if !mouthful || asleep { for s in [-1, 1] as [CGFloat] { volume(&c, Path(roundedRect: CGRect(x: s * 7 - 2.6, y: 23.5, width: 5.2, height: 6), cornerRadius: 2), .white, Color(hex: 0xFBF4E2), Color(hex: 0xA99B78), rim: 1) } }
         blush(&c, 28, 15, 0.7); smile(&c, 21, 13, 0x544B4C); gaze(&c, 14.5, -11, 11, 14)
+        if hat == nil || hat == .sunglasses || hat == .starGlasses || hat == .bowTie || hat == .scarf { bathDuck(&c, p(0, -26)) }
     }
 
     private func poodleHead(_ c: inout GraphicsContext) {
         for s in [-1, 1] as [CGFloat] { let e = fleece(p(s * 30, 6), 13, 25, 11).union(oval(p(s * 30, 6), 20, 42)); volume(&c, e, .white, Color(hex: 0xDFE0E6), Color(hex: 0x9294A0), rim: 4) }
         let h = face(23, 17, 13, -25, 33); volume(&c, h, .white, Color(hex: 0xE4E5EA), Color(hex: 0x8E8F98), rim: 6); treat(&c)
         volume(&c, oval(p(0, 20), 27, 20), .white, Color(hex: 0xF1F1F4), Color(hex: 0x9A9BA5), rim: 3)
-        let w = fleece(p(0, -29), 25, 19, 11).union(oval(p(0, -29), 40, 30)); volume(&c, w, .white, Color(hex: 0xECECEF), Color(hex: 0x9A9BA5), rim: 5)
+        let w = fleece(p(0, -29), 25, 19, 11).union(oval(p(0, -29), 40, 30)); volume(&c, w, puffs.0, puffs.1, puffs.2, rim: 5)
+        if season == .christmas { for i in 0..<7 { let a = CGFloat(i) * 2.4, r = 6.6 * sqrt(CGFloat(i)), k = 0.4 + 0.6 * abs(sin(t * 1.8 + Double(i) * 1.7)), o = p(cos(a) * r, -29 + sin(a) * r * 0.75), z = 4.4 * CGFloat(k); var g = Path(); g.move(to: p(o.x, o.y - z)); for (dx, dy) in [(0.22, -0.22), (1, 0), (0.22, 0.22), (0, 1), (-0.22, 0.22), (-1, 0), (-0.22, -0.22)] as [(CGFloat, CGFloat)] { g.addLine(to: p(o.x + dx * z, o.y + dy * z)) }; g.closeSubpath(); c.fill(g, with: .color(Color(hex: [0xF0B73A, 0xE66A9A, 0x5AA8E8][i % 3]).opacity(k))) } }
         nose(&c, 14, 6); if !mouthful || asleep { grin(&c, 22, 6) }
         gaze(&c, 12.5, 0, 11, 13.5, lash: true); blush(&c, 17.5, 10, 0.45)
     }
@@ -4113,7 +4235,7 @@ struct BodyFigure: View {
         if let o = hat, o.spot == .eyes || (o.spot == .head && (!(crown || royal) || o == .flower || o == .bow)) {
             OutfitPiece(outfit: o, s: (o.spot == .eyes ? (fox ? 62 : kind == .teddy ? 80 : 78) : 70) * 1.12 * grow * k * headGrow * (inWheel ? 0.7 : 1))
                 .rotationEffect(.degrees(head.tilt))
-                .position(spot(o.spot == .eyes ? (["🐼", "🐨", "🐻"].contains(species?.emoji ?? "") ? 9 : species?.emoji == "🦁" ? -6.5 : species?.emoji == "🐶" ? 6.5 : species?.emoji == "🐱" ? 7.5 : species?.emoji == "🐰" ? 4.5 : species?.emoji == "🐹" ? 8 : species?.emoji == "🐭" ? 6 : species?.wolf == true || species?.corgi == true ? 1.5 : species?.quad != nil ? build.specs : species?.cow == true ? -4 : species?.pig == true ? 3 : fox ? 3.4 : 1) : -28))
+                .position(spot(o.spot == .eyes ? (["🐼", "🐨", "🐻"].contains(species?.emoji ?? "") ? 9 : species?.emoji == "🦁" ? -6.5 : species?.emoji == "🐶" ? 6.5 : species?.emoji == "🐱" ? 7.5 : species?.emoji == "🐰" ? 4.5 : species?.emoji == "🐹" ? 8 : species?.emoji == "🐭" ? 6 : species?.wolf == true || species?.corgi == true ? 1.5 : species?.quad != nil ? build.specs : species?.cow == true ? -4 : species?.pig == true ? 3 : fox ? 3.4 : 1) : -28)).offset(y: species?.emoji == "🐩" && o.spot == .head && o != .flower && o != .bow ? -13 * k * headGrow : 0)
         }
         if crown, !asleep {
             Text(verbatim: "👑").font(.system(size: 34 * grow * k * headGrow)).fixedSize().rotationEffect(.degrees(head.tilt - 8)).position(spot(-44))

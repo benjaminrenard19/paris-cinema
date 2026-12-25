@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
     {
+      "id": "2026-12-elephant-shower",
+      "date": "2026-12-25",
+      "emoji": "🐘",
+      "en": {
+        "title": "An elephant that sprays water",
+        "text": "The elephant, the mammoth, the rhino, the hippo and the poodle now have their whole body. Tap the elephant: water springs from its trunk! A little bird lives on the rhino’s back, and the poodle’s pompons change colour with the season. Choose yours in My profile."
+      },
+      "fr": {
+        "title": "Un éléphant qui fait jaillir l’eau",
+        "text": "L’éléphant, le mammouth, le rhinocéros, l’hippopotame et le caniche ont maintenant tout leur corps. Touchez l’éléphant : l’eau jaillit de sa trompe ! Un petit oiseau vit sur le dos du rhinocéros, et les pompons du caniche changent de couleur à chaque saison. Choisissez le vôtre dans Mon profil."
+      },
+      "image": "WhatsNew-elephantshower"
+    },
+    {
       "id": "2026-12-forest-friends",
       "date": "2026-12-25",
       "emoji": "🦔",

@@ -20,6 +20,9 @@ func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<row
     if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "tall" {
       func f(_ e: String, _ o: Outfit?) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o).frame(width: 160, height: 200) }
       save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🦙", .flower); f("🦒", .scarf); f("🐪", .sunglasses) }); boards(HStack(spacing: 30) { f("🐆", .party); f("🐈‍⬛", .bowTie) }) }, CommandLine.arguments[1]); return }
+    if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "safari" {
+      func f(_ e: String, _ o: Outfit?, _ m: Int) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o, month: m).frame(width: 160, height: 200) }
+      save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🐘", .party, 10); f("🦛", .sunglasses, 7); f("🦏", .topHat, 12) }); boards(HStack(spacing: 30) { f("🦣", .scarf, 1); f("🐩", .beret, 4) }) }, CommandLine.arguments[1]); return }
     if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "forest" {
       func f(_ e: String, _ o: Outfit?, _ m: Int, _ r: Bool = false) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: r ? nil : o, month: m, royal: r).frame(width: 160, height: 200) }
       save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🦝", .party, 12); f("🦔", .santa, 12); f("🦡", .scarf, 12) }); boards(HStack(spacing: 30) { f("🦨", .bow, 12); f("🦫", .beret, 12, true) }) }, CommandLine.arguments[1]); return }
