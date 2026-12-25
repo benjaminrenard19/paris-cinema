@@ -264,7 +264,7 @@ struct StageHeader: View {
                 if let kind = bodyKind {
                     let r = bodyFrame(w, h)
                     LivingAnimal(kind: kind, hanging: hangs, wear: bodyWear, hat: outfit, hour: hour, awake: upLate,
-                                 crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, snowy: StageEvent.snowySeason, rudolph: StageEvent.december, tapped: poked)
+                                 crown: Leaderboard.shared.iLeadMonth, trophy: Leaderboard.shared.iLeadYear, snowy: StageEvent.snowySeason, rudolph: StageEvent.december, month: StageEvent.month, tapped: poked)
                         .frame(width: r.width, height: r.height)
                         .position(x: r.midX, y: r.midY)
                 } else if tuckedIn {

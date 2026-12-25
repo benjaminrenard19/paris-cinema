@@ -15,6 +15,9 @@ enum StageEvent: String, CaseIterable {
     /// December: the deer has a red nose.
     static var december: Bool { D.today.dropFirst(5).hasPrefix("12") }
 
+    /// The month it is (1…12): the hedgehog, the badger and their friends change with it.
+    static var month: Int { Int(D.today.dropFirst(5).prefix(2)) ?? 0 }
+
     /// December to February: the fox puts on its white coat.
     static var snowySeason: Bool { ["12", "01", "02"].contains(String(D.today.dropFirst(5).prefix(2))) }
 

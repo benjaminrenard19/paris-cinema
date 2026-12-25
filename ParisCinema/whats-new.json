@@ -2,6 +2,20 @@
  "format": 1,
  "items": [
     {
+      "id": "2026-12-forest-friends",
+      "date": "2026-12-25",
+      "emoji": "🦔",
+      "en": {
+        "title": "A hedgehog lit up for Christmas",
+        "text": "The raccoon, the badger, the skunk, the beaver and the hedgehog now have their whole body, each with its own secret. The hedgehog changes with every season, the badger lights its lantern in the evening, the raccoon spills its popcorn. Tap the skunk: it smells of roses! Choose yours in My profile."
+      },
+      "fr": {
+        "title": "Un hérisson illuminé pour Noël",
+        "text": "Le raton laveur, le blaireau, la mouffette, le castor et le hérisson ont maintenant tout leur corps, chacun avec son petit secret. Le hérisson change à chaque saison, le blaireau allume sa lanterne le soir, le raton laveur renverse son pop-corn. Touchez la mouffette : elle sent la rose ! Choisissez le vôtre dans Mon profil."
+      },
+      "image": "WhatsNew-forestfriends"
+    },
+    {
       "id": "2026-12-tall-friends",
       "date": "2026-12-24",
       "emoji": "🦒",

@@ -14,6 +14,18 @@ func grid(_ rows: [[Cell]]) -> some View { VStack(spacing: 10) { ForEach(0..<row
     func boards<V: View>(_ v: V) -> some View { v.frame(width: 554.5, height: 262, alignment: .bottom).padding(.bottom, 14)
       .background { ZStack(alignment: .bottom) { LinearGradient(colors: [Color(hex: 0x3A2A5A), Color(hex: 0x6B3A5E)], startPoint: .top, endPoint: .bottom); RadialGradient(colors: [Color(hex: 0xFFF3C4).opacity(0.35), .clear], center: .center, startRadius: 5, endRadius: 260); floor.frame(height: 50) } }
       .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous)) }
+    if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "deer" {
+      func f(_ e: String, _ o: Outfit?) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o).frame(width: 160, height: 200) }
+      save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🐑", .flower); f("🦌", .santa); f("🐐", .beret) }); boards(HStack(spacing: 30) { f("🦓", .sunglasses); f("🫏", .party) }) }, CommandLine.arguments[1]); return }
+    if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "tall" {
+      func f(_ e: String, _ o: Outfit?) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o).frame(width: 160, height: 200) }
+      save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🦙", .flower); f("🦒", .scarf); f("🐪", .sunglasses) }); boards(HStack(spacing: 30) { f("🐆", .party); f("🐈‍⬛", .bowTie) }) }, CommandLine.arguments[1]); return }
+    if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "forest" {
+      func f(_ e: String, _ o: Outfit?, _ m: Int, _ r: Bool = false) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: r ? nil : o, month: m, royal: r).frame(width: 160, height: 200) }
+      save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🦝", .party, 12); f("🦔", .santa, 12); f("🦡", .scarf, 12) }); boards(HStack(spacing: 30) { f("🦨", .bow, 12); f("🦫", .beret, 12, true) }) }, CommandLine.arguments[1]); return }
+    if CommandLine.arguments.count > 2, CommandLine.arguments[2] == "farm" {
+      func f(_ e: String, _ o: Outfit?) -> some View { BodyFigure(kind: BodyKind(e)!, act: .idle, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o).frame(width: 160, height: 200) }
+      save(VStack(spacing: 14) { boards(HStack(spacing: 6) { f("🐴", .beret); f("🐷", .party); f("🦄", .sunglasses) }); boards(HStack(spacing: 30) { f("🐗", .topHat); f("🫎", .scarf) }) }, CommandLine.arguments[1]); return }
     if CommandLine.arguments.count > 2 {
       func b(_ e: String, _ act: BodyAct, _ o: Outfit?, _ crown: Bool = false) -> some View { BodyFigure(kind: BodyKind(e)!, act: act, since: 1, length: 2, t: 1, wear: o.map(BodyWear.init), hat: o, snowy: true, royal: crown).frame(width: 182, height: 227) }
       save(VStack(spacing: 14) { boards(HStack(spacing: 24) { b("🦊", .idle, .beret); b("🐕", .idle, .scarf, true) }); boards(HStack(spacing: 24) { b("🐕", .idle, .sunglasses); b("🦊", .idle, .party) }) }, CommandLine.arguments[1]); return }

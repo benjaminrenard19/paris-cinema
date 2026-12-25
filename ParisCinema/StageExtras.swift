@@ -244,7 +244,7 @@ struct AnimalAndBirthdayFields: View {
             } header: {
                 Text("Whole body")
             } footer: {
-                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear, the tiger, the polar bear, the lion, the dog, the cat, the rabbit, the hamster, the mouse, the monkey, the wolf, the cow, the corgi, the pig, the horse, the unicorn, the boar, the moose, the deer, the donkey, the zebra, the goat, the sheep, the llama, the camel, the giraffe, the leopard and the black cat are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
+                Text("The fox, the sloth, the teddy bear, the panda, the koala, the bear, the tiger, the polar bear, the lion, the dog, the cat, the rabbit, the hamster, the mouse, the monkey, the wolf, the cow, the corgi, the pig, the horse, the unicorn, the boar, the moose, the deer, the donkey, the zebra, the goat, the sheep, the llama, the camel, the giraffe, the leopard, the black cat, the raccoon, the badger, the skunk, the beaver and the hedgehog are drawn from head to paws: they eat, stretch, dress for the season and nod off when you leave them alone. Tap yours on the stage to say hello. At night, every animal is tucked in. Turn a switch off for the simpler look.")
             }
         }
         Section {
