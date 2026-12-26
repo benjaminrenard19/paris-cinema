@@ -1943,7 +1943,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-26"
  },
  "rep-110204": {
   "ac": 110204,
@@ -2512,6 +2512,23 @@
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
  },
+ "rep-126177": {
+  "ac": 126177,
+  "title": "Une femme dans le vent",
+  "duration": 84,
+  "genre": "Drama",
+  "year": "1948",
+  "dir": "Yasujirô Ozu",
+  "cast": "Kinuyo Tanaka, Shûji Sano, Chieko Murata",
+  "origin": "Japan",
+  "spect": 3.9,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/10/06/14/15/4032234.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
+ },
  "rep-1262": {
   "ac": 1262,
   "title": "Pour la suite du monde",
@@ -3028,7 +3045,7 @@
   "lang": [
    "zh"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-26"
  },
  "rep-13705": {
   "ac": 13705,
@@ -4904,6 +4921,24 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/210/046/21004688_20130510141914457.jpg",
   "checked": "2026-11-26"
  },
+ "rep-21305": {
+  "ac": 21305,
+  "title": "La Route de Salina",
+  "duration": 96,
+  "genre": "Drama",
+  "year": "1970",
+  "dir": "Georges Lautner",
+  "cast": "Mimsy Farmer, Robert Walker Jr., Rita Hayworth",
+  "origin": "France, Italy",
+  "spect": 3.3,
+  "lang": [
+   "en",
+   "fr"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/67/45/12/18982201.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
+ },
  "rep-213134": {
   "ac": 213134,
   "title": "Dead stop - Le coeur aux lèvres",
@@ -5101,6 +5136,23 @@
   "spect": 3.7,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/22/05/11/17/24/3936797.jpg",
   "checked": "2026-12-10"
+ },
+ "rep-219425": {
+  "ac": 219425,
+  "title": "Numéro 17",
+  "duration": 64,
+  "genre": "Drama, crime, thriller",
+  "year": "1932",
+  "dir": "Alfred Hitchcock",
+  "cast": "Leon Lion, Anne Grey, John Stuart",
+  "origin": "UK",
+  "spect": 2.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/1c/b9/1cb9fba65aa91587059fa25df32df067.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
  },
  "rep-219524": {
   "ac": 219524,
@@ -5306,6 +5358,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/d2/a6/d2a6e942e015403e8ed8f1a427488ec3.jpg",
   "checked": "2026-12-12"
+ },
+ "rep-2253": {
+  "ac": 2253,
+  "title": "Le Dictateur",
+  "duration": 125,
+  "genre": "Comedy",
+  "year": "1940",
+  "dir": "Charles Chaplin",
+  "cast": "Charles Chaplin, Jack Oakie, Paulette Goddard",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/19/06/24/15/19/0423711.jpg",
+  "checked": "2026-12-26"
  },
  "rep-2254": {
   "ac": 2254,
@@ -6524,7 +6593,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-26"
  },
  "rep-263062": {
   "ac": 263062,
@@ -8076,6 +8145,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-302493": {
+  "ac": 302493,
+  "title": "Titina",
+  "duration": 92,
+  "genre": "Animation, adventure, family",
+  "year": "2022",
+  "dir": "Kajsa Næss",
+  "cast": "Raphaël Personnaz, Jan Gunnar Røise, Kåre Conradi",
+  "origin": "Norway",
+  "press": 3.6,
+  "spect": 3.6,
+  "lang": [
+   "no"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/01/09/17/29/3977002.jpg",
+  "checked": "2026-12-26"
+ },
  "rep-302733": {
   "ac": 302733,
   "title": "La Terre des hommes",
@@ -8163,6 +8249,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/55/c3/55c3f4c7926a506aac1793733656d204.jpg",
   "checked": "2026-12-13"
+ },
+ "rep-30495": {
+  "ac": 30495,
+  "title": "Ipcress - Danger immédiat",
+  "duration": 108,
+  "genre": "Spy, thriller",
+  "year": "1965",
+  "dir": "Sidney J. Furie",
+  "cast": "Michael Caine, Max Faulkner, Richard Burrell",
+  "origin": "UK",
+  "press": 3.4,
+  "spect": 3.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/14/08/22/09/53/347946.jpg",
+  "checked": "2026-12-26"
  },
  "rep-305": {
   "ac": 305,
@@ -8590,6 +8693,23 @@
   "checked": "2026-12-21",
   "backfilled": "2026-12-21"
  },
+ "rep-31758": {
+  "ac": 31758,
+  "title": "C'est La faute à Rio",
+  "duration": 100,
+  "genre": "Comedy, romance",
+  "year": "1984",
+  "dir": "Stanley Donen",
+  "cast": "Michael Caine, Joseph Bologna, Michelle Johnson",
+  "origin": "USA",
+  "spect": 2.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/73/38/28/19200428.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
+ },
  "rep-319485": {
   "ac": 319485,
   "title": "Chilly Scenes of Winter",
@@ -8635,7 +8755,7 @@
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/0b/a1/0ba1ed8e1a7d41793a0bc4ac081a88bb.jpg",
   "checked": "2026-12-19",
-  "backfilled": "2026-12-19"
+  "backfilled": "2026-12-26"
  },
  "rep-321789": {
   "ac": 321789,
@@ -8653,6 +8773,23 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/f5/52/f5523e15c97af96169bdc93479553602.jpg",
   "checked": "2026-12-19"
+ },
+ "rep-323320": {
+  "ac": 323320,
+  "title": "Fanny et Alexandre",
+  "duration": 188,
+  "genre": "Drama",
+  "year": "1982",
+  "dir": "Ingmar Bergman",
+  "cast": "Pernilla Allwin, Bertil Guve, Börje Ahlstedt",
+  "origin": "Sweden",
+  "spect": 4.0,
+  "lang": [
+   "sv"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/img/72/5a/725a05a261f2769ac3619f97e74ad48e.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
  },
  "rep-3235": {
   "ac": 3235,
@@ -8922,6 +9059,19 @@
   ],
   "backfilled": "2026-12-23"
  },
+ "rep-3283": {
+  "ac": 3283,
+  "title": "Point ne tueras",
+  "duration": 70,
+  "genre": "Fantasy",
+  "year": "1929",
+  "dir": "Maurice Elvey",
+  "cast": "Benita Hume, Jameson Thomas, Humberston Wright",
+  "origin": "UK",
+  "spect": 3.0,
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
+ },
  "rep-328445": {
   "ac": 328445,
   "title": "Viêt and Nam",
@@ -9074,6 +9224,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/01/23/15/01/416271.jpg",
   "checked": "2026-11-26",
   "backfilled": "2026-12-24"
+ },
+ "rep-33983": {
+  "ac": 33983,
+  "title": "Un Mort en pleine forme",
+  "duration": 105,
+  "genre": "Comedy",
+  "year": "1966",
+  "dir": "Bryan Forbes",
+  "cast": "John Mills, Ralph Richardson, Jeremy Lloyd",
+  "origin": "UK, USA",
+  "spect": 3.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/77/09/59/19355667.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
  },
  "rep-340": {
   "ac": 340,
@@ -9855,6 +10022,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/35/95/50/18779744.jpg",
   "checked": "2026-11-26"
  },
+ "rep-41139": {
+  "ac": 41139,
+  "title": "Six destins",
+  "duration": 118,
+  "genre": "Comedy-drama",
+  "year": "1942",
+  "dir": "Julien Duvivier",
+  "cast": "Charles Boyer, Rita Hayworth, Ginger Rogers",
+  "origin": "USA",
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/65/46/19417931.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
+ },
  "rep-4165": {
   "ac": 4165,
   "title": "Chantage",
@@ -10174,6 +10358,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/23/11/03/09/24/1961436.jpg",
   "checked": "2026-12-18"
+ },
+ "rep-44503": {
+  "ac": 44503,
+  "title": "L'Héritier",
+  "duration": 107,
+  "genre": "Drama",
+  "year": "1972",
+  "dir": "Philippe Labro",
+  "cast": "Jean-Paul Belmondo, Carla Gravina, Jean Rochefort",
+  "origin": "France, Italy",
+  "spect": 3.1,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/66/96/54/18965215.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
  },
  "rep-4459": {
   "ac": 4459,
@@ -11162,6 +11363,23 @@
   "checked": "2026-12-09",
   "backfilled": "2026-12-16"
  },
+ "rep-56868": {
+  "ac": 56868,
+  "title": "Moolaade",
+  "duration": 117,
+  "genre": "Drama",
+  "year": "2002",
+  "dir": "Ousmane Sembene",
+  "cast": "Fatoumata Coulibaly, Maïmouna Hélène Diarra, Salimata Traoré",
+  "origin": "Senegal, Tunisia, Morocco, France, Burkina Faso, Cameroun",
+  "press": 4.1,
+  "spect": 3.8,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/27/85/18409587.jpg",
+  "checked": "2026-12-26"
+ },
  "rep-57392": {
   "ac": 57392,
   "title": "Quand la mer monte",
@@ -11223,6 +11441,25 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-58127": {
+  "ac": 58127,
+  "title": "Black Book",
+  "duration": 145,
+  "genre": "Drama, war",
+  "year": "2006",
+  "dir": "Paul Verhoeven",
+  "cast": "Carice van Houten, Sebastian Koch, Thom Hoffman",
+  "origin": "UK, Belgium, Germany, Netherlands",
+  "press": 4.1,
+  "spect": 4.1,
+  "lang": [
+   "nl",
+   "en",
+   "de"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/36/26/52/18854771.jpg",
+  "checked": "2026-12-26"
  },
  "rep-58242": {
   "ac": 58242,
@@ -12936,6 +13173,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a5/82/a582c5d26d223242cca2a30731da0dff.jpg",
   "checked": "2026-12-23",
   "backfilled": "2026-12-23"
+ },
+ "rep-988": {
+  "ac": 988,
+  "title": "Dernier caprice",
+  "duration": 103,
+  "genre": "Comedy, comedy-drama, drama",
+  "year": "1961",
+  "dir": "Yasujirô Ozu",
+  "cast": "Ganjirô Nakamura, Setsuko Hara, Keiju Kobayashi",
+  "origin": "Japan",
+  "spect": 4.0,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/10/24/17/20/0713455.jpg",
+  "checked": "2026-12-26",
+  "backfilled": "2026-12-26"
  },
  "rep-99131": {
   "ac": 99131,
