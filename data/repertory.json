@@ -1752,6 +1752,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-1053": {
+  "ac": 1053,
+  "title": "Les Oiseaux",
+  "duration": 120,
+  "genre": "Drama, horror, thriller",
+  "year": "1962",
+  "dir": "Alfred Hitchcock",
+  "cast": "Tippi Hedren, Rod Taylor, Suzanne Pleshette",
+  "origin": "USA, UK",
+  "spect": 4.2,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/18/02/06/11/00/3846131.jpg",
+  "checked": "2026-12-27",
+  "backfilled": "2026-12-27"
+ },
  "rep-105754": {
   "ac": 105754,
   "title": "If....",
@@ -4028,6 +4045,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/210/280/21028038_20130813155654441.jpg",
   "checked": "2026-12-23"
  },
+ "rep-1810": {
+  "ac": 1810,
+  "title": "Hannah et ses soeurs",
+  "duration": 107,
+  "genre": "Comedy-drama",
+  "year": "1986",
+  "dir": "Woody Allen",
+  "cast": "Dianne Wiest, Woody Allen, Max von Sydow",
+  "origin": "USA",
+  "spect": 3.7,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/66/82/33/18981967.jpg",
+  "checked": "2026-12-27",
+  "backfilled": "2026-12-27"
+ },
  "rep-18113": {
   "ac": 18113,
   "title": "Khroustaliov, ma voiture!",
@@ -4297,7 +4331,7 @@
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/fe/c5/fec53243a38db3af9a0dd9574907b3b4.jpg",
   "checked": "2026-12-11",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-27"
  },
  "rep-190740": {
   "ac": 190740,
@@ -4372,7 +4406,7 @@
    "fr"
   ],
   "checked": "2026-12-20",
-  "backfilled": "2026-12-20"
+  "backfilled": "2026-12-27"
  },
  "rep-193225": {
   "ac": 193225,
@@ -4627,6 +4661,24 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/22/11/17/17/26/4130630.jpg",
   "checked": "2026-12-18"
+ },
+ "rep-2021": {
+  "ac": 2021,
+  "title": "Il était une fois dans l'Ouest",
+  "duration": 175,
+  "genre": "Western",
+  "year": "1968",
+  "dir": "Sergio Leone",
+  "cast": "Henry Fonda, Charles Bronson, Frank Wolff",
+  "origin": "USA, Italy",
+  "press": 4.0,
+  "spect": 4.5,
+  "lang": [
+   "en",
+   "it"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/09/bb/09bbdc53475ebb6c3f5fc2c9c58d341b.jpg",
+  "checked": "2026-12-27"
  },
  "rep-20237": {
   "ac": 20237,
@@ -5020,6 +5072,26 @@
   "spect": 3.8,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/11/28/13/05/237211.jpg",
   "checked": "2026-12-06"
+ },
+ "rep-2160": {
+  "ac": 2160,
+  "title": "Une femme disparaît",
+  "duration": 97,
+  "genre": "Crime, romance",
+  "year": "1938",
+  "dir": "Alfred Hitchcock",
+  "cast": "Margaret Lockwood, Michael Redgrave, Paul Lukas",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "fr",
+   "de",
+   "it"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/65/33/28/19271424.jpg",
+  "checked": "2026-12-27"
  },
  "rep-2161": {
   "ac": 2161,
@@ -6481,6 +6553,23 @@
   "spect": 3.0,
   "checked": "2026-12-12",
   "backfilled": "2026-12-16"
+ },
+ "rep-261040": {
+  "ac": 261040,
+  "title": "Terminal Sud",
+  "duration": 96,
+  "genre": "Drama, thriller",
+  "year": "2019",
+  "dir": "Rabah Ameur-Zaïmeche",
+  "cast": "Ramzy Bedia, Amel Brahim-Djelloul, Slimane Dazi",
+  "origin": "France, Algeria",
+  "press": 3.4,
+  "spect": 2.4,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/10/11/10/27/5051454.jpg",
+  "checked": "2026-12-27"
  },
  "rep-26167": {
   "ac": 26167,
@@ -8646,7 +8735,7 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/23/09/04/09/35/4566971.jpg",
   "checked": "2026-12-19",
-  "backfilled": "2026-12-19"
+  "backfilled": "2026-12-27"
  },
  "rep-3155": {
   "ac": 3155,
@@ -9433,7 +9522,7 @@
   ],
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/36/14/16/19197473.jpg",
   "checked": "2026-12-14",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-27"
  },
  "rep-36572": {
   "ac": 36572,
@@ -9925,7 +10014,7 @@
   "lang": [
    "yue"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-27"
  },
  "rep-4063": {
   "ac": 4063,
@@ -10038,6 +10127,22 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/65/46/19417931.jpg",
   "checked": "2026-12-26",
   "backfilled": "2026-12-26"
+ },
+ "rep-41158": {
+  "ac": 41158,
+  "title": "Nos héros réussiront-ils à retrouver leur ami mystérieusement disparu en Afrique ?",
+  "duration": 130,
+  "genre": "Comedy",
+  "year": "1968",
+  "dir": "Ettore Scola",
+  "cast": "Alberto Sordi, Bernard Blier, Erika Blanc",
+  "origin": "Italy",
+  "spect": 3.1,
+  "lang": [
+   "it"
+  ],
+  "checked": "2026-12-27",
+  "backfilled": "2026-12-27"
  },
  "rep-4165": {
   "ac": 4165,
@@ -10685,6 +10790,24 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/15/97/18365406.jpg",
   "checked": "2026-12-06"
  },
+ "rep-4754": {
+  "ac": 4754,
+  "title": "Le Docteur Jivago",
+  "duration": 197,
+  "genre": "Drama, war, historical, romance",
+  "year": "1965",
+  "dir": "David Lean",
+  "cast": "Omar Sharif, Julie Christie, Geraldine Chaplin",
+  "origin": "USA",
+  "press": 2.4,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "ru"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/63/85/38/18798041.jpg",
+  "checked": "2026-12-27"
+ },
  "rep-47606": {
   "ac": 47606,
   "title": "Le Cheik",
@@ -10979,6 +11102,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/24/03/20/17/00/0381736.jpg",
   "checked": "2026-12-08"
  },
+ "rep-50409": {
+  "ac": 50409,
+  "title": "Le Château ambulant",
+  "duration": 119,
+  "genre": "Animation, adventure, fantasy",
+  "year": "2004",
+  "dir": "Hayao Miyazaki",
+  "cast": "Chieko Baishô, Takuya Kimura, Akihiro Miwa",
+  "origin": "Japan",
+  "press": 4.3,
+  "spect": 4.3,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/35/48/22/18399898.jpg",
+  "checked": "2026-12-27"
+ },
  "rep-50831": {
   "ac": 50831,
   "title": "Association de malfaiteurs",
@@ -10995,6 +11135,39 @@
    "fr"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-5120": {
+  "ac": 5120,
+  "title": "Chantons sous la pluie",
+  "duration": 103,
+  "genre": "Musical",
+  "year": "1952",
+  "dir": "Stanley Donen, Gene Kelly",
+  "cast": "Jean Hagen, Gene Kelly, Debbie Reynolds",
+  "origin": "USA",
+  "press": 4.8,
+  "spect": 4.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/22/05/12/16/21/4123553.jpg",
+  "checked": "2026-12-27"
+ },
+ "rep-5125": {
+  "ac": 5125,
+  "title": "Dieu du tonnerre",
+  "duration": 95,
+  "genre": "Comedy-drama, historical",
+  "year": "1971",
+  "dir": "Ousmane Sembene",
+  "cast": "Robert Fontaine, Pierre Blanchard, Michel Renaudeau",
+  "origin": "Senegal",
+  "spect": 3.1,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/64/40/34/18775635.jpg",
+  "checked": "2026-12-27"
  },
  "rep-513": {
   "ac": 513,
@@ -11379,6 +11552,23 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/27/85/18409587.jpg",
   "checked": "2026-12-26"
+ },
+ "rep-57229": {
+  "ac": 57229,
+  "title": "Oh, uomo",
+  "duration": 71,
+  "genre": "Documentary",
+  "year": "2004",
+  "dir": "Yervant Gianikian, Angela Ricci Lucchi",
+  "cast": "Giovanna Marini",
+  "origin": "Italy",
+  "press": 4.0,
+  "spect": 3.3,
+  "lang": [
+   "it"
+  ],
+  "checked": "2026-12-27",
+  "backfilled": "2026-12-27"
  },
  "rep-57392": {
   "ac": 57392,
@@ -11808,6 +11998,23 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/27/03/18750985.jpg",
   "checked": "2026-12-13"
+ },
+ "rep-61490": {
+  "ac": 61490,
+  "title": "Lady Chatterley",
+  "duration": 158,
+  "genre": "Drama, romance",
+  "year": "2006",
+  "dir": "Pascale Ferran",
+  "cast": "Marina Hands, Jean-Louis Coulloc'h, Hippolyte Girardot",
+  "origin": "France, Belgium",
+  "press": 4.4,
+  "spect": 3.0,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/36/29/61/18680450.jpg",
+  "checked": "2026-12-27"
  },
  "rep-6179": {
   "ac": 6179,
@@ -12923,6 +13130,24 @@
   "checked": "2026-12-08",
   "backfilled": "2026-12-16"
  },
+ "rep-908": {
+  "ac": 908,
+  "title": "Mon nom est Personne",
+  "duration": 114,
+  "genre": "Comedy, western",
+  "year": "1973",
+  "dir": "Tonino Valerii",
+  "cast": "Henry Fonda, Terence Hill, Jean Martin",
+  "origin": "Germany, France, Italy",
+  "press": 3.0,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "it"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/11/20/08/54/2330586.jpg",
+  "checked": "2026-12-27"
+ },
  "rep-90812": {
   "ac": 90812,
   "title": "Bigamie",
@@ -13190,6 +13415,42 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/10/24/17/20/0713455.jpg",
   "checked": "2026-12-26",
   "backfilled": "2026-12-26"
+ },
+ "rep-989": {
+  "ac": 989,
+  "title": "Le Goût du saké",
+  "duration": 113,
+  "genre": "Drama",
+  "year": "1962",
+  "dir": "Yasujirô Ozu",
+  "cast": "Chishû Ryû, Shima Iwashita, Keiji Sada",
+  "origin": "Japan",
+  "spect": 4.2,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/07/17/16/53/0865411.jpg",
+  "checked": "2026-12-27",
+  "backfilled": "2026-12-27"
+ },
+ "rep-99": {
+  "ac": 99,
+  "title": "L'As des As",
+  "duration": 100,
+  "genre": "Comedy",
+  "year": "1982",
+  "dir": "Gérard Oury",
+  "cast": "Jean-Paul Belmondo, Marie-France Pisier, Rachid Ferrache",
+  "origin": "Germany, France",
+  "spect": 3.4,
+  "lang": [
+   "en",
+   "fr",
+   "de"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/62/88/10/18866819.jpg",
+  "checked": "2026-12-27",
+  "backfilled": "2026-12-27"
  },
  "rep-99131": {
   "ac": 99131,
