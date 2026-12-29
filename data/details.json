@@ -5855,6 +5855,7 @@
  },
  "2026-11-11_centenaires": {
   "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Des centenaires partagent leurs souvenirs d'un siècle de bouleversements et leur regard sur le monde d'aujourd'hui."
@@ -5997,8 +5998,9 @@
  },
  "2026-11-13_john-doe": {
   "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
   "noteFr": "Sortie indienne.",
-  "producers": null,
+  "producers": "Shobu Yarlagadda, Prasad Devineni (Arka Media Works)",
   "synopsis": null,
   "synopsisFr": "Un policier à la recherche d'un garçon disparu met au jour des meurtres en série liés à 17 autres disparitions d'enfants."
  },
@@ -6049,6 +6051,7 @@
  },
  "2026-11-18_dernier-coup-de-chapeau-pour-capelito": {
   "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Une dernière série de courts métrages où Capelito montre de nouvelles facettes et l'origine de son nez magique."
@@ -6152,12 +6155,14 @@
  },
  "2026-11-19_un-peu-beaucoup-passionnement-a-la-folie": {
   "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "Une célébration de l'amour à travers deux couples ensemble depuis plus de 60 ans."
  },
  "2026-11-20_la-passion-de-la-liberte-une-histoire-populaire-de-la-grece": {
   "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
   "producers": null,
   "synopsis": null,
   "synopsisFr": "L'histoire populaire de la Grèce, loin des cartes postales, racontée par des historiens, des témoins et des militants."
@@ -6178,6 +6183,7 @@
  },
  "2026-11-23_piou-piou-amis-ou-ennemis": {
   "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
   "noteFr": "Programme de cinq courts métrages pour enfants.",
   "producers": null,
   "synopsis": null,
@@ -7260,7 +7266,7 @@
   "cast": null,
   "checkedAt": "2026-12-22T19:42:12Z",
   "producers": null,
-  "synopsis": null,
+  "synopsis": "A year among the residents of a family boarding house in Nevers: meals, routines, conversations.",
   "synopsisFr": "Une année parmi les résidents d'une pension de famille à Nevers : repas, habitudes, conversations."
  },
  "2027-01-13_de-ce-feu-la": {
@@ -7363,6 +7369,92 @@
   "checkedAt": "2026-12-22T19:42:12Z",
   "producers": "Terratreme Filmes, Barberousse Films, Los Otros",
   "synopsisFr": "Un portrait en miroir qui relie les Philippines et l'Europe, le passé colonial et l'économie d'aujourd'hui, à travers deux femmes exilées employées comme travailleuses domestiques."
+ },
+ "2027-01-20_7h40-ce-matin-la": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Alain Attal (Trésor Films)",
+  "synopsis": null
+ },
+ "2027-01-20_american-citizen": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Nick Moceri (All Night Diner)",
+  "synopsis": null
+ },
+ "2027-01-20_aqui": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Paulo Branco (Leopardo Filmes)",
+  "synopsis": null
+ },
+ "2027-01-20_bourreau-des-c-urs": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Jean-Christophe Reymond, Amaury Ovise (Kazak Productions)",
+  "synopsis": null
+ },
+ "2027-01-20_ceux-qui-tiennent-la-laisse": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Tancrède Ramonet, Jérémy Zelnik, Gilles Balbastre (Temps Noir)",
+  "synopsis": null,
+  "synopsisFr": "Comment une poignée de magnats français, dont Xavier Niel et Patrick Drahi, a-t-elle pris tant d'emprise sur le pouvoir et la presse pendant les années Macron ? Un documentaire combatif remonte la piste de l'argent."
+ },
+ "2027-01-20_la-troisieme-nuit": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Frédéric Jouve, Adrien Nussenbaum (Les Films Velvet, La Smala Productions, Palatio Films)",
+  "synopsis": null
+ },
+ "2027-01-20_le-coassement-de-la-meduse": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Mediterranean Dream Pictures",
+  "synopsis": null
+ },
+ "2027-01-20_le-journal-d-une-femme-de-chambre": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Saïd Ben Saïd (SBS Productions)",
+  "synopsis": null
+ },
+ "2027-01-20_le-temps-des-animaux": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Florence Adam (JMH & FILO Films, RTS)",
+  "synopsis": null
+ },
+ "2027-01-20_meli-melo": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Seth Rogen, Evan Goldberg, Lauren Miller Rogen, Julia Louis-Dreyfus (Point Grey Pictures, Monarch Media, Lylas Pictures, Giant Ant Films)",
+  "synopsis": null
+ },
+ "2027-01-20_river": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Steven Schneider, Nick Antosca, Alex Hedlund, Jason Blum, Ben Ross (Spooky Pictures, Eat the Cat, Allegheny Image Factory, Shudder)",
+  "synopsis": null
+ },
+ "2027-01-20_un-jeu-dangereux": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Christine Gozlan (Thelma Films, LB Productions)",
+  "synopsis": null,
+  "synopsisFr": "Dans une villa d'été, un couple marié depuis vingt ans accueille une jeune femme énigmatique, et le désir et la jalousie tournent à un jeu risqué qui inquiète leurs enfants, restés à distance."
+ },
+ "2027-01-20_vesna": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Jean Bréhat (Film Jam, Makta Films, Tessalit Productions, Esse House)",
+  "synopsis": null
+ },
+ "2027-01-21_love-war": {
+  "cast": null,
+  "checkedAt": "2026-12-29T19:49:11Z",
+  "producers": "Bhansali Productions, Jio Studios",
+  "synopsis": null
  },
  "2027-02-10_viva": {
   "synopsis": "Nora's career is taking off and her husband adores her, but a charming newcomer distracts her from a battle she thought won.",
