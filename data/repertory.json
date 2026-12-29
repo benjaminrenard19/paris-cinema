@@ -28,7 +28,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-29"
  },
  "rep-1000001705": {
   "ac": 1000001705,
@@ -1811,6 +1811,20 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/35/66/18629177.jpg",
   "checked": "2026-12-10"
  },
+ "rep-108016": {
+  "ac": 108016,
+  "title": "Le Mécano de la Générale",
+  "duration": 79,
+  "genre": "Action, comedy",
+  "year": "1926",
+  "dir": "Clyde Bruckman, Buster Keaton",
+  "cast": "Buster Keaton, Marion Mack, Glen Cavender",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 4.2,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/17/05/19/16/07/057072.jpg",
+  "checked": "2026-12-29"
+ },
  "rep-108297": {
   "ac": 108297,
   "title": "Pusher 2 - Du sang sur les mains",
@@ -2249,6 +2263,24 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-115937": {
+  "ac": 115937,
+  "title": "Arsenal",
+  "duration": 90,
+  "genre": "Drama, war",
+  "year": "1929",
+  "dir": "Aleksandr Dovzhenko",
+  "cast": "Semyon Svashenko, Amvrosi Buchma, Georgi Khorkov",
+  "origin": "USSR",
+  "spect": 3.0,
+  "lang": [
+   "ru",
+   "uk"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/17/10/16/16/08/2455349.jpg",
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
  },
  "rep-11603": {
   "ac": 11603,
@@ -2777,6 +2809,23 @@
   "checked": "2026-12-20",
   "backfilled": "2026-12-20"
  },
+ "rep-12905": {
+  "ac": 12905,
+  "title": "Meurtre",
+  "duration": 102,
+  "genre": "Crime, thriller",
+  "year": "1930",
+  "dir": "Alfred Hitchcock",
+  "cast": "Herbert Marshall, Miles Mander, Herbert Marsall",
+  "origin": "UK",
+  "spect": 2.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/img/b3/4c/b34c0a4d89c0220afaa966a198451e4f.jpg",
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
+ },
  "rep-12906": {
   "ac": 12906,
   "title": "The Skin Game",
@@ -2841,6 +2890,23 @@
   "spect": 4.3,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/67/57/84/19026767.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-12994": {
+  "ac": 12994,
+  "title": "Sur la route de Madison",
+  "duration": 135,
+  "genre": "Drama, romance",
+  "year": "1995",
+  "dir": "Clint Eastwood",
+  "cast": "Meryl Streep, Clint Eastwood, Annie Corley",
+  "origin": "USA",
+  "press": 4.6,
+  "spect": 4.3,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/36/07/35/19255615.jpg",
+  "checked": "2026-12-29"
  },
  "rep-130773": {
   "ac": 130773,
@@ -3033,6 +3099,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/b7/49/b749ba5305e329b69d2a1842cf2957f4.jpg",
   "checked": "2026-12-06"
  },
+ "rep-135063": {
+  "ac": 135063,
+  "title": "Gran Torino",
+  "duration": 116,
+  "genre": "Drama",
+  "year": "2008",
+  "dir": "Clint Eastwood",
+  "cast": "Clint Eastwood, Bee Vang, Ahney Her",
+  "origin": "USA",
+  "press": 4.7,
+  "spect": 4.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/67/90/93/19057560.jpg",
+  "checked": "2026-12-29"
+ },
  "rep-135082": {
   "ac": 135082,
   "title": "Drive",
@@ -3046,6 +3129,23 @@
   "spect": 4.1,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/83/93/95/19803697.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-1353": {
+  "ac": 1353,
+  "title": "Bonnie and Clyde",
+  "duration": 112,
+  "genre": "Biopic, drama, crime, romance",
+  "year": "1967",
+  "dir": "Arthur Penn",
+  "cast": "Warren Beatty, Faye Dunaway, Gene Hackman",
+  "origin": "USA",
+  "press": 3.8,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/49/55/18921700.jpg",
+  "checked": "2026-12-29"
  },
  "rep-13601": {
   "ac": 13601,
@@ -3445,6 +3545,19 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-15145": {
+  "ac": 15145,
+  "title": "Verdun, visions d'histoire",
+  "duration": 90,
+  "genre": "Documentary",
+  "year": "1928",
+  "dir": "Leon Poirier",
+  "cast": "Albert Préjean, Jeanne Marie-Laurent, Suzanne Bianchetti",
+  "origin": "France",
+  "spect": 2.9,
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
+ },
  "rep-1535": {
   "ac": 1535,
   "title": "La Troisième génération",
@@ -3696,6 +3809,19 @@
   "origin": "France",
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
+ },
+ "rep-16702": {
+  "ac": 16702,
+  "title": "Le Film du poilu",
+  "duration": 90,
+  "genre": "Comedy-drama",
+  "year": "1928",
+  "dir": "Henri Desfontaines",
+  "cast": "Daniel Mendaille, Roby Richard, Ninon Gilles",
+  "origin": "France",
+  "spect": 2.9,
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
  },
  "rep-16731": {
   "ac": 16731,
@@ -4108,6 +4234,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/78/28/40/19454839.jpg",
   "checked": "2026-12-11",
   "backfilled": "2026-12-16"
+ },
+ "rep-1824": {
+  "ac": 1824,
+  "title": "Le Guet-apens",
+  "duration": 122,
+  "genre": "Crime",
+  "year": "1972",
+  "dir": "Sam Peckinpah",
+  "cast": "Steve McQueen, Ali MacGraw, Ben Johnson",
+  "origin": "USA, UK",
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/36/22/11/18463154.jpg",
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
  },
  "rep-1826": {
   "ac": 1826,
@@ -5783,6 +5926,18 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/62/57/49/19354831.jpg",
   "checked": "2026-12-18"
  },
+ "rep-233471": {
+  "ac": 233471,
+  "title": "Le noël du poilu",
+  "duration": 39,
+  "genre": "Drama, war",
+  "year": "1916",
+  "dir": "Louis Feuillade",
+  "cast": "Louise Lagrange, Gaston Michel, Gabriel Signoret",
+  "origin": "France",
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
+ },
  "rep-233854": {
   "ac": 233854,
   "title": "The Witch",
@@ -5881,6 +6036,23 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/21/06/01/12/08/4034608.jpg",
   "checked": "2026-12-23"
+ },
+ "rep-236415": {
+  "ac": 236415,
+  "title": "Ma Vie De Courgette",
+  "duration": 66,
+  "genre": "Animation, drama, family",
+  "year": "2015",
+  "dir": "Claude Barras",
+  "cast": "Gaspard Schlatter, Sixtine Murat, Paulin Jaccoud",
+  "origin": "Switzerland, France",
+  "press": 4.4,
+  "spect": 4.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/08/01/14/52/230428.jpg",
+  "checked": "2026-12-29"
  },
  "rep-2366": {
   "ac": 2366,
@@ -6222,6 +6394,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/08/13/14/44/4638430.jpg",
   "checked": "2026-11-26"
  },
+ "rep-247980": {
+  "ac": 247980,
+  "title": "Phantom Thread",
+  "duration": 131,
+  "genre": "Drama",
+  "year": "2017",
+  "dir": "Paul Thomas Anderson",
+  "cast": "Daniel Day-Lewis, Vicky Krieps, Lesley Manville",
+  "origin": "USA",
+  "press": 4.3,
+  "spect": 3.8,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/17/12/21/15/02/3149649.jpg",
+  "checked": "2026-12-29"
+ },
  "rep-248840": {
   "ac": 248840,
   "title": "By the time it gets dark",
@@ -6495,6 +6684,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/18/36/25/34/18465555.jpg",
   "checked": "2026-12-04"
  },
+ "rep-2601": {
+  "ac": 2601,
+  "title": "Les Proies",
+  "duration": 105,
+  "genre": "Drama",
+  "year": "1971",
+  "dir": "Don Siegel",
+  "cast": "Clint Eastwood, Geraldine Page, Elizabeth Hartman",
+  "origin": "USA",
+  "press": 5.0,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/00/02/40/64/proies.jpg",
+  "checked": "2026-12-29"
+ },
  "rep-260353": {
   "ac": 260353,
   "title": "Les Oiseaux de passage",
@@ -6649,6 +6855,24 @@
   "spect": 3.5,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/19/10/24/12/33/4915869.jpg",
   "checked": "2026-12-04"
+ },
+ "rep-26251": {
+  "ac": 26251,
+  "title": "Snatch",
+  "duration": 103,
+  "genre": "Comedy, crime",
+  "year": "2000",
+  "dir": "Guy Ritchie",
+  "cast": "Jason Statham, Brad Pitt, Vinnie Jones",
+  "origin": "UK, USA",
+  "press": 3.7,
+  "spect": 4.2,
+  "lang": [
+   "en",
+   "ru"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/14/08/20/12/54/429006.jpg",
+  "checked": "2026-12-29"
  },
  "rep-262933": {
   "ac": 262933,
@@ -7864,6 +8088,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/23/10/26/11/22/0809644.jpg",
   "checked": "2026-12-11"
  },
+ "rep-293128": {
+  "ac": 293128,
+  "title": "Le Gang des bois du temple",
+  "duration": 114,
+  "genre": "Drama, crime",
+  "year": "2022",
+  "dir": "Rabah Ameur-Zaïmeche",
+  "cast": "Régis Laroche, Philippe Petit, Marie Loustalot",
+  "origin": "France",
+  "press": 3.7,
+  "spect": 2.9,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/23/09/05/11/49/0235558.jpg",
+  "checked": "2026-12-29"
+ },
  "rep-293309": {
   "ac": 293309,
   "title": "Freda",
@@ -8462,7 +8703,7 @@
   "lang": [
    "it"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-29"
  },
  "rep-309996": {
   "ac": 309996,
@@ -8605,6 +8846,23 @@
    "it"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-3121": {
+  "ac": 3121,
+  "title": "L'Esprit de la ruche",
+  "duration": 98,
+  "genre": "Drama, fantasy",
+  "year": "1973",
+  "dir": "Victor Erice",
+  "cast": "Ana Torrent, Isabel Telleria, Fernando Fernán Gómez",
+  "origin": "Spain",
+  "press": 4.8,
+  "spect": 3.7,
+  "lang": [
+   "es"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/16/05/11/12/45/012318.jpg",
+  "checked": "2026-12-29"
  },
  "rep-313": {
   "ac": 313,
@@ -9857,6 +10115,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/14/33/18366630.jpg",
   "checked": "2026-12-05"
  },
+ "rep-392": {
+  "ac": 392,
+  "title": "Le Ciel peut attendre",
+  "duration": 112,
+  "genre": "Comedy",
+  "year": "1943",
+  "dir": "Ernst Lubitsch",
+  "cast": "Gene Tierney, Don Ameche, Charles Coburn",
+  "origin": "USA",
+  "spect": 4.1,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/01/11/09/50/4594066.jpg",
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
+ },
  "rep-39223": {
   "ac": 39223,
   "title": "Un Ticket pour deux",
@@ -10204,7 +10479,7 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/52/16/mary.jpg",
   "checked": "2026-12-13",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-29"
  },
  "rep-428": {
   "ac": 428,
@@ -11835,7 +12110,7 @@
   "lang": [
    "de"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-29"
  },
  "rep-6000": {
   "ac": 6000,
@@ -12094,6 +12369,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/07/17/16/53/5341973.jpg",
   "checked": "2026-12-25",
   "backfilled": "2026-12-25"
+ },
+ "rep-6289": {
+  "ac": 6289,
+  "title": "Le Goût du riz au thé vert",
+  "duration": 116,
+  "genre": "Comedy-drama",
+  "year": "1952",
+  "dir": "Yasujirô Ozu",
+  "cast": "Shin Saburi, Michiyo Kogure, Koji Tsurata",
+  "origin": "Japan",
+  "spect": 4.0,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/07/17/16/52/4856047.jpg",
+  "checked": "2026-12-29",
+  "backfilled": "2026-12-29"
  },
  "rep-6300": {
   "ac": 6300,
@@ -12779,7 +13071,7 @@
    "fr",
    "es"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-29"
  },
  "rep-81846": {
   "ac": 81846,
@@ -13398,6 +13690,24 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/img/a5/82/a582c5d26d223242cca2a30731da0dff.jpg",
   "checked": "2026-12-23",
   "backfilled": "2026-12-23"
+ },
+ "rep-986": {
+  "ac": 986,
+  "title": "Voyage à Tokyo",
+  "duration": 136,
+  "genre": "Drama",
+  "year": "1953",
+  "dir": "Yasujirô Ozu",
+  "cast": "Chishû Ryû, Chieko Higashiyama, Setsuko Hara",
+  "origin": "Japan",
+  "press": 4.8,
+  "spect": 4.3,
+  "lang": [
+   "en",
+   "ja"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/07/17/16/54/0924786.jpg",
+  "checked": "2026-12-29"
  },
  "rep-988": {
   "ac": 988,
