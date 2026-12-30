@@ -1134,7 +1134,7 @@
   "spect": 3.4,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/8c/62/8c62dab5f867526b407950758b4ccc3f.jpeg",
   "checked": "2026-12-02",
-  "backfilled": "2026-12-23"
+  "backfilled": "2026-12-30"
  },
  "rep-1000047569": {
   "ac": 1000047569,
@@ -1629,7 +1629,7 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a5/60/a560c2caa6a6fc9c4eae7049c2aa2bc9.jpg",
   "checked": "2026-12-23",
-  "backfilled": "2026-12-23"
+  "backfilled": "2026-12-30"
  },
  "rep-1000057091": {
   "ac": 1000057091,
@@ -1989,6 +1989,26 @@
   "spect": 4.1,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/23/06/29/16/56/0819147.jpg",
   "checked": "2026-12-08"
+ },
+ "rep-110222": {
+  "ac": 110222,
+  "title": "Les Promesses de l'ombre",
+  "duration": 100,
+  "genre": "Thriller",
+  "year": "2007",
+  "dir": "David Cronenberg",
+  "cast": "Viggo Mortensen, Naomi Watts, Vincent Cassel",
+  "origin": "USA, Canada, UK",
+  "press": 4.2,
+  "spect": 4.1,
+  "lang": [
+   "en",
+   "ru",
+   "tr",
+   "ur"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/64/50/72/18821587.jpg",
+  "checked": "2026-12-30"
  },
  "rep-110254": {
   "ac": 110254,
@@ -3317,6 +3337,23 @@
   "spect": 4.3,
   "poster": "https://fr.web.img4.acsta.net/c_310_420/pictures/15/09/02/15/06/131985.jpg",
   "checked": "2026-12-02"
+ },
+ "rep-141808": {
+  "ac": 141808,
+  "title": "Gatsby le Magnifique",
+  "duration": 142,
+  "genre": "Drama, romance",
+  "year": "2013",
+  "dir": "Baz Luhrmann",
+  "cast": "Leonardo DiCaprio, Tobey Maguire, Carey Mulligan",
+  "origin": "Australia, USA",
+  "press": 2.8,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/86/89/36/20531934.jpg",
+  "checked": "2026-12-30"
  },
  "rep-1422": {
   "ac": 1422,
@@ -9404,7 +9441,7 @@
   "lang": [
    "ja"
   ],
-  "backfilled": "2026-12-23"
+  "backfilled": "2026-12-30"
  },
  "rep-3283": {
   "ac": 3283,
@@ -12093,7 +12130,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-23"
+  "backfilled": "2026-12-30"
  },
  "rep-60": {
   "ac": 60,
@@ -12590,7 +12627,7 @@
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/78/68/66/19474454.jpg",
   "checked": "2026-12-12",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-30"
  },
  "rep-6786": {
   "ac": 6786,
