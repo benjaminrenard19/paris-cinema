@@ -57966,6 +57966,15 @@
 "pp": 1,
 "tm": 1829068
 },
+"2027-01-21_charlotte-cardin-midnight-mon-amour-le-film": {
+"at": "2026-12-30"
+},
+"2027-01-23_laurent-roth-cineaste-du-remploi": {
+"at": "2026-12-30"
+},
+"2027-01-26_michel-sardou-bercy-98-au-cinema": {
+"at": "2026-12-30"
+},
 "jw105720": {
 "at": "2026-12-24",
 "s": "France 5 Education"
@@ -58926,6 +58935,9 @@
 "at": "2026-12-23",
 "s": "Live Entertainment, Paul Webster Productions, Addis-Wechsler Productions"
 },
+"rep-115937": {
+"at": "2026-12-30"
+},
 "rep-123534": {
 "at": "2026-12-23",
 "s": "DreamWorks Animation"
@@ -58951,6 +58963,11 @@
 "at": "2026-12-23",
 "s": "Jet Tone Production"
 },
+"rep-15145": {
+"at": "2026-12-30",
+"s": "Compagnie Universelle Cinématographique (CUC)",
+"tm": 191773
+},
 "rep-1621": {
 "at": "2026-12-23",
 "s": "Artists Entertainment Complex"
@@ -58958,6 +58975,10 @@
 "rep-1628": {
 "at": "2026-12-23",
 "s": "Paramount Pictures, Alfran Productions, Albert S. Ruddy Productions"
+},
+"rep-16702": {
+"at": "2026-12-30",
+"tm": 222672
 },
 "rep-176455": {
 "at": "2026-12-23",
@@ -59017,6 +59038,10 @@
 },
 "rep-232534": {
 "at": "2026-12-23"
+},
+"rep-233471": {
+"at": "2026-12-30",
+"tm": 222118
 },
 "rep-235632": {
 "at": "2026-12-23",
@@ -59093,6 +59118,11 @@
 "rep-305606": {
 "at": "2026-12-23",
 "s": "Nadasdy Film, Les Films du nord, RTS, La Boîte... Productions"
+},
+"rep-309927": {
+"at": "2026-12-30",
+"s": "Alex Cinematografica, UTI Produzioni Associate",
+"tm": 99543
 },
 "rep-315032": {
 "at": "2026-12-23"
