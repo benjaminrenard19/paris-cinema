@@ -150,7 +150,7 @@
   "origin": "France",
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/30/e8/30e865dbd7082d093fb6d93f525f3908.JPG",
   "checked": "2026-11-26",
-  "backfilled": "2026-12-24"
+  "backfilled": "2026-12-31"
  },
  "rep-1000007242": {
   "ac": 1000007242,
@@ -1614,7 +1614,7 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/img/a5/60/a560c2caa6a6fc9c4eae7049c2aa2bc9.jpg",
   "checked": "2026-12-23",
-  "backfilled": "2026-12-23"
+  "backfilled": "2026-12-31"
  },
  "rep-1000057090": {
   "ac": 1000057090,
@@ -1768,6 +1768,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/18/02/06/11/00/3846131.jpg",
   "checked": "2026-12-27",
   "backfilled": "2026-12-27"
+ },
+ "rep-10568": {
+  "ac": 10568,
+  "title": "Forrest Gump",
+  "duration": 140,
+  "genre": "Comedy, drama, romance",
+  "year": "1994",
+  "dir": "Robert Zemeckis",
+  "cast": "Tom Hanks, Gary Sinise, Robin Wright",
+  "origin": "USA",
+  "press": 2.6,
+  "spect": 4.6,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/15/10/13/15/12/514297.jpg",
+  "checked": "2026-12-31"
  },
  "rep-105754": {
   "ac": 105754,
@@ -2351,7 +2368,7 @@
   "lang": [
    "zh"
   ],
-  "backfilled": "2026-12-24"
+  "backfilled": "2026-12-31"
  },
  "rep-1191": {
   "ac": 1191,
@@ -4807,7 +4824,7 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/15/12/16/13/00/070361.jpg",
   "checked": "2026-12-12",
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-31"
  },
  "rep-201024": {
   "ac": 201024,
@@ -5641,6 +5658,20 @@
   "spect": 4.2,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/19/06/24/15/18/2005565.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-2255": {
+  "ac": 2255,
+  "title": "Le Kid",
+  "duration": 52,
+  "genre": "Comedy",
+  "year": "1921",
+  "dir": "Charles Chaplin",
+  "cast": "Charles Chaplin, Jackie Coogan, Edna Purviance",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 4.5,
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/pictures/19/06/24/15/19/1858690.jpg",
+  "checked": "2026-12-31"
  },
  "rep-2256": {
   "ac": 2256,
@@ -7041,7 +7072,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-31"
  },
  "rep-264960": {
   "ac": 264960,
@@ -8882,7 +8913,7 @@
   "lang": [
    "it"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2026-12-31"
  },
  "rep-3121": {
   "ac": 3121,
@@ -9122,7 +9153,7 @@
   "spect": 3.7,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/img/d2/c0/d2c0dbc44cf590682488c49d61655faa.jpg",
   "checked": "2026-12-02",
-  "backfilled": "2026-12-24"
+  "backfilled": "2026-12-31"
  },
  "rep-32035": {
   "ac": 32035,
@@ -9424,7 +9455,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-24"
+  "backfilled": "2026-12-31"
  },
  "rep-328267": {
   "ac": 328267,
@@ -9580,6 +9611,23 @@
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/91/13/19935196.jpg",
   "checked": "2026-12-04"
  },
+ "rep-33862": {
+  "ac": 33862,
+  "title": "Un cerveau d'un milliard de dollars",
+  "duration": 105,
+  "genre": "Adventure, drama, thriller",
+  "year": "1967",
+  "dir": "Ken Russell",
+  "cast": "Michael Caine, Karl Malden, Ed Begley",
+  "origin": "UK",
+  "spect": 2.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/36/14/28/18455695.jpg",
+  "checked": "2026-12-31",
+  "backfilled": "2026-12-31"
+ },
  "rep-339": {
   "ac": 339,
   "title": "Gremlins",
@@ -9595,7 +9643,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-24"
+  "backfilled": "2026-12-31"
  },
  "rep-33941": {
   "ac": 33941,
@@ -9607,7 +9655,7 @@
   "spect": 4.1,
   "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/17/01/23/15/01/416271.jpg",
   "checked": "2026-11-26",
-  "backfilled": "2026-12-24"
+  "backfilled": "2026-12-31"
  },
  "rep-33983": {
   "ac": 33983,
@@ -9868,6 +9916,23 @@
   "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/00/02/30/86/69217800_af.jpg",
   "checked": "2026-12-06"
  },
+ "rep-36742": {
+  "ac": 36742,
+  "title": "L'Incorrigible",
+  "duration": 95,
+  "genre": "Adventure, comedy",
+  "year": "1975",
+  "dir": "Philippe de Broca",
+  "cast": "Jean-Paul Belmondo, Geneviève Bujold, Capucine",
+  "origin": "France",
+  "spect": 3.3,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/66/25/18/19142316.jpg",
+  "checked": "2026-12-31",
+  "backfilled": "2026-12-31"
+ },
  "rep-36766": {
   "ac": 36766,
   "title": "Manèges",
@@ -10123,6 +10188,20 @@
   "spect": 3.4,
   "poster": "https://fr.web.img5.acsta.net/c_310_420/img/0a/60/0a602883ad3bae938aee9ef18df937c5.jpg",
   "checked": "2026-11-26"
+ },
+ "rep-3907": {
+  "ac": 3907,
+  "title": "La Grande parade",
+  "duration": 141,
+  "genre": "Drama, war, romance",
+  "year": "1926",
+  "dir": "King Vidor, George W. Hill",
+  "cast": "John Gilbert, Claire Adams, Hobart Bosworth",
+  "origin": "USA",
+  "spect": 3.8,
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/18/10/18/11/06/4742370.jpg",
+  "checked": "2026-12-31",
+  "backfilled": "2026-12-31"
  },
  "rep-39186": {
   "ac": 39186,
@@ -11848,6 +11927,23 @@
   "checked": "2026-12-09",
   "backfilled": "2026-12-16"
  },
+ "rep-56714": {
+  "ac": 56714,
+  "title": "Million Dollar Baby",
+  "duration": 132,
+  "genre": "Drama",
+  "year": "2004",
+  "dir": "Clint Eastwood",
+  "cast": "Clint Eastwood, Morgan Freeman, Hilary Swank",
+  "origin": "USA",
+  "press": 4.9,
+  "spect": 4.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/35/48/67/18409541.jpg",
+  "checked": "2026-12-31"
+ },
  "rep-56868": {
   "ac": 56868,
   "title": "Moolaade",
@@ -13277,7 +13373,7 @@
    "pl",
    "ru"
   ],
-  "backfilled": "2026-12-23"
+  "backfilled": "2026-12-31"
  },
  "rep-856": {
   "ac": 856,
