@@ -59151,6 +59151,11 @@
 "at": "2026-12-23",
 "s": "The Cannon Group, Golan-Globus Productions"
 },
+"rep-33862": {
+"at": "2027-01-01",
+"s": "Jovera S.A",
+"tm": 4889
+},
 "rep-33941": {
 "at": "2026-12-23"
 },
@@ -59162,6 +59167,11 @@
 "rep-36572": {
 "at": "2026-12-23",
 "s": "Paramount Pictures"
+},
+"rep-3907": {
+"at": "2027-01-01",
+"s": "Metro-Goldwyn-Mayer",
+"tm": 3060
 },
 "rep-40191": {
 "at": "2026-12-23",
@@ -59191,6 +59201,11 @@
 "rep-513": {
 "at": "2026-12-23",
 "s": "Universal International Pictures"
+},
+"rep-5313": {
+"at": "2027-01-01",
+"s": "Rai Uno Radiotelevisione Italiana, Opéra Film Produzione",
+"tm": 57967
 },
 "rep-55142": {
 "at": "2026-12-26",
