@@ -2299,7 +2299,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2027-01-02"
  },
  "rep-115937": {
   "ac": 115937,
@@ -2536,6 +2536,26 @@
   "checked": "2026-12-04",
   "backfilled": "2026-12-16"
  },
+ "rep-125077": {
+  "ac": 125077,
+  "title": "Valse avec Bachir",
+  "duration": 87,
+  "genre": "Animation, biopic, documentary, drama, war",
+  "year": "2008",
+  "dir": "Ari Folman",
+  "cast": "Ari Folman, Ori Sivan, Ronny Dayag",
+  "origin": "Israel, France, Germany, USA, Finland, Switzerland, Belgium, Australia",
+  "press": 4.5,
+  "spect": 4.1,
+  "lang": [
+   "ar",
+   "en",
+   "de",
+   "he"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/63/78/78/18947035.jpg",
+  "checked": "2027-01-02"
+ },
  "rep-12551": {
   "ac": 12551,
   "title": "La Haine",
@@ -2731,6 +2751,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-127199": {
+  "ac": 127199,
+  "title": "Charlot soldat",
+  "duration": 40,
+  "genre": "Comedy, war",
+  "year": "1918",
+  "dir": "Charles Chaplin",
+  "cast": "Syd Chaplin, Jack Wilson, Henry Bergman",
+  "origin": "USA",
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img4.acsta.net/c_310_420/medias/nmedia/18/73/62/64/19209471.jpg",
+  "checked": "2027-01-02",
+  "backfilled": "2027-01-02"
+ },
  "rep-127704": {
   "ac": 127704,
   "title": "Camille",
@@ -2814,6 +2851,23 @@
   "spect": 4.4,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/00/02/29/04/69199504_af.jpg",
   "checked": "2026-12-07"
+ },
+ "rep-1284": {
+  "ac": 1284,
+  "title": "Une Femme est une femme",
+  "duration": 88,
+  "genre": "Comedy",
+  "year": "1961",
+  "dir": "Jean-Luc Godard",
+  "cast": "Anna Karina, Jean-Claude Brialy, Jean-Paul Belmondo",
+  "origin": "France",
+  "spect": 3.5,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/08/04/15/27/252395.jpg",
+  "checked": "2027-01-02",
+  "backfilled": "2027-01-02"
  },
  "rep-128739": {
   "ac": 128739,
@@ -3730,7 +3784,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-25"
+  "backfilled": "2027-01-02"
  },
  "rep-157": {
   "ac": 157,
@@ -4038,6 +4092,23 @@
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
  },
+ "rep-173469": {
+  "ac": 173469,
+  "title": "Habemus Papam",
+  "duration": 102,
+  "genre": "Comedy-drama",
+  "year": "2011",
+  "dir": "Nanni Moretti",
+  "cast": "Michel Piccoli, Nanni Moretti, Jerzy Stuhr",
+  "origin": "France, Italy",
+  "press": 4.0,
+  "spect": 3.5,
+  "lang": [
+   "it"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/83/75/73/19706160.jpg",
+  "checked": "2027-01-02"
+ },
  "rep-173662": {
   "ac": 173662,
   "title": "Kaboom",
@@ -4051,6 +4122,23 @@
   "spect": 3.0,
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/77/78/09/19499881.jpg",
   "checked": "2026-12-05"
+ },
+ "rep-173873": {
+  "ac": 173873,
+  "title": "Melancholia",
+  "duration": 130,
+  "genre": "Drama, sci-fi",
+  "year": "2011",
+  "dir": "Lars von Trier",
+  "cast": "Kirsten Dunst, Charlotte Gainsbourg, Alexander Skarsgård",
+  "origin": "France, Denmark, Sweden, Germany",
+  "press": 4.1,
+  "spect": 3.5,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/82/68/39/19771826.jpg",
+  "checked": "2027-01-02"
  },
  "rep-174829": {
   "ac": 174829,
@@ -4185,7 +4273,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-23"
+  "backfilled": "2027-01-02"
  },
  "rep-178974": {
   "ac": 178974,
@@ -4547,6 +4635,23 @@
   "origin": "Turkey",
   "checked": "2026-12-05",
   "backfilled": "2026-12-16"
+ },
+ "rep-187192": {
+  "ac": 187192,
+  "title": "Twixt",
+  "duration": 89,
+  "genre": "Horror, romance, thriller",
+  "year": "2011",
+  "dir": "Francis Ford Coppola",
+  "cast": "Val Kilmer, Bruce Dern, Elle Fanning",
+  "origin": "USA",
+  "press": 3.0,
+  "spect": 2.4,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img5.acsta.net/c_310_420/img/06/b1/06b11504fe86b460ca43da6b1072bbba.jpg",
+  "checked": "2027-01-02"
  },
  "rep-187462": {
   "ac": 187462,
@@ -6380,7 +6485,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-25"
+  "backfilled": "2027-01-02"
  },
  "rep-246281": {
   "ac": 246281,
@@ -6946,7 +7051,7 @@
   ],
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/17/04/03/11/57/098258.jpg",
   "checked": "2026-12-22",
-  "backfilled": "2026-12-22"
+  "backfilled": "2027-01-02"
  },
  "rep-26171": {
   "ac": 26171,
@@ -7060,7 +7165,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-26"
+  "backfilled": "2027-01-02"
  },
  "rep-263062": {
   "ac": 263062,
@@ -7189,7 +7294,7 @@
   "lang": [
    "fr"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2027-01-02"
  },
  "rep-26515": {
   "ac": 26515,
@@ -7408,7 +7513,7 @@
   "lang": [
    "fr"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2027-01-02"
  },
  "rep-27061": {
   "ac": 27061,
@@ -7606,7 +7711,7 @@
   "lang": [
    "en"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2027-01-02"
  },
  "rep-27559": {
   "ac": 27559,
@@ -7674,6 +7779,20 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/62/89/21/20414283.jpg",
   "checked": "2026-11-26"
  },
+ "rep-27600": {
+  "ac": 27600,
+  "title": "J'accuse",
+  "duration": 166,
+  "genre": "War, romance",
+  "year": "1919",
+  "dir": "Abel Gance",
+  "cast": "Romuald Joube, Severin Mars, Marise Dauvray",
+  "origin": "France",
+  "spect": 3.6,
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/71/79/58/20306357.jpg",
+  "checked": "2027-01-02",
+  "backfilled": "2027-01-02"
+ },
  "rep-27604": {
   "ac": 27604,
   "title": "Sonate d'automne",
@@ -7690,7 +7809,7 @@
    "en",
    "sv"
   ],
-  "backfilled": "2026-12-16"
+  "backfilled": "2027-01-02"
  },
  "rep-27624": {
   "ac": 27624,
@@ -7783,6 +7902,23 @@
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/19/09/20/11/04/2458312.jpg",
   "checked": "2026-12-14",
   "backfilled": "2026-12-16"
+ },
+ "rep-27765": {
+  "ac": 27765,
+  "title": "L'Exorciste",
+  "duration": 121,
+  "genre": "Horror",
+  "year": "1973",
+  "dir": "William Friedkin",
+  "cast": "Linda Blair, Ellen Burstyn, Max von Sydow",
+  "origin": "USA",
+  "press": 3.3,
+  "spect": 4.0,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/65/19/82/18835952.jpg",
+  "checked": "2027-01-02"
  },
  "rep-278182": {
   "ac": 278182,
@@ -9290,7 +9426,7 @@
   ],
   "poster": "https://fr.web.img4.acsta.net/c_310_420/img/0b/a1/0ba1ed8e1a7d41793a0bc4ac081a88bb.jpg",
   "checked": "2026-12-19",
-  "backfilled": "2026-12-26"
+  "backfilled": "2027-01-02"
  },
  "rep-321789": {
   "ac": 321789,
@@ -10135,6 +10271,23 @@
   "poster": "https://fr.web.img5.acsta.net/c_310_420/medias/nmedia/00/02/36/71/chihiro.jpg",
   "checked": "2026-12-07"
  },
+ "rep-376": {
+  "ac": 376,
+  "title": "L'Homme des hautes plaines",
+  "duration": 105,
+  "genre": "Western",
+  "year": "1973",
+  "dir": "Clint Eastwood",
+  "cast": "Clint Eastwood, Verna Bloom, Marianna Hill",
+  "origin": "USA",
+  "press": 4.0,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img6.acsta.net/c_310_420/medias/nmedia/18/35/10/88/affiche.jpg",
+  "checked": "2027-01-02"
+ },
  "rep-3771": {
   "ac": 3771,
   "title": "Le Carrosse d'or",
@@ -10827,7 +10980,7 @@
   ],
   "poster": "https://fr.web.img2.acsta.net/c_310_420/medias/nmedia/18/77/18/41/19370386.jpg",
   "checked": "2026-12-17",
-  "backfilled": "2026-12-17"
+  "backfilled": "2027-01-02"
  },
  "rep-43888": {
   "ac": 43888,
@@ -12215,6 +12368,23 @@
   ],
   "backfilled": "2026-12-16"
  },
+ "rep-57866": {
+  "ac": 57866,
+  "title": "Match Point",
+  "duration": 123,
+  "genre": "Action, drama, crime",
+  "year": "2005",
+  "dir": "Woody Allen",
+  "cast": "Jonathan Rhys Meyers, Scarlett Johansson, Emily Mortimer",
+  "origin": "USA, UK",
+  "press": 4.4,
+  "spect": 3.9,
+  "lang": [
+   "en"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/35/81/83/18451304.jpg",
+  "checked": "2027-01-02"
+ },
  "rep-58127": {
   "ac": 58127,
   "title": "Black Book",
@@ -12676,7 +12846,24 @@
   ],
   "poster": "https://fr.web.img6.acsta.net/c_310_420/pictures/18/07/17/16/53/5341973.jpg",
   "checked": "2026-12-25",
-  "backfilled": "2026-12-25"
+  "backfilled": "2027-01-02"
+ },
+ "rep-6287": {
+  "ac": 6287,
+  "title": "Récit d'un propriétaire",
+  "duration": 72,
+  "genre": "Comedy-drama",
+  "year": "1947",
+  "dir": "Yasujirô Ozu",
+  "cast": "Chôko Iida, Hôhi Aoki, Eitarô Ozawa",
+  "origin": "Japan",
+  "spect": 3.9,
+  "lang": [
+   "ja"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/23/10/24/17/20/5661744.jpg",
+  "checked": "2027-01-02",
+  "backfilled": "2027-01-02"
  },
  "rep-6289": {
   "ac": 6289,
@@ -12755,6 +12942,23 @@
   "poster": "https://fr.web.img3.acsta.net/c_310_420/pictures/21/05/03/18/36/4092128.jpg",
   "checked": "2026-12-02",
   "backfilled": "2026-12-16"
+ },
+ "rep-63944": {
+  "ac": 63944,
+  "title": "Le Voleur",
+  "duration": 122,
+  "genre": "Comedy-drama, crime",
+  "year": "1967",
+  "dir": "Louis Malle",
+  "cast": "Jean-Paul Belmondo, Geneviève Bujold, Marie Dubois",
+  "origin": "Italy, France",
+  "press": 5.0,
+  "spect": 3.9,
+  "lang": [
+   "fr"
+  ],
+  "poster": "https://fr.web.img2.acsta.net/c_310_420/pictures/22/09/06/12/11/0116460.jpg",
+  "checked": "2027-01-02"
  },
  "rep-6432": {
   "ac": 6432,
@@ -14154,6 +14358,25 @@
    "en"
   ],
   "backfilled": "2026-12-16"
+ },
+ "rep-9919": {
+  "ac": 9919,
+  "title": "Enfants de salauds",
+  "duration": 118,
+  "genre": "Drama, war",
+  "year": "1969",
+  "dir": "André De Toth",
+  "cast": "Michael Caine, Nigel Davenport, Nigel Green",
+  "origin": "UK, USA",
+  "spect": 3.4,
+  "lang": [
+   "ar",
+   "en",
+   "de"
+  ],
+  "poster": "https://fr.web.img3.acsta.net/c_310_420/medias/nmedia/18/73/40/85/19201572.jpg",
+  "checked": "2027-01-02",
+  "backfilled": "2027-01-02"
  },
  "rep-9955": {
   "ac": 9955,
